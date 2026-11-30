@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Thread (Processes)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Thread (Processes)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, a thread is a lightweight process within another process. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Lightweight Process</strong>: A thread is a unit of execution within a process. It has its own stack and local variables, but it shares the same memory space (heap, global variables) with other threads in the same process.</p>
+</li>
+<li>
+<p><strong>Concurrency and Parallelism</strong>: Threads allow for concurrency, meaning multiple threads can be executed within a single process, giving the appearance of simultaneous execution. On multi-core systems, threads can also achieve parallelism, where multiple threads are truly executed simultaneously.</p>
+</li>
+<li>
+<p><strong>Communication and Synchronization</strong>: Threads within the same process can communicate and synchronize with each other using shared memory and synchronization primitives like locks, semaphores, or monitors. This is crucial for coordinating actions among threads.</p>
+</li>
+<li>
+<p><strong>Creation and Termination</strong>: Threads can be created and terminated dynamically during the lifetime of a process. The main thread (also known as the primary thread) is created when a process starts, and it can create new threads as needed.</p>
+</li>
+<li>
+<p><strong>Scheduling</strong>: The operating system's scheduler decides which thread to run at any given moment. It can switch between threads within a process (context switching) to give the appearance of concurrent execution.</p>
+</li>
+</ol>
+<p>Here's a simple analogy: Imagine a process as a factory, and threads as the workers within that factory. Each worker (thread) has its own tasks (stack) and can communicate with other workers, but they all work together to produce the final product (process goal) using shared resources (memory).</p>
+<p><a href="../../Threads__Operating_Systems/Context_Switching__Threads/index.html">Context Switching (Threads)</a></p>
+<p><a href="../../Threads__Operating_Systems/Concurrency__Threads_-_Operating_Systems/index.html">Concurrency (Threads - Operating Systems)</a></p>
+<p><a href="../../Threads__Operating_Systems/Synchronization__Threads/index.html">Synchronization (Threads)</a></p>
+<h2>Deadlocks (Process)</h2>
+<p>In the context of operating systems and processes, a deadlock is a situation where two or more processes are blocked forever, waiting for each other to release resources. This happens when each process holds at least one resource that the other process needs, and neither process can proceed until the other releases its resources. Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Circular Wait</strong>: Deadlocks often involve a circular wait condition, where each process is waiting for a resource held by another process in a circular chain.</p>
+</li>
+<li>
+<p><strong>Four Necessary Conditions for Deadlocks</strong>: According to Coffman conditions, a deadlock occurs if the following four conditions hold:</p>
+<ul>
+<li><strong>Mutual Exclusion</strong>: Only one process can use a resource at a time.</li>
+<li><strong>Hold and Wait</strong>: A process holding at least one resource is waiting to acquire additional resources held by other processes.</li>
+<li><strong>No Preemption</strong>: Resources can be released only voluntarily by the process holding them after completion of its task.</li>
+<li><strong>Circular Wait</strong>: A set of processes are waiting for each other to release resources, and the resource allocation graph forms a cycle.</li>
+</ul>
+</li>
+<li>
+<p><strong>Deadlock Prevention and Avoidance</strong>: To handle deadlocks, operating systems use techniques like deadlock prevention (preventing at least one of the Coffman conditions) and deadlock avoidance (using algorithms to ensure that the system state is always in a safe state, where no deadlock is possible).</p>
+</li>
+<li>
+<p><strong>Deadlock Detection and Recovery</strong>: Some systems use deadlock detection algorithms to periodically check for deadlocks. If a deadlock is detected, the system can take recovery actions, such as aborting one or more processes to break the deadlock.</p>
+</li>
+</ol>
+<p>In essence, deadlocks are a common issue in process synchronization and resource allocation, and various strategies are employed to prevent, avoid, or recover from them.</p>
+<h2>Thread Safety (Thread)</h2>
+<p>Thread safety in the context of processes in operating systems refers to the ability of a program to handle multiple threads of execution simultaneously without causing any inconsistencies or errors due to shared data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Processes and Threads</strong>: In operating systems, a process is an instance of a program in execution. A process can have multiple threads, where each thread is a separate flow of execution within the same process. Threads share the same memory space and resources, unlike processes which have their own memory space.</p>
+</li>
+<li>
+<p><strong>Shared Data</strong>: When multiple threads access and manipulate shared data, it can lead to issues like race conditions, where the final result depends on the relative timing or interleaving of the threads' actions. This can cause unpredictable behavior or errors.</p>
+</li>
+<li>
+<p><strong>Thread Safety</strong>: A thread-safe program or data structure is designed to handle concurrent access from multiple threads without any issues. This is achieved through various mechanisms:</p>
+<ul>
+<li>
+<p><strong>Mutual Exclusion</strong>: Ensuring that only one thread can access a shared resource at a time. This is typically done using locks, semaphores, or monitors.</p>
+</li>
+<li>
+<p><strong>Atomic Operations</strong>: Using operations that are guaranteed to be executed as a single, indivisible unit. This ensures that the operation's intermediate states are not visible to other threads.</p>
+</li>
+<li>
+<p><strong>Immutable Data</strong>: Using data structures that cannot be changed after they're created. Since the data is constant, it can be safely accessed by multiple threads.</p>
+</li>
+<li>
+<p><strong>Thread-Safe Libraries</strong>: Using libraries and APIs that are designed to be thread-safe, ensuring that their internal data structures and operations are protected from concurrent access.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>By ensuring thread safety, we can prevent data corruption, inconsistencies, and other issues that can arise from concurrent access by multiple threads within a process.</p>
+<h2>Atomic Operations (Thread)</h2>
+<p>Atomic Operations, also known as atomic actions or atomic operations, in the context of processes and operating systems, refer to operations that are executed as a single, indivisible unit. They are crucial for ensuring data consistency and preventing race conditions in multi-threaded or multi-process environments.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Indivisible</strong>: An atomic operation is performed in a single, uninterruptible step. If the operation is interrupted, it starts over from the beginning. This ensures that the entire operation is completed or none of it is.</p>
+</li>
+<li>
+<p><strong>Irreversible</strong>: Once an atomic operation starts, it cannot be rolled back. This is useful in scenarios where you want to ensure that a certain state change happens, and there's no going back.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Consider a simple increment operation on a shared counter variable <code>x</code>. Without atomic operations, if two threads try to increment <code>x</code> at the same time, they might interfere with each other and the final result could be incorrect. Here's how it might happen:</p>
+<ul>
+<li>Thread 1 reads <code>x</code> (let's say it's 5)</li>
+<li>Thread 2 reads <code>x</code> (also 5)</li>
+<li>Both threads increment <code>x</code> to 6</li>
+<li>Now, both threads write <code>x</code> back to memory</li>
+</ul>
+</li>
+</ol>
+<p>The expected result should be <code>x</code> being 7 (since both threads incremented it), but due to the non-atomic nature of the operation, the final value is 6.</p>
+<p>With atomic operations, the increment operation would be performed as a single, indivisible step, ensuring the correct final value of 7.</p>
+<ol start="4">
+<li>
+<p><strong>Atomic Operations in Programming</strong>: Many programming languages and libraries provide built-in atomic operations for shared variables. For example, in C++, you can use <code>std::atomic</code> for atomic operations, and in Java, you can use <code>AtomicInteger</code> or <code>AtomicLong</code> for atomic integer and long operations, respectively.</p>
+</li>
+<li>
+<p><strong>Atomic Operations in Operating Systems</strong>: In operating systems, atomic operations are used in context of process synchronization and mutual exclusion. For example, test-and-set operation is an atomic operation used to implement mutual exclusion in critical sections.</p>
+</li>
+</ol>
+<h2>Mutex (Thread)</h2>
+<p>A Mutex, short for &quot;Mutual Exclusion Object,&quot; is a synchronization mechanism used in multithreaded environments to prevent race conditions and ensure exclusive access to a shared resource. In the context of operating systems and processes, a Mutex is used to manage access to critical sections of code or shared data structures.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Mutual Exclusion</strong>: A Mutex ensures that only one thread can access a critical section of code or shared resource at a time. This prevents multiple threads from modifying the same data simultaneously, which can lead to inconsistencies or errors.</p>
+</li>
+<li>
+<p><strong>Locking and Unlocking</strong>: When a thread wants to access a critical section, it first locks the Mutex. If the Mutex is already locked by another thread, the requesting thread will be blocked until the Mutex is unlocked. Once the thread is done with the critical section, it unlocks the Mutex, allowing other threads waiting for the Mutex to proceed.</p>
+</li>
+<li>
+<p><strong>Processes vs. Threads</strong>: In the context of processes, multiple threads within the same process can share data and resources. A Mutex helps manage access to these shared resources, ensuring that only one thread can access them at a time. Different processes, however, do not share data or resources, so a Mutex is not typically used between processes.</p>
+</li>
+</ol>
+<p>Here's a simple example in C++ using the <code>std::mutex</code> class:</p>
+<pre><code class="language-cpp">std::mutex mtx; // Declare a mutex
+
+void thread_function() {
+    mtx.lock(); // Lock the mutex
+    // Critical section of code
+    mtx.unlock(); // Unlock the mutex
+}
+</code></pre>
+<p>In this example, only one thread can execute the critical section of code at a time, preventing race conditions.</p>
+<h2>Condition Variables (Thread)</h2>
+<p>In the context of operating systems and processes, condition variables are synchronization primitives used to facilitate inter-process communication and synchronization. They are used in conjunction with mutexes (mutual exclusion locks) to manage access to shared resources and to handle complex synchronization scenarios.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Condition Variable</strong>: A condition variable is a special object that allows a thread to wait until a certain condition is met. It's often used with a mutex to ensure that only one thread can access the shared resource at a time.</p>
+</li>
+<li>
+<p><strong>Purpose</strong>: Condition variables are used to solve the producer-consumer problem and other similar scenarios where threads need to wait for a specific condition to be true before proceeding. They help in managing the flow of data or resources between threads.</p>
+</li>
+<li>
+<p><strong>Operations</strong>: There are three main operations associated with condition variables:</p>
+<ul>
+<li>
+<p><strong>wait</strong>: A thread calls this operation on a condition variable while holding a mutex. It releases the mutex, goes to sleep, and waits for another thread to signal or broadcast on the condition variable.</p>
+</li>
+<li>
+<p><strong>signal</strong>: A thread calls this operation on a condition variable to wake up one waiting thread. The thread that was woken up will re-acquire the mutex and continue executing.</p>
+</li>
+<li>
+<p><strong>broadcast</strong>: Similar to signal, but it wakes up all waiting threads. The first thread to re-acquire the mutex and continue executing is determined by the scheduling policy of the operating system.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Usage</strong>: Here's a simple example of how condition variables might be used in a producer-consumer scenario:</p>
+<ul>
+<li>The producer thread creates data and puts it into a buffer.</li>
+<li>The consumer thread takes data from the buffer and processes it.</li>
+<li>If the buffer is full, the producer thread waits on a condition variable.</li>
+<li>When the consumer thread has processed some data and there's room in the buffer, it signals the condition variable, waking up the producer thread.</li>
+</ul>
+</li>
+</ol>
+<p>In this way, condition variables help ensure that threads are synchronized and that they don't access shared resources in an inconsistent state.</p>
+<h2>Join</h2>
+<p>In operating systems, a join operation in processes refers to a synchronization mechanism where one or more processes wait for other processes to complete before they proceed. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Basic Concept</strong>: In a join operation, a process (the parent) creates one or more child processes. The parent process wants to wait for all its children to finish before it continues its execution.</p>
+</li>
+<li>
+<p><strong>System Call</strong>: The operating system provides a system call, often named <code>wait()</code> or <code>join()</code>, for the parent process to wait for its child processes to complete.</p>
+</li>
+<li>
+<p><strong>Behavior</strong>: When a parent process calls <code>wait()</code> or <code>join()</code>, it goes to sleep until one of its child processes terminates. Once a child process finishes, the parent process resumes execution and can retrieve the child's exit status.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Here's a simple example in C using <code>wait()</code>:</p>
+</li>
+</ol>
+<pre><code class="language-c">#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main() {
+    pid_t pid = fork();
+    if (pid == 0) {
+        // Child process
+        execlp(&quot;ls&quot;, &quot;ls&quot;, &quot;-l&quot;, NULL);
+    } else {
+        // Parent process
+        int status;
+        wait(&amp;status);
+        printf(&quot;Child process finished with status %d\n&quot;, WEXITSTATUS(status));
+    }
+    return 0;
+}
+</code></pre>
+<p>In this example, the parent process waits for the child process (which runs the <code>ls</code> command) to finish before printing a message.</p>
+<h2>Daemon Threads</h2>
+<p>In the context of operating systems, a daemon thread, often simply referred to as a daemon, is a background process that runs continuously and independently of any user interaction. Here are some key points about daemon threads:</p>
+<ol>
+<li>
+<p><strong>Background Process</strong>: Daemons are designed to run in the background, performing tasks without user intervention. They are typically started when the system boots up and continue to run until the system is shut down.</p>
+</li>
+<li>
+<p><strong>No Control Terminal</strong>: Daemons do not have a controlling terminal. This means they don't read from or write to the keyboard or display, and they can't be stopped or started using standard terminal commands.</p>
+</li>
+<li>
+<p><strong>System Services</strong>: Daemons are often used to provide system-wide services. For example, in Unix-like operating systems, the <code>sshd</code> daemon handles SSH connections, and the <code>cron</code> daemon manages scheduled tasks.</p>
+</li>
+<li>
+<p><strong>No User Interaction</strong>: Daemons don't interact with users directly. They perform their tasks independently and usually communicate with other processes or services using inter-process communication (IPC) mechanisms like pipes, sockets, or shared memory.</p>
+</li>
+<li>
+<p><strong>Pid File</strong>: Daemons often write their process ID (PID) to a file, known as a pid file, so that other processes can find and manage them if necessary.</p>
+</li>
+</ol>
+<p>Here's a simple example of a daemon in Python:</p>
+<pre><code class="language-python">import os
+import sys
+import time
+
+def daemonize():
+    if os.fork():  # Parent process exits
+        sys.exit(0)
+    os.setsid()  # Create a new session
+    if os.fork():  # Parent process exits
+        sys.exit(0)
+    # Redirect standard file descriptors
+    os.open('/dev/null', os.O_RDWR)
+    os.dup2(0, 1)
+    os.dup2(0, 2)
+
+def main():
+    while True:
+        print(&quot;Daemon is running...&quot;)
+        time.sleep(1)
+
+if __name__ == &quot;__main__&quot;:
+    daemonize()
+    main()
+</code></pre>
+<p>In this example, the <code>daemonize</code> function turns the script into a daemon by forking twice and redirecting standard file descriptors. The <code>main</code> function then runs in an infinite loop, performing the daemon's task.</p>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Parity (Redundancy)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Parity (Redundancy)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of backup, Parity (also known as Redundancy) refers to a technique used to protect against data loss by maintaining additional copies of data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Redundancy</strong>: This is the broader concept of having extra copies of data. It can be achieved through various methods, like making multiple copies of a file or using different backup strategies.</p>
+</li>
+<li>
+<p><strong>Parity</strong>: In the context of data storage and backup, parity is a specific type of redundancy. It's used in RAID (Redundant Array of Independent Disks) systems, particularly in RAID 5 and RAID 6. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>RAID 5</strong>: Data is striped across multiple disks, and parity information is calculated and stored on one of the disks. If one disk fails, the parity information can be used to reconstruct the lost data from the remaining disks.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two parity blocks instead of one. This provides an extra level of redundancy and allows for two disk failures without data loss.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>The main idea behind parity (and redundancy in general) is to provide a way to recover data in case of hardware failure or other data loss events. It's a key strategy in ensuring data availability and integrity.</p>
+<h2>Redundant Array</h2>
+<p>Redundant Array of Independent Disks (RAID) is a data storage technology that combines multiple physical disks into a single logical unit to provide increased data reliability, performance, or both. Here's a brief explanation of the most common RAID levels, focusing on redundancy (backup):</p>
+<ol>
+<li>
+<p><strong>RAID 1 (Mirroring)</strong>: This is the simplest form of RAID and provides redundancy by maintaining an exact copy of the data on two disks. If one disk fails, the other continues to function, ensuring data availability. However, it doesn't provide any performance improvement for write operations.</p>
+<ul>
+<li>Redundancy: Yes</li>
+<li>Performance (Read): Improved</li>
+<li>Performance (Write): No improvement</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 5</strong>: RAID 5 stripes data across multiple disks and uses one disk for parity information. This allows data to be reconstructed in case of a single disk failure. It provides good performance for both read and write operations and offers a balance between capacity and redundancy.</p>
+<ul>
+<li>Redundancy: Yes (up to one disk failure)</li>
+<li>Performance (Read): Improved</li>
+<li>Performance (Write): Improved, but with a slight penalty due to parity calculation</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two disks for parity information, allowing for two disk failures without data loss. This provides an extra layer of redundancy but at the cost of capacity.</p>
+<ul>
+<li>Redundancy: Yes (up to two disk failures)</li>
+<li>Performance (Read): Improved</li>
+<li>Performance (Write): Improved, but with a slight penalty due to parity calculation</li>
+</ul>
+</li>
+</ol>
+<p>In all these RAID levels, the redundancy (backup) comes from the fact that data is stored in multiple places, allowing for recovery in case of a single or double disk failure (depending on the RAID level). However, it's important to note that RAID is not a replacement for regular backups, as it doesn't protect against all forms of data loss, such as logical errors, user mistakes, or complete system failures.</p>
+<p><a href="../../../Storage/RAID__Storage/Mirroring__RAID/index.html">Mirroring (RAID)</a></p>
+<h2>Snapshots (Storage - Hardware - Software)</h2>
+<p>In the context of hardware and software, snapshots are a method of preserving the state of a system or a specific component at a particular point in time. Here's a brief explanation of snapshots in both hardware and software contexts:</p>
+<ol>
+<li>
+<p><strong>Hardware Snapshots:</strong></p>
+<ul>
+<li><strong>Definition:</strong> Hardware snapshots refer to capturing the current state of hardware components like registers, memory, or even the entire system's state.</li>
+<li><strong>Purpose:</strong> They are used for debugging, system recovery, or understanding system behavior. For example, in digital circuits, a snapshot can capture the state of all flip-flops and registers at a specific moment, helping engineers understand the system's behavior.</li>
+<li><strong>Implementation:</strong> Hardware snapshots are often taken using logic analyzers, debuggers, or built-in hardware features like trace buffers.</li>
+</ul>
+</li>
+<li>
+<p><strong>Software Snapshots:</strong></p>
+<ul>
+<li><strong>Definition:</strong> Software snapshots, also known as checkpoints, capture the state of software components like processes, files, or the entire system's state.</li>
+<li><strong>Purpose:</strong> They are used for system recovery, backup, or version control. For instance, in virtualization, a snapshot of a virtual machine captures its state (including memory, disk, and network), allowing you to revert to that state if needed.</li>
+<li><strong>Implementation:</strong> Software snapshots are typically taken using backup tools, virtualization software, or version control systems. They can be full (capturing everything) or incremental (capturing changes since the last snapshot).</li>
+</ul>
+</li>
+</ol>
+<p>In both cases, snapshots allow you to return the system to a known good state, helping in troubleshooting, recovery, and understanding system behavior. The key difference lies in the level of granularity and the tools used to capture and manage these snapshots.</p>
+<h2>Offsite Backup (Parity - Redundancy)</h2>
+<p>Offsite Backup with Parity (Redundancy) is a backup strategy that combines the principles of offsite backup and parity (redundancy) to ensure data protection and availability. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Offsite Backup</strong>: This involves storing copies of data at a location separate from the primary data source. The main goal is to protect data from local disasters like fires, floods, or hardware failures. Offsite backups can be stored on external drives, tape drives, or in the cloud.</p>
+</li>
+<li>
+<p><strong>Parity (Redundancy)</strong>: Parity is a form of error checking and correction used in data storage and transmission. In the context of backups, it means creating additional copies of data to provide redundancy. This could be in the form of:</p>
+<ul>
+<li><strong>Mirroring</strong>: Creating an exact copy of the data on another storage device.</li>
+<li><strong>RAID (Redundant Array of Independent Disks)</strong>: Using multiple disks to store data in a way that allows for redundancy and improved performance.</li>
+<li><strong>Replication</strong>: Maintaining a copy of the data on a separate server or storage system.</li>
+</ul>
+</li>
+</ol>
+<p>When these two concepts are combined, you get <strong>Offsite Backup with Parity (Redundancy)</strong>. Here's how it works:</p>
+<ul>
+<li>You maintain your primary data on a local storage system.</li>
+<li>You create an offsite backup, storing a copy of your data at a separate location. This could be in the cloud or at a different physical location.</li>
+<li>You also create a parity copy locally, using a method like RAID or replication, to provide redundancy in case of local data corruption or loss.</li>
+</ul>
+<p>The benefits of this strategy include:</p>
+<ul>
+<li><strong>Data Protection</strong>: Offsite backups protect against local disasters, while parity provides protection against data corruption or loss within the local storage system.</li>
+<li><strong>Data Availability</strong>: In case of a local disaster, you can quickly restore your data from the offsite backup. If you need to access data while the local system is being restored, you can use the parity copy.</li>
+<li><strong>Data Integrity</strong>: Parity allows for error checking and correction, ensuring the integrity of your data.</li>
+</ul>
+<p>However, this strategy also requires more storage space and can be more complex to manage than simpler backup strategies. It's important to choose a backup strategy that balances these trade-offs based on your specific needs.</p>
+<p><a href="../../../Updates/Patches__Updates/Versioning__Patches/index.html">Versioning (Patches)</a></p>
+<h2>Retention Policy (Parity - Redundancy)</h2>
+<p>In the context of redundancy or backup, a Retention Policy with Parity refers to a strategy that ensures data is kept for a specific duration to maintain data consistency and protect against data loss. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Parity</strong>: In the context of data storage, parity is a method used to provide redundancy and detect errors. It involves storing extra information (the parity) along with the data. This allows for the reconstruction of data if one of the copies is lost or corrupted.</p>
+</li>
+<li>
+<p><strong>Retention Policy</strong>: This is a set of rules defining how long data should be kept before it's either archived, moved, or deleted. It's crucial for data protection, compliance, and efficient storage management.</p>
+</li>
+</ol>
+<p>When combined, a Retention Policy with Parity (also known as Parity Retention Policy) ensures that:</p>
+<ul>
+<li>Data is replicated or mirrored to maintain multiple copies.</li>
+<li>If one copy is lost or corrupted, it can be reconstructed from the parity information.</li>
+<li>Each copy is kept for a specified duration (defined by the retention policy) to ensure data consistency and protect against data loss.</li>
+<li>After the retention period, the data can be archived, moved, or deleted based on the policy rules.</li>
+</ul>
+<p>For example, in a storage system with a 3-2 parity scheme, data is divided into three parts, and two parity blocks are created. If one data block is lost, it can be reconstructed using the parity blocks. If the retention policy is set to 30 days, then for 30 days, all six blocks (three data, three parity) will be maintained. After 30 days, the data blocks can be deleted or archived, but the parity blocks are kept to maintain the ability to reconstruct data if needed within the retention period.</p>
+<h2>Recovery Time Objective (Backup - File Management)</h2>
+<p>In the context of file management, Recovery Time Objective (RTO) is a critical concept in data backup and disaster recovery planning. It's essentially the duration of time within which a business process must be restored after a disruption, such as a system failure or data loss, to avoid unacceptable consequences associated with a break in continuity.</p>
+<p>In terms of file management, RTO is the time it takes to recover your files from a backup after a data loss event. Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: You regularly backup your files to a secure location (like an external drive, cloud storage, or a network-attached storage device).</p>
+</li>
+<li>
+<p><strong>Data Loss Event</strong>: Something happens that causes you to lose access to your files, like a hard drive failure, accidental deletion, or ransomware attack.</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: You restore your files from the backup. The time it takes to do this is your Recovery Time Objective.</p>
+</li>
+</ol>
+<p>For example, if you have a daily backup process that takes 2 hours to complete, and you can restore your files from that backup in 30 minutes, your RTO would be 30 minutes. This means that, in the event of a data loss, you can expect to have your files back within 30 minutes.</p>
+<p>A good file management strategy aims to minimize RTO to ensure business continuity and limit data loss. Regular backups, efficient backup tools, and a well-planned recovery process can all help to reduce RTO.</p>
+<h2>Recovery Point Objective (Backup - File Management)</h2>
+<p>In the context of file management, Recovery Point Objective (RPO) is a disaster recovery metric that specifies the point in time to which a business process must be restored after a disruption. It's essentially the age of the data that a business can tolerate losing. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Interval</strong>: RPO is closely related to the frequency of backups. If you have a daily full backup and hourly incremental backups, your RPO is one hour. This means you can tolerate up to one hour of data loss.</p>
+</li>
+<li>
+<p><strong>Recovery Time</strong>: RPO also impacts recovery time. If your RPO is short (e.g., 15 minutes), you'll need to restore data from a recent backup, which might take longer than restoring from an older backup with a longer RPO.</p>
+</li>
+<li>
+<p><strong>Trade-offs</strong>: There's a trade-off between RPO and other factors like storage capacity (more frequent backups mean more storage needed) and recovery time (shorter RPO means longer recovery time).</p>
+</li>
+<li>
+<p><strong>File Management</strong>: In file management, RPO might be set based on the criticality of the data. For example, you might have an RPO of one day for non-critical files and one hour for critical files.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li><strong>RPO of 24 hours</strong>: If a file is deleted or corrupted at 10 AM, the latest version that can be restored is from 10 AM the previous day.</li>
+<li><strong>RPO of 1 hour</strong>: If a file is deleted or corrupted at 10 AM, the latest version that can be restored is from 11 AM the same day.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Redundancy (RAID)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Redundancy (RAID)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Redundancy in storage, often implemented using RAID (Redundant Array of Independent Disks), is a method of combining multiple physical disks into a single logical unit to provide data redundancy, improve performance, or both. Here are a few key aspects of RAID:</p>
+<ol>
+<li>
+<p><strong>Data Redundancy</strong>: RAID systems create parity or mirror data across multiple disks. This means that if one disk fails, the data can be reconstructed from the remaining disks. This is particularly useful for protecting against data loss due to hardware failures.</p>
+</li>
+<li>
+<p><strong>Performance Improvement</strong>: By using multiple disks, RAID can also improve read and write performance. This is because data can be spread across multiple disks (striping), allowing for parallel processing and increased throughput.</p>
+</li>
+<li>
+<p><strong>RAID Levels</strong>: There are several RAID levels, each with its own balance of redundancy, performance, and capacity. Here are a few common ones:</p>
+<ul>
+<li>
+<p><strong>RAID 1 (Mirroring)</strong>: Maintains an exact copy of data on two disks. If one disk fails, the other can continue to function without data loss.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: Requires at least three disks. It uses block-level striping with distributed parity, providing both data redundancy and performance improvement.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two parity blocks instead of one, providing an extra level of redundancy.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: Combines mirroring and striping, providing both data redundancy and performance improvement.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Trade-offs</strong>: While RAID provides benefits, it also has trade-offs. It can be more expensive due to the need for additional disks. It also reduces the total available capacity because some space is used for redundancy.</p>
+</li>
+</ol>
+<p><a href="../RAID_Levels__RAID/index.html">RAID Levels (RAID)</a></p>
+<h2>Data Striping</h2>
+<p>Data striping, also known as RAID 0, is a data storage technique that combines multiple physical storage devices into a single logical unit to provide improved performance. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>How it works</strong>: In data striping, data is divided into smaller chunks and distributed across the available drives in a sequential manner. For example, if you have three drives (A, B, C), data might be written as A1, B1, C1, A2, B2, C2, and so on.</p>
+</li>
+<li>
+<p><strong>Improved Performance</strong>: The primary benefit of data striping is increased data transfer rates. Since data is written and read across multiple drives simultaneously, it can significantly improve the speed of data access and transfer.</p>
+</li>
+<li>
+<p><strong>No Redundancy</strong>: Unlike other RAID levels, data striping (RAID 0) does not provide any redundancy or data protection. If any of the drives fail, all data will be lost. This is why it's often used in combination with other RAID levels, like RAID 1+0, to provide both speed and data protection.</p>
+</li>
+<li>
+<p><strong>Capacity</strong>: The total capacity of a striped volume is the sum of the capacities of all the drives used. For example, if you have three 1TB drives, your striped volume will have a capacity of 3TB.</p>
+</li>
+</ol>
+<p>Here's a simple illustration:</p>
+<pre><code>Drive A: 1, 3, 5, 7, ...
+Drive B: 2, 4, 6, 8, ...
+Drive C: 0, 2, 4, 6, ...
+</code></pre>
+<p>In this example, writing the sequence 0, 1, 2 would result in writing 0 to Drive C, 1 to Drive A, and 2 to Drive B.</p>
+<p><a href="../Parity__RAID/index.html">Parity (RAID)</a></p>
+<p><a href="../Array_Types__RAID/index.html">Array Types (RAID)</a></p>
+<h2>Hot Swap (Redundancy - RAID)</h2>
+<p>Hot Swap in the context of RAID (Redundant Array of Independent Disks) refers to the ability to replace or add a failed disk drive in a RAID system without disrupting the overall system's operation or requiring a shutdown. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Redundancy</strong>: RAID systems are designed with redundancy to protect data in case of disk failures. They achieve this by storing data across multiple disks in a way that allows for recovery if one drive fails.</p>
+</li>
+<li>
+<p><strong>Hot Swap</strong>: In a hot swap capable RAID system, you can remove a failed drive and insert a new one while the system is still running. The RAID controller automatically recognizes the new drive and begins rebuilding the data from the parity information stored on the other drives in the array.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li>
+<p><strong>RAID Levels that support Hot Swap</strong>: Most RAID levels that provide redundancy, such as RAID 1 (mirroring), RAID 5 (striping with parity), and RAID 6 (double parity), support hot swapping.</p>
+</li>
+<li>
+<p><strong>Process</strong>: When a drive fails, the RAID controller marks it as failed. When you insert a new drive, the controller recognizes it and begins the rebuild process. It reads the data from the remaining drives and writes it to the new drive, using the parity information to reconstruct the data that was on the failed drive.</p>
+</li>
+<li>
+<p><strong>Benefits</strong>: Hot swapping allows for minimal downtime, as you don't need to shut down the system to replace a failed drive. It also provides a safety net, as the RAID controller can continue to operate even if a drive fails.</p>
+</li>
+<li>
+<p><strong>Requirements</strong>: To support hot swapping, the RAID controller must be capable of handling it, and the drives must be hot-swappable (they have a mechanism to safely disconnect and reconnect without damaging data).</p>
+</li>
+</ul>
+<h2>Data Recovery (Redundancy - RAID)</h2>
+<p>Data Recovery in the context of RAID (Redundant Array of Independent Disks) refers to the process of retrieving data from a RAID storage system in case of a failure or loss of data. RAID systems are designed to provide redundancy and improve data reliability, and they use different techniques to achieve this. Here's a brief explanation of data recovery in relation to some common RAID levels:</p>
+<ol>
+<li>
+<p><strong>RAID 1 (Mirroring)</strong>: In RAID 1, data is written identically to two disks. If one disk fails, the other disk contains an exact copy of the data. Data recovery in this case is straightforward: you simply use the working disk to restore data to a new disk or rebuild the RAID 1 array.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: RAID 5 uses block-level striping with distributed parity. Data and parity information are striped across multiple disks. If one disk fails, the data can be reconstructed using the parity information on the other disks. Data recovery involves rebuilding the RAID 5 array using a new disk and the parity information.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, RAID 6 also uses block-level striping with distributed parity, but it has two parity blocks instead of one. This allows for two disk failures without data loss. Data recovery in RAID 6 involves rebuilding the array using the parity information, even if two disks have failed.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: RAID 10 combines mirroring and striping. It first mirrors data across two disks, then stripes the mirrored data across additional disks. If one disk fails, the data can be recovered from the mirrored disk. Data recovery involves replacing the failed disk and rebuilding the mirrored data.</p>
+</li>
+</ol>
+<p>In all these cases, data recovery can be initiated manually by the user or automatically by the RAID controller. It's crucial to have regular backups and monitor the health of your disks to minimize data loss and ensure successful data recovery when needed.</p>
+<h2>Performance Impact (Redundancy - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), Performance Impact refers to the effect that using RAID has on the speed and efficiency of data storage and retrieval. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Levels and Performance Impact:</strong></p>
+<ul>
+<li>
+<p><strong>RAID 0 (Striped):</strong> Improves read/write performance significantly as data is written across multiple disks simultaneously. However, it doesn't provide redundancy, so if one drive fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored):</strong> Offers improved read performance as data is mirrored on two disks. Write performance might be slightly slower as data needs to be written to both disks. It provides redundancy, so if one drive fails, the other continues to function.</p>
+</li>
+<li>
+<p><strong>RAID 5:</strong> Offers good read performance and sequential write performance. It uses block-level striping with distributed parity, which means it requires at least three disks and provides redundancy. Write performance can be slower due to the need to calculate and write parity information.</p>
+</li>
+<li>
+<p><strong>RAID 6:</strong> Similar to RAID 5, but it uses two parity blocks, allowing for two disk failures without data loss. It offers good read performance and sequential write performance, but write performance can be slower due to parity calculations.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0):</strong> Combines mirroring (RAID 1) and striping (RAID 0). It provides excellent read/write performance and redundancy, but requires at least four disks.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Performance Impact Factors:</strong></p>
+<ul>
+<li>
+<p><strong>Disk Speed:</strong> The speed of the individual disks in the array significantly impacts overall performance.</p>
+</li>
+<li>
+<p><strong>Controller:</strong> The RAID controller's performance can also affect the speed of data transfer.</p>
+</li>
+<li>
+<p><strong>Parity Calculation:</strong> In RAID 5 and RAID 6, calculating and writing parity information can slow down write operations.</p>
+</li>
+<li>
+<p><strong>Disk Queue Length:</strong> If the disk queue length is consistently high, it can indicate that the array is struggling to keep up with the I/O requests, impacting performance.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, while RAID can significantly improve storage performance, especially for read operations, it can also introduce overhead that slows down write operations, particularly in RAID levels that use parity. The specific performance impact depends on the RAID level, the speed of the disks, and the workload being performed.</p>
+<h2>Trade-offs</h2>
+<p>In the context of storage, RAID (Redundant Array of Independent Disks) is a data storage technology that combines multiple physical disks into a single logical unit to provide improved data reliability, performance, or both. Here are the main RAID levels and their trade-offs:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped)</strong></p>
+<ul>
+<li><em>Trade-off</em>: Improves performance (both read and write) by distributing data across multiple disks. However, it doesn't provide any redundancy, so if one disk fails, all data is lost.</li>
+<li><em>Use case</em>: Ideal for applications that require high performance but can afford to lose data, like temporary files or media editing.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored)</strong></p>
+<ul>
+<li><em>Trade-off</em>: Provides data redundancy by maintaining an exact copy of data on two disks. This improves read performance and ensures data availability in case of a single disk failure. However, it doesn't improve write performance and requires twice the storage capacity.</li>
+<li><em>Use case</em>: Suitable for critical systems that require high data availability, like operating systems or databases.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 5</strong></p>
+<ul>
+<li><em>Trade-off</em>: Offers both data redundancy and improved performance. It uses block-level striping with distributed parity, allowing data to be reconstructed in case of a single disk failure. However, it requires at least three disks and has a write penalty due to parity calculation.</li>
+<li><em>Use case</em>: Good for file and application servers that need data protection and can tolerate the write performance impact.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 6</strong></p>
+<ul>
+<li><em>Trade-off</em>: Similar to RAID 5, but uses two parity blocks instead of one, allowing for two disk failures without data loss. This provides better data protection but requires at least four disks and has a higher write penalty.</li>
+<li><em>Use case</em>: Suitable for environments where data protection is crucial, and the additional cost of disks is justified.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong></p>
+<ul>
+<li><em>Trade-off</em>: Combines mirroring (RAID 1) and striping (RAID 0) to provide both data redundancy and improved performance. It requires at least four disks and provides high read and write performance, but at a higher cost.</li>
+<li><em>Use case</em>: Ideal for critical systems that require high performance and data protection, like databases or virtualization hosts.</li>
+</ul>
+</li>
+</ol>
+<p>Each RAID level has its trade-offs in terms of capacity, performance, data protection, and cost. The choice depends on the specific requirements and constraints of the system being implemented.</p>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Resize</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Resize</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Resize in the context of storage refers to changing the size of a storage volume or partition. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Volume Resize</strong>: When you resize a storage volume, you're changing its capacity. This can be done by:</p>
+<ul>
+<li><strong>Expanding</strong>: Increasing the size of the volume to add more storage space. This is often done when a volume is running out of space.</li>
+<li><strong>Reducing</strong>: Decreasing the size of the volume to free up space. This is typically done when a volume has excess space that's no longer needed.</li>
+</ul>
+</li>
+<li>
+<p><strong>Partition Resize</strong>: Similar to volume resize, but applied to individual partitions within a volume. This is useful when you want to adjust the size of a specific partition, like the system partition or a data partition.</p>
+</li>
+</ol>
+<p>Resizing storage involves several steps, including ensuring data integrity, adjusting the file system, and updating partition tables. It's important to note that resizing can potentially cause data loss if not done correctly, so it's often recommended to back up data before proceeding.</p>
+<p>In cloud computing, resizing storage often involves changing the instance type or adjusting the storage settings in the cloud console. For example, in Amazon Web Services (AWS), you can resize an EBS volume using the AWS Management Console, AWS CLI, or SDKs.</p>
+<h2>Block Size (Resize)</h2>
+<p>In the context of partitioning or storage, &quot;Block Size&quot; or &quot;Block Resize&quot; refers to the size of individual data blocks that a storage system uses to manage data on a disk. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Block Size</strong>: A block is the smallest unit of data that can be read or written by a storage device. The block size is typically fixed and varies depending on the type of storage device. For example, hard disks and SSDs usually have block sizes ranging from 512 bytes to 4KB, while modern storage systems often use larger block sizes like 8KB or 16KB to improve performance.</p>
+</li>
+<li>
+<p><strong>Block Resize</strong>: This term refers to the process of changing the block size of a partition or volume. Resizing blocks can help optimize storage performance and capacity. Here's why:</p>
+<ul>
+<li>
+<p><strong>Performance</strong>: Larger block sizes can improve performance by reducing the number of I/O operations and allowing for more efficient data transfer. They are beneficial for sequential read/write operations, like those in video streaming or file backups.</p>
+</li>
+<li>
+<p><strong>Capacity</strong>: Smaller block sizes can help maximize storage capacity, as they allow for more data to be stored in the same amount of space. However, they can lead to increased I/O operations and potentially lower performance for sequential read/write operations.</p>
+</li>
+<li>
+<p><strong>Compatibility</strong>: Not all file systems or storage devices support block resizing. For instance, NTFS (used in Windows) supports dynamic block resizing, while ext4 (used in Linux) requires specific tools and procedures to resize blocks.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>To resize blocks, specialized tools and commands are used, such as <code>resize2fs</code> for ext4 file systems or <code>dbresize</code> for Windows dynamic disks. It's essential to ensure that the file system and storage device support block resizing before proceeding, as improper resizing can lead to data loss or corruption.</p>
+<h2>Allocation (Resize)</h2>
+<p>In the context of storage partitioning, &quot;Allocation (Resize)&quot; refers to the process of changing the size of an existing partition without losing data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Allocation</strong>: This is the initial process of creating a partition and assigning a specific size to it during the partitioning of a storage device. It's like dividing a pie into slices, where each slice (partition) has a defined size.</p>
+</li>
+<li>
+<p><strong>Resize</strong>: Resizing a partition involves changing its size without affecting the data it contains. This can be done by either:</p>
+<ul>
+<li><strong>Expanding (Growing)</strong>: Increasing the size of a partition to accommodate more data. This is typically done by taking free space from unallocated space or other partitions.</li>
+<li><strong>Shrinking (Reducing)</strong>: Decreasing the size of a partition to free up space for other partitions or unallocated space. This can only be done if the partition has enough free space to be reduced.</li>
+</ul>
+</li>
+</ol>
+<p>The resizing process usually involves using specialized software tools like GParted, EaseUS Partition Master, or built-in tools in operating systems like Disk Management in Windows or Disk Utility in macOS. It's important to note that resizing can be risky if not done carefully, as it can potentially lead to data loss if not done correctly or if the system crashes during the process. Therefore, it's recommended to back up important data before performing resize operations.</p>
+<h2>Expansion (Resize)</h2>
+<p>In the context of partitioning or storage management, &quot;Expansion&quot; or &quot;Resize&quot; refers to the process of changing the size of an existing partition or volume without losing data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Expanding (Growing) a Partition/Volume</strong>: This involves increasing the size of an existing partition or volume. For example, if you have a 1TB hard drive with a single partition that's 500GB, you can expand the partition to use the full 1TB. This is useful when you need more space on a partition, but you don't want to delete and recreate it.</p>
+</li>
+<li>
+<p><strong>Shrinking a Partition/Volume</strong>: This is the opposite process, where you decrease the size of a partition or volume. This is useful when you want to reclaim unused space from a large partition to create a new one or extend another partition.</p>
+</li>
+</ol>
+<p>To resize partitions safely and effectively, you typically use specialized software tools like GParted (for Linux), Disk Management (for Windows), or third-party tools like EaseUS Partition Master or MiniTool Partition Wizard. These tools allow you to move, resize, and merge partitions without data loss.</p>
+<p>Here are a few key points to remember:</p>
+<ul>
+<li>You can only expand a partition into unallocated space. If there's no unallocated space, you'll need to shrink another partition first.</li>
+<li>Shrinking a partition may not always release contiguous unallocated space, which can make it difficult to create a new partition of the desired size.</li>
+<li>Always back up important data before performing any partition resizing operations to prevent data loss.</li>
+<li>Some file systems, like NTFS, may require additional steps or tools to resize them safely.</li>
+</ul>
+<h2>Shrink</h2>
+<p>Shrink Partitioning, also known as Shrink Storage, is a feature in Microsoft SQL Server that allows you to reclaim unused space from data files. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of Shrink Partition is to reduce the size of data files by reclaiming unused space. This can be useful when you've deleted data and want to free up disk space, or when you want to reduce the size of your backups.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: Shrink Partition moves the rows of data in a table or index to the beginning of the data page, creating empty space at the end of the file. It then reduces the size of the file to match the new data size.</p>
+</li>
+<li>
+<p><strong>Types of Shrink</strong>: There are two types of Shrink operations:</p>
+<ul>
+<li><strong>Shrink Database</strong>: This shrinks all data files in a database.</li>
+<li><strong>Shrink File</strong>: This shrinks a specific file in a database.</li>
+</ul>
+</li>
+<li>
+<p><strong>Considerations</strong>:</p>
+<ul>
+<li>Shrink operations can cause significant I/O and CPU activity, which can impact performance.</li>
+<li>Frequent shrinking can lead to fragmentation, which can degrade performance.</li>
+<li>It's generally recommended to use Shrink operations sparingly and to monitor their impact on your system.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example of how to shrink a file using Transact-SQL:</p>
+<pre><code class="language-sql">DBCC SHRINKFILE (N'YourDatabaseName_YourFileName', 10)
+</code></pre>
+<p>In this command, replace <code>YourDatabaseName_YourFileName</code> with the name of your database and file, and <code>10</code> with the target percentage of free space (in this case, 10%).</p>
+<h2>Snapshots (Resize)</h2>
+<p>In the context of storage partitioning, a snapshot (resize) refers to a point-in-time copy of a partition that allows you to create a backup or clone of the partition without affecting its original size. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Snapshot</strong>: A snapshot is a read-only copy of a partition at a specific point in time. It captures the state of the partition, including all data and metadata, at that moment. Snapshots are useful for backup and disaster recovery purposes, as they allow you to restore the partition to its previous state if needed.</p>
+</li>
+<li>
+<p><strong>Resize</strong>: Resizing a partition involves changing its size without affecting its content. This can be done by either expanding or shrinking the partition. Resizing is useful when you need to allocate more or less space to a partition, for example, to accommodate growing data or to free up space for other partitions.</p>
+</li>
+<li>
+<p><strong>Snapshot (Resize)</strong>: When you create a snapshot of a resized partition, the snapshot will have the same size as the original partition at the time the snapshot was taken. For example, if you have a 100GB partition, resize it to 50GB, and then create a snapshot, the snapshot will be 100GB in size, not 50GB. This is because the snapshot captures the state of the partition at the time it was taken, not its current size.</p>
+</li>
+</ol>
+<p>In summary, snapshots in the context of partitioning allow you to create point-in-time copies of partitions, and when combined with resizing, they enable you to manage the size of partitions while preserving their historical states.</p>
+<h2>Thin Provisioning (Volume)</h2>
+<p>Thin Provisioning in the context of storage partitioning is a technique used in storage systems to allocate storage capacity only when it's needed, rather than upfront. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Traditional Provisioning (Thick Provisioning)</strong>: In traditional storage provisioning, when you create a new volume or LUN (Logical Unit Number), the storage system immediately allocates the full amount of storage you've requested, even if you're not using all that space right away. This can lead to wasted storage capacity if the data doesn't fill up the volume.</p>
+</li>
+<li>
+<p><strong>Thin Provisioning</strong>: With thin provisioning, when you create a new volume, the storage system only allocates physical storage as data is written to the volume. This means you can create a volume that's larger than the actual physical storage available, and the storage system will only use what's needed.</p>
+<ul>
+<li>
+<p><strong>Benefits</strong>:<br />
+- <strong>Efficient Storage Use</strong>: Thin provisioning allows you to use storage more efficiently by only allocating what's needed.<br />
+- <strong>Simplified Storage Management</strong>: It simplifies storage management as you don't need to constantly monitor and allocate storage based on future needs.<br />
+- <strong>Flexibility</strong>: You can create larger volumes without worrying about immediate storage capacity.</p>
+</li>
+<li>
+<p><strong>Drawbacks</strong>:<br />
+- <strong>Potential for Overcommitment</strong>: If not managed properly, thin provisioning can lead to overcommitment of storage, where the total provisioned storage exceeds the available physical storage.<br />
+- <strong>Performance Impact</strong>: If a volume runs out of space, it can lead to performance issues or even data loss if not handled properly.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In essence, thin provisioning is a way to make your storage more flexible and efficient by only using what you need, when you need it. However, it's important to monitor and manage these volumes to avoid potential issues.</p>
+<h2>LUN (Resize)</h2>
+<p>In the context of storage partitioning, LUN (Logical Unit Number) resize refers to the process of changing the size of a LUN, which is a logical unit of storage presented to the host server by a storage system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>LUN</strong>: A LUN is a unique identifier for a logical unit, which can be a physical disk, a portion of a physical disk, or a group of physical disks combined into a single logical unit. It's a way for the storage system to present storage to the host server.</p>
+</li>
+<li>
+<p><strong>Resize</strong>: Resizing a LUN involves changing its size, either by increasing or decreasing it. This can be done without disrupting the data on the LUN, provided that the storage system supports online resizing and the new size doesn't exceed the available storage capacity.</p>
+<ul>
+<li>
+<p><strong>Increasing (Expanding) a LUN</strong>: This involves adding more storage space to the LUN. For example, if you have a LUN that's 1TB and you want to add another 500GB, the LUN would be resized to 1.5TB.</p>
+</li>
+<li>
+<p><strong>Decreasing (Shrinking) a LUN</strong>: This involves removing storage space from the LUN. However, this isn't always possible because filesystems and applications may not release space, and some storage systems may not support shrinking LUNs.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Why Resize a LUN?</strong>: LUN resizing is useful when you need to adjust the storage capacity allocated to a particular application, file system, or database. For example, if you initially created a LUN that's too small, you can resize it to increase its capacity. Conversely, if a LUN is too large and you're not using all the space, you might want to resize it to free up storage for other purposes.</p>
+</li>
+<li>
+<p><strong>Considerations</strong>: Before resizing a LUN, it's important to consider factors such as the storage system's capabilities, the impact on running applications, and the potential need for data migration or reconfiguration. Always ensure you have a backup of your data and understand the process and potential risks involved.</p>
+</li>
+</ol>
+<p><a href="../../RAID__Storage/index.html">RAID (Storage)</a></p>
+<h2>Storage Pool (Resize)</h2>
+<p>In the context of storage partitioning, a Storage Pool is a virtual storage container that aggregates physical storage resources from multiple physical disks into a single, manageable entity. It's a feature used in storage virtualization, often found in server virtualization platforms like VMware vSphere or Microsoft Hyper-V.</p>
+<p>When you resize a Storage Pool, you're essentially adjusting the amount of storage resources it manages. Here's a brief explanation of how it works:</p>
+<ol>
+<li>
+<p><strong>Adding Storage</strong>: You can resize a storage pool by adding more physical disks to it. This increases the total capacity of the pool and provides more storage resources for your virtual machines (VMs) or other virtualized entities.</p>
+</li>
+<li>
+<p><strong>Removing Storage</strong>: Conversely, you can also resize a storage pool by removing physical disks from it. This decreases the total capacity of the pool. However, you should ensure that no critical data is stored on the disks being removed, as they will be wiped during the process.</p>
+</li>
+<li>
+<p><strong>Balancing Storage</strong>: When you add or remove disks from a storage pool, the storage system automatically redistributes the existing data to balance the load across the available disks. This process is often referred to as &quot;rebalancing&quot; or &quot;data migration.&quot;</p>
+</li>
+<li>
+<p><strong>Impact on VMs</strong>: Resizing a storage pool doesn't directly affect the size of your VMs. However, it does change the total available storage capacity. If you've allocated more storage to a VM than is currently available in the pool, you'll need to resize the VM's virtual disk to fit within the new pool size.</p>
+</li>
+</ol>
+<p>In summary, resizing a storage pool involves adding or removing physical disks, which changes the total storage capacity managed by the pool. This can be done to accommodate changes in storage needs or to optimize storage performance.</p>
+<h2>Virtual Disks</h2>
+<p>Virtual Disks and Partitioning are concepts related to storage management in computers. Here's a brief explanation of each:</p>
+<ol>
+<li>
+<p><strong>Partitioning (Storage)</strong>:</p>
+<ul>
+<li>Partitioning is the process of dividing a physical storage device, like a hard disk or SSD, into smaller, logically separate sections called partitions.</li>
+<li>Each partition appears as a separate storage device to the operating system and can be formatted with a different file system, allowing you to use different operating systems on the same physical drive.</li>
+<li>Partitions are identified by a drive letter (e.g., C:, D:) on Windows or by a mount point (e.g., /mnt/usb) on Linux.</li>
+<li>There are two main types of partitions:<br />
+- <strong>Primary Partition</strong>: A partition that can be bootable and contains the operating system. A drive can have up to four primary partitions.<br />
+- <strong>Extended Partition</strong>: A special type of primary partition that can contain multiple logical drives. It's used when you need more than four partitions on a drive.</li>
+</ul>
+</li>
+<li>
+<p><strong>Virtual Disks</strong>:</p>
+<ul>
+<li>A virtual disk is a file stored on a physical disk that appears as a separate, independent disk to the operating system. It's used to create a virtual storage environment that is isolated from the physical disk.</li>
+<li>Virtual disks are commonly used in virtualization and cloud computing to create virtual machines (VMs) or containers, each with its own virtual disk.</li>
+<li>There are two main types of virtual disks:<br />
+- <strong>Fixed Size</strong>: The virtual disk has a predefined size, and the allocated space is reserved on the physical disk.<br />
+- <strong>Dynamic</strong>: The virtual disk grows as needed, but it can also shrink if the space is not used. The physical disk space is allocated only when needed.</li>
+<li>Virtual disks can also be used for data backup, archiving, and testing purposes, as they allow you to create and manage separate storage environments without physically dividing a disk.</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

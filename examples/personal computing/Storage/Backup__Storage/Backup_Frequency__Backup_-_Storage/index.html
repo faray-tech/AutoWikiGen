@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Backup Frequency (Backup - Storage)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Backup Frequency (Backup - Storage)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Backup Frequency, in the context of storage, refers to how often data is copied or saved to a backup storage system. It's a crucial aspect of data protection and disaster recovery planning. Here are a few common backup frequencies:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: This is when all data is backed up at once. It's the most complete but also the most time-consuming and storage-intensive method. Full backups are typically performed on a weekly or monthly basis, depending on the criticality of the data and the available resources.</p>
+</li>
+<li>
+<p><strong>Incremental Backup</strong>: In this method, only the data that has changed since the last backup (full or incremental) is backed up. This is faster and uses less storage than a full backup, but restoring data can be more complex as you need to restore the full backup and then apply all the incremental backups in sequence. Incremental backups are usually performed daily.</p>
+</li>
+<li>
+<p><strong>Differential Backup</strong>: Similar to incremental, differential backups only store the changes since the last full backup. However, unlike incrementals, differential backups accumulate data over time, which can make restores faster but uses more storage. Differential backups are typically performed daily or every few days.</p>
+</li>
+<li>
+<p><strong>Continuous Data Protection (CDP)</strong>: This is the most frequent backup method, where every change to data is immediately backed up. It provides the highest level of data protection but also requires significant resources.</p>
+</li>
+</ol>
+<p>The choice of backup frequency depends on several factors, including the criticality of the data, the acceptable data loss window (Recovery Time Objective - RTO), available storage, and the resources required for the backup process.</p>
+<h2>RTO (Backup - Recovery Time)</h2>
+<p>In the context of data backup and recovery, Recovery Time Objective (RTO) is a metric used to measure the duration of time within which a business process must be restored after a disruption, such as a system failure or data loss. It's essentially the target time within which the business process must be restored to avoid unacceptable consequences associated with a break in continuity.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>RTO = Time to Detect + Time to Recover</strong></p>
+</li>
+<li>
+<p><strong>Time to Detect</strong>: This is the time taken to identify that a disruption has occurred and that a backup needs to be restored.</p>
+</li>
+<li>
+<p><strong>Time to Recover</strong>: This is the time taken to restore the backup and bring the business process back online.</p>
+</li>
+</ol>
+<p>For example, if your RTO is 4 hours, it means that after detecting a disruption, you should aim to have your business process up and running again within 4 hours. This is a crucial aspect of business continuity planning, as it helps ensure that critical systems and data are restored in a timely manner to minimize downtime and potential losses.</p>
+<h2>RPO (Backup Frequency - Backup - Storage)</h2>
+<p>In the context of backups and storage, RPO (Recovery Point Objective) is a critical concept that helps define a backup strategy. Here's a brief explanation of RPO in relation to backup frequency and storage:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: RPO is often used to determine how frequently backups should be taken. It represents the point in time to which a business process must be restored after a disruption. For example, if your RPO is 24 hours, it means you can tolerate up to 24 hours of data loss. This would dictate that you should perform backups at least once every 24 hours.</p>
+<ul>
+<li><em>High RPO (e.g., 24 hours)</em>: Less frequent backups, typically full backups.</li>
+<li><em>Low RPO (e.g., 1 hour)</em>: More frequent backups, often a combination of full and incremental/differential backups.</li>
+</ul>
+</li>
+<li>
+<p><strong>Backup</strong>: RPO also influences the type of backup performed. To meet a low RPO, you might need to perform more frequent incremental or differential backups, which only capture changes since the last full backup. For a high RPO, full backups may suffice, as data loss up to the last full backup is acceptable.</p>
+</li>
+<li>
+<p><strong>Storage</strong>: RPO also impacts storage requirements. Lower RPOs require more storage because you need to keep more frequent backups. Here's how:</p>
+<ul>
+<li><em>High RPO</em>: Less storage needed as fewer backups are kept.</li>
+<li><em>Low RPO</em>: More storage needed to accommodate more frequent backups and potentially longer retention periods.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, RPO is a key factor in determining backup frequency, the type of backups performed, and the storage required to meet your organization's data protection goals. It's crucial to understand your business's RPO to ensure your backup strategy aligns with your recovery needs.</p>
+<h2>Retention (Backup Frequency - Backup - Storage)</h2>
+<p>In the context of backup storage, retention refers to the practice of keeping multiple copies of backed-up data over time to protect against data loss and ensure data availability. Retention is defined by three key aspects:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This is the regular interval at which data is backed up. It could be daily, weekly, monthly, or even more frequently depending on how critical the data is and how quickly it changes. The backup frequency determines how much data could potentially be lost in case of an incident.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of data that can be used to restore the original in case of data loss or corruption. Backups can be full (copying all data), incremental (copying only changes since the last backup), or differential (copying all changes since the last full backup).</p>
+</li>
+<li>
+<p><strong>Storage</strong>: This refers to where the backup copies are stored. They can be stored on-site (local storage), off-site (remote storage), or in the cloud. The storage location affects the accessibility and safety of the backups.</p>
+</li>
+</ol>
+<p>Retention policies determine how long these backup copies are kept. For example, a 30-day retention policy means that only the last 30 days' worth of backups are kept, and older ones are deleted to save storage space. This balance between storage capacity and data protection is a key aspect of retention.</p>
+<p>In summary, retention in backup storage is about maintaining a set of backup copies over time to protect against data loss, with the balance between frequency, type of backup, storage location, and retention period being crucial for effective data protection.</p>
+<h2>Incremental (Backup Frequency - Backup - Storage)</h2>
+<p>Incremental backup is a type of data backup strategy where only the changes made since the last backup are saved. Here's a brief explanation of its key aspects in the context of backup storage:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: Incremental backups are typically performed more frequently than other types like full or differential backups. This is because they only capture changes, making them faster and less resource-intensive. The frequency can vary depending on the criticality of data and the Recovery Time Objective (RTO), but it's often daily or even more frequent for highly critical data.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: In each incremental backup, only the data that has changed since the last backup is saved. This is achieved by comparing the current state of the data with the previous backup. Here's how it works:</p>
+<ul>
+<li>First Full Backup (F) is taken as a baseline.</li>
+<li>Subsequent backups are Incremental (I) and only capture changes since the last backup (I1, I2, I3, ...).</li>
+<li>To restore data to a specific point in time, you need the Full Backup (F) and all the Incremental backups leading up to that point (e.g., F + I1 + I2 + I3).</li>
+</ul>
+</li>
+<li>
+<p><strong>Storage</strong>: Since only changes are saved, incremental backups require less storage space compared to full or differential backups. This is particularly beneficial for large datasets or when storage space is limited. However, the trade-off is that restoring data requires more steps and can take longer than restoring from a full or differential backup. Here's a simple breakdown of storage requirements:</p>
+<ul>
+<li>Full Backup (F): Requires the most storage space, as it backs up all data.</li>
+<li>Differential Backup (D): Requires more space than incremental, as it backs up all changes since the last full backup.</li>
+<li>Incremental Backup (I): Requires the least space, as it only backs up changes since the last backup.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple illustration of storage requirements over time:</p>
+<ul>
+<li>Full Backup (F) - 100GB</li>
+<li>Incremental Backup 1 (I1) - 10GB (100GB + 10GB = 110GB)</li>
+<li>Incremental Backup 2 (I2) - 5GB (110GB + 5GB = 115GB)</li>
+<li>And so on...</li>
+</ul>
+<h2>Full (Backup Frequency - Backup - Storage)</h2>
+<p>In the context of backup storage, &quot;Full&quot; refers to a type of backup strategy that creates a complete copy of all data at a specific point in time. Here's a brief explanation of the components you mentioned:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how often a backup is created. In the case of a full backup, it's typically done on a regular interval, such as daily, weekly, or monthly, depending on the organization's needs and the criticality of the data.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: A full backup is a copy of all data at a specific point in time. It includes all files, databases, and other data that needs to be protected. This type of backup is comprehensive and can be used to restore data to its state at the time of the backup.</p>
+</li>
+<li>
+<p><strong>Storage</strong>: The storage for full backups needs to be large enough to accommodate all the data being backed up. This could be local storage, network-attached storage, or cloud storage. Here are a few considerations for storage:</p>
+<ul>
+<li><strong>Capacity</strong>: The storage must have enough capacity to hold all the data being backed up.</li>
+<li><strong>Performance</strong>: Fast storage can speed up the backup and restore processes.</li>
+<li><strong>Redundancy</strong>: To protect against storage failures, it's often a good idea to have redundant storage, such as RAID arrays or cloud storage with built-in redundancy.</li>
+<li><strong>Off-site Storage</strong>: For disaster recovery purposes, it's important to have backups stored off-site or in the cloud to protect against physical disasters like fires or floods.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, a full backup is a comprehensive copy of all data at a specific point in time, stored on a regular basis (backup frequency) in a location (storage) that's large enough and secure enough to protect the data.</p>
+<h2>Differential (Backup Frequency - Backup - Storage)</h2>
+<p>In the context of backup storage, Differential Backup is a type of backup strategy that captures changes made to data since the last full backup. Here's a brief explanation of its key aspects:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>:</p>
+<ul>
+<li>Differential backups are typically performed more frequently than full backups, often daily or even more frequently depending on the criticality of the data.</li>
+<li>The frequency is usually determined by the rate of data change and the Recovery Time Objective (RTO), which is the duration of time within which a business process must be restored after a disruption.</li>
+</ul>
+</li>
+<li>
+<p><strong>Backup</strong>:</p>
+<ul>
+<li>A differential backup only backs up the data that has changed since the last full backup or the last differential backup.</li>
+<li>It doesn't include data that hasn't changed, which makes it faster to perform than a full backup.</li>
+<li>To restore data using differential backups, you need the most recent full backup and the last differential backup.</li>
+</ul>
+</li>
+<li>
+<p><strong>Storage</strong>:</p>
+<ul>
+<li>Differential backups require less storage space than full backups because they only store the changes, not the entire dataset.</li>
+<li>However, as the number of differential backups increases, so does the storage requirement, as each backup is cumulative. This is because each differential backup includes all changes since the last full backup.</li>
+<li>To manage storage, you might perform a full backup periodically (e.g., weekly), and differential backups in between (e.g., daily). This is known as a hybrid backup strategy.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Let's say you perform a full backup on Monday and differential backups on Tuesday, Wednesday, and Thursday.</li>
+<li>On Tuesday, the differential backup includes all changes since Monday's full backup.</li>
+<li>On Wednesday, the differential backup includes all changes since Monday's full backup, plus any changes since Tuesday's differential backup.</li>
+<li>On Thursday, the differential backup includes all changes since Monday's full backup, plus any changes since Tuesday's and Wednesday's differential backups.</li>
+</ul>
+<p>To restore data to Wednesday's state, you would use Monday's full backup and Wednesday's differential backup.</p>
+<h2>Snapshot (Backup - Rollback)</h2>
+<p>In the context of software updates, especially in the realm of databases and systems management, a Snapshot (Backup - Rollback) is a crucial concept for ensuring data integrity and recoverability. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Snapshot (Backup)</strong>: A snapshot is a point-in-time copy of data. In the context of updates, it's a backup taken before applying an update. This backup captures the state of the system or database at that specific moment. The purpose of a snapshot is to have a fallback point in case something goes wrong during the update process.</p>
+</li>
+<li>
+<p><strong>Rollback</strong>: Rollback is the process of reverting the system or database to a previous state, typically to the state captured in the snapshot. If an update causes issues or introduces errors, you can perform a rollback to undo the changes and return to the state before the update was applied.</p>
+</li>
+</ol>
+<p>Here's how it works in the context of updates:</p>
+<ul>
+<li>Before applying an update, a snapshot is taken to capture the current state of the system or database.</li>
+<li>The update is then applied to the system or database.</li>
+<li>If the update is successful and doesn't cause any issues, the snapshot can be discarded.</li>
+<li>If the update causes problems, the system or database can be rolled back to the state captured in the snapshot, effectively undoing the update and restoring the system to its previous working state.</li>
+</ul>
+<p>This process helps to minimize downtime and data loss in case of failed updates. It's a best practice to take snapshots before applying significant updates to ensure that you have a recovery point if needed.</p>
+<h2>Offsite (Backup Frequency - Backup - Storage)</h2>
+<p>In the context of backup storage, &quot;Offsite&quot; refers to storing backup data at a location that is physically separate from the primary data center or office. Here's a brief explanation of the components you mentioned:</p>
+<ol>
+<li>
+<p><strong>Offsite</strong>: This is the location where the backup data is stored. It could be a separate building, a different city, or even a different country. The key is that it's not in the same place as the primary data, reducing the risk of data loss due to events like fires, floods, or other disasters that could affect the primary site.</p>
+</li>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how often you create and store a new copy of your data. It could be:</p>
+<ul>
+<li><strong>Incremental</strong>: Only changes since the last backup are saved.</li>
+<li><strong>Differential</strong>: All changes since the last full backup are saved.</li>
+<li><strong>Full</strong>: The entire dataset is backed up.</li>
+</ul>
+</li>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of your data for safekeeping. It's a critical part of any disaster recovery or business continuity plan.</p>
+</li>
+<li>
+<p><strong>Storage</strong>: This is where the backup data is kept. In the context of offsite backups, storage could be:</p>
+<ul>
+<li><strong>Tape Drives</strong>: Traditional method using magnetic tapes.</li>
+<li><strong>Cloud Storage</strong>: Services like Amazon S3, Microsoft Azure Blob Storage, or Google Cloud Storage.</li>
+<li><strong>Physical Offsite Location</strong>: A separate, secure facility where backup data is stored on servers or other storage devices.</li>
+</ul>
+</li>
+</ol>
+<p>Offsite backups are crucial because they allow you to recover data even if the primary site is inaccessible or destroyed. The frequency of backups and the type of storage used depend on your organization's Recovery Time Objective (RTO) and Recovery Point Objective (RPO), which dictate how quickly you need to recover data and how much data loss you can tolerate.</p>
+<h2>Cloud (Backup Frequency - Backup - Storage)</h2>
+<p>In the context of backup storage, &quot;Cloud&quot; refers to using remote servers hosted on the internet to store copies of your data. Here's a brief explanation of the key aspects you mentioned:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how often you create a copy of your data to store in the cloud. Backup frequency can vary depending on your needs and the criticality of your data. Here are a few common frequencies:</p>
+<ul>
+<li><strong>Real-time or Continuous</strong>: Every change made to the data is immediately backed up.</li>
+<li><strong>Incremental</strong>: Only changes since the last backup are saved. This is typically done every few hours or daily.</li>
+<li><strong>Full</strong>: A complete copy of all data is backed up, usually less frequently, like weekly or monthly.</li>
+</ul>
+</li>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of your data. In the context of cloud storage, the backup process involves sending your data over the internet to a cloud storage service. The backup can be automated using tools provided by the cloud service or third-party software.</p>
+</li>
+<li>
+<p><strong>Storage</strong>: This is the actual space where your backed-up data is stored. Cloud storage services provide remote storage over the internet, allowing you to access your data from anywhere with an internet connection. Here are a few types of cloud storage:</p>
+<ul>
+<li><strong>Object Storage</strong>: Stores data as objects (files and their metadata) in a storage pool. Examples include Amazon S3 and Google Cloud Storage.</li>
+<li><strong>Block Storage</strong>: Stores data as blocks, similar to how data is stored on a physical hard drive. Examples include Amazon EBS and Google Cloud Persistent Disks.</li>
+<li><strong>File Storage</strong>: Stores data as files in a file system. Examples include Amazon EFS and Google Cloud Filestore.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, when using cloud storage for backups, you choose a backup frequency, perform the backup process to send your data to the cloud, and store that data in the cloud storage service's storage space.</p>
+<h2>Frequency (Backup - Recovery Time)</h2>
+<p>In the context of data backup and recovery, Frequency (Backup - Recovery Time) is a measure of how often a backup is performed and how quickly data can be restored from that backup in case of a loss or disaster. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how regularly you create a backup of your data. It could be daily, weekly, monthly, or any other interval. The frequency depends on how critical your data is and how much data you can afford to lose. For example, a business with critical data might need daily backups, while a personal user might be fine with weekly backups.</p>
+</li>
+<li>
+<p><strong>Recovery Time</strong>: This is the time taken to restore data from a backup to a functional state after a loss or disaster. It includes the time taken to identify the problem, locate the backup, restore the data, and test the restored data to ensure it's working correctly.</p>
+</li>
+<li>
+<p><strong>Backup - Recovery Time</strong>: This is the combined time taken for both creating a backup and recovering data from it. It's important to consider both aspects because a backup is only useful if you can recover data from it quickly and efficiently when needed.</p>
+</li>
+</ol>
+<p>So, in essence, Frequency (Backup - Recovery Time) is about understanding how often you're protecting your data and how quickly you can get it back if something goes wrong. It's a key aspect of any data backup strategy.</p>
+
+</body>
+</html>

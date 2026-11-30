@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Cache (System Performance)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Cache (System Performance)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of troubleshooting, cache is a high-speed data storage layer that stores frequently accessed data to improve the performance of a system. Here's a brief explanation of cache and its relevance to troubleshooting:</p>
+<ol>
+<li>
+<p><strong>What is Cache?</strong><br />
+Cache is a temporary storage area that stores frequently accessed data or instructions to speed up data access. It's used in various components of a system, such as CPU (L1, L2, L3 caches), RAM (CPU cache), and storage devices (disk cache, SSD cache).</p>
+</li>
+<li>
+<p><strong>Why is Cache important for troubleshooting?</strong></p>
+<ul>
+<li><strong>Performance Issues</strong>: Cache-related problems can lead to performance degradation. If a system is running slowly, checking cache performance can help identify if it's a bottleneck.</li>
+<li><strong>Cache Misses</strong>: If the cache can't find the required data (cache miss), it has to retrieve it from the main memory or storage, which is slower. High cache miss rates can indicate a cache-related issue or inefficient software usage of cache.</li>
+<li><strong>Cache Corruption</strong>: Corrupted cache data can cause system instability, crashes, or incorrect results. Troubleshooting might involve checking cache integrity and clearing or rebuilding cache.</li>
+<li><strong>Cache Size and Configuration</strong>: Inadequate cache size or improper configuration can lead to performance issues. Troubleshooting might involve adjusting cache size or configuration settings.</li>
+</ul>
+</li>
+<li>
+<p><strong>Troubleshooting Cache Issues</strong>:</p>
+<ul>
+<li><strong>Monitor Cache Performance</strong>: Use tools like <code>cachegrind</code> (Valgrind), <code>perf</code>, or built-in system monitoring tools to analyze cache performance.</li>
+<li><strong>Check Cache Miss Rates</strong>: High cache miss rates can indicate a cache-related problem. Use tools like <code>cache-miss</code> (Linux) or <code>Performance Monitor</code> (Windows) to check cache miss rates.</li>
+<li><strong>Clear or Rebuild Cache</strong>: If cache corruption is suspected, clearing or rebuilding cache might resolve the issue. For example, in Windows, use the <code>cache.cpl</code> command to clear the disk cache.</li>
+<li><strong>Update or Upgrade Hardware/Software</strong>: Outdated or insufficient cache hardware or software can cause performance issues. Upgrading or updating these components might resolve the problem.</li>
+</ul>
+</li>
+</ol>
+<h2>Cache Types</h2>
+<p>In the context of system performance, cache types are used to temporarily store frequently accessed data to improve the speed and efficiency of data retrieval. Here are three common types of cache:</p>
+<ol>
+<li>
+<p><strong>CPU Cache (L1, L2, L3)</strong>:</p>
+<ul>
+<li><strong>L1 Cache</strong>: This is the smallest and fastest cache, located closest to the CPU. It's further divided into L1 Data Cache (L1D) and L1 Instruction Cache (L1I). L1D stores frequently accessed data, while L1I stores frequently accessed instructions.</li>
+<li><strong>L2 Cache</strong>: Larger and slower than L1, L2 cache is unified, meaning it stores both data and instructions. It's used when data or instructions aren't found in L1.</li>
+<li><strong>L3 Cache</strong>: L3 cache is even larger than L2, also unified, and serves as a shared cache for both CPU cores and other components like the GPU.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAM (Random Access Memory) Cache</strong>:</p>
+<ul>
+<li>RAM cache is used to store frequently accessed data from the main memory (RAM). It's faster than the main memory but slower than CPU cache. Examples include Intel's Smart Cache and AMD's L3 cache.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disk Cache (Hard Disk Drive, SSD)</strong>:</p>
+<ul>
+<li>Disk cache is used to store frequently accessed data from the hard disk or solid-state drive (SSD). It's much slower than CPU and RAM cache but significantly faster than the actual disk. Examples include Intel's Smart Response Technology (SRT) and AMD's Rapid Store Technology (RST).</li>
+</ul>
+</li>
+</ol>
+<p>Each cache type serves a specific purpose in the hierarchy, aiming to minimize the time taken to access data and improve overall system performance.</p>
+<h2>Eviction Policies</h2>
+<p>Eviction Policies in the context of system performance, particularly in caching systems, are strategies used to decide which items to remove (or &quot;evict&quot;) when the cache is full and new items need to be added. Here are three common eviction policies:</p>
+<ol>
+<li>
+<p><strong>Least Recently Used (LRU)</strong>: This is the most common eviction policy. In LRU, the cache keeps track of the most recently used items. When the cache is full and a new item needs to be added, the least recently used item is evicted to make room. This policy is effective because it assumes that if an item hasn't been used recently, it's unlikely to be needed soon.</p>
+</li>
+<li>
+<p><strong>First-In-First-Out (FIFO)</strong>: In FIFO, the cache evicts the item that has been in the cache the longest. This is the simplest eviction policy, but it can lead to poor performance because it doesn't consider the recency of access. If an item is accessed after being in the cache for a long time, it will still be evicted when the cache is full.</p>
+</li>
+<li>
+<p><strong>Least Frequently Used (LFU)</strong>: In LFU, the cache keeps track of how frequently each item is accessed. When the cache is full, the item that has been accessed the least is evicted. This policy is useful when access patterns are not evenly distributed, and some items are accessed much more frequently than others.</p>
+</li>
+</ol>
+<p>Each eviction policy has its own trade-offs and is suitable for different types of workloads. The choice of eviction policy depends on the specific requirements and characteristics of the system being optimized.</p>
+<h2>Hit/Miss Rates</h2>
+<p>Hit/Miss Rates are key metrics used to evaluate the performance of information retrieval systems, such as search engines. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Hit</strong>: A hit occurs when the system returns a relevant document in response to a query. In other words, the system successfully finds what the user is looking for.</p>
+</li>
+<li>
+<p><strong>Miss</strong>: A miss occurs when the system fails to return a relevant document in response to a query. This could happen because the system doesn't have the document, or it doesn't understand the query well enough to retrieve the document.</p>
+</li>
+<li>
+<p><strong>Hit Rate (HR)</strong>: This is the ratio of the number of relevant documents retrieved to the total number of relevant documents in the collection. It's a measure of how well the system can find relevant information. The formula is:</p>
+</li>
+</ol>
+<pre><code>   HR = (Number of Hits) / (Total Number of Relevant Documents)
+</code></pre>
+<ol start="4">
+<li><strong>Miss Rate (MR)</strong>: This is the ratio of the number of relevant documents not retrieved to the total number of relevant documents in the collection. It's a measure of how often the system fails to find relevant information. The formula is:</li>
+</ol>
+<pre><code>   MR = (Number of Misses) / (Total Number of Relevant Documents)
+</code></pre>
+<p>For example, if there are 10 relevant documents in a collection, and the system retrieves 8 of them, the hit rate would be 0.8 (or 80%) and the miss rate would be 0.2 (or 20%).</p>
+<h2>Cache Coherency (Cache - System Performance)</h2>
+<p>Cache coherency is a critical aspect of system performance in multi-processor or multi-core systems, where each processor has its own cache to speed up data access. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Cache Hierarchy</strong>: Modern systems have a hierarchy of caches, typically including L1 (private to each core), L2 (private or shared), and L3 (shared). Each cache stores a copy of data from the main memory to reduce access time.</p>
+</li>
+<li>
+<p><strong>Cache Coherency Problem</strong>: When multiple cores access and modify the same data, inconsistencies can occur. For instance, if Core A updates data in its cache, Core B might still be working with the stale data from its own cache, leading to incorrect results.</p>
+</li>
+<li>
+<p><strong>Cache Coherency Protocols</strong>: To maintain data consistency, cache coherency protocols are used. These protocols ensure that all cores have a coherent view of the data by managing cache states and communicating changes among caches. Here are a few common protocols:</p>
+<ul>
+<li>
+<p><strong>MESI (Modified, Exclusive, Shared, Invalid)</strong>: This is one of the most common protocols. It defines four states for cache lines:<br />
+- <strong>Modified</strong>: The cache has the only copy of the data and it's modified.<br />
+- <strong>Exclusive</strong>: The cache has the only copy of the data, but it's not modified.<br />
+- <strong>Shared</strong>: The cache has a read-only copy of the data, and other caches might also have a copy.<br />
+- <strong>Invalid</strong>: The cache doesn't have a valid copy of the data.</p>
+</li>
+<li>
+<p><strong>MOESI (Modified, Owned, Exclusive, Shared, Invalid)</strong>: This is an extension of MESI, adding an 'Owned' state to handle non-uniform memory access (NUMA) systems.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Performance Impact</strong>: Cache coherency protocols help maintain data consistency but can impact performance. They introduce overhead due to:</p>
+<ul>
+<li><strong>Snooping</strong>: Caches monitor (or 'snoop') the system bus to keep track of data changes.</li>
+<li><strong>Invalidations</strong>: When a core modifies data, it sends invalidation messages to other caches to ensure they don't use stale data.</li>
+<li><strong>false sharing</strong>: When two cores modify different parts of the same cache line, leading to unnecessary invalidations and cache misses.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, cache coherency is crucial for maintaining data consistency in multi-core systems, but it can introduce performance overhead. Modern systems strive to balance these trade-offs to achieve optimal performance.</p>
+<h2>TLB (Memory Management Unit - MMU)</h2>
+<p>The Translation Lookaside Buffer (TLB) is a hardware cache used by the Memory Management Unit (MMU) in modern computer systems to improve the performance of virtual-to-physical address translation. Here's a brief explanation of its role in memory management:</p>
+<ol>
+<li>
+<p><strong>Virtual-to-Physical Address Translation</strong>: In a virtual memory system, processes use virtual addresses, which are translated into physical addresses by the MMU. This translation involves looking up a page table, which can be time-consuming. The TLB helps speed up this process.</p>
+</li>
+<li>
+<p><strong>Cache for Page Table Entries</strong>: The TLB stores recently used page table entries (PTEs). A PTE contains the mapping between a virtual address and its corresponding physical address, along with other information like permissions and flags.</p>
+</li>
+<li>
+<p><strong>Two-Level Translation</strong>: In some systems, like those using Intel's Extended Page Tables (EPT) or ARM's Stage 2 Translation, the TLB is used in a two-level translation process. The first level (L1) TLB is used to translate virtual addresses to intermediate physical addresses, which are then translated to the final physical addresses using a second level (L2) page table.</p>
+</li>
+<li>
+<p><strong>TLB Miss and TLB Shootdown</strong>: If a required PTE is not found in the TLB (a TLB miss), the MMU fetches the PTE from memory, updates the TLB, and then retries the translation. In a multi-processor system, when a process's page tables are modified, a TLB shootdown occurs, where the changes are propagated to all processors to ensure consistency.</p>
+</li>
+<li>
+<p><strong>TLB Size and Replacement Policies</strong>: The size of the TLB and its replacement policy (like Least Recently Used - LRU) can impact system performance. A larger TLB can reduce the TLB miss rate, but at the cost of increased hardware complexity and power consumption.</p>
+</li>
+</ol>
+<p>In summary, the TLB is a crucial component of the MMU that helps accelerate virtual-to-physical address translation, thereby improving the overall performance of memory management in operating systems.</p>
+<h2>CPU Caches</h2>
+<p>CPU Caches are high-speed data storage areas within a CPU that store frequently accessed data and instructions to improve the performance of the processor. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of CPU caches is to reduce the time taken to access data and instructions by the processor. This is because accessing data from the cache is much faster than accessing it from the main memory (RAM).</p>
+</li>
+<li>
+<p><strong>Types</strong>: CPU caches are typically organized into different levels, with Level 1 (L1) being the closest to the processor and Level 3 (L3) being the farthest. Each level has a different size and speed:</p>
+<ul>
+<li><strong>L1 Cache</strong>: Smallest and fastest, used for frequently accessed data and instructions.</li>
+<li><strong>L2 Cache</strong>: Larger than L1, used for less frequently accessed data.</li>
+<li><strong>L3 Cache</strong>: Largest, used for data that is not frequently accessed but is still useful to keep in the cache.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cache Hits and Misses</strong>: When the processor needs data, it first checks the cache. If the data is found (a cache hit), it can be used immediately. If not (a cache miss), the processor has to retrieve the data from the main memory, which is slower.</p>
+</li>
+<li>
+<p><strong>Cache Replacement Policies</strong>: When the cache is full and new data needs to be stored, a cache replacement policy decides which data to remove. Common policies include Least Recently Used (LRU), First-In-First-Out (FIFO), and Least Frequently Used (LFU).</p>
+</li>
+<li>
+<p><strong>Impact on System Performance</strong>: Effective use of CPU caches can significantly improve system performance by reducing the time spent waiting for data, allowing the processor to execute more instructions per second. This is why optimizing cache usage is a crucial aspect of computer architecture and software design.</p>
+</li>
+</ol>
+<h2>Disk Caches</h2>
+<p>Disk caches are a type of cache used by operating systems to improve the performance of disk I/O operations. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of disk caches is to reduce the number of physical disk reads and writes by temporarily storing frequently accessed data in a faster storage medium, typically RAM (Random Access Memory).</p>
+</li>
+<li>
+<p><strong>Types</strong>:</p>
+<ul>
+<li><strong>Read Cache</strong>: Stores data that has been read from the disk. When the same data is requested again, it can be served from the cache instead of reading from the disk, which is much slower.</li>
+<li><strong>Write Cache</strong>: Temporarily stores data that is about to be written to the disk. This helps to combine multiple write operations into a single one, improving write performance.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li><strong>Improved Performance</strong>: By reducing the number of disk I/O operations, disk caches can significantly speed up data access and system performance.</li>
+<li><strong>Reduced Wear and Tear</strong>: For solid-state drives (SSDs), reducing write operations helps extend their lifespan as writes are a major factor in their limited write cycles.</li>
+</ul>
+</li>
+<li>
+<p><strong>Location</strong>: Disk caches are typically located in volatile memory (RAM) because it's much faster than disk storage. However, some systems also use non-volatile memory (like SSDs) for caching to preserve data across reboots.</p>
+</li>
+<li>
+<p><strong>Management</strong>: Operating systems manage disk caches automatically, evicting less frequently accessed data to make room for new data as needed. Users can also manually flush or clear the cache if necessary.</p>
+</li>
+</ol>
+<h2>Memory Caches</h2>
+<p>Memory caches are a crucial component of a computer's system performance, serving as a high-speed data storage layer between the CPU and the main memory (RAM). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a memory cache is to reduce the time it takes to access data that the CPU might need. It does this by storing frequently accessed data from the main memory in a smaller, faster memory space.</p>
+</li>
+<li>
+<p><strong>Hierarchy</strong>: Modern systems have a cache hierarchy, typically consisting of three levels:</p>
+<ul>
+<li><strong>L1 Cache</strong>: This is the smallest and fastest cache, located closest to the CPU. It's further divided into L1 Data Cache (L1D) and L1 Instruction Cache (L1I).</li>
+<li><strong>L2 Cache</strong>: This is larger than L1 but slower. It's shared between the CPU's cores and is used to store both instructions and data.</li>
+<li><strong>L3 Cache</strong>: This is the largest and slowest cache among the three. It's also shared among all cores and is used to store both instructions and data.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cache Hits and Misses</strong>: When the CPU needs data, it first checks the cache. If the data is found (a cache hit), it's quickly retrieved. If not (a cache miss), the CPU has to access the main memory, which is much slower. The goal is to maximize cache hits to improve performance.</p>
+</li>
+<li>
+<p><strong>Replacement Policies</strong>: When the cache is full and new data needs to be stored, a replacement policy decides which data to evict. Common policies include Least Recently Used (LRU), First In First Out (FIFO), and Least Frequently Used (LFU).</p>
+</li>
+<li>
+<p><strong>Impact on System Performance</strong>: An effective cache can significantly improve system performance by reducing the average time it takes to access data. This is especially important for tasks that involve frequent data access, like database operations or complex calculations.</p>
+</li>
+</ol>
+<p>In summary, memory caches play a vital role in system performance by acting as a high-speed buffer between the CPU and main memory, reducing access times and improving overall system efficiency.</p>
+<h2>Cache Invalidations</h2>
+<p>Cache invalidations in the context of system performance refer to the process of removing or updating cached data when the original data has changed. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Caching</strong>: Caching is a technique used to store frequently accessed data in a faster, more easily accessible location (like RAM) to improve performance. It's like having a quick reference book for your computer to look up information instead of having to read a big, slow book (like a hard drive).</p>
+</li>
+<li>
+<p><strong>Invalidations</strong>: Now, imagine you've cached some data, but the original data changes. If your system continues to use the cached data, it's working with stale or incorrect information. This is where cache invalidations come in. They ensure that the system knows when cached data is no longer valid and needs to be updated or removed.</p>
+</li>
+<li>
+<p><strong>Performance Impact</strong>: Cache invalidations can impact system performance in two ways:</p>
+<ul>
+<li>
+<p><strong>Positive Impact</strong>: By ensuring that the system is working with the most up-to-date data, invalidations can prevent errors and improve the accuracy of results. This is particularly important in systems where data consistency is critical, like databases.</p>
+</li>
+<li>
+<p><strong>Negative Impact</strong>: Invalidations can also slow down the system because they often involve additional network or disk I/O to fetch the updated data. If invalidations are too frequent or involve large amounts of data, they can become a bottleneck.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Strategies</strong>: To manage this trade-off, systems use various strategies for cache invalidation, such as:</p>
+<ul>
+<li><strong>Time-to-live (TTL)</strong>: The cache automatically invalidates data after a certain period.</li>
+<li><strong>Push invalidation</strong>: The origin server sends a notification to the cache when data changes.</li>
+<li><strong>Pull invalidation</strong>: The cache periodically checks with the origin server to see if its data is still valid.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, cache invalidations are a crucial part of maintaining data consistency and performance in systems that use caching. They help ensure that the system is working with the most up-to-date data, but they also introduce some overhead that must be managed effectively.</p>
+<h2>Cache Poisoning (Cache - System Performance)</h2>
+<p>Cache poisoning in the context of system performance refers to a type of attack where an adversary exploits a cache system to degrade the performance of a legitimate user or system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Cache Basics</strong>: A cache is a high-speed data storage layer that stores frequently accessed data to improve the performance of a system. It sits between the CPU and the main memory (RAM) or between the RAM and the storage device.</p>
+</li>
+<li>
+<p><strong>Cache Poisoning</strong>: In a cache poisoning attack, an attacker tries to manipulate the cache to store malicious or unnecessary data, replacing the legitimate data that should be there. This is often done by carefully crafting requests or exploiting vulnerabilities in the cache management system.</p>
+</li>
+<li>
+<p><strong>Impact on System Performance</strong>: When a cache is poisoned, it can lead to several performance issues:</p>
+<ul>
+<li><strong>Cache Misses</strong>: The legitimate data that was replaced is no longer in the cache, so the system has to fetch it from the slower main memory or storage, leading to more cache misses and decreased performance.</li>
+<li><strong>Resource Consumption</strong>: The malicious data can consume cache space, reducing the available space for legitimate data and further increasing cache misses.</li>
+<li><strong>Denial of Service (DoS)</strong>: In extreme cases, a cache poisoning attack can be used to consume all available cache space, making the cache effectively useless and causing a denial of service.</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention</strong>: To prevent cache poisoning, systems can employ techniques like cache locking (reserving certain cache lines for specific data), cache invalidation (clearing the cache when certain events occur), and access control (limiting who can access and modify the cache).</p>
+</li>
+</ol>
+<p>In summary, cache poisoning is a security threat that can significantly degrade system performance by manipulating the cache to store malicious or unnecessary data, leading to increased cache misses and resource consumption.</p>
+
+</body>
+</html>

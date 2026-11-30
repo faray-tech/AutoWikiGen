@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Deadlock (Processes)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Deadlock (Processes)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, a deadlock in processes refers to a situation where two or more processes are unable to proceed because each is waiting for the other to release a resource. This creates a circular wait dependency, where each process is blocked forever, waiting for an event that will never occur. Deadlocks can occur when processes request and hold resources in a non-deterministic manner, leading to a situation where no process can make further progress. To prevent and handle deadlocks, operating systems use techniques such as resource ordering, timeout mechanisms, and deadlock detection algorithms.</p>
+<h2>Avoidance</h2>
+<p>In the context of operating systems, avoidance is a process scheduling algorithm that aims to minimize the average waiting time of processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Avoidance vs. Preemptive</strong>: Unlike preemptive scheduling algorithms like Shortest Remaining Time (SRT) or Highest Response Ratio Next (HRRN), avoidance algorithms don't preempt (interrupt) a running process to switch to another one. Instead, they try to predict when a process will need CPU again and schedule other processes in the meantime.</p>
+</li>
+<li>
+<p><strong>Avoidance vs. First-Come-First-Served (FCFS)</strong>: While FCFS is simple and fair, it can lead to long waiting times for shorter processes behind a long one (convoy effect). Avoidance algorithms aim to mitigate this by scheduling shorter processes in between.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: Avoidance algorithms estimate the time a process will need the CPU next. They schedule other processes during this estimated time, avoiding the long waiting times that can occur in FCFS. When the estimated time is up, the process is ready to run again.</p>
+</li>
+<li>
+<p><strong>Examples</strong>: Some examples of avoidance algorithms include:</p>
+<ul>
+<li><strong>Highest Response Ratio Next (HRRN)</strong>: This algorithm considers the ratio of the waiting time to the CPU burst time. It gives priority to processes that have been waiting longer or have shorter CPU bursts.</li>
+<li><strong>Multilevel Queue (MLQ)</strong>: This algorithm uses multiple queues with different priority levels. It avoids long waiting times by scheduling processes from higher priority queues when lower priority queues are empty.</li>
+</ul>
+</li>
+<li>
+<p><strong>Advantages and Disadvantages</strong>: Avoidance algorithms can reduce average waiting times and mitigate the convoy effect. However, they require more complex scheduling algorithms and may still suffer from priority inversion issues.</p>
+</li>
+</ol>
+<h2>Prevention (Deadlock)</h2>
+<p>In the context of operating systems and processes, a deadlock is a situation where two or more processes are blocked forever, waiting for each other to release resources. This happens when each process holds at least one resource that the other needs, and neither process is willing to release its resources. To prevent deadlocks, several strategies can be employed:</p>
+<ol>
+<li>
+<p><strong>Resource Hierarchy</strong>: Assign a unique number to each resource type and require processes to request resources in increasing order of their numbers. Once a process holds a resource, it cannot request a lower-numbered resource, preventing circular wait conditions.</p>
+</li>
+<li>
+<p><strong>No Preemption</strong>: Once a process has acquired a resource, it cannot be preempted (taken away) until it releases the resource voluntarily. This ensures that a process cannot be blocked waiting for a resource that has been preempted from another process.</p>
+</li>
+<li>
+<p><strong>Check for Deadlocks</strong>: Before granting a resource to a process, the system checks if granting the resource will result in a deadlock. If it will, the request is delayed until the system is in a safe state (a state where no deadlock is possible).</p>
+</li>
+<li>
+<p><strong>Preventing Circular Wait</strong>: Ensure that processes do not wait in a circular chain for resources. This can be achieved by using resource hierarchy or by not allowing a process to hold a resource if another process is waiting for it.</p>
+</li>
+<li>
+<p><strong>Timeouts</strong>: Set a timeout for resource allocation requests. If a process does not release a resource within the specified time, the system can forcefully preempt the resource, preventing a potential deadlock.</p>
+</li>
+</ol>
+<p>These prevention strategies aim to ensure that processes can acquire all the resources they need without getting stuck in a deadlock.</p>
+<h2>Detection (Deadlock)</h2>
+<p>In the context of operating systems and processes, a deadlock is a situation where two or more processes are blocked forever, waiting for each other to release resources. This happens when each process holds at least one resource that the other needs, and neither process is willing to release its resources. Detection of deadlocks is crucial to prevent system-wide failures and ensure smooth operation.</p>
+<p>Here's a brief explanation of deadlock detection:</p>
+<ol>
+<li>
+<p><strong>Deadlock Detection Algorithms</strong>: These algorithms are used to determine whether a deadlock has occurred or is about to occur. They typically use information about the resource allocation and request status of each process.</p>
+</li>
+<li>
+<p><strong>Resource Allocation Graph (RAG)</strong>: Some detection algorithms use a Resource Allocation Graph, where processes are represented as nodes, and resources are represented as edges. An edge from process P1 to P2 indicates that P1 is waiting for a resource held by P2.</p>
+</li>
+<li>
+<p><strong>Banker's Algorithm</strong>: This is a classic deadlock detection and prevention algorithm. It uses a safety algorithm to check if there's a safe state (a state where no deadlocks can occur) after each resource allocation. If there's no safe state, a deadlock is detected, and the system can take appropriate action, such as rolling back one or more processes.</p>
+</li>
+<li>
+<p><strong>Time-Outs</strong>: Another simple method is to use time-outs. If a process doesn't release a resource within a certain time, it's assumed to be deadlocked, and the system can take action.</p>
+</li>
+<li>
+<p><strong>Deadlock Detection Tools</strong>: Some operating systems provide tools for deadlock detection. For example, in Linux, the <code>ps</code> command can be used to monitor processes and their resource usage, which can help in detecting potential deadlocks.</p>
+</li>
+</ol>
+<p>Once a deadlock is detected, the system can take action to resolve it, such as rolling back one or more processes or terminating one or more processes to break the deadlock cycle.</p>
+<h2>Resource Allocation</h2>
+<p>In the context of operating systems and processes, resource allocation refers to the process by which the operating system manages and assigns resources to processes or jobs to ensure efficient and fair usage. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Resources</strong>: These are the shared entities that processes need to function, such as CPU time, memory (RAM), disk space, network bandwidth, and I/O devices like printers or keyboards.</p>
+</li>
+<li>
+<p><strong>Processes/Jobs</strong>: These are instances of programs in execution. They request resources from the operating system to perform their tasks.</p>
+</li>
+<li>
+<p><strong>Resource Allocation</strong>: The operating system is responsible for managing these resources and allocating them to processes based on certain policies. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Resource Request</strong>: A process requests a resource from the operating system. For example, it might need a certain amount of memory to load a large data set.</p>
+</li>
+<li>
+<p><strong>Resource Availability</strong>: The operating system checks if the requested resource is available. If it's not, the process might have to wait (this is called blocking).</p>
+</li>
+<li>
+<p><strong>Resource Allocation</strong>: If the resource is available, the operating system allocates it to the process. This means it updates its internal data structures to reflect that this process is now using this resource.</p>
+</li>
+<li>
+<p><strong>Resource Deallocation</strong>: Once the process is done using the resource, it returns it to the operating system. This is typically done when the process terminates or explicitly releases the resource.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling and Fairness</strong>: The operating system also manages resource allocation in a fair manner among multiple processes. It uses scheduling algorithms to decide which process should get the resource next if there are multiple requests. This ensures that processes don't monopolize resources and that each process gets a fair share of the system's resources.</p>
+</li>
+<li>
+<p><strong>Priority and Preemption</strong>: Some operating systems also use priorities to decide which process should get a resource. Higher priority processes get resources first. If a process is using a resource and a higher priority process needs it, the lower priority process might have its resource taken away (this is called preemption).</p>
+</li>
+</ol>
+<p>In essence, resource allocation is a key function of an operating system, enabling it to manage shared resources efficiently and fairly among multiple processes.</p>
+<h2>Critical Section (Deadlock)</h2>
+<p>In the context of processes in operating systems, a critical section is a piece of code that accesses and manipulates shared data, and it's crucial that only one process can execute this code at a time to avoid inconsistencies or errors. Here's a brief explanation of critical sections and how they relate to deadlocks:</p>
+<ol>
+<li>
+<p><strong>Critical Section</strong>: A critical section is a section of code that accesses shared data and is protected from concurrent execution by other processes. It's &quot;critical&quot; because if two processes access and modify shared data concurrently, it can lead to inconsistencies or errors. To prevent this, processes use synchronization primitives like locks, semaphores, or monitors to ensure mutual exclusion, i.e., only one process can execute the critical section at a time.</p>
+</li>
+<li>
+<p><strong>Deadlock</strong>: A deadlock is a situation where two or more processes are blocked forever, waiting for each other to release resources. In the context of critical sections, a deadlock can occur if two processes are each holding one or more resources (like locks) and are waiting for the other to release a resource they need. Here's a simple example of how a deadlock can occur with critical sections:</p>
+<ul>
+<li>Process P1 holds resource R1 and is waiting for resource R2.</li>
+<li>Process P2 holds resource R2 and is waiting for resource R1.</li>
+<li>Both processes are blocked, waiting for the other to release a resource, resulting in a deadlock.</li>
+</ul>
+</li>
+</ol>
+<p>To prevent deadlocks, operating systems use various strategies like resource ordering, timeout, or using higher-level synchronization primitives that avoid circular wait conditions. It's also important to note that deadlocks are not just limited to critical sections; they can occur with any shared resources.</p>
+<p>In summary, critical sections are used to protect shared data from concurrent access, and deadlocks are a potential issue that can arise when processes are waiting for each other to release resources while holding onto others.</p>
+<h2>Banker&#x27;s Algorithm</h2>
+<p>The Banker's Algorithm is a resource allocation and deadlock avoidance algorithm used in operating systems, named after its creator, Edsger Dijkstra. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Resource Allocation</strong>: Each process has an allocation vector (A) and a maximum vector (M). A[i] represents the resources currently allocated to process Pi, and M[i] represents the maximum resources that process Pi may need. There's also a total vector (T) that represents the total resources available in the system.</p>
+</li>
+<li>
+<p><strong>Need Matrix</strong>: The need of each process is calculated as the difference between the maximum and allocation vectors (N = M - A).</p>
+</li>
+<li>
+<p><strong>Safe State</strong>: A state is considered safe if there exists a sequence of processes that can finish their execution without causing a deadlock. The Banker's Algorithm checks for safety by simulating the execution of processes and seeing if all processes can finish.</p>
+</li>
+<li>
+<p><strong>Algorithm Steps</strong>:</p>
+<ul>
+<li>Let Work be a vector of available resources.</li>
+<li>Let Finish be a vector of boolean values, initially all false.</li>
+<li>While there are processes that haven't finished:<br />
+- Find a process Pi such that for all resources k, N[i][k] &lt;= Work[k], and all processes that Pi can finish before it ( Finish[j] = false ) would also satisfy this condition.<br />
+- If no such process exists, the system is unsafe and may be in a deadlock. Otherwise, let Pi finish its execution, add its allocation to Work, and set Finish[Pi] to true.</li>
+<li>If all processes have finished, the system is in a safe state.</li>
+</ul>
+</li>
+</ol>
+<p>The Banker's Algorithm ensures that the system is always in a safe state, avoiding deadlocks. However, it's conservative and may refuse some safe states to avoid potential deadlocks.</p>
+<h2>Dining Philosophers</h2>
+<p>The Dining Philosophers problem is a classic synchronization problem in operating systems and computer science, introduced by Edsger Dijkstra. It's a thought experiment involving five philosophers sitting at a round table, with a fork between each philosopher. Each philosopher needs both their left and right fork to eat, and they alternate between thinking and eating. The problem is to design a protocol that allows the philosophers to dine without deadlock, starvation, or livelock.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Five Philosophers</strong>: Philosopher 1 sits next to Philosopher 2, and so on, with Philosopher 5 sitting next to Philosopher 1.</p>
+</li>
+<li>
+<p><strong>Forks</strong>: There are five forks, one for each philosopher. Each philosopher needs two forks to eat.</p>
+</li>
+<li>
+<p><strong>Behavior</strong>: Each philosopher alternates between thinking and eating. To eat, a philosopher needs to pick up their left fork, then their right fork. After eating, they put down both forks and start thinking again.</p>
+</li>
+<li>
+<p><strong>Problem</strong>: The challenge is to design a protocol that allows the philosophers to dine without any of the following issues:</p>
+<ul>
+<li><strong>Deadlock</strong>: A situation where all philosophers are waiting for each other to release their forks, leading to a permanent deadlock.</li>
+<li><strong>Starvation</strong>: A situation where one or more philosophers are unable to get both forks, leading to them being unable to eat.</li>
+<li><strong>Livelock</strong>: A situation where philosophers keep picking up and putting down forks without making progress, similar to two people trying to pass each other in a narrow hallway.</li>
+</ul>
+</li>
+<li>
+<p><strong>Solutions</strong>: Various solutions have been proposed, such as using a resource hierarchy, using a timeout, or using a centralized manager to control the forks. However, each solution has its own trade-offs and limitations.</p>
+</li>
+</ol>
+<h2>Necessary Conditions</h2>
+<p>In the context of operating systems, a necessary condition is a condition that must be true for a particular event or process to occur. It's a prerequisite that, if not met, will prevent the event or process from happening. Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: A necessary condition (NC) for an event E is a condition C such that if E occurs, then C must be true. Mathematically, this is expressed as: If E, then C.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Consider a process P in an operating system that needs to access a file. A necessary condition for P to read the file is that the file exists. If the file doesn't exist, P cannot read it. So, &quot;the file exists&quot; is a necessary condition for &quot;P reads the file&quot;.</p>
+</li>
+<li>
+<p><strong>Importance in Operating Systems</strong>: Understanding necessary conditions is crucial in operating systems for:</p>
+<ul>
+<li><strong>Process Scheduling</strong>: Necessary conditions help determine when a process can run. For instance, a process might need a specific resource to be available before it can execute.</li>
+<li><strong>Error Handling</strong>: If a process fails due to a necessary condition not being met, understanding this condition can help in debugging and preventing future failures.</li>
+<li><strong>Security</strong>: Necessary conditions can help enforce access controls. For example, a process can only access a file if it has the necessary permissions.</li>
+</ul>
+</li>
+<li>
+<p><strong>Difference from Sufficient Conditions</strong>: While a necessary condition must be true for an event to occur, it might not be enough on its own to guarantee the event. For example, having a car (necessary condition) doesn't guarantee you'll go on a trip, as you might also need money and a destination. A sufficient condition, on the other hand, guarantees the event if it's true.</p>
+</li>
+</ol>
+<h2>Sufficient Conditions</h2>
+<p>In the context of operating systems and process management, sufficient conditions refer to the criteria that must be met for a process to proceed or transition to a new state. Here are a few examples:</p>
+<ol>
+<li>
+<p><strong>Process Scheduling</strong>: When a process is waiting for the CPU, the operating system uses a scheduling algorithm to determine which process should run next. The sufficient conditions for a process to be scheduled might include:</p>
+<ul>
+<li>The process has been waiting for the CPU for a certain amount of time (e.g., in Round Robin scheduling).</li>
+<li>The process has a higher priority than the current running process (e.g., in Priority Scheduling).</li>
+<li>The process has reached its time slice (e.g., in Preemptive Scheduling).</li>
+</ul>
+</li>
+<li>
+<p><strong>Process Termination</strong>: A process might terminate under the following sufficient conditions:</p>
+<ul>
+<li>The process has completed its task.</li>
+<li>The process has been explicitly terminated by the user or another process.</li>
+<li>The process has exceeded its allocated resources (e.g., memory, CPU time).</li>
+</ul>
+</li>
+<li>
+<p><strong>Process Synchronization</strong>: In multithreaded or multiprocess environments, processes often need to synchronize their actions to avoid race conditions or other inconsistencies. Sufficient conditions for synchronization might include:</p>
+<ul>
+<li>A specific condition is met (e.g., a variable reaches a certain value).</li>
+<li>A lock or semaphore is available.</li>
+<li>A barrier is reached in a parallel processing scenario.</li>
+</ul>
+</li>
+</ol>
+<p>In each of these cases, the sufficient conditions are the triggers that cause the process to change its state or behavior, allowing it to progress or interact with other processes or the operating system.</p>
+
+</body>
+</html>

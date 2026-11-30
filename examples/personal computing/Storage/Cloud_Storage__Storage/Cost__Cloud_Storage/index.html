@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Cost (Cloud Storage)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Cost (Cloud Storage)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of cloud storage, cost is determined by several factors:</p>
+<ol>
+<li>
+<p><strong>Storage Class</strong>: Different classes of storage have varying costs. For example, in Amazon S3:</p>
+<ul>
+<li>S3 Standard: Frequently accessed, general-purpose storage.</li>
+<li>S3 Intelligent-Tiering: Automatically moves data between storage classes based on access patterns.</li>
+<li>S3 Standard-IA: Infrequently accessed data.</li>
+<li>S3 One Zone-IA: Infrequently accessed data, stored in a single Availability Zone.</li>
+<li>S3 Glacier Instant Retrieval: For data that needs instant access but is rarely retrieved.</li>
+<li>S3 Glacier Flexible Retrieval: For data that can be retrieved within several hours.</li>
+<li>S3 Glacier Deep Archive: For data that's stored for digital preservation and long-term backup.</li>
+</ul>
+</li>
+<li>
+<p><strong>Storage Capacity</strong>: You're charged based on the amount of data you store. Prices are typically per GB or per month.</p>
+</li>
+<li>
+<p><strong>Data Transfer</strong>: You're charged for data that's transferred in and out of your storage. This includes:</p>
+<ul>
+<li>PUT and LIST requests (uploading data and listing objects).</li>
+<li>GET and COPY requests (downloading data and copying objects).</li>
+<li>Data transfer out (downloading data from your storage).</li>
+</ul>
+</li>
+<li>
+<p><strong>Requests</strong>: You're charged for the number of API requests you make. This includes GET, PUT, POST, LIST, etc.</p>
+</li>
+<li>
+<p><strong>Management Features</strong>: Some services charge extra for features like data replication, versioning, and lifecycle management.</p>
+</li>
+<li>
+<p><strong>Data Retrieval</strong>: Some storage classes charge for data retrieval, especially for infrequently accessed data.</p>
+</li>
+</ol>
+<p>Prices vary between cloud providers, so it's important to understand the pricing structure of your chosen provider to optimize costs.</p>
+<h2>S3 (AWS)</h2>
+<p>Amazon Simple Storage Service (Amazon S3) is a scalable, high-speed, web-based cloud storage service provided by Amazon Web Services (AWS). In the context of cloud storage, S3 is designed to store and retrieve any amount of data from anywhere on the web. Here are some key aspects of S3:</p>
+<ol>
+<li>
+<p><strong>Object Storage</strong>: S3 stores data as objects (files and their metadata) in buckets, which are similar to folders. Each object is stored as a single entity with its metadata, making it easy to manage and retrieve.</p>
+</li>
+<li>
+<p><strong>Scalability</strong>: S3 is designed to scale automatically, allowing you to store and retrieve any amount of data at any time. You can store and retrieve any amount of data, from a single file to terabytes of data.</p>
+</li>
+<li>
+<p><strong>High Speed and Availability</strong>: S3 provides high throughput and low latency data access with global endpoints. It's designed for 99.999999999% durability, and provides access to data from multiple Availability Zones.</p>
+</li>
+<li>
+<p><strong>Security and Compliance</strong>: S3 offers multiple layers of security, including encryption at rest and in transit, identity and access management (IAM), and compliance certifications for various global standards.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: S3 is commonly used for:</p>
+<ul>
+<li>Website hosting</li>
+<li>Data storage and backup</li>
+<li>Application data storage</li>
+<li>Data lake and big data storage</li>
+<li>Static content hosting</li>
+<li>Media storage and streaming</li>
+</ul>
+</li>
+<li>
+<p><strong>Pricing</strong>: S3 offers a pay-as-you-go pricing model, with no upfront costs or long-term commitments. You only pay for the storage you use and the number of requests you make.</p>
+</li>
+</ol>
+<p>In summary, Amazon S3 is a flexible, scalable, and secure cloud storage service that allows you to store, retrieve, and manage data at any scale.</p>
+<h2>Glacier</h2>
+<p>Glacier is a low-cost cloud storage service provided by Amazon Web Services (AWS). It's designed for data that is infrequently accessed and for long-term backup and archive. Here are some key features of Amazon Glacier:</p>
+<ol>
+<li>
+<p><strong>Low Cost</strong>: Glacier is one of the most affordable storage options from AWS, making it ideal for data that doesn't need to be accessed frequently.</p>
+</li>
+<li>
+<p><strong>Scalability</strong>: You can store as little as 1GB or as much as exabytes of data. The service automatically scales to meet your needs.</p>
+</li>
+<li>
+<p><strong>Durability</strong>: Glacier stores data across multiple Availability Zones, providing 99.999999999% durability.</p>
+</li>
+<li>
+<p><strong>Security</strong>: Data is encrypted at rest and in transit. You can also set up access controls to manage who can access your data.</p>
+</li>
+<li>
+<p><strong>Retrieval Options</strong>: You can retrieve data in a few hours (Expedited), within 5-12 hours (Standard), or within 24 hours (Bulk). The retrieval speed depends on the amount of data you're retrieving.</p>
+</li>
+<li>
+<p><strong>Compliance</strong>: Glacier is compliant with various industry standards, making it suitable for regulatory compliance needs.</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: Glacier automatically keeps multiple versions of your data, protecting against accidental deletions or overwrites.</p>
+</li>
+<li>
+<p><strong>Data Lifecycle Management</strong>: You can set up lifecycle policies to transition data between storage classes automatically based on your needs.</p>
+</li>
+</ol>
+<p>To use Glacier, you typically upload your data to an S3 bucket and then use the AWS Management Console, AWS CLI, or SDKs to create a vault and upload your data to it.</p>
+<h2>EBS (AWS)</h2>
+<p>Elastic Block Store (EBS) is a block-level storage service provided by Amazon Web Services (AWS). In the context of cloud storage, EBS is used to store persistent data for Amazon Elastic Compute Cloud (EC2) instances. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Block-level storage</strong>: EBS stores data in blocks, similar to traditional hard drives. Each block is an independent unit that can be read or written individually.</p>
+</li>
+<li>
+<p><strong>Persistent storage</strong>: Unlike instance store volumes (ephemeral storage) that are tied to a specific EC2 instance and can be lost if the instance is stopped or terminated, EBS volumes are independent of the EC2 instance and can be detached and reattached to other instances as needed.</p>
+</li>
+<li>
+<p><strong>Performance</strong>: EBS volumes offer consistent, low-latency performance for I/O intensive applications. The performance of an EBS volume is determined by its type (e.g., General Purpose SSD, Provisioned IOPS SSD, etc.) and the size of the EC2 instance it's attached to.</p>
+</li>
+<li>
+<p><strong>Scalability</strong>: You can increase the size of an EBS volume while it's in use, allowing you to scale your storage needs without downtime.</p>
+</li>
+<li>
+<p><strong>Snapshots</strong>: EBS allows you to create point-in-time snapshots of your volumes, which can be used for backup, recovery, or creating new volumes.</p>
+</li>
+<li>
+<p><strong>Use cases</strong>: EBS is commonly used for databases, file systems, and other applications that require persistent, block-level storage.</p>
+</li>
+</ol>
+<p>In summary, EBS is a flexible, scalable, and durable block-level storage service offered by AWS that's well-suited for a wide range of workloads, from small applications to large databases.</p>
+<h2>EFS (AWS)</h2>
+<p>EFS, or Amazon Elastic File System, is a fully managed NFS file storage service for Amazon Web Services (AWS). It's designed to be scalable, highly available, and easy to use for use cases that require a file storage system, such as web servers, big data processing, and media workflows. Here are some key aspects of EFS in the context of cloud storage:</p>
+<ol>
+<li>
+<p><strong>Shared File Storage</strong>: EFS allows multiple Amazon EC2 instances to access the same file data simultaneously, making it ideal for applications that require shared file storage, such as web servers, media processing workflows, and container-based applications.</p>
+</li>
+<li>
+<p><strong>Scalability</strong>: EFS can automatically scale up and down based on your storage needs. It can grow to petabyte-scale, and you can create and manage file systems from the AWS Management Console, AWS CLI, or AWS SDKs.</p>
+</li>
+<li>
+<p><strong>High Availability and Durability</strong>: EFS is designed to provide high availability and durability. It automatically replicates data across multiple Availability Zones within an AWS Region to protect against component failures.</p>
+</li>
+<li>
+<p><strong>Performance</strong>: EFS is optimized for I/O-intensive workloads. It provides consistent, low-latency performance using a feature called Elastic File System (EFS) Burst Credit.</p>
+</li>
+<li>
+<p><strong>Security</strong>: EFS integrates with AWS Identity and Access Management (IAM) for access control, and you can use AWS Key Management Service (KMS) to encrypt your data at rest.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Some common use cases for EFS include web serving, data analysis, media processing, and container storage.</p>
+</li>
+</ol>
+<p>In the broader context of cloud storage, EFS is a file storage service, unlike other AWS storage services like S3 (object storage) or EBS (block storage). It's designed to provide a file storage system experience in the cloud, making it a suitable choice for applications that traditionally use file storage.</p>
+<h2>Object Storage (Google Cloud)</h2>
+<p>Object Storage in the context of Google Cloud's Cloud Storage refers to a type of storage service that stores data as objects (files and their metadata) within containers called buckets. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Objects</strong>: These are the basic units of data in Cloud Storage. Each object consists of the data itself (like a file) and metadata (data about the data, such as the file's name, size, and content type).</p>
+</li>
+<li>
+<p><strong>Buckets</strong>: Buckets are containers for objects. They provide a way to group related objects together and are similar to folders in a traditional file system. Each bucket is associated with a specific project and region.</p>
+</li>
+<li>
+<p><strong>Flat Storage</strong>: Unlike traditional file systems, Cloud Storage is flat. This means that objects are not organized in a hierarchical folder structure; instead, they are all at the same level within a bucket.</p>
+</li>
+<li>
+<p><strong>Global Access</strong>: Objects in a bucket can be accessed globally via a unique web address (URL). This makes it easy to share objects publicly or privately.</p>
+</li>
+<li>
+<p><strong>Scalability</strong>: Cloud Storage is designed to scale automatically, allowing you to store and retrieve any amount of data at any time. You don't need to provision or manage servers.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Object Storage is often used for serving website content, storing and retrieving user-uploaded content, archiving data, and as a data lake for big data processing.</p>
+</li>
+</ol>
+<p>Here's a simple example of how you might interact with Google Cloud Storage using the <code>gsutil</code> command-line tool:</p>
+<ul>
+<li>Create a bucket: <code>gsutil mb gs://my-bucket</code></li>
+<li>Upload a file: <code>gsutil cp local-file gs://my-bucket/remote-file</code></li>
+<li>List objects in a bucket: <code>gsutil ls gs://my-bucket</code></li>
+<li>Make an object publicly readable: <code>gsutil acl ch -u AllUsers:R gs://my-bucket/remote-file</code></li>
+</ul>
+<h2>Block Storage (IaaS)</h2>
+<p>In the context of Cloud Storage, Block Storage refers to a type of storage service offered by Infrastructure as a Service (IaaS) providers. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Block Storage</strong>: Instead of storing data as a single, large object (like in Object Storage), Block Storage divides data into fixed-size blocks and stores them as separate pieces. Each block is identified by a unique identifier and can be stored in different locations across multiple physical drives.</p>
+</li>
+<li>
+<p><strong>IaaS Context</strong>: In IaaS, Block Storage is typically offered as a virtual hard drive or volume that you can attach to a virtual machine (VM) or bare-metal server. This is similar to a physical hard drive in your local machine. Here are some key aspects:</p>
+<ul>
+<li><strong>Dynamic Provisioning</strong>: You can create, resize, or delete volumes on demand.</li>
+<li><strong>Performance</strong>: Block Storage often provides high I/O performance and low latency, making it suitable for applications that require frequent read/write operations.</li>
+<li><strong>Snapshots</strong>: Many IaaS providers offer snapshot functionality, allowing you to create point-in-time copies of your volumes for backup and recovery purposes.</li>
+<li><strong>Attached to a Specific Instance</strong>: Unlike Object Storage, Block Storage is tied to a specific VM or server instance. If you delete the instance, the data in the volume is not automatically deleted, but it's no longer accessible.</li>
+</ul>
+</li>
+</ol>
+<p>Examples of Block Storage services offered by major cloud providers include:</p>
+<ul>
+<li>Amazon Web Services (AWS): Elastic Block Store (EBS)</li>
+<li>Microsoft Azure: Managed Disks (which can be used as Block Storage)</li>
+<li>Google Cloud Platform: Persistent Disks</li>
+<li>IBM Cloud: Block Storage for Virtual Servers</li>
+</ul>
+<h2>Cost Calculators</h2>
+<p>Cost calculators for cloud storage services like Amazon S3, Google Cloud Storage, or Microsoft Azure Blob Storage are tools that help you estimate the costs associated with storing and accessing data in the cloud. Here's a brief explanation of how they work and what they typically include:</p>
+<ol>
+<li>
+<p><strong>Storage Pricing Components</strong>: Cloud storage services charge for the amount of storage you use and the number of operations (like PUT, COPY, GET, LIST, DELETE) you perform. Some also charge for data transfer in and out. Cost calculators consider these components.</p>
+</li>
+<li>
+<p><strong>Input Parameters</strong>: To provide an accurate estimate, cost calculators require you to input various parameters, such as:</p>
+<ul>
+<li>Storage amount (in GB or TB)</li>
+<li>Number of operations (PUT, COPY, GET, etc.)</li>
+<li>Data transfer (in GB or TB)</li>
+<li>Storage class (e.g., Standard, Infrequent Access, Glacier)</li>
+<li>Region or zone where your data is stored</li>
+<li>Duration of storage (for services that charge hourly or daily rates)</li>
+</ul>
+</li>
+<li>
+<p><strong>Pricing Tiers and Discounts</strong>: Cloud storage services often offer pricing tiers and discounts for larger quantities. Cost calculators take these into account to provide more accurate estimates.</p>
+</li>
+<li>
+<p><strong>Output</strong>: After you input your parameters, the cost calculator provides an estimated monthly or yearly cost. Some calculators also break down the costs by service component (e.g., storage, operations, data transfer).</p>
+</li>
+</ol>
+<p>Here are a few examples of cloud storage cost calculators:</p>
+<ul>
+<li>Amazon S3 Pricing Calculator: https://calculator.aws/#/createCalculator/S3</li>
+<li>Google Cloud Storage Pricing Calculator: https://cloud.google.com/products/calculator#id=29</li>
+<li>Azure Storage Pricing Calculator: https://azure.microsoft.com/en-us/pricing/calculator/</li>
+</ul>
+<h2>Data Transfer (Cost - Cloud Storage)</h2>
+<p>In the context of Cloud Storage, &quot;Data Transfer (Cost - Cloud Storage)&quot; refers to the cost incurred when data is moved into or out of a cloud storage service. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Ingress (Upload) Costs</strong>: These are the costs associated with uploading data into the cloud storage service from the internet. Most cloud storage providers offer a certain amount of free ingress data transfer per month, after which you're charged for additional data transferred in.</p>
+</li>
+<li>
+<p><strong>Egress (Download) Costs</strong>: These are the costs associated with downloading data from the cloud storage service to the internet. Egress costs are typically higher than ingress costs because they represent the outgoing data transfer from the cloud provider's network to yours.</p>
+</li>
+</ol>
+<p>Here's a simple example using Amazon S3 (Simple Storage Service) pricing:</p>
+<ul>
+<li>Ingress: The first 5 GB per month is free, then $0.090 per GB for the first 50 TB per month.</li>
+<li>Egress: The first 5 GB per month is free, then $0.090 per GB for the first 50 TB per month.</li>
+</ul>
+<p>So, if you transfer 10 GB of data out (egress) in a month, you would be charged for 5 GB (since the first 5 GB is free). If you transfer 10 GB of data in (ingress), you wouldn't be charged anything as it falls within the free tier.</p>
+<p>Prices can vary significantly between different cloud storage providers, so it's important to understand the pricing structure of the specific service you're using.</p>
+<h2>Storage Classes (AWS)</h2>
+<p>In the context of Amazon Web Services (AWS), Storage Classes refer to different storage options provided by AWS for storing and retrieving data in the cloud, each with its own pricing, performance, and use case. Here are the main Storage Classes:</p>
+<ol>
+<li>
+<p><strong>S3 Standard</strong>: This is the default storage class for Amazon S3. It's designed for frequent access to data and is suitable for dynamic websites, content distribution, mobile and gaming applications, and big data processing.</p>
+</li>
+<li>
+<p><strong>S3 Intelligent-Tiering</strong>: This class automatically moves data between four tiers (S3 Frequent Access, S3 Infrequent Access, S3 Archive, and S3 Deep Archive) based on access patterns. It's ideal for data with unpredictable or changing access patterns.</p>
+</li>
+<li>
+<p><strong>S3 Standard-Infrequent Access (S3 Standard-IA)</strong>: This class is for data that is accessed less frequently, but requires rapid access when needed. It's suitable for disaster recovery, backup, and long-term storage of data that you might need to access infrequently.</p>
+</li>
+<li>
+<p><strong>S3 One Zone-Infrequent Access (S3 One Zone-IA)</strong>: Similar to S3 Standard-IA, but stores data in a single Availability Zone. It's suitable for data that is accessed less frequently, but you want to keep costs low and still have high availability.</p>
+</li>
+<li>
+<p><strong>S3 Glacier Instant Retrieval</strong>: This class is for data that needs to be stored for extended periods but might require rapid retrieval. It's suitable for data that needs to be retained for compliance purposes, but you might need to access it quickly.</p>
+</li>
+<li>
+<p><strong>S3 Glacier Flexible Retrieval</strong>: This class is for data that is rarely accessed and requires retrieval within several hours. It's suitable for long-term backup and archiving.</p>
+</li>
+<li>
+<p><strong>S3 Glacier Deep Archive</strong>: This class is for data that is rarely accessed and can be retrieved within 48 hours. It's the lowest-cost storage class and is suitable for digital preservation and archiving.</p>
+</li>
+</ol>
+<p>Each of these storage classes has its own pricing structure, with costs varying based on factors like storage capacity, data retrieval frequency, and data transfer rates. The choice of storage class depends on the specific needs of your application or data.</p>
+<h2>Lifecycle Policies (S3)</h2>
+<p>In the context of Amazon Simple Storage Service (Amazon S3), Lifecycle Policies are a feature that enables you to automate the movement and transition of objects (files) between storage classes based on the age of the objects and their access patterns. This helps you optimize storage costs by moving infrequently accessed data to lower-cost storage classes.</p>
+<p>Here's a brief explanation of how Lifecycle Policies work:</p>
+<ol>
+<li>
+<p><strong>Define Lifecycle Rules</strong>: You create a lifecycle policy and define rules that specify when and where you want Amazon S3 to move or delete your objects. Each rule consists of the following elements:</p>
+<ul>
+<li><strong>Prefix</strong>: Specifies the key name prefix for the objects that the rule applies to.</li>
+<li><strong>Status</strong>: Enables or disables the rule.</li>
+<li><strong>Transition</strong>: Specifies when to transition objects to a different storage class. You can set a date (in ISO 8601 format) or specify a number of days after which the transition should occur.</li>
+<li><strong>Transition storage class</strong>: Specifies the storage class to transition the objects to. For example, you might transition objects from the S3 Standard storage class to the S3 Standard-IA storage class after 30 days.</li>
+<li><strong>Expiration</strong>: Specifies when to permanently delete objects. You can set a date or specify a number of days after which the objects should be deleted.</li>
+</ul>
+</li>
+<li>
+<p><strong>Apply Lifecycle Policy</strong>: You apply the lifecycle policy to a bucket or a prefix within a bucket. Once applied, Amazon S3 automatically transitions or deletes objects that match the rules defined in the policy.</p>
+</li>
+</ol>
+<p>Here's an example of what a Lifecycle Policy might look like in JSON format:</p>
+<pre><code class="language-json">{
+  &quot;Rules&quot;: [
+    {
+      &quot;ID&quot;: &quot;Move to Standard-IA after 30 days&quot;,
+      &quot;Prefix&quot;: &quot;prefix&quot;,
+      &quot;Status&quot;: &quot;Enabled&quot;,
+      &quot;Transition&quot;: {
+        &quot;Days&quot;: 30,
+        &quot;StorageClass&quot;: &quot;STANDARD_IA&quot;
+      }
+    },
+    {
+      &quot;ID&quot;: &quot;Delete old backups&quot;,
+      &quot;Prefix&quot;: &quot;backup&quot;,
+      &quot;Status&quot;: &quot;Enabled&quot;,
+      &quot;Expiration&quot;: {
+        &quot;Days&quot;: 90
+      }
+    }
+  ]
+}
+</code></pre>
+<p>In this example, objects with the prefix &quot;prefix&quot; will be transitioned to the S3 Standard-IA storage class after 30 days, and objects with the prefix &quot;backup&quot; will be permanently deleted after 90 days.</p>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Incremental (Backups)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Incremental (Backups)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Incremental backups in the context of security are a type of data backup strategy where only the changes made since the last backup are saved, rather than creating a full backup of all data each time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Efficiency</strong>: Incremental backups are more efficient in terms of storage space and time. They only backup what's new or changed, so they're faster and use less storage compared to full backups.</p>
+</li>
+<li>
+<p><strong>Security</strong>: From a security perspective, incremental backups have a few advantages:</p>
+<ul>
+<li><strong>Faster Recovery</strong>: In case of data loss or corruption, incremental backups allow for quicker recovery because you're restoring less data.</li>
+<li><strong>Reduced Data Loss</strong>: Since backups are more frequent (as they're quicker and use less space), you're likely to lose less data in case of a disaster. The Recovery Point Objective (RPO), which is the point in time to which a business aims to restore its data, is shorter.</li>
+<li><strong>Version Control</strong>: Incremental backups effectively provide a form of version control. You can restore data to a specific point in time, which can be useful in investigating security incidents or recovering from malicious activities like ransomware.</li>
+</ul>
+</li>
+<li>
+<p><strong>Drawbacks</strong>: While they're efficient, incremental backups also have some potential drawbacks:</p>
+<ul>
+<li><strong>Complexity</strong>: They can be more complex to manage and restore from compared to full backups.</li>
+<li><strong>Dependency</strong>: Each incremental backup depends on the full backup and all previous incremental backups. If one of these is corrupted or lost, restoring data can be challenging.</li>
+</ul>
+</li>
+</ol>
+<p>In a nutshell, incremental backups are a valuable tool for data security, providing faster recovery, reduced data loss, and version control, but they also come with some management complexities.</p>
+<h2>Retention Policy (Incremental - Backups)</h2>
+<p>A Retention Policy in the context of backups, particularly with Incremental Backups, is a strategy that determines how many and which backup versions to keep, and for how long. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Incremental Backup</strong>: This is a type of backup where only the changes made since the last backup are saved. It's more efficient than full backups as it uses less storage space and time.</p>
+</li>
+<li>
+<p><strong>Retention Policy</strong>: This policy dictates the lifecycle of these incremental backups. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Number of Versions to Keep</strong>: You decide how many versions of backups you want to keep. For example, you might choose to keep the last 7 days' worth of backups.</p>
+</li>
+<li>
+<p><strong>Backup Point in Time (PIT)</strong>: This refers to the specific moment in time that a backup was taken. The retention policy helps manage these PITs.</p>
+</li>
+<li>
+<p><strong>Expiration</strong>: The retention policy also determines when to delete old backups. For instance, you might set it to delete backups older than 30 days.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example of a retention policy for incremental backups:</p>
+<ul>
+<li>Keep the last 7 versions of backups.</li>
+<li>Backups are taken daily at midnight.</li>
+<li>Backups older than 30 days are deleted.</li>
+</ul>
+<p>In this case, you'd have a rolling 7-day window of backups, with each day's backup containing only the changes since the previous day's backup. After 30 days, the oldest backup (the one from 30 days ago) would be deleted to make room for the new ones. This policy helps balance storage space and the ability to recover data from a specific point in time.</p>
+<p><a href="../../../Backup/Backup_Frequency__Backup/Versioning__Backup_Frequency/index.html">Versioning (Backup Frequency)</a></p>
+<p><a href="../../../Backup/Backup_Frequency__Backup/Differential__Backup_Frequency/index.html">Differential (Backup Frequency)</a></p>
+<h2>Logical (Incremental - Backups)</h2>
+<p>Logical Incremental Backups, in the context of data security and backups, is a backup strategy that captures changes made to data over time, rather than creating a full backup of the entire dataset each time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Full Backup</strong>: The process begins with a full backup of your data. This is the complete snapshot of your data at a specific point in time.</p>
+</li>
+<li>
+<p><strong>Incremental Backups</strong>: After the initial full backup, subsequent backups are incremental. This means they only capture the changes that have occurred since the last backup. For example:</p>
+<ul>
+<li>If you perform a full backup on Monday and an incremental backup on Tuesday, the Tuesday backup will only contain the changes made on Tuesday.</li>
+<li>If you perform another incremental backup on Wednesday, it will only contain the changes made on Wednesday.</li>
+</ul>
+</li>
+<li>
+<p><strong>Restoration</strong>: When restoring data, you would typically start with the most recent full backup and then apply each subsequent incremental backup in order. This allows you to restore your data to a specific point in time.</p>
+</li>
+</ol>
+<p>The benefits of this approach include:</p>
+<ul>
+<li><strong>Storage Efficiency</strong>: Incremental backups are much smaller in size than full backups, as they only contain changes. This can significantly reduce storage requirements.</li>
+<li><strong>Speed</strong>: Incremental backups are faster to perform than full backups, as they only need to process the changes.</li>
+<li><strong>Flexibility</strong>: They allow for more frequent backups, which can be crucial for protecting against data loss.</li>
+</ul>
+<p>However, they also have some drawbacks:</p>
+<ul>
+<li><strong>Complexity</strong>: Restoring data can be more complex, as you need to apply multiple backups in the correct order.</li>
+<li><strong>Restore Time</strong>: While the backups are faster to create, restoring data can take longer than with full backups, as you're applying multiple backups.</li>
+</ul>
+<p>In terms of security, this approach can help protect against data loss and ensure that you can recover your data in case of a disaster or accidental deletion. However, it's important to regularly perform full backups to prevent data loss in case of a major disaster or if you need to restore to a point before the last full backup.</p>
+<h2>Physical (Incremental - Backups)</h2>
+<p>In the context of backups and security, Physical Incremental Backups are a type of backup strategy that captures changes made to data since the last backup. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Physical Backup</strong>: This involves creating a copy of the actual data files or databases, rather than just the logical structure. Physical backups are often used for critical systems where data consistency is paramount.</p>
+</li>
+<li>
+<p><strong>Incremental</strong>: Incremental backups only capture changes made since the last backup. This is different from full backups, which create a complete copy of the data at a specific point in time.</p>
+</li>
+<li>
+<p><strong>Backups (Security)</strong>: Backups are a crucial part of a security strategy because they allow you to restore data in case of loss or corruption, which can be caused by various factors including hardware failures, software bugs, human errors, or even malicious attacks like ransomware.</p>
+</li>
+</ol>
+<p>Here's how Physical Incremental Backups work:</p>
+<ul>
+<li>A full backup is taken initially. This is the baseline for all subsequent backups.</li>
+<li>Incremental backups are then taken at regular intervals (daily, weekly, etc.). These backups only capture the changes made since the last backup.</li>
+<li>To restore data, you would use the full backup and then apply all the incremental backups in sequence. This allows you to restore the data to a specific point in time.</li>
+</ul>
+<p>The benefits of Physical Incremental Backups include:</p>
+<ul>
+<li><strong>Space Efficiency</strong>: Since only changes are backed up, they require less storage space compared to full backups.</li>
+<li><strong>Time Efficiency</strong>: Incremental backups are faster to perform than full backups.</li>
+<li><strong>Restore Speed</strong>: Restoring data can be faster because you're only applying changes, not restoring a full dataset.</li>
+</ul>
+<p>However, they also have some drawbacks, such as the need to maintain multiple backups to restore to different points in time, and the potential for data loss if an incremental backup is missed or fails.</p>
+<h2>Backup Window (Incremental - Backups)</h2>
+<p>In the context of backups, especially for data security and disaster recovery, an Incremental Backup, also known as an Incremental Backup Window, refers to a type of backup strategy where only the changes made since the last backup are saved. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Full Backup</strong>: The first backup is typically a full backup, where all data is saved.</p>
+</li>
+<li>
+<p><strong>Subsequent Incremental Backups</strong>: After the initial full backup, only the data that has changed since the last backup is saved in each subsequent backup. This includes new, modified, or deleted files.</p>
+</li>
+<li>
+<p><strong>Backup Window</strong>: This is the time period during which the backup process occurs. Incremental backups are usually scheduled to run during a specific window, often at a time when data activity is low, to minimize disruption to users and the system.</p>
+</li>
+<li>
+<p><strong>Restore Process</strong>: When restoring data, you would typically start with the most recent full backup, then apply each subsequent incremental backup in order. This ensures that you have all the changes up to the point of the last incremental backup.</p>
+</li>
+</ol>
+<p>The benefits of Incremental Backups include:</p>
+<ul>
+<li><strong>Storage Efficiency</strong>: Only changed data is saved, reducing storage requirements.</li>
+<li><strong>Speed</strong>: Incremental backups are faster to perform than full backups.</li>
+<li><strong>Frequency</strong>: They allow for more frequent backups, ensuring data is up-to-date.</li>
+</ul>
+<p>However, they also have some drawbacks, such as:</p>
+<ul>
+<li><strong>Restore Complexity</strong>: Restoring data can be more complex and time-consuming than with full backups.</li>
+<li><strong>Restore Time</strong>: The restore process can take longer, as each incremental backup needs to be applied in order.</li>
+</ul>
+<h2>Recovery Time (Incremental - Backups)</h2>
+<p>In the context of backups and security, Recovery Time (Incremental) refers to the time taken to restore a system or data from a backup, when using an incremental backup strategy. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Incremental Backup</strong>: This is a type of backup where only the changes since the last backup are saved. It's more efficient than full backups as it uses less storage space and time to create. However, it can take longer to restore data because each backup since the last full backup needs to be applied sequentially.</p>
+</li>
+<li>
+<p><strong>Recovery Time</strong>: This is the total time taken to restore a system or data from a backup. In the case of incremental backups, recovery time can be longer than with full backups because:</p>
+<ul>
+<li>
+<p><strong>Sequential Application</strong>: Each incremental backup must be applied in order, starting from the last full backup. This process is sequential, so it can take time, especially if there are many incremental backups.</p>
+</li>
+<li>
+<p><strong>Dependency on Full Backup</strong>: If the last full backup is corrupted or missing, all subsequent incremental backups are invalid, and you'll need to start the recovery process from scratch, increasing recovery time.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>So, while incremental backups are great for space and time efficiency during the backup process, they can increase recovery time if a restore is needed. This is why it's important to balance the frequency of full backups with the need for quick recovery times.</p>
+<h2>Point-in-Time (Incremental - Backups)</h2>
+<p>Point-in-Time (Incremental) Backups, often used in the context of data security and disaster recovery, are a type of backup strategy that allows you to restore your data to a specific point in time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Incremental</strong>: Unlike full backups that create a complete copy of your data at a specific time, incremental backups only capture changes since the last backup. This makes them more efficient in terms of storage space and time required.</p>
+</li>
+<li>
+<p><strong>Point-in-Time</strong>: This refers to the ability to restore data to a specific moment in the past. It's particularly useful in scenarios where you need to recover data after an accidental deletion, corruption, or other data loss events that occurred between backups.</p>
+</li>
+</ol>
+<p>Here's how it works:</p>
+<ul>
+<li>You perform a full backup initially.</li>
+<li>Then, you schedule incremental backups at regular intervals (like every hour or every day). Each incremental backup captures only the changes that have occurred since the last backup.</li>
+<li>To restore data to a specific point in time, you apply the full backup and then apply each subsequent incremental backup in sequence until you reach the point you want to restore to.</li>
+</ul>
+<p>The benefit of Point-in-Time Incremental Backups is that they allow for more frequent and granular recovery points, helping to minimize data loss in case of an incident. However, they do require more complex restoration processes compared to simple full backups.</p>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Differential (Backup Frequency)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Differential (Backup Frequency)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Differential backup is a type of backup strategy that captures changes made to a system since the last full backup. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: A full backup is a complete copy of all data at a specific point in time. It's the most comprehensive but also the most time-consuming and storage-intensive.</p>
+</li>
+<li>
+<p><strong>Differential Backup</strong>: After a full backup, differential backups only capture the changes that have occurred since the last full backup. This means that each differential backup is cumulative, building on the previous one.</p>
+</li>
+</ol>
+<p>Here's how it works:</p>
+<ul>
+<li>You perform a full backup on Monday.</li>
+<li>Then, you perform differential backups on Tuesday, Wednesday, and so on. Each of these differential backups includes all changes since Monday's full backup.</li>
+<li>If you need to restore data, you would use the full backup from Monday and the most recent differential backup (let's say from Thursday). The system can then &quot;roll forward&quot; to the most recent backup, restoring all data up to that point.</li>
+</ul>
+<p>Advantages of Differential Backups:</p>
+<ul>
+<li>They are faster and use less storage space than full backups because they only capture changes.</li>
+<li>They allow for a more granular restore, as you can choose to restore data from any point after the full backup.</li>
+</ul>
+<p>Disadvantages of Differential Backups:</p>
+<ul>
+<li>The size of differential backups increases over time, as they accumulate changes.</li>
+<li>Restoring data requires both the full backup and the most recent differential backup, which can be more complex than restoring from an incremental backup.</li>
+</ul>
+<h2>RPO (Backup - Recovery Time)</h2>
+<p>In the context of data backup and recovery, Recovery Point Objective (RPO) is a measure of how much data loss an organization can tolerate in the event of a disaster or system failure. It's essentially the point in time to which you want to recover your data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Recovery Time</strong>: This is the time taken to restore data from a backup to a functional state. It includes the time to retrieve the backup data, apply any necessary updates, and bring the system back online.</p>
+</li>
+<li>
+<p><strong>Recovery Point Objective (RPO)</strong>: This is the maximum acceptable amount of data loss that an organization can tolerate in the event of a disruption. It's typically expressed in time, such as &quot;We can tolerate up to 24 hours of data loss.&quot;</p>
+<ul>
+<li>For example, if your RPO is 24 hours, it means that after a disruption, your data should be restored to a point no more than 24 hours old.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of backup recovery time, RPO helps determine the frequency of backups. If your RPO is 4 hours, you would need to perform backups more frequently (e.g., every 4 hours) to meet this objective. If your RPO is 24 hours, you could perform backups less frequently (e.g., once a day).</p>
+<p>RPO is a critical aspect of business continuity planning, as it helps ensure that your organization can recover from disruptions with minimal data loss and downtime.</p>
+<h2>RTO (Backup - Recovery Time)</h2>
+<p>In the context of data backup and recovery, Recovery Time Objective (RTO) is a metric used to measure the duration of time within which a business process must be restored after a disruption, such as a system failure or data loss. It's essentially the target time within which the business process must be restored to avoid unacceptable consequences associated with a break in continuity.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>RTO = Time to Detect + Time to Recover</strong></p>
+</li>
+<li>
+<p><strong>Time to Detect</strong>: This is the time taken to identify that a disruption has occurred and that a backup needs to be restored.</p>
+</li>
+<li>
+<p><strong>Time to Recover</strong>: This is the time taken to restore the backup and bring the business process back online.</p>
+</li>
+</ol>
+<p>For example, if your RTO is 4 hours, it means that after detecting a disruption, you should aim to have your business process up and running again within 4 hours. This is a crucial aspect of business continuity planning, as it helps ensure that critical systems and data are restored in a timely manner to minimize downtime and potential losses.</p>
+<h2>Retention (Differential - Backup Frequency)</h2>
+<p>Retention (Differential - Backup Frequency) in the context of Backup Frequency refers to the strategy of how often and how many versions of your backed-up data you want to keep. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This is the regular interval at which you create backups. It could be daily, weekly, monthly, etc.</p>
+</li>
+<li>
+<p><strong>Retention Policy</strong>: This determines how long you keep your backups. For example, you might choose to keep backups for 30 days, 3 months, or 1 year.</p>
+</li>
+<li>
+<p><strong>Differential Backup</strong>: This is a type of backup that only includes changes since the last full backup. It's faster than a full backup but slower than an incremental backup.</p>
+</li>
+</ol>
+<p>So, &quot;Retention (Differential - Backup Frequency)&quot; means that you're using differential backups and you're deciding how often to create them based on your backup frequency. For instance, if your backup frequency is daily, you might choose to keep differential backups for 7 days. This means that every day, a new differential backup is created, and you keep the last 7 of these. If you need to restore data, you would use the most recent full backup and then apply the differential backups up to the point you need.</p>
+<p>Here's a simple example:</p>
+<ul>
+<li>Full backup every Sunday</li>
+<li>Differential backups every day (Monday to Saturday)</li>
+<li>Retention policy for differential backups: 7 days</li>
+</ul>
+<p>In this case, you would have:</p>
+<ul>
+<li>Full backups: Sunday (and older full backups as per your full backup retention policy)</li>
+<li>Differential backups: Monday to Saturday (only the last 7 days' worth)</li>
+</ul>
+<h2>Incremental (Daily)</h2>
+<p>In the context of backup frequency, &quot;Incremental (Daily)&quot; refers to a backup strategy where:</p>
+<ol>
+<li>
+<p><strong>Incremental</strong>: Only the changes made since the last backup are saved. This is different from a full backup, which saves everything. Incremental backups are more storage-efficient and faster to perform.</p>
+</li>
+<li>
+<p><strong>Daily</strong>: The backups are performed on a daily basis. This means that every day, the system will only save the changes that occurred since the previous day's backup.</p>
+</li>
+</ol>
+<p>So, an &quot;Incremental (Daily)&quot; backup strategy combines these two aspects. It ensures that you have a recent backup of your data, but it doesn't use too much storage space or time, as it only backs up the changes made each day. Here's a simple example:</p>
+<ul>
+<li>You start with a full backup on Monday.</li>
+<li>On Tuesday, an incremental backup is performed, saving only the changes made since Monday.</li>
+<li>This process continues daily, with each backup only saving the changes made since the last backup.</li>
+</ul>
+<p>This way, if you need to restore your data, you can use the full backup as a base and then apply the incremental backups in sequence to get to the most recent state.</p>
+<h2>Full (Differential - Backup Frequency)</h2>
+<p>In the context of backup frequency, &quot;Full&quot; refers to a type of backup strategy where all data is backed up at each backup interval. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: This is the most comprehensive type of backup. Every file and folder is backed up in its entirety. Full backups are typically scheduled to run at a fixed interval, such as daily, weekly, or monthly, depending on the criticality of the data and the available resources.</p>
+<ul>
+<li><em>Advantage</em>: Full backups provide a complete restore point, ensuring that you can recover all data in case of a major loss.</li>
+<li><em>Disadvantage</em>: They can be time-consuming and resource-intensive, especially for large datasets. They also require significant storage space to store all the backed-up data.</li>
+</ul>
+</li>
+<li>
+<p><strong>Differential Backup</strong>: This type of backup only backs up the data that has changed since the last full backup. Differential backups are typically scheduled to run more frequently than full backups, such as daily or even more frequently.</p>
+<ul>
+<li><em>Advantage</em>: Differential backups are faster and use less storage space than full backups because they only back up changes. They also allow for faster restores because you only need the latest full backup and the most recent differential backup.</li>
+<li><em>Disadvantage</em>: The restore process can be more complex than with full backups, and the restore time increases with each differential backup.</li>
+</ul>
+</li>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how often backups are performed. It's determined by the type of backup (full, differential, or incremental) and the criticality of the data. For example:</p>
+<ul>
+<li><em>Daily</em>: Critical data that changes frequently.</li>
+<li><em>Weekly</em>: Less critical data or data that doesn't change frequently.</li>
+<li><em>Monthly</em>: Non-critical data or data that changes very infrequently.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, &quot;Full&quot; in backup frequency refers to the strategy of backing up all data at regular intervals, while &quot;Differential&quot; refers to backing up only the changes since the last full backup. The frequency of these backups depends on the criticality of the data and the resources available.</p>
+<h2>Scheduling (Differential - Backup Frequency)</h2>
+<p>In the context of backup frequency, &quot;Scheduling (Differential - Backup Frequency)&quot; refers to a specific type of backup schedule that is designed to optimize storage space and reduce the time required for backups. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: This is the most comprehensive type of backup where all data is backed up. However, it requires the most storage space and time.</p>
+</li>
+<li>
+<p><strong>Incremental Backup</strong>: This type of backup only backs up data that has changed since the last full backup. It's fast and uses less storage, but restoring data can be slow as each backup since the last full one needs to be applied.</p>
+</li>
+<li>
+<p><strong>Differential Backup</strong>: This is where the scheduling aspect comes in. Differential backups start with a full backup, and then, at regular intervals (like daily or weekly), they back up only the data that has changed since the last full backup. Unlike incremental backups, differential backups retain all changes since the last full backup, so they take up more space over time. However, they are faster to restore because you only need the full backup and the most recent differential backup.</p>
+</li>
+</ol>
+<p>So, &quot;Scheduling (Differential - Backup Frequency)&quot; refers to setting up a schedule for these differential backups. For example, you might set it to run every night at midnight, or every Sunday at 2 AM. This ensures that your backups are up-to-date without consuming excessive storage space or processing time.</p>
+<h2>Automation (Differential - Backup Frequency)</h2>
+<p>Automation in the context of Backup Frequency refers to the use of software or systems to schedule and perform data backups without manual intervention. Here's a brief explanation of Differential and Full backups, and how automation fits into their frequency:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: This is a complete backup of all data at a specific point in time. It's the most comprehensive but also the most time-consuming and storage-intensive. Automation can be used to schedule full backups at a specific interval, like once a week or once a month.</p>
+<ul>
+<li><em>Automation Example</em>: &quot;Every Sunday at 10 PM, perform a full backup.&quot;</li>
+</ul>
+</li>
+<li>
+<p><strong>Differential Backup</strong>: This type of backup only includes data that has changed since the last full backup. It's faster than a full backup but can take longer as more changes accumulate. Differential backups are typically performed more frequently than full backups, such as daily.</p>
+<ul>
+<li><em>Automation Example</em>: &quot;Every day at 10 PM, perform a differential backup.&quot;</li>
+</ul>
+</li>
+</ol>
+<p>Here's how automation can help manage backup frequency:</p>
+<ul>
+<li>
+<p><strong>Consistency</strong>: Automation ensures that backups happen at the same time every day or week, reducing the risk of forgetting or missing a backup.</p>
+</li>
+<li>
+<p><strong>Efficiency</strong>: By automating backups, you can free up time to focus on other tasks. The system will handle the backup process without manual intervention.</p>
+</li>
+<li>
+<p><strong>Scalability</strong>: Automation can handle larger datasets and more frequent backups than manual processes, making it suitable for growing businesses.</p>
+</li>
+<li>
+<p><strong>Reliability</strong>: Automated backups reduce human error and ensure that backups happen even if you're not present.</p>
+</li>
+</ul>
+<p>In summary, automation in backup frequency helps ensure that backups happen consistently, efficiently, and reliably, whether they're full or differential backups.</p>
+<h2>Testing (Differential - Backup Frequency)</h2>
+<p>In the context of backup frequency, &quot;Differential Backup&quot; is a type of backup strategy that captures changes since the last full backup. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: This is the most comprehensive backup type, where all data is backed up at a specific point in time.</p>
+</li>
+<li>
+<p><strong>Differential Backup</strong>: This type of backup only saves the changes that have occurred since the last full backup. It starts from the last full backup and includes all changes made up to the point of the differential backup. This means that each differential backup is larger than the previous one, as it includes all changes from the last full backup up to the current differential backup.</p>
+</li>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how often backups are performed. For example, you might perform a full backup weekly and differential backups daily.</p>
+</li>
+</ol>
+<p>Here's how Differential Backup fits into backup frequency:</p>
+<ul>
+<li>
+<p><strong>Weekly Full Backup</strong>: This is your baseline backup. It captures all data at a specific point in time.</p>
+</li>
+<li>
+<p><strong>Daily Differential Backup</strong>: After the weekly full backup, you perform a differential backup every day. This captures all changes made since the last full backup. So, if you perform a full backup on Sunday and differential backups on Monday through Saturday, your Saturday differential backup will be the largest, as it includes all changes from Sunday's full backup up to Saturday's differential backup.</p>
+</li>
+</ul>
+<p>The advantage of differential backups is that they require less storage space than full backups, as they only store changes. However, restoring data using differential backups can be more time-consuming, as you need to restore the last full backup and then apply all subsequent differential backups.</p>
+
+</body>
+</html>

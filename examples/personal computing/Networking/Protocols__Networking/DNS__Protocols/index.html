@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>DNS (Protocols)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>DNS (Protocols)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>DNS, or Domain Name System, is a distributed database that translates human-readable domain names (like www.example.com) into Internet Protocol (IP) addresses (like 93.184.216.34) that computers can understand and connect to. Here's a brief explanation of how it works in the context of networking:</p>
+<ol>
+<li>
+<p><strong>DNS Resolution Process</strong>: When you enter a domain name in your web browser, your device first checks its local DNS cache for the IP address. If it's not found, it queries your operating system's DNS server, which is usually provided by your Internet Service Provider (ISP). If the ISP's DNS server doesn't have the record, it queries a root nameserver, which directs it to the appropriate Top-Level Domain (TLD) nameserver (like .com, .org, etc.). The TLD nameserver then provides the IP address of the authoritative DNS server for the specific domain. Finally, the authoritative DNS server returns the IP address to the client.</p>
+</li>
+<li>
+<p><strong>DNS Records</strong>: DNS servers store records about domains and their associated IP addresses. Some common record types include:</p>
+<ul>
+<li><strong>A/AAAA</strong>: Maps a domain name to an IPv4 (A) or IPv6 (AAAA) address.</li>
+<li><strong>MX</strong>: Specifies the mail server responsible for accepting e-mail messages on behalf of a domain name.</li>
+<li><strong>CNAME</strong>: Creates an alias from one domain name to another.</li>
+<li><strong>TXT</strong>: Holds text-based information, often used for verification or security purposes.</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS Protocols</strong>: The DNS resolution process uses several protocols:</p>
+<ul>
+<li><strong>DNS (UDP port 53)</strong>: The primary protocol used for DNS queries and responses. It uses UDP for simplicity and speed, but it can also use TCP for large responses.</li>
+<li><strong>DHCP (UDP port 67/68)</strong>: DHCP is used to automatically assign IP addresses and other network parameters to devices on a network. It can also provide the IP address of the DNS server.</li>
+<li><strong>DNS-over-TLS (DoT) and DNS-over-HTTPS (DoH)</strong>: These are secure alternatives to traditional DNS that encrypt DNS queries and responses to prevent eavesdropping and manipulation. DoT uses TLS, while DoH uses HTTPS.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, DNS is a critical component of the internet's infrastructure, enabling users to access web resources using human-readable domain names instead of complex IP addresses.</p>
+<h2>DNS Records (DNS - Protocols)</h2>
+<p>DNS, or Domain Name System, is a hierarchical decentralized naming system for computers, services, and other resources connected to the Internet or a private network. It translates human-readable domain names, like www.example.com, into Internet Protocol (IP) addresses, such as 93.184.216.34, that computers can understand and connect to. Here's a brief explanation of DNS records and protocols in the context of networking:</p>
+<ol>
+<li>
+<p><strong>DNS Records</strong>: DNS records are data entries in the DNS database that map domain names to IP addresses or other resources. Some common types of DNS records include:</p>
+<ul>
+<li>
+<p><strong>A/AAAA Records</strong>: These are the most common types of DNS records. A records map domain names to IPv4 addresses (e.g., 192.0.2.1), while AAAA records map domain names to IPv6 addresses (e.g., 2001:0db8:85a3:0000:0000:8a2e:0370:7334).</p>
+</li>
+<li>
+<p><strong>MX Records</strong>: These records specify the mail server responsible for accepting e-mail messages on behalf of a domain name.</p>
+</li>
+<li>
+<p><strong>CNAME Records</strong>: These records create an alias from one domain name to another, allowing multiple domain names to point to the same IP address.</p>
+</li>
+<li>
+<p><strong>TXT Records</strong>: These records hold text-based information, often used for verification purposes or to store additional data about a domain.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS Protocols</strong>: DNS uses several protocols to function:</p>
+<ul>
+<li>
+<p><strong>DNS Query</strong>: This is the protocol used by clients (like web browsers) to request information from DNS servers. It uses UDP (User Datagram Protocol) on port 53.</p>
+</li>
+<li>
+<p><strong>DNS Response</strong>: This is the protocol used by DNS servers to respond to queries. It also uses UDP on port 53.</p>
+</li>
+<li>
+<p><strong>DNS Zone Transfer</strong>: This is a protocol used to transfer the entire contents of a DNS zone file from one DNS server to another. It's typically used for replication or backup purposes and uses TCP (Transmission Control Protocol) on port 53.</p>
+</li>
+<li>
+<p><strong>DNSSEC (DNS Security Extensions)</strong>: This is a set of extensions to DNS that provide improved security and data integrity. It uses digital signatures and public-key cryptography to verify the authenticity and integrity of DNS records.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, DNS records are the data that maps human-readable domain names to IP addresses or other resources, while DNS protocols are the methods used to request, respond to, and manage this data in a network.</p>
+<h2>DNS Servers (DNS - Protocols)</h2>
+<p>DNS, or Domain Name System, is a hierarchical decentralized naming system for computers, services, and other resources connected to the internet or a private network. It translates human-readable domain names, like www.example.com, into Internet Protocol (IP) addresses, such as 93.184.216.34, that computers can understand and connect to. Here's a brief explanation of DNS in the context of networking protocols:</p>
+<ol>
+<li>
+<p><strong>DNS Protocol</strong>: The DNS protocol is built on top of the User Datagram Protocol (UDP) and uses port 53 by default. It operates on the application layer (Layer 7) of the OSI model. DNS queries and responses are sent as UDP packets, making it a connectionless protocol.</p>
+</li>
+<li>
+<p><strong>DNS Records</strong>: DNS stores records that map domain names to IP addresses or other resources. Some common record types include:</p>
+<ul>
+<li>A (Address) and AAAA (Quad-A) records: Map domain names to IPv4 and IPv6 addresses, respectively.</li>
+<li>CNAME (Canonical Name) records: Create aliases from one domain name to another.</li>
+<li>MX (Mail Exchange) records: Specify the mail server responsible for accepting email messages on behalf of a domain name.</li>
+<li>TXT (Text) records: Store text-based information, often used for verification or security purposes.</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS Resolution Process</strong>: When a client needs to resolve a domain name to an IP address, it follows these steps:</p>
+<ul>
+<li><strong>Recursive DNS Server</strong>: The client sends a request to its configured DNS server (recursive resolver), which is responsible for resolving the query.</li>
+<li><strong>Root Nameserver</strong>: If the recursive resolver doesn't have the record cached, it queries the root nameserver to find the authoritative nameserver for the top-level domain (TLD) (e.g., .com, .org).</li>
+<li><strong>TLD Nameserver</strong>: The root nameserver responds with the IP address of the TLD nameserver. The recursive resolver then queries the TLD nameserver to find the authoritative nameserver for the specific domain.</li>
+<li><strong>Authoritative Nameserver</strong>: The TLD nameserver responds with the IP address of the authoritative nameserver for the domain. The recursive resolver then queries this nameserver for the specific record (e.g., A, AAAA, MX).</li>
+<li><strong>Response</strong>: The authoritative nameserver responds with the record, and the recursive resolver sends the result back to the client.</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS Caching</strong>: To improve performance and reduce the load on authoritative nameservers, DNS resolvers and intermediate servers cache DNS records for a certain time (TTL - Time To Live). This means that subsequent queries for the same record within the TTL period will be answered from the cache instead of querying the authoritative nameserver again.</p>
+</li>
+</ol>
+<p>In summary, DNS is a crucial networking protocol that enables human-readable domain names to be translated into IP addresses, allowing users to access resources on the internet or private networks using memorable and easy-to-type names instead of complex numerical addresses.</p>
+<h2>DNS Resolution (DNS - Protocols)</h2>
+<p>DNS (Domain Name System) resolution is a process that translates human-readable domain names (like www.example.com) into IP addresses (like 93.184.216.34) that computers can understand and connect to. This process involves several protocols and steps:</p>
+<ol>
+<li>
+<p><strong>DNS Query</strong>: The process begins when a user enters a domain name in their web browser and hits enter. The browser sends a DNS query to the operating system's DNS resolver.</p>
+</li>
+<li>
+<p><strong>Recursive DNS Server</strong>: The DNS resolver then sends this query to a recursive DNS server, which is responsible for resolving the query completely. This server will perform a series of queries to find the IP address associated with the domain name.</p>
+</li>
+<li>
+<p><strong>DNS Protocols</strong>: The communication between the DNS resolver and the recursive DNS server, as well as between the recursive DNS server and other DNS servers, uses the User Datagram Protocol (UDP) on port 53. UDP is a lightweight protocol that's suitable for small, fast queries like DNS lookups.</p>
+</li>
+<li>
+<p><strong>DNS Records</strong>: DNS servers store records that map domain names to IP addresses. There are several types of DNS records, but the most common is the A record, which maps a domain name to an IPv4 address. For IPv6, AAAA records are used.</p>
+</li>
+<li>
+<p><strong>DNS Resolution Steps</strong>: The recursive DNS server performs the following steps to resolve a query:</p>
+<ul>
+<li>It first checks its local cache for the record. If it has the record, it returns it immediately.</li>
+<li>If not, it queries the root nameserver. The root nameserver doesn't know the location of all domain names, but it knows where to find the TLD (Top-Level Domain) nameservers (like .com, .org, etc.).</li>
+<li>The recursive DNS server then queries the appropriate TLD nameserver. This server knows where to find the authoritative DNS server for the specific domain.</li>
+<li>Finally, the recursive DNS server queries the authoritative DNS server for the domain. This server has the final answer and returns the IP address to the recursive DNS server.</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS Response</strong>: Once the recursive DNS server has the IP address, it returns it to the DNS resolver, which then sends it to the browser. The browser can now establish a TCP connection with the server using the IP address and load the webpage.</p>
+</li>
+</ol>
+<p>This entire process typically takes only milliseconds, allowing users to quickly access websites using domain names rather than having to remember IP addresses.</p>
+<h2>DNSSEC (DNS Resolution)</h2>
+<p>DNSSEC, or DNS Security Extensions, is a set of security protocols for the Domain Name System (DNS) that helps protect against certain types of DNS-based attacks. Here's a brief explanation of DNSSEC in the context of DNS resolution:</p>
+<ol>
+<li>
+<p><strong>DNS Resolution</strong>: In a typical DNS resolution process, when a user wants to access a website, their device first needs to know the IP address associated with the domain name. It does this by querying a series of DNS servers, starting with the recursive DNS server configured on the device, and moving up to the root nameservers and then the authoritative DNS servers for the specific domain.</p>
+</li>
+<li>
+<p><strong>DNSSEC Extension</strong>: DNSSEC adds digital signatures and authentication to the DNS resolution process. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Digital Signatures</strong>: Each DNS record (like A, AAAA, CNAME, etc.) is digitally signed by the zone's administrator using a private key. The corresponding public key is published in the DNS as a DNSKEY record.</p>
+</li>
+<li>
+<p><strong>DNSSEC Records</strong>: Along with the regular DNS records, DNSSEC introduces new record types like RRSIG (Resource Record Signature) and NSEC (Next Secure) or NSEC3 (Next Secure version 3) to support the security extensions.</p>
+</li>
+<li>
+<p><strong>DNSSEC Validation</strong>: When a DNSSEC-aware resolver receives a response, it checks the digital signatures using the public key. If the signatures are valid, the resolver can be confident that the data hasn't been tampered with and that the domain name and IP address match (authentication).</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of DNSSEC</strong>: By using DNSSEC, you can prevent certain types of DNS-based attacks, such as DNS cache poisoning, where an attacker could inject false DNS records into a DNS resolver's cache. DNSSEC also provides data integrity and authenticity, ensuring that the data received from DNS is accurate and from the legitimate source.</p>
+</li>
+</ol>
+<p>In summary, DNSSEC enhances the security of the DNS resolution process by adding digital signatures and authentication, helping to protect against DNS-based attacks and ensuring the integrity and authenticity of DNS data.</p>
+<h2>DNS Propagation (DNS - Protocols)</h2>
+<p>DNS, or Domain Name System, is a decentralized, hierarchical naming system for computers, services, and other resources connected to the Internet or a private network. It translates human-readable domain names, like &quot;example.com&quot;, into Internet Protocol (IP) addresses, such as &quot;93.184.216.34&quot;, that computers can understand and connect to.</p>
+<p>DNS uses several protocols to function:</p>
+<ol>
+<li>
+<p><strong>DNS Query (UDP Port 53)</strong>: This is the primary protocol used for DNS lookups. It uses User Datagram Protocol (UDP) on port 53. When a client needs to resolve a domain name, it sends a DNS query to a DNS server, which could be a recursive resolver or an authoritative DNS server. The query includes the domain name and other relevant information.</p>
+</li>
+<li>
+<p><strong>DNS Response (UDP Port 53)</strong>: After the DNS server processes the query, it sends back a response using the same UDP port 53. The response includes the IP address or an error message.</p>
+</li>
+<li>
+<p><strong>DNS Zone Transfer (TCP Port 53)</strong>: While not used for regular DNS lookups, DNS zone transfers use TCP on port 53. This protocol is used to transfer the entire DNS database from one DNS server to another. It's typically used for backups or to synchronize DNS data between servers.</p>
+</li>
+</ol>
+<p>DNS propagation refers to the process of updating and distributing DNS records across the global DNS infrastructure. When you change a DNS record, like updating an A record to point to a new IP address, it can take some time for this change to take effect globally. This is due to the distributed nature of the DNS system and the caching mechanisms used to improve performance.</p>
+<p>Here's a simplified breakdown of the DNS propagation process:</p>
+<ul>
+<li>
+<p><strong>Authoritative DNS Server</strong>: The change is first made on the authoritative DNS server for the domain. This server is responsible for providing accurate and up-to-date information about that domain.</p>
+</li>
+<li>
+<p><strong>Recursive DNS Server</strong>: Recursive DNS servers cache DNS records to reduce the number of queries sent to authoritative servers. When the TTL (Time To Live) of a record expires, the recursive server will query the authoritative server again to get the updated record.</p>
+</li>
+<li>
+<p><strong>Client</strong>: The client's DNS resolver will also cache records to improve performance. It will only query the recursive server again when its local cache expires.</p>
+</li>
+</ul>
+<p>The time it takes for a DNS change to propagate can vary greatly depending on several factors, including the TTL values set for the DNS records, the configuration of the DNS servers involved, and the network conditions. It can take anywhere from a few minutes to a few hours for a DNS change to fully propagate.</p>
+<h2>DNS Zones (DNS - Protocols)</h2>
+<p>DNS (Domain Name System) is a hierarchical decentralized naming system for computers, services, and other resources connected to the Internet or a private network. It translates human-readable domain names, like &quot;example.com&quot;, into Internet Protocol (IP) addresses, such as &quot;93.184.216.34&quot;, that computers can understand and connect to. Here's a brief explanation of DNS Zones in the context of networking protocols:</p>
+<ol>
+<li>
+<p><strong>DNS Zones</strong>: DNS Zones are logical partitions of the DNS namespace, used to divide the responsibility of managing DNS records among different administrators. They help in organizing and delegating DNS management tasks. There are two main types of DNS Zones:</p>
+<ul>
+<li>
+<p><strong>Forward (or Primary) Zone</strong>: This is the default zone for a domain, containing the DNS records for the domain and its subdomains. It's typically hosted on authoritative DNS servers for that domain.</p>
+</li>
+<li>
+<p><strong>Reverse (or Secondary) Zone</strong>: This zone is used to map IP addresses to domain names. It's primarily used for troubleshooting and debugging purposes, as it allows you to look up the domain name associated with a given IP address.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS Protocols</strong>: Several protocols are used in the DNS system to facilitate communication and data exchange between DNS clients (resolvers) and DNS servers. The main protocols used in DNS are:</p>
+<ul>
+<li>
+<p><strong>DNS (Domain Name System)</strong>: This is the primary protocol used to resolve domain names to IP addresses. It uses UDP port 53 by default and follows a client-server model.</p>
+</li>
+<li>
+<p><strong>DHCP (Dynamic Host Configuration Protocol)</strong>: DHCP is used to automatically assign IP addresses and other network parameters to devices on a network. It can also provide DNS server addresses to clients, allowing them to resolve domain names.</p>
+</li>
+<li>
+<p><strong>LDAP (Lightweight Directory Access Protocol)</strong>: LDAP is sometimes used in conjunction with DNS to provide additional information about domain names and their associated resources, such as email servers or specific services.</p>
+</li>
+<li>
+<p><strong>HTTP(S) (Hypertext Transfer Protocol/HTTP Secure)</strong>: While not directly involved in DNS resolution, HTTP(S) is used to access web-based DNS management tools and interfaces, such as web-based DNS hosting control panels.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, DNS Zones help organize and manage the DNS namespace, while DNS protocols facilitate communication and data exchange between clients and servers to resolve domain names and manage DNS records.</p>
+<h2>DNS TTL</h2>
+<p>DNS (Domain Name System) TTL stands for Time To Live. It's a value that specifies the maximum amount of time that a record is considered valid. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary purpose of TTL is to reduce the amount of traffic on the network by allowing resolvers (like your internet service provider's DNS server) to cache DNS records for a certain period. This means that if many users are trying to access the same domain, the DNS server won't have to query the authoritative DNS server each time, improving performance.</p>
+</li>
+<li>
+<p><strong>Units</strong>: TTL is measured in seconds.</p>
+</li>
+<li>
+<p><strong>Default and Maximum</strong>: The default TTL value is 300 seconds (5 minutes), but it can range from 0 to 2,147,483,647 seconds (approximately 68 years).</p>
+</li>
+<li>
+<p><strong>Usage</strong>: TTL is used in various DNS record types, such as A, AAAA, CNAME, MX, etc. When you update a DNS record, setting a lower TTL value can help the changes propagate faster across the internet.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>
+<p>If a DNS server queries a record with a TTL of 300 seconds, it will cache that record for 5 minutes before querying the authoritative server again for an update.</p>
+</li>
+<li>
+<p>If you want a DNS change to propagate quickly, you might set the TTL to a lower value, like 60 seconds, before making the change.</p>
+</li>
+</ul>
+<h2>DNS Caching (DNS - Protocols)</h2>
+<p>DNS (Domain Name System) caching is a process used to improve the performance of DNS lookups by storing the results of previous lookups. Here's a brief explanation in the context of networking protocols:</p>
+<ol>
+<li>
+<p><strong>DNS Resolution Process</strong>: When a user wants to access a website, the browser needs to know the IP address associated with the domain name. It does this by querying a series of DNS servers, starting with the recursive DNS server configured on the user's network.</p>
+</li>
+<li>
+<p><strong>DNS Caching</strong>: During this process, DNS servers can cache (store) the results of DNS lookups. This means that if the same domain name is queried again within a certain time frame (TTL - Time To Live), the DNS server can serve the result from its cache instead of querying the authoritative DNS server again.</p>
+</li>
+<li>
+<p><strong>Types of DNS Caching</strong>:</p>
+<ul>
+<li><strong>Forward Caching</strong>: This is done by DNS servers that are not authoritative for the domain. They cache responses to reduce the load on authoritative servers and improve response times for their clients.</li>
+<li><strong>Reverse Caching</strong>: This is done by DNS servers that are authoritative for a domain. They cache responses to reduce the load on their own resources.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of DNS Caching</strong>:</p>
+<ul>
+<li><strong>Improved Performance</strong>: By reducing the number of queries to authoritative servers, DNS caching can significantly speed up DNS lookups.</li>
+<li><strong>Reduced Network Traffic</strong>: Less queries mean less network traffic, which can be beneficial in networks with limited bandwidth.</li>
+<li><strong>Load Balancing</strong>: Caching can help distribute the load across multiple DNS servers.</li>
+</ul>
+</li>
+<li>
+<p><strong>Protocols Involved</strong>: DNS uses UDP (User Datagram Protocol) as its transport protocol, typically on port 53. The DNS protocol itself is defined in RFC 1035 and is based on a simple request-response model.</p>
+</li>
+</ol>
+
+</body>
+</html>

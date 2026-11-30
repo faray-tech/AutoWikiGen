@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Array Types (RAID)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Array Types (RAID)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Array Types (RAID) in storage refer to data redundancy and performance techniques that combine multiple physical disk storage devices into a single logical unit for the purpose of data redundancy, performance improvement, or both. RAID (Redundant Array of Independent Disks) is a data storage technology that combines multiple physical disks into a single logical unit to provide increased data reliability, performance, or both. Here are the most common RAID levels:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>: Provides improved performance but no data redundancy. Data is striped across multiple disks, meaning each disk contains a portion of the data. If one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored Volume)</strong>: Provides data redundancy but no performance improvement for write operations. Data is mirrored on two disks, meaning both disks contain the exact same data. If one disk fails, the other continues to function.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: Provides data redundancy and improved performance. Data is striped across multiple disks, and parity information is distributed among the disks. This allows data to be reconstructed in case of a single disk failure. RAID 5 requires at least three disks.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two parity blocks instead of one, providing an additional level of data redundancy. RAID 6 requires at least four disks.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: Combines mirroring (RAID 1) and striping (RAID 0). Data is mirrored on two disks, and then those mirrored pairs are striped across additional disks. This provides both data redundancy and improved performance. RAID 10 requires at least four disks.</p>
+</li>
+<li>
+<p><strong>RAID 50 (or RAID 5+0)</strong>: Combines RAID 5 and RAID 0. Data is striped across multiple disks, with parity information distributed among them, and then those striped sets are mirrored. This provides both data redundancy and improved performance. RAID 50 requires at least six disks.</p>
+</li>
+</ol>
+<p>Each RAID level has its own trade-offs in terms of capacity, performance, and data redundancy. The choice of RAID level depends on the specific needs of the user or application.</p>
+<h2>Data Organization</h2>
+<p>Data Organization, in the context of storage, refers to the way data is structured and managed on storage devices to ensure efficiency, reliability, and performance. One popular method of data organization in storage is RAID (Redundant Array of Independent Disks), which combines multiple physical disks into a single logical unit to provide data redundancy, improved performance, or both.</p>
+<p>RAID is defined by several levels, each with its own data organization strategy:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>: Data is striped across multiple disks, providing improved performance but no data redundancy. If one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored Volume)</strong>: Data is mirrored on two disks, providing data redundancy but no performance improvement for write operations. If one disk fails, the other continues to function.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: Data is striped across multiple disks, and parity information is distributed among the disks. This provides data redundancy and improved performance for read operations. However, write performance is reduced due to the need to calculate and write parity.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but uses two parity blocks instead of one, providing an extra layer of data redundancy. This improves data protection but further reduces write performance.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: Combines mirroring (RAID 1) and striping (RAID 0). Data is mirrored on two disks, then striped across multiple mirrored pairs. This provides both data redundancy and improved performance.</p>
+</li>
+</ol>
+<p>Each RAID level has its own trade-offs in terms of capacity, performance, and data redundancy. The choice of RAID level depends on the specific needs of the application or system being used.</p>
+<h2>Memory Allocation (Array Types)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks) storage, memory allocation with array types refers to how data is distributed and stored across multiple physical disks to provide data redundancy, improve performance, or both. Here are brief explanations of the most common RAID array types:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>:</p>
+<ul>
+<li>Uses two or more disks.</li>
+<li>Data is divided into blocks and written across the disks in a round-robin fashion.</li>
+<li>Provides improved performance (both read and write) but no data redundancy.</li>
+<li>If one disk fails, all data is lost.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored Volume)</strong>:</p>
+<ul>
+<li>Uses two disks.</li>
+<li>Data is written identically to both disks.</li>
+<li>Provides data redundancy, as a copy of the data exists on both disks.</li>
+<li>Improves read performance, but write performance may be slightly reduced due to the need to write data to both disks.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 5</strong>:</p>
+<ul>
+<li>Uses three or more disks.</li>
+<li>Data is striped across the disks, and parity information is distributed evenly among the disks.</li>
+<li>Provides data redundancy and improved performance.</li>
+<li>Can withstand a single disk failure without data loss.</li>
+<li>Requires at least three disks, and the capacity is calculated as (n-1) * capacity of a single disk.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 6</strong>:</p>
+<ul>
+<li>Similar to RAID 5, but uses two parity blocks instead of one.</li>
+<li>Requires at least four disks.</li>
+<li>Provides double data redundancy and can withstand two disk failures without data loss.</li>
+<li>The capacity is calculated as (n-2) * capacity of a single disk.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>:</p>
+<ul>
+<li>Combines RAID 1 (mirroring) and RAID 0 (striping).</li>
+<li>Uses at least four disks.</li>
+<li>Data is mirrored on two disks, and then the mirrored pairs are striped.</li>
+<li>Provides data redundancy and improved performance.</li>
+<li>Can withstand a single disk failure without data loss.</li>
+<li>The capacity is calculated as n/2 * capacity of a single disk.</li>
+</ul>
+</li>
+</ol>
+<p>Each of these RAID array types has its own trade-offs in terms of capacity, performance, and data redundancy, and the choice of which one to use depends on the specific requirements of the application or system.</p>
+<h2>Access Patterns</h2>
+<p>Access patterns in the context of RAID (Redundant Array of Independent Disks) refer to the way data is read from or written to the disks in a RAID setup. The access pattern is determined by the RAID level used and can significantly impact performance, reliability, and capacity. Here are brief explanations of access patterns for some common RAID levels:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped)</strong></p>
+<ul>
+<li>Access Pattern: Alternating blocks of data are written to different disks in a round-robin fashion.</li>
+<li>Example: If you write a file of 6 blocks (A, B, C, D, E, F), blocks A and C would go to Disk 1, and blocks B and D to Disk 2, with E and F alternating between the two disks.</li>
+<li>Benefits: Improved performance for both read and write operations.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored)</strong></p>
+<ul>
+<li>Access Pattern: Data is written identically to two disks.</li>
+<li>Example: If you write a file of 6 blocks (A, B, C, D, E, F), all 6 blocks are written to both Disk 1 and Disk 2.</li>
+<li>Benefits: Improved data reliability and redundancy.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 5</strong></p>
+<ul>
+<li>Access Pattern: Data is striped across multiple disks, and parity information is distributed evenly among the disks.</li>
+<li>Example: If you write a file of 6 blocks (A, B, C, D, E, F) with 3 disks, blocks A, C, and E would go to Disk 1, B and D to Disk 2, and F (parity) to Disk 3.</li>
+<li>Benefits: Improved data reliability with parity information, and good performance for read operations.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 6</strong></p>
+<ul>
+<li>Access Pattern: Similar to RAID 5, but uses two parity blocks instead of one, providing an extra level of redundancy.</li>
+<li>Example: If you write a file of 6 blocks (A, B, C, D, E, F) with 4 disks, blocks A and D would go to Disk 1, B and E to Disk 2, C and F (second parity) to Disk 3, and the first parity to Disk 4.</li>
+<li>Benefits: Improved data reliability with two parity blocks, and good performance for read operations.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong></p>
+<ul>
+<li>Access Pattern: Combines mirroring (RAID 1) and striping (RAID 0). Data is mirrored on two disks, and then striped across multiple mirrored pairs.</li>
+<li>Example: If you write a file of 6 blocks (A, B, C, D, E, F) with 4 disks, blocks A and B are mirrored on Disk 1 and 2, and C and D on Disk 3 and 4, with E and F alternating between the mirrored pairs.</li>
+<li>Benefits: Excellent performance for both read and write operations, and good data reliability with mirroring.</li>
+</ul>
+</li>
+</ol>
+<h2>Performance (Array Types)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks) storage, performance refers to the speed and efficiency at which data can be read from or written to the array. When it comes to array types, performance can vary due to several factors:</p>
+<ol>
+<li>
+<p><strong>RAID Level</strong>: Different RAID levels offer different performance characteristics.</p>
+<ul>
+<li><strong>RAID 0 (Striped)</strong>: Offers the best performance in terms of read and write speeds as data is written across multiple disks simultaneously. However, it doesn't provide any redundancy, so a single disk failure can lead to complete data loss.</li>
+<li><strong>RAID 1 (Mirrored)</strong>: Provides good read performance as data is mirrored on two disks. Write performance can be slightly slower as data needs to be written to both disks.</li>
+<li><strong>RAID 5, 6, and 10 (Parity-based and Striped with Parity)</strong>: These offer a balance between performance and redundancy. They provide good read performance and decent write performance, but write performance can be impacted by the need to calculate and write parity information.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disk Type</strong>: The type of disks used in the array also affects performance. For instance, Solid State Drives (SSDs) generally offer better performance than Hard Disk Drives (HDDs) due to their faster access times and higher data transfer rates.</p>
+</li>
+<li>
+<p><strong>Controller</strong>: The RAID controller plays a significant role in performance. A good controller can manage the array more efficiently, improving performance. Some controllers also support features like read and write caching, which can further enhance performance.</p>
+</li>
+<li>
+<p><strong>Array Size</strong>: Larger arrays can potentially offer better performance due to more disks available for striping, but they also introduce more complexity and potential points of failure.</p>
+</li>
+</ol>
+<p>In summary, when considering performance in RAID arrays, one should consider the specific RAID level, disk type, controller, and array size, as these factors can significantly impact the speed and efficiency of data access.</p>
+<h2>Space Efficiency</h2>
+<p>Space Efficiency in the context of RAID (Redundant Array of Independent Disks) refers to how effectively a RAID system uses the available storage space. Here are a few key aspects:</p>
+<ol>
+<li>
+<p><strong>Data Duplication</strong>: RAID systems often store redundant data to provide redundancy and improve data reliability. However, this redundancy also means that some space is used to store this extra data, reducing the overall space efficiency.</p>
+</li>
+<li>
+<p><strong>Parity Information</strong>: Some RAID levels, like RAID 5 and RAID 6, use parity information to allow data recovery in case of a drive failure. This parity information also takes up space, reducing space efficiency.</p>
+</li>
+<li>
+<p><strong>RAID Levels</strong>: Different RAID levels have different space efficiency. For example:</p>
+<ul>
+<li>RAID 0 (striping) provides no redundancy and thus has 100% space efficiency, but no data protection.</li>
+<li>RAID 1 (mirroring) provides full redundancy, but only half of the total space is used for data, resulting in 50% space efficiency.</li>
+<li>RAID 5 and RAID 6 provide both redundancy and data protection, but they use one or two drives for parity information, respectively. So, if you have 4 drives, RAID 5 will have 66.67% space efficiency, and RAID 6 will have 50% space efficiency.</li>
+</ul>
+</li>
+<li>
+<p><strong>Hot Spare Drive</strong>: Some RAID systems use a hot spare drive to automatically replace a failed drive. This drive is not used until needed, but it does take up space that could otherwise be used for data.</p>
+</li>
+</ol>
+<p>In summary, while RAID systems provide important benefits like data redundancy and improved performance, they do so at the cost of reduced space efficiency. The trade-off depends on the specific RAID level and configuration used.</p>
+<h2>Insertion</h2>
+<p>Insertion, in the context of RAID (Redundant Array of Independent Disks), is a type of RAID level that provides data redundancy and improves data reliability. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Data Redundancy</strong>: In RAID 1 (Mirroring) and RAID 5 (Striped with Parity), data is spread across multiple disks. However, if one disk fails, data can still be reconstructed from the remaining disks. In contrast, RAID 0 (Striped) does not provide data redundancy, so a single disk failure can lead to complete data loss.</p>
+</li>
+<li>
+<p><strong>Insertion</strong>: RAID 5 and RAID 6 (Striped with Double Parity) use a technique called &quot;insertion&quot; to allow for a hot-swap of a failed disk. Here's how it works:</p>
+<ul>
+<li>When a disk fails in a RAID 5 or RAID 6 array, the array continues to function in a degraded mode, allowing the system to continue operating.</li>
+<li>A new disk is inserted into the array. The array then rebuilds the data on the new disk using the data from the remaining disks and the parity information.</li>
+<li>This process is called &quot;insertion&quot; because the new disk is essentially &quot;inserted&quot; into the array, and the data is reconstructed onto it.</li>
+</ul>
+</li>
+<li>
+<p><strong>Advantages</strong>: Insertion allows for hot-swapping of failed disks, minimizing downtime and data loss. It also enables the array to continue functioning even after a disk failure, providing a level of data protection.</p>
+</li>
+<li>
+<p><strong>Disadvantages</strong>: The rebuild process can be time-consuming, especially for large arrays, as it requires reading and writing a significant amount of data. During this time, the array's performance may be impacted.</p>
+</li>
+</ol>
+<h2>Deletion (Array Types)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), Deletion refers to the process of removing data from the RAID array. Here's a brief explanation specific to array types:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>: Deletion in RAID 0 is straightforward. When you delete a file, it's removed from both disks in the array. There's no redundancy, so if one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored Volume)</strong>: In RAID 1, data is mirrored on both disks. When you delete a file, it's removed from both disks simultaneously. If one disk fails, the other can continue to function, providing data redundancy.</p>
+</li>
+<li>
+<p><strong>RAID 5 (Block-level striping with distributed parity)</strong>: In RAID 5, data is striped across all disks, and parity information is distributed among them. When you delete a file, the data blocks and corresponding parity blocks are removed from all disks. If a disk fails, the array can reconstruct the lost data using the remaining disks and the parity information.</p>
+</li>
+<li>
+<p><strong>RAID 6 (Block-level striping with double distributed parity)</strong>: Similar to RAID 5, but with double parity. When you delete a file, the data blocks and corresponding parity blocks are removed from all disks. RAID 6 can tolerate two disk failures due to the double parity.</p>
+</li>
+<li>
+<p><strong>RAID 10 (Mirrored and striped volume)</strong>: RAID 10 combines aspects of RAID 1 and RAID 0. It creates mirrored sets of data on two disks, then stripes those sets across additional disks. When you delete a file, it's removed from both mirrored sets simultaneously. RAID 10 provides both data redundancy and improved performance.</p>
+</li>
+</ol>
+<p>In all RAID levels, it's important to note that deleted data is not immediately removed from the physical disks. Instead, the space is marked as available, and the data remains until it's overwritten by new data or a secure erase operation is performed. This is known as &quot;soft deletion.&quot;</p>
+<h2>Searching</h2>
+<p>RAID, which stands for Redundant Array of Independent Disks, is a data storage technology that combines multiple physical disks into a single logical unit to provide increased data reliability, performance, or both. Here's a brief explanation of how searching works in different RAID levels:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>: Data is divided into blocks and distributed across multiple disks in a round-robin fashion. Searching in RAID 0 is fast as data is spread across disks, allowing for parallel read/write operations. However, there's no redundancy, so if one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored Volume)</strong>: Data is written identically on two disks. Searching in RAID 1 is straightforward, as the system can read from either disk. It provides data redundancy, so if one disk fails, the other continues to function.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: Data is striped across multiple disks, and parity information is distributed among the disks. Searching in RAID 5 is efficient as data is spread across disks, allowing for parallel read/write operations. However, a read operation requires a parity calculation, which can slightly impact performance. RAID 5 provides data redundancy, so it can tolerate a single disk failure.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two parity blocks instead of one, providing an extra level of redundancy. Searching in RAID 6 is similar to RAID 5, with data striped across disks and parity calculations for read operations. RAID 6 can tolerate two disk failures.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: Combines mirroring (RAID 1) and striping (RAID 0). Data is mirrored on two disks, and then those mirrored pairs are striped across additional disks. Searching in RAID 10 is fast due to striping, and it provides high data redundancy due to mirroring.</p>
+</li>
+</ol>
+<p>In all RAID levels, searching involves reading data from the physical disks. The specific process depends on the RAID level and the controller's implementation. Modern RAID controllers often use caching and other optimizations to improve search performance.</p>
+
+</body>
+</html>

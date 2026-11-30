@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hashing (Encryption - Security)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Hashing (Encryption - Security)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Hashing in the context of security, specifically encryption, is a one-way function that takes an input (or 'message') and produces a fixed-size alphanumeric string, known as a hash value. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Irreversibility</strong>: Hashing is a one-way process, meaning it's practically infeasible to generate the original input from the hash value. This makes hashing useful for protecting sensitive data.</p>
+</li>
+<li>
+<p><strong>Deterministic</strong>: Given the same input, a hash function will always produce the same output. Even a small change in the input will result in a significantly different hash value.</p>
+</li>
+<li>
+<p><strong>Fixed Size</strong>: Regardless of the size of the input, the output (hash value) is always a fixed size. This makes hashing useful for comparing data without needing to store or transmit the original data.</p>
+</li>
+<li>
+<p><strong>Collision Resistance</strong>: While it's theoretically possible for two different inputs to produce the same hash value (a 'collision'), good hash functions make this extremely unlikely. This is crucial for security, as it makes it difficult for an attacker to find two inputs that produce the same hash.</p>
+</li>
+</ol>
+<p>In security, hashing is used for:</p>
+<ul>
+<li>
+<p><strong>Password Storage</strong>: Instead of storing plaintext passwords, systems store hashed passwords. When a user logs in, the entered password is hashed and compared to the stored hash. If they match, the user is authenticated.</p>
+</li>
+<li>
+<p><strong>Data Integrity</strong>: Hashes can be used to verify that data hasn't been tampered with. If the hash of the data changes, it's a strong indication that the data has been altered.</p>
+</li>
+<li>
+<p><strong>Digital Signatures</strong>: In combination with public-key cryptography, hashes can be used to create digital signatures, ensuring both data integrity and authenticity.</p>
+</li>
+</ul>
+<p>Some common hash functions used in security include MD5, SHA-1, SHA-256, and bcrypt. However, it's important to note that as computing power increases, previously considered secure hash functions can become vulnerable. Therefore, it's crucial to keep up with the latest security practices and use the most secure hash functions available.</p>
+<h2>Salts (Hashing - Encryption - Security)</h2>
+<p>In the context of encryption and security, salts are a crucial component used to enhance the security of hashed passwords. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Hashing</strong>: Before understanding salts, let's briefly discuss hashing. Hashing is a one-way function that takes an input (like a password) and produces a fixed-size output (a hash). Even a small change in the input results in a significantly different output. Hashing is used to store passwords securely because even if the password database is compromised, the attacker only sees the hashed passwords, not the actual passwords.</p>
+</li>
+<li>
+<p><strong>Problem with plain hashing</strong>: The main issue with plain hashing is that if two users have the same password, their hashes will be the same. This is called a &quot;rainbow table attack&quot;. An attacker can create a table of hashes and their corresponding passwords, and if they find a match in the compromised database, they can instantly get the user's password.</p>
+</li>
+<li>
+<p><strong>Enter Salts</strong>: A salt is a random value that is added to the password before hashing. The salt value is stored along with the hash. When a user logs in, the entered password is hashed again with the same salt, and the resulting hash is compared with the stored hash. Here's why salts are effective:</p>
+<ul>
+<li>
+<p><strong>Unique hashes for identical passwords</strong>: Even if two users have the same password, their salts will be different, resulting in different hashes. This makes rainbow table attacks much less effective because an attacker would need a separate table for each salt.</p>
+</li>
+<li>
+<p><strong>Defense against pre-computed rainbow tables</strong>: Since salts are randomly generated, even if an attacker has a pre-computed rainbow table, it won't help them crack passwords in a database with salts.</p>
+</li>
+<li>
+<p><strong>Protection against dictionary attacks</strong>: Salts also make dictionary attacks more difficult because the attacker needs to hash each potential password with every possible salt.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, salts are a simple yet powerful tool used to enhance the security of hashed passwords by making precomputed attacks and dictionary attacks more difficult, and by ensuring that identical passwords have different hashes.</p>
+<h2>Rainbow Tables (Hashing - Encryption - Security)</h2>
+<p>Rainbow tables are precomputed tables used to crack password hashes, particularly in the context of password security and encryption. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Hashing</strong>: When a password is stored, it's not stored as plaintext for security reasons. Instead, a hash function is used to convert the password into a fixed-length string of characters, known as a hash. Even if the original password is lost, the hash can be used to verify the password when a user logs in.</p>
+</li>
+<li>
+<p><strong>Rainbow Tables</strong>: These are large, precomputed tables that store the hash values of all possible passwords of a certain length. They are created by running a hash function on every possible password and storing the results. The idea behind rainbow tables is to reduce the time it takes to crack a hash by precomputing the hashes, rather than having to compute them on the fly.</p>
+</li>
+</ol>
+<p>Here's how they work:</p>
+<ul>
+<li>When a hash needs to be cracked, the rainbow table is searched for a match.</li>
+<li>If a match is found, the corresponding password is revealed.</li>
+<li>If no match is found, a chain of hashes is followed until a match is found or the end of the table is reached.</li>
+</ul>
+<ol start="3">
+<li><strong>Security Implications</strong>: Rainbow tables pose a significant security threat because they can be used to quickly crack hashed passwords, especially if the hash function is weak or the salt (a random value added to the password before hashing to protect against rainbow table attacks) is not used or is weak.</li>
+</ol>
+<p>To mitigate the risk of rainbow table attacks:</p>
+<ul>
+<li>Use strong, unique passwords.</li>
+<li>Use a strong, slow hash function like bcrypt, scrypt, or Argon2.</li>
+<li>Use a unique salt for each password.</li>
+<li>Limit the number of failed login attempts to prevent brute force attacks.</li>
+<li>Regularly update your software and security measures to protect against new threats.</li>
+</ul>
+<h2>Collisions</h2>
+<p>In the context of encryption and security, collisions refer to a situation where two distinct inputs produce the same output in a hash function or other cryptographic algorithm. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Hash Function</strong>: A hash function is a mathematical function that takes an input (or 'message') and produces a fixed-size alphanumeric string called a hash value. This process is called hashing.</p>
+</li>
+<li>
+<p><strong>Collision</strong>: A collision occurs when two different inputs produce the same hash value. This should ideally never happen, as it violates the fundamental property of a hash function, which is that changing even a single bit in the input should change the hash value significantly.</p>
+</li>
+<li>
+<p><strong>Collision Resistance</strong>: In cryptography, it's crucial for a hash function to be collision-resistant. This means that it should be computationally infeasible to find two different inputs that produce the same hash value. This property is essential for various security applications, such as digital signatures and message integrity checks.</p>
+</li>
+<li>
+<p><strong>Birthday Problem</strong>: The probability of a collision increases with the number of inputs. This is known as the birthday problem, a classic probability puzzle. In cryptography, this is often used to illustrate the importance of using strong hash functions with large output sizes.</p>
+</li>
+<li>
+<p><strong>Collision Attacks</strong>: If an attacker finds a collision, they can exploit it to perform various attacks. For example, in a digital signature scheme, an attacker could create a valid signature for a message they didn't intend to sign. This is why finding collisions is considered a serious threat to the security of many cryptographic systems.</p>
+</li>
+</ol>
+<p>In summary, collisions are a threat to the security of cryptographic systems, and designing hash functions that are resistant to collisions is a key challenge in cryptography.</p>
+<h2>Preimages</h2>
+<p>In the context of encryption and security, a preimage is a piece of data that, when put through a cryptographic hash function, produces a specific output. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Cryptographic Hash Function</strong>: This is a mathematical function that takes an input (or 'message') and produces a fixed-size alphanumeric string, known as a hash value. It's designed to be one-way, meaning it's practically infeasible to generate the original input from the hash value alone.</p>
+</li>
+<li>
+<p><strong>Preimage</strong>: Given a hash value, a preimage is the original input that, when hashed, produces that specific hash value. For example, if you have a hash function <code>H</code> and a hash value <code>h</code>, a preimage <code>m</code> would satisfy the equation <code>H(m) = h</code>.</p>
+</li>
+</ol>
+<p>Here's why preimages are important in security:</p>
+<ul>
+<li>
+<p><strong>Collision Resistance</strong>: A good hash function should be collision-resistant. This means it should be hard to find two different inputs that produce the same hash value. If it's easy to find preimages, it might be easy to find collisions, which could compromise the security of the hash function.</p>
+</li>
+<li>
+<p><strong>Message Authentication</strong>: Hash functions are often used in message authentication codes (MACs) and digital signatures. In these cases, the hash value serves as a 'fingerprint' of the message. If someone can find a preimage that matches the hash value, they could potentially forge a message.</p>
+</li>
+<li>
+<p><strong>Password Storage</strong>: Preimages also play a role in password storage. Instead of storing passwords as plaintext, they're hashed. The hash value can be stored, and when a user logs in, the entered password is hashed and compared to the stored hash value. If the hashes match, the passwords are considered equal. However, it's important to use salted hashes to prevent preimage attacks.</p>
+</li>
+</ul>
+<h2>Keyed Hashes</h2>
+<p>Keyed Hashes, also known as Keyed-Hash Message Authentication Code (HMAC), are a type of message authentication code (MAC) that combines a cryptographic hash function with a secret key. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Secret Key</strong>: A keyed hash uses a secret key known only to the sender and receiver. This key is used to transform the message before hashing.</p>
+</li>
+<li>
+<p><strong>Hash Function</strong>: A cryptographic hash function like SHA-256 is used to create a fixed-size numerical representation (hash) of the message.</p>
+</li>
+<li>
+<p><strong>Combining Key and Message</strong>: The secret key is combined with the message in some way (usually by XORing the key with the message, or using a structure like the Merkle-Damgård construction) before hashing.</p>
+</li>
+<li>
+<p><strong>Authentication</strong>: The resulting hash value is then sent along with the message. The receiver, who also knows the secret key, performs the same operations on the received message and compares the resulting hash with the one sent. If they match, it confirms that the message was sent by someone who knows the secret key and that the message hasn't been tampered with during transmission.</p>
+</li>
+</ol>
+<p>Here's a simple example using Python and the <code>hmac</code> library:</p>
+<pre><code class="language-python">import hmac
+import hashlib
+
+key = b'secret_key'
+message = b'The quick brown fox jumps over the lazy dog'
+
+hmac_hash = hmac.new(key, message, hashlib.sha256)
+digest = hmac_hash.digest()
+
+# To verify:
+hmac_hash_verify = hmac.new(key, message, hashlib.sha256)
+assert hmac.compare_digest(digest, hmac_hash_verify.digest())
+</code></pre>
+<p>In this example, <code>digest</code> is the keyed hash of the message, and <code>hmac.compare_digest(digest, hmac_hash_verify.digest())</code> verifies that the received message and its keyed hash are authentic.</p>
+<h2>Message Digests</h2>
+<p>Message digests, also known as hash functions or checksums, are a fundamental concept in encryption and security. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a message digest is to take an input (or message) of any size and produce a fixed-size output, known as a hash value or message digest. This output is unique to the input; even a small change in the input will result in a significantly different hash value.</p>
+</li>
+<li>
+<p><strong>Irreversibility</strong>: Message digests are one-way functions, meaning it's computationally infeasible to generate the original input from the hash value alone. This property makes them useful in various security applications.</p>
+</li>
+<li>
+<p><strong>Applications in Security</strong>:</p>
+<ul>
+<li>
+<p><strong>Data Integrity</strong>: Message digests can be used to verify that data hasn't been tampered with during transmission or storage. By comparing the hash value of the received data with the hash value of the original data, one can ensure the data hasn't been altered.</p>
+</li>
+<li>
+<p><strong>Password Storage</strong>: Instead of storing plaintext passwords, which can be easily compromised, passwords are hashed and only the hash values are stored. When a user logs in, the entered password is hashed and compared with the stored hash value.</p>
+</li>
+<li>
+<p><strong>Digital Signatures</strong>: Message digests are used in digital signatures to ensure the authenticity and integrity of digital documents or messages. A sender creates a hash of the message and signs it with their private key. The recipient can then verify the signature using the sender's public key and the hash of the received message.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Some common message digest algorithms include MD5, SHA-1, SHA-2, and SHA-3. However, it's important to note that as computing power increases, previously secure hash functions can become vulnerable. Therefore, it's crucial to use the latest and most secure hash functions available.</p>
+<h2>Secure Hash Algorithms</h2>
+<p>Secure Hash Algorithms, often referred to as SHA (Secure Hash Algorithm), are a set of cryptographic hash functions published by the National Institute of Standards and Technology (NIST). They are used to create a fixed-size, unique, and seemingly random string of text (a message digest) from a given input data of any size. Here's a brief explanation of their purpose and how they work:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary purpose of SHA is to ensure data integrity and authenticity. They are used in various applications, such as:</p>
+<ul>
+<li><strong>Digital Signatures</strong>: When combined with digital signatures, SHA can verify that a message or file hasn't been tampered with during transmission.</li>
+<li><strong>Hashing Passwords</strong>: SHA is used to store passwords securely. Instead of storing the actual password, a hash of the password is stored. Even if the database is compromised, the original passwords remain secure.</li>
+<li><strong>File Integrity Checks</strong>: SHA can be used to verify that a file has not been altered by comparing its hash with the original hash.</li>
+</ul>
+</li>
+<li>
+<p><strong>How SHA Works</strong>: SHA takes an input (or 'message') of any size and produces an output (or 'hash') of a fixed size. The hash is created through a series of complex mathematical operations and bitwise logic operations. Any change to the input message, no matter how small, will result in a completely different hash. This property makes SHA a one-way function, meaning it's easy to create the hash but practically impossible to recreate the original message from the hash.</p>
+</li>
+<li>
+<p><strong>SHA Variants</strong>: There are several versions of SHA, including SHA-0, SHA-1, SHA-2, SHA-3, and SHA-3-512. Each version has a different output size and level of security. For example, SHA-256 (a variant of SHA-2) produces a 256-bit (32-byte) hash, while SHA-3-512 produces a 512-bit hash.</p>
+</li>
+<li>
+<p><strong>Security</strong>: While SHA algorithms are considered secure, some versions like SHA-1 are no longer recommended for use due to successful attacks against them. It's essential to use the latest and most secure version, such as SHA-3.</p>
+</li>
+</ol>
+<h2>Birthday Problem</h2>
+<p>The Birthday Problem in the context of encryption and security is a probability problem that illustrates a surprising aspect of randomness and has implications for cryptographic systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Birthday Problem Setup</strong>: Imagine you have a room with 365 people, each with a unique birthday. You want to find the probability that, among these 365 people, at least two have the same birthday. Intuitively, you might think that the probability is low, but it's actually quite high.</p>
+</li>
+<li>
+<p><strong>Connection to Cryptography</strong>: In cryptography, this problem is used to explain how seemingly strong encryption keys can be vulnerable. Just like birthdays, if you have a large enough set of keys, the probability that two people (or computers) independently generate the same key increases significantly.</p>
+</li>
+<li>
+<p><strong>Birthday Paradox</strong>: The paradox is that you don't need to check everyone's birthday to find a match. You only need to compare each person's birthday with the others. In the same way, in cryptography, you don't need to check every possible key combination; you just need to find a collision (two keys that hash to the same value).</p>
+</li>
+<li>
+<p><strong>Implications for Cryptography</strong>: This problem highlights the importance of using strong, random key generation methods in cryptography. It also shows why hash functions and other cryptographic primitives need to be designed carefully to avoid collisions.</p>
+</li>
+<li>
+<p><strong>Probability Calculation</strong>: The probability of a birthday collision with 365 people is about 50%. This might seem counterintuitive, but it's due to the large number of comparisons that can be made. In cryptography, the number of keys is often much larger, making collisions even more likely.</p>
+</li>
+</ol>
+
+</body>
+</html>

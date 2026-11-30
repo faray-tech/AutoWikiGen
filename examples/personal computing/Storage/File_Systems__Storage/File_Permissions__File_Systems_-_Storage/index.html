@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>File Permissions (File Systems - Storage)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>File Permissions (File Systems - Storage)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>File permissions in the context of storage and file systems are a set of rules that control who can access, read, write, or execute (run) files and directories (folders) on a computer system. These permissions are essential for maintaining data security, privacy, and integrity. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Types of Permissions</strong>:</p>
+<ul>
+<li><strong>Read (r)</strong>: Allows users to open and view the contents of a file or list the contents of a directory.</li>
+<li><strong>Write (w)</strong>: Allows users to modify or delete a file, or add, remove, or modify files in a directory.</li>
+<li><strong>Execute (x)</strong>: Allows users to run a file as a program or traverse a directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Users/Groups</strong>:</p>
+<ul>
+<li><strong>Owner</strong>: The user who created the file or directory.</li>
+<li><strong>Group</strong>: A collection of users. Each file has a group ownership.</li>
+<li><strong>Others</strong>: All other users on the system.</li>
+</ul>
+</li>
+<li>
+<p><strong>Permission Levels</strong>:</p>
+<ul>
+<li><strong>No Access (-)</strong>: The user or group has no access to the file or directory.</li>
+<li><strong>Read (r)</strong>: The user or group can read the file or list the contents of the directory.</li>
+<li><strong>Write (w)</strong>: The user or group can modify or delete the file, or add, remove, or modify files in the directory.</li>
+<li><strong>Execute (x)</strong>: The user or group can run the file as a program or traverse the directory.</li>
+<li><strong>Read, Write, Execute (rwx)</strong>: The user or group has full access to the file or directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>:</p>
+<ul>
+<li>A file with permissions <code>rwxr--r--</code> means:<br />
+- The owner has read, write, and execute permissions.<br />
+- The group has only read permissions.<br />
+- Others also have only read permissions.</li>
+</ul>
+</li>
+<li>
+<p><strong>Changing Permissions</strong>:</p>
+<ul>
+<li>On Unix-based systems (like Linux), you can change permissions using the <code>chmod</code> command.</li>
+<li>On Windows, you can change permissions using the file properties or the <code>icacls</code> command.</li>
+</ul>
+</li>
+</ol>
+<p>Understanding and managing file permissions is crucial for maintaining a secure and well-organized file system.</p>
+<h2>Ownership (File Permissions)</h2>
+<p>In the context of file systems and storage, ownership refers to the concept of controlling access to files and directories. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>User and Group Ownership</strong>: Every file and directory in a file system is owned by a user (the creator by default) and a group. The owner has full control over the file, while the group has limited permissions defined by the system administrator.</p>
+</li>
+<li>
+<p><strong>Permissions</strong>: Permissions determine what actions (read, write, execute) can be performed on a file or directory by the owner, the group, and others (all other users). These are represented by three sets of rwx (read, write, execute) permissions.</p>
+<ul>
+<li><strong>Read (r)</strong>: Allows users to view the contents of the file.</li>
+<li><strong>Write (w)</strong>: Allows users to modify or delete the file.</li>
+<li><strong>Execute (x)</strong>: Allows users to run the file as a program.</li>
+</ul>
+</li>
+<li>
+<p><strong>Changing Ownership and Permissions</strong>: You can change the ownership of a file or directory using the <code>chown</code> command, and change permissions using the <code>chmod</code> command. For example:</p>
+<ul>
+<li>To change the owner of a file to user 'john' and group 'admin': <code>chown john:admin filename</code></li>
+<li>To give the owner read, write, and execute permissions, and the group and others only read and execute permissions: <code>chmod u=rwx,g=rx,o=rx filename</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Special Permissions</strong>: Some files have special permissions like setuid, setgid, and sticky bit, which provide additional access control capabilities.</p>
+</li>
+</ol>
+<p>Understanding ownership and permissions is crucial for managing access control and security in a file system.</p>
+<h2>Permissions (File Permissions)</h2>
+<p>In the context of file systems, permissions are rules that control access to files and directories. They determine who can read, write, or execute (run) a file or directory, and to what extent. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Types of Permissions</strong>:</p>
+<ul>
+<li><strong>Read (r)</strong>: Allows users to open and view the contents of a file or list the contents of a directory.</li>
+<li><strong>Write (w)</strong>: Allows users to modify or delete a file, or add, remove, or modify files in a directory.</li>
+<li><strong>Execute (x)</strong>: Allows users to run a file as a program or traverse a directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Permission Levels</strong>:</p>
+<ul>
+<li><strong>User/Owner (u)</strong>: The owner of the file or directory.</li>
+<li><strong>Group (g)</strong>: Members of the file's or directory's group.</li>
+<li><strong>Others/Everyone else (o)</strong>: All other users.</li>
+</ul>
+</li>
+<li>
+<p><strong>Permission Examples</strong>:</p>
+<ul>
+<li><code>rwx------</code>: Only the owner has read, write, and execute permissions.</li>
+<li><code>rwxr--r--</code>: The owner has read, write, and execute permissions, while the group and others only have read permissions.</li>
+<li><code>rwxr-xr-x</code>: The owner has read, write, and execute permissions, the group has read and execute permissions, and others have read and execute permissions.</li>
+</ul>
+</li>
+<li>
+<p><strong>Setting Permissions</strong>:</p>
+<ul>
+<li>On Unix-based systems (like Linux), you can use the <code>chmod</code> command to change permissions. For example, <code>chmod u+x script.sh</code> gives the owner execute permissions on the file <code>script.sh</code>.</li>
+<li>On Windows, you can set permissions using the file properties or the <code>icacls</code> command.</li>
+</ul>
+</li>
+<li>
+<p><strong>Special Permissions</strong>:</p>
+<ul>
+<li><strong>SetUID (s)</strong>: Temporarily gives users the permissions of the file's owner when the file is executed.</li>
+<li><strong>SetGID (S)</strong>: Temporarily gives users the permissions of the file's group when the file is executed.</li>
+<li><strong>Sticky Bit (t)</strong>: Prevents users from deleting or renaming files in a directory unless they own the file or have superuser privileges.</li>
+</ul>
+</li>
+</ol>
+<h2>Chmod (File Permissions)</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>In the context of file systems, <code>chmod</code> is a command used in Unix-like operating systems (like Linux and macOS) to change the permissions of files or directories. Permissions determine who can read, write, or execute a file or directory. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Permissions Types</strong>: There are three types of permissions:</p>
+<ul>
+<li><strong>Read (r)</strong>: Allows users to open and read the contents of a file or list the contents of a directory.</li>
+<li><strong>Write (w)</strong>: Allows users to modify or delete a file, or add, remove, or modify files in a directory.</li>
+<li><strong>Execute (x)</strong>: Allows users to run a file as a program or traverse a directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Permission Levels</strong>: There are three levels of users:</p>
+<ul>
+<li><strong>User/Owner (u)</strong>: The creator of the file or the user specified as the owner.</li>
+<li><strong>Group (g)</strong>: A group of users. Every file is associated with a group, and users can be members of multiple groups.</li>
+<li><strong>Others/Everyone else (o)</strong>: All other users on the system.</li>
+</ul>
+</li>
+<li>
+<p><strong>Chmod Syntax</strong>: The basic syntax of the <code>chmod</code> command is:</p>
+</li>
+</ol>
+<pre><code>   chmod [permissions] [file/directory]
+</code></pre>
+<p>For example, to give the owner read, write, and execute permissions, and only read permissions to the group and others, you would use:</p>
+<pre><code>   chmod u=rwx,g=r,o=r file.txt
+</code></pre>
+<ol start="4">
+<li><strong>Numeric Notation</strong>: Alternatively, you can use numeric notation, which is often easier to understand and use. Each permission (read, write, execute) is assigned a number (4, 2, 1 respectively), and the sum of these numbers is used to represent the permissions. For example, to give the owner read, write, and execute permissions (7), and only read permissions to the group (4) and others (4), you would use:</li>
+</ol>
+<pre><code>   chmod 744 file.txt
+</code></pre>
+<p>Understanding and managing file permissions is crucial for maintaining the security and integrity of your system and data.</p>
+<h2>Read</h2>
+<p>In the context of file systems and storage, &quot;Read&quot; is a fundamental operation that allows data to be retrieved from storage devices like hard disks, SSDs, or even network storage. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Data Retrieval</strong>: When you perform a read operation, the file system locates the data you're trying to access on the storage device. This data could be a file, a part of a file, or metadata associated with a file.</p>
+</li>
+<li>
+<p><strong>File System Structure</strong>: The file system maintains a directory structure and metadata about each file (like size, creation time, permissions, etc.). When you read a file, the file system first checks the metadata to ensure the operation is allowed (e.g., you have read permissions), then it retrieves the data from the storage device.</p>
+</li>
+<li>
+<p><strong>Data Transfer</strong>: Once the data is retrieved, it's transferred from the storage device to your computer's memory (RAM) where it can be processed by the CPU. This transfer is typically done in blocks, with the size of the block determined by the storage device's controller.</p>
+</li>
+<li>
+<p><strong>Caching</strong>: To improve performance, operating systems often cache frequently accessed data in RAM. This means that if you read a file that's already in the cache, the data can be retrieved much faster than if it had to be read from the storage device.</p>
+</li>
+</ol>
+<p>Here's a simple command line example of a read operation:</p>
+<pre><code class="language-bash">cat example.txt  # This command reads the contents of 'example.txt' and displays it on the console.
+</code></pre>
+<p>In programming, you might use a function like <code>fread()</code> in C or <code>read()</code> in Python to perform a read operation on a file:</p>
+<pre><code class="language-c">FILE *file = fopen(&quot;example.txt&quot;, &quot;r&quot;);
+if (file != NULL) {
+    char c;
+    while ((c = fgetc(file)) != EOF) {
+        // Process character 'c'
+    }
+    fclose(file);
+}
+</code></pre>
+<pre><code class="language-python">with open(&quot;example.txt&quot;, &quot;r&quot;) as file:
+    for line in file:
+        # Process line
+</code></pre>
+<h2>Write</h2>
+<p>Write operations in file systems (storage) refer to the processes of creating, modifying, or deleting files and directories. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Create (Write)</strong>: When you create a new file, the file system allocates space on the storage device and creates a new entry in the directory table. This entry includes metadata like the file name, size, creation date, and the location where the file's content is stored.</p>
+</li>
+<li>
+<p><strong>Modify (Write)</strong>: When you edit or update a file, the file system changes the content at the location specified by the file's metadata. It also updates the file's metadata, such as the size and modification date.</p>
+</li>
+<li>
+<p><strong>Delete (Write)</strong>: When you delete a file, the file system removes the entry from the directory table. However, the actual data on the storage device is not immediately removed. Instead, the space is marked as available for new data. This is known as a &quot;soft delete&quot;.</p>
+</li>
+<li>
+<p><strong>Write Operations in Action</strong>: Every time you save a document, edit a photo, or install software, you're performing a write operation. The file system is constantly updating the storage device with new data and metadata to reflect the changes you're making.</p>
+</li>
+</ol>
+<p>These write operations ensure that your data is accurately represented on the storage device and can be accessed or modified as needed.</p>
+<h2>Execute (File Permissions)</h2>
+<p>In the context of file systems and storage, execute permissions are a type of file permission that allows users to run or execute a file as a program. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The execute permission is crucial for scripts, executables, and other programs. It enables users to run these files as intended, rather than just view or modify them.</p>
+</li>
+<li>
+<p><strong>Access Levels</strong>: Execute permissions can be set for three types of users:</p>
+<ul>
+<li><strong>User/Owner</strong>: The file's creator or the user who owns the file.</li>
+<li><strong>Group</strong>: Members of the file's group.</li>
+<li><strong>Others</strong>: All other users.</li>
+</ul>
+</li>
+<li>
+<p><strong>Symbol Representation</strong>: In most file systems, execute permissions are represented by the following symbols:</p>
+<ul>
+<li><strong>x</strong>: Execute permission is granted.</li>
+<li><strong>-</strong>: Execute permission is not granted.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Here's how execute permissions might look in a file listing:</p>
+</li>
+</ol>
+<pre><code>   -rwxr--r-- 1 user group 100 Mar 12 12:00 script.sh
+</code></pre>
+<p>In this example, the file <code>script.sh</code> has execute permissions for the user (owner), but not for the group or others.</p>
+<ol start="5">
+<li><strong>Setting Execute Permissions</strong>: You can set execute permissions using the <code>chmod</code> command in Unix-based systems (like Linux and macOS). For example, to give execute permissions to the owner of a file named <code>script.sh</code>, you would use:</li>
+</ol>
+<pre><code>   chmod u+x script.sh
+</code></pre>
+<h2>SUID (File Permissions)</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>SUID, which stands for Set User ID upon Execution, is a special permission bit in Unix-like operating systems that allows users to run a program with the file owner's privileges, rather than their own. Here's a brief explanation in the context of file systems:</p>
+<ol>
+<li>
+<p><strong>Normal File Permissions</strong>: When you run a program, you do so with your own user ID and group ID. The permissions (read, write, execute) are checked based on these IDs.</p>
+</li>
+<li>
+<p><strong>SUID Changes This</strong>: If a file has the SUID bit set, when you execute it, your user ID is temporarily changed to the owner of the file. This means you're running the program with the file owner's privileges, not your own.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: SUID is often used to give users temporary elevated privileges to perform specific tasks. For example:</p>
+<ul>
+<li>The <code>sudo</code> command uses SUID to allow users to run commands as the superuser (root).</li>
+<li>The <code>passwd</code> command uses SUID to allow users to change their passwords, even though they don't have write access to the password file.</li>
+</ul>
+</li>
+<li>
+<p><strong>Security Considerations</strong>: While SUID can be useful, it also poses security risks. If a user can exploit a vulnerability in a SUID program, they can gain the privileges of the file owner. Therefore, it's important to use SUID judiciously and ensure that SUID programs are secure.</p>
+</li>
+</ol>
+<p>Here's how you can check if a file has the SUID bit set using the <code>ls</code> command:</p>
+<pre><code class="language-bash">ls -l /path/to/file
+</code></pre>
+<p>If the file has the SUID bit set, you'll see an 's' in the execute permissions for the owner (the first 'x' in the output). For example:</p>
+<pre><code class="language-bash">-rwsr-xr-x 1 root root 100000 Mar 25 2021 /path/to/file
+</code></pre>
+<p>In this example, the file <code>/path/to/file</code> has the SUID bit set.</p>
+<h2>SGID (File Permissions)</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>SGID, which stands for Set Group ID, is a special permission bit in Unix-like operating systems that affects how files and directories behave when accessed by users. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Normal File Access</strong>: When a user accesses a file, the user's permissions (read, write, execute) are checked based on the user's own user ID and group ID.</p>
+</li>
+<li>
+<p><strong>SGID File Access</strong>: When a file has the SGID bit set, the access rules change slightly for group members. Here's how:</p>
+<ul>
+<li>
+<p><strong>Group Members</strong>: If a user is a member of the file's group, they will have the permissions of their group, regardless of their user ID. This is useful for allowing group members to access the file, even if they don't have the necessary permissions as an individual user.</p>
+</li>
+<li>
+<p><strong>Other Users</strong>: Users who are not part of the file's group, or any other group that the file's group is a member of, will still be subject to the file's other permissions. They won't gain any additional access just because the SGID bit is set.</p>
+</li>
+<li>
+<p><strong>Directories</strong>: When SGID is set on a directory, files created within that directory will also have the SGID bit set by default. This is useful for maintaining group access to files created within the directory.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here's an example of how you might set the SGID bit on a file using the <code>chmod</code> command:</p>
+<pre><code class="language-bash">chmod g+s filename
+</code></pre>
+<p>In this case, 'g' stands for group, and 's' stands for set the SGID bit.</p>
+<h2>Sticky Bit</h2>
+<p>The Sticky Bit is a special file permission in Unix-like operating systems that allows only the owner of a directory or the superuser to remove or modify files within that directory, even if they have write permissions for the group or others. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The Sticky Bit is used to prevent users from deleting or modifying files they don't own, even if they have write permissions for the group or others. This is particularly useful for directories that are world-writable, like <code>/tmp</code> or <code>/var/tmp</code>.</p>
+</li>
+<li>
+<p><strong>Setting</strong>: To set the Sticky Bit on a directory, you use the <code>chmod</code> command with the <code>+t</code> option. For example, to make the <code>/tmp</code> directory sticky, you would run:</p>
+</li>
+</ol>
+<pre><code>   chmod +t /tmp
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Effect</strong>: After setting the Sticky Bit, only the owner of a file in that directory, the superuser, or the root user can remove or modify the file, even if the file's permissions allow others to write to it.</p>
+</li>
+<li>
+<p><strong>Identification</strong>: The Sticky Bit is represented by the <code>t</code> option in <code>ls -l</code> output. For example, a directory with the Sticky Bit set would appear like this:</p>
+</li>
+</ol>
+<pre><code>   drwxrwxrwt. 2 user group 6 Mar 22 22:22 tmp
+</code></pre>
+<p>The <code>t</code> at the end of the permissions indicates that the Sticky Bit is set.</p>
+<h2>ACLs (File Permissions)</h2>
+<p>ACLs, or Access Control Lists, in the context of file systems are a way to manage permissions and access rights for files and directories. They provide a more granular control over who can access, modify, or execute a file compared to traditional Unix-style file permissions (read, write, execute).</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Traditional Unix-style permissions</strong> apply to the owner, group, and others. They are simple and easy to understand but lack flexibility for more complex access control scenarios.</p>
+</li>
+<li>
+<p><strong>ACLs</strong> extend these permissions by allowing you to:</p>
+<ul>
+<li>Specify access rights for individual users or groups, not just the owner, group, and others.</li>
+<li>Grant or deny permissions, unlike traditional Unix-style permissions which only allow granting.</li>
+<li>Support inheritance, meaning ACLs can be inherited by files and directories created within the parent directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>ACL Entries</strong>: ACLs consist of entries that specify the user or group and the permissions (allow or deny) for that user or group. There are two types of ACLs:</p>
+<ul>
+<li><strong>DACLs (Discretionary Access Control Lists)</strong>: These are set by the file owner and control access for users and groups.</li>
+<li><strong>SACLs (System Access Control Lists)</strong>: These are set by administrators and control access for system processes.</li>
+</ul>
+</li>
+<li>
+<p><strong>ACL Examples</strong>:</p>
+<ul>
+<li>A file owner might want to give read access to a specific group, but only allow a specific user to modify the file.</li>
+<li>An administrator might want to allow a certain service to access a file, but deny access to all other users.</li>
+</ul>
+</li>
+<li>
+<p><strong>ACL Support</strong>: Not all file systems support ACLs. For example, ext2 and ext3 do not, but ext4, NTFS, and many others do. It's important to check if your file system supports ACLs before using them.</p>
+</li>
+</ol>
+<p>In summary, ACLs provide a more flexible and fine-grained way to manage access control for files and directories in a file system.</p>
+
+</body>
+</html>

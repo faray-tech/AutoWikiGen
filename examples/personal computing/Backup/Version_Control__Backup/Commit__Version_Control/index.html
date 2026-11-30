@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Commit (Version Control)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Commit (Version Control)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of version control, a &quot;commit&quot; is a way to save a snapshot of your project's state at a specific point in time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>What is a Commit?</strong><br />
+A commit is like a checkpoint or a save point in your project's history. It captures all the changes you've made since the last commit, along with a commit message that describes what changes were made. This message helps you and others understand why the commit was made and what it contains.</p>
+</li>
+<li>
+<p><strong>Why are Commits Important?</strong><br />
+Commits are crucial for several reasons:</p>
+<ul>
+<li><strong>Backup</strong>: Each commit serves as a backup of your project at that specific state. If you ever need to revert to a previous version, you can do so by checking out an older commit.</li>
+<li><strong>Tracking Changes</strong>: Commits help you track who made what changes, when, and why. This is particularly useful in collaborative projects.</li>
+<li><strong>Undoing Changes</strong>: If you make a mistake, you can easily revert to a previous commit, undoing all the changes made since then.</li>
+</ul>
+</li>
+<li>
+<p><strong>How to Commit?</strong><br />
+In version control systems like Git, you typically follow these steps to commit:</p>
+<ul>
+<li>Make changes to your project.</li>
+<li>Stage the changes using the <code>git add</code> command.</li>
+<li>Commit the staged changes with a meaningful commit message using the <code>git commit</code> command.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<pre><code class="language-bash"># Make changes to your project
+# ...
+
+# Stage the changes
+git add .
+
+# Commit the staged changes with a commit message
+git commit -m &quot;Your meaningful commit message&quot;
+</code></pre>
+<p>In essence, committing is a way to save your project's state and keep a record of its evolution over time.</p>
+<h2>Incremental (Commit)</h2>
+<p>In the context of version control systems like Git, &quot;Incremental&quot; or &quot;Incremental Commit&quot; refers to a type of commit that only includes changes since the last commit, rather than all changes since the initial repository creation. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>What it is</strong>: An incremental commit is a snapshot of your project's state that includes only the differences from the previous commit. It's like taking a photo of what's changed, rather than the entire scene.</p>
+</li>
+<li>
+<p><strong>Why it's useful</strong>:</p>
+<ul>
+<li><strong>Space efficiency</strong>: Incremental commits take up less space because they only store the differences, not the entire project history.</li>
+<li><strong>Speed</strong>: They're faster to create and push because they're smaller.</li>
+<li><strong>Easier to understand</strong>: Smaller, more focused commits are easier to review and understand. They provide a clear history of what, when, and why changes were made.</li>
+</ul>
+</li>
+<li>
+<p><strong>How to do it</strong>: In Git, you typically create incremental commits by making changes, then staging them with <code>git add .</code>, and finally committing with <code>git commit -m &quot;message&quot;</code>. This process ensures that each commit is incremental, capturing only the changes since the last commit.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>You start with a file <code>README.md</code> containing &quot;Initial content&quot;.</li>
+<li>You make changes, adding &quot;First paragraph&quot;.</li>
+<li>You stage and commit: <code>git add README.md</code> and <code>git commit -m &quot;Add first paragraph&quot;</code>.</li>
+<li>Now, <code>README.md</code> contains &quot;Initial content\nFirst paragraph&quot;.</li>
+<li>You make more changes, adding &quot;Second paragraph&quot;.</li>
+<li>You stage and commit again. The commit will only include the change from &quot;First paragraph&quot; to &quot;First paragraph\nSecond paragraph&quot;, not the entire content of <code>README.md</code>.</li>
+</ul>
+<p><a href="../../Backup_Frequency__Backup/Differential__Backup_Frequency/index.html">Differential (Backup Frequency)</a></p>
+<h2>Full (Commit)</h2>
+<p>In the context of version control systems, &quot;Full (Commit)&quot; refers to the process of saving all changes made to a project at a specific point in time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Changes</strong>: When you're working on a project, you make changes to files. These changes could be additions, deletions, or modifications to the content.</p>
+</li>
+<li>
+<p><strong>Staging</strong>: Before committing, you can choose which changes to include in the commit. This is done using the &quot;add&quot; or &quot;stage&quot; command. Only the staged changes will be part of the commit.</p>
+</li>
+<li>
+<p><strong>Commit</strong>: A commit is like a snapshot of your project at that moment. It captures all the staged changes and saves them with a unique identifier (called a commit hash) and a commit message that you provide. This message should briefly describe the changes made in this commit.</p>
+</li>
+<li>
+<p><strong>Full Commit</strong>: A &quot;full&quot; commit means that all changes in your working directory are staged and committed. It's essentially a snapshot of your entire project at that point in time.</p>
+</li>
+</ol>
+<p>Here's a simple example using Git, a popular version control system:</p>
+<pre><code class="language-bash"># Make some changes to your files
+# ...
+
+# Stage all changes in the current directory
+git add .
+
+# Commit with a meaningful message
+git commit -m &quot;Commit message describing the changes&quot;
+</code></pre>
+<p>In this example, <code>git add .</code> stages all changes in the current directory, and <code>git commit -m &quot;Commit message&quot;</code> commits these staged changes with the provided commit message. This is a &quot;full&quot; commit because it includes all changes in the working directory.</p>
+<h2>Retention (Commit)</h2>
+<p>In the context of version control systems like Git, &quot;Retention&quot; or &quot;Commit&quot; is a way to save a snapshot of your project at a specific point in time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Snapshot</strong>: A commit captures a snapshot of your project's state, including all the files and their content. It doesn't just track changes; it saves the entire state.</p>
+</li>
+<li>
+<p><strong>Metadata</strong>: Along with the snapshot, a commit also records metadata such as the commit message (a brief description of what changes were made), the author's name and email, the date and time, and a unique commit hash (like a fingerprint) to identify this specific snapshot.</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: Each commit creates a new version of your project. You can go back to any previous commit to see how your project looked at that point in time, or to revert to that state if needed.</p>
+</li>
+<li>
+<p><strong>Branching and Merging</strong>: Commits are organized into branches, which allow you to work on different features or fixes simultaneously without affecting the main codebase. You can merge branches together to combine their changes.</p>
+</li>
+<li>
+<p><strong>Undoing Changes</strong>: If you make a commit that you regret, you can use the <code>reset</code> or <code>revert</code> commands to undo it.</p>
+</li>
+</ol>
+<p>Here's a simple example of how to create a commit in Git:</p>
+<pre><code class="language-bash"># Stage changes to be committed
+git add .
+
+# Commit with a meaningful message
+git commit -m &quot;Your commit message here&quot;
+</code></pre>
+<p>In summary, committing (or retention) in version control is about saving a snapshot of your project's state along with metadata, allowing you to track changes, revert to previous states, and manage different branches of development.</p>
+<h2>Versioning (Commit)</h2>
+<p>In the context of version control systems like Git, versioning or committing is a crucial process that helps manage changes to your project's files over time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Snapshots of Your Project</strong>: When you commit, you're essentially taking a snapshot of your project at that specific moment. This snapshot includes all the files you've modified since the last commit, along with a commit message that describes the changes you've made.</p>
+</li>
+<li>
+<p><strong>Unique Identifier (Commit Hash)</strong>: Each commit has a unique identifier, a long string of characters known as a commit hash. This hash is used to reference that specific version of your project.</p>
+</li>
+<li>
+<p><strong>Track Changes</strong>: Committing allows you to track changes over time. You can see what was changed, when it was changed, and who made the change. This is particularly useful when working in a team or when you need to revert to a previous state of your project.</p>
+</li>
+<li>
+<p><strong>Undoing Changes</strong>: If you realize you've made a mistake, you can easily revert to a previous commit, undoing all changes made since that point.</p>
+</li>
+<li>
+<p><strong>Branching and Merging</strong>: Committing also plays a key role in branching and merging. You can create a new branch to work on a new feature or fix a bug, then merge your changes back into the main branch when you're done.</p>
+</li>
+</ol>
+<p>Here's a simple example of how to commit changes using Git:</p>
+<pre><code class="language-bash"># Stage changes (add files to be committed)
+git add .
+
+# Commit changes with a meaningful message
+git commit -m &quot;Your commit message here&quot;
+</code></pre>
+<p>In summary, committing is a way to save the state of your project at a specific point in time, allowing you to track changes, undo mistakes, and collaborate with others effectively.</p>
+<h2>Offsite (Commit)</h2>
+<p>In the context of version control systems, &quot;Offsite&quot; or &quot;Off-site&quot; typically refers to storing your repository or backups in a location that is physically separate from your primary work environment. This is an important practice for data redundancy and disaster recovery. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Primary Repository</strong>: This is where you and your team work on your project. It's usually located on your local machine or a server in your office.</p>
+</li>
+<li>
+<p><strong>Offsite Repository (or Backup)</strong>: This is a copy of your primary repository stored in a different location, often in the cloud or at a remote data center. It serves as a backup in case something happens to your primary repository, such as a hardware failure, natural disaster, or accidental deletion.</p>
+</li>
+<li>
+<p><strong>Offsite (Commit)</strong>: When you perform an &quot;offsite commit&quot; or &quot;offsite backup&quot;, you're essentially syncing your changes from the primary repository to the offsite repository. This ensures that your work is safe and can be recovered if needed.</p>
+</li>
+</ol>
+<p>Here's a simple example using Git, a popular version control system:</p>
+<ul>
+<li>You make changes to your project on your local machine (primary repository).</li>
+<li>You commit those changes locally: <code>git commit -m &quot;Your commit message&quot;</code></li>
+<li>You then push those changes to a remote repository (offsite repository) like GitHub or GitLab: <code>git push origin master</code></li>
+</ul>
+<p>Now, if something happens to your local machine, you can clone your project from the remote repository and continue working. That's the power of offsite commits in version control.</p>
+<h2>Encryption (Commit)</h2>
+<p>In the context of version control and backups, encryption is a process that transforms plaintext (readable data) into an unreadable format called ciphertext, using mathematical algorithms. Here's a brief explanation of how encryption works in this context:</p>
+<ol>
+<li>
+<p><strong>Commit Process</strong>: When you commit changes in a version control system like Git, the system takes the current state of your project (the plaintext) and stores it as a new snapshot in the repository.</p>
+</li>
+<li>
+<p><strong>Encryption Commit</strong>: If encryption is enabled, the version control system doesn't store the data in its original, readable format. Instead, it encrypts the data before storing it. This means the plaintext (your project's data) is transformed into ciphertext using encryption algorithms like AES (Advanced Encryption Standard).</p>
+</li>
+<li>
+<p><strong>Keys</strong>: Encryption requires a key to scramble and unscramble the data. In version control, you typically have two types of keys:</p>
+<ul>
+<li><strong>Public Key</strong>: Anyone can use this key to encrypt data, but only the owner of the corresponding private key can decrypt it.</li>
+<li><strong>Private Key</strong>: This key is kept secret and is used to decrypt data that was encrypted using the public key.</li>
+</ul>
+</li>
+<li>
+<p><strong>Decryption</strong>: When you need to access your data, you use your private key to decrypt the ciphertext, transforming it back into readable plaintext.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: Encryption in version control also applies to backups. When you create a backup, the encrypted data is what's being backed up. This ensures that even if your backup is compromised, the data remains secure because it's encrypted.</p>
+</li>
+</ol>
+<p>In summary, encryption in version control and backups is about adding an extra layer of security to your data. It ensures that even if someone gains unauthorized access to your repository or backup, they won't be able to read your data without the appropriate decryption keys.</p>
+<h2>Verification (Commit)</h2>
+<p>In the context of version control systems like Git, Verification or Commit is a crucial process that allows you to save a snapshot of your project's state at a specific point in time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Staging</strong>: Before you can commit, you need to stage the changes you want to save. This is done using the <code>git add</code> command. Staging allows you to review and select only the changes you want to commit.</p>
+</li>
+<li>
+<p><strong>Commit Message</strong>: When you're ready to commit, you're prompted to enter a commit message. This message should briefly describe the changes you've made. It's important to write clear, concise, and descriptive messages to help you understand why you made certain changes in the future.</p>
+</li>
+<li>
+<p><strong>Commit Hash</strong>: After entering a commit message, Git creates a unique identifier (a hash) for this commit. This hash is a way to reference this specific snapshot of your project.</p>
+</li>
+<li>
+<p><strong>Undoing Changes</strong>: Once you've committed, those changes are saved permanently in your repository's history. If you decide you don't want those changes, you can use <code>git reset</code> or <code>git revert</code> to undo them.</p>
+</li>
+</ol>
+<p>Here's a simple example of how to commit changes in Git:</p>
+<pre><code class="language-bash"># Stage changes
+git add .
+
+# Commit changes with a message
+git commit -m &quot;Your commit message here&quot;
+</code></pre>
+<p>In essence, committing is like taking a snapshot of your project at a specific point in time, allowing you to track changes, revert to previous states, and collaborate with others effectively.</p>
+<h2>Recovery Time Objective (Downtime)</h2>
+<p>In the context of data recovery and backups, Recovery Time Objective (RTO) is a measure of the duration of time within which a business process must be restored, after a disruption, to avoid unacceptable consequences associated with a break in continuity. It's essentially the maximum amount of downtime that a business can afford before it starts to impact its operations or reputation.</p>
+<p>For example, if a company sets its RTO to 4 hours, it means that after a disruption, they aim to have their systems and data back up and running within 4 hours. This includes the time taken to detect the disruption, initiate the recovery process, and restore the data from the backup.</p>
+<p>RTO is a critical aspect of disaster recovery planning and business continuity strategies. It helps businesses to understand the potential impact of disruptions and plan their backup and recovery processes accordingly.</p>
+<h2>Recovery Point Objective (Commit)</h2>
+<p>In the context of version control and backup, Recovery Point Objective (RPO) is a measure of the maximum acceptable amount of data loss in case of a disruption or disaster. It's essentially the point in time to which you want to recover your data.</p>
+<p>In version control systems, this is often referred to as the &quot;commit point.&quot; Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Commit</strong>: This is the point at which you save your work in a version control system. When you commit, the system records the current state of your project, including all changes you've made since the last commit. This creates a new version or snapshot of your project.</p>
+</li>
+<li>
+<p><strong>Recovery Point Objective (Commit)</strong>: In terms of backup and recovery, the commit point represents the latest state of your project that you're willing to lose in case of data loss or corruption. For example, if your RPO is set to 1 hour, it means you're willing to lose up to 1 hour of work in case of a recovery. So, if a disaster occurs, you would recover your project to the state it was in 1 hour ago, and any work done in the last hour would be lost.</p>
+</li>
+</ol>
+<p>In other words, the Recovery Point Objective (Commit) is the point in time to which you can recover your project without losing more data than your RPO allows. It's a crucial aspect of data backup and recovery planning, ensuring that you can restore your project to a state that's acceptable to your business or work needs.</p>
+
+</body>
+</html>

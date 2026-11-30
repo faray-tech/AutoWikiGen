@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Aliases (Shells)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Aliases (Shells)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, particularly Unix-like systems such as Linux and macOS, an alias is a shortcut or a substitute for a longer or more complex command. Aliases are used to save time and effort by allowing users to execute frequently used commands with a shorter, user-defined name.</p>
+<p>Here's a brief explanation of how aliases work:</p>
+<ol>
+<li><strong>Definition</strong>: An alias is defined using the <code>alias</code> command followed by the alias name, an equal sign (<code>=</code>), and the command or text you want to replace. For example:</li>
+</ol>
+<pre><code>   alias ll='ls -l'
+</code></pre>
+<p>In this case, <code>ll</code> is an alias for the <code>ls -l</code> command, which lists files in a long format.</p>
+<ol start="2">
+<li>
+<p><strong>Usage</strong>: Once defined, you can use the alias instead of the full command. So, instead of typing <code>ls -l</code>, you can simply type <code>ll</code>.</p>
+</li>
+<li>
+<p><strong>Temporary Aliases</strong>: Aliases are typically temporary and only last for the current shell session. To make an alias permanent, you need to add it to your shell's startup script (e.g., <code>~/.bashrc</code> or <code>~/.zshrc</code>).</p>
+</li>
+<li>
+<p><strong>Unsetting Aliases</strong>: You can remove an alias using the <code>unalias</code> command. For example:</p>
+</li>
+</ol>
+<pre><code>   unalias ll
+</code></pre>
+<ol start="5">
+<li><strong>Aliases vs. Functions</strong>: While aliases and functions both provide a way to shortcut commands, they have some key differences. Aliases are simple text replacements, while functions can perform more complex tasks, including accepting arguments and performing actions based on those arguments.</li>
+</ol>
+<p>Here's an example of a function that greets the user:</p>
+<pre><code>   greet() {
+     echo &quot;Hello, $1!&quot;
+   }
+</code></pre>
+<p>You can then use this function like so:</p>
+<pre><code>   greet World
+</code></pre>
+<p>And it will output:</p>
+<pre><code>   Hello, World!
+</code></pre>
+<h2>Symbolic Links (Aliases)</h2>
+<p>Symbolic links, also known as symlinks or aliases, are a type of file in Unix-like operating systems (like Linux and macOS) that act as a reference or pointer to another file or directory. Here's a brief explanation of them in the context of shells:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Symbolic links are used to create a new name (link) for an existing file or directory. They are often used to create shortcuts to long or complex paths, or to provide access to a file in a different location.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: A symbolic link contains the path to the original file or directory (the target) and some metadata. When you access a symbolic link, the shell follows the link to the target, and then performs the desired operation on the target.</p>
+</li>
+<li>
+<p><strong>Creation</strong>: You can create a symbolic link using the <code>ln</code> command in the shell. For example, to create a symbolic link named <code>myfile</code> that points to an existing file named <code>originalfile</code>, you would run:</p>
+</li>
+</ol>
+<pre><code>   ln -s originalfile myfile
+</code></pre>
+<p>The <code>-s</code> option tells <code>ln</code> to create a symbolic link.</p>
+<ol start="4">
+<li><strong>Identification</strong>: Symbolic links can be identified by their arrow-like shape when listed with <code>ls -l</code>. For example:</li>
+</ol>
+<pre><code>   lrwxrwxrwx 1 user group 17 Mar 12 12:00 myfile -&gt; originalfile
+</code></pre>
+<p>In this example, <code>myfile</code> is a symbolic link (<code>l</code>) that points to <code>originalfile</code>.</p>
+<ol start="5">
+<li>
+<p><strong>Behavior</strong>: If the target of a symbolic link is moved or deleted, the link becomes invalid (also known as a dangling link). However, the link itself still exists and can be removed like any other file.</p>
+</li>
+<li>
+<p><strong>Use cases</strong>: Symbolic links are useful in various scenarios, such as:</p>
+<ul>
+<li>Creating shortcuts to long or complex paths.</li>
+<li>Providing access to a file or directory in a different location.</li>
+<li>Creating a backup or snapshot of a file or directory.</li>
+<li>Redirecting output to a file or directory.</li>
+</ul>
+</li>
+</ol>
+<h2>Hard Links (Aliases)</h2>
+<p>In the context of shells and operating systems, a hard link is a direct reference to the same file as the original. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Direct Reference</strong>: A hard link points directly to the same file as the original. They share the same inode (a data structure used by the Linux file system to keep information about a file), so changes made to one link are immediately reflected in the other.</p>
+</li>
+<li>
+<p><strong>Unbreakable</strong>: Hard links can't be broken. If you delete the original file, the hard link will still work until all hard links to the file are deleted.</p>
+</li>
+<li>
+<p><strong>No Path Dependency</strong>: Hard links don't have a path dependency. They can be accessed from any directory, as long as you know the filename.</p>
+</li>
+<li>
+<p><strong>Not Useful for Directories</strong>: Hard links can't be created for directories. For that, you'd use a symbolic link (or symlink).</p>
+</li>
+</ol>
+<p>Here's a simple example of creating a hard link:</p>
+<pre><code class="language-bash">$ touch original.txt
+$ ln original.txt hardlink.txt
+$ ls -li
+total 16
+123456 -rw-r--r-- 2 user group 0 Mar  1 00:00 hardlink.txt
+123456 -rw-r--r-- 2 user group 0 Mar  1 00:00 original.txt
+</code></pre>
+<p>In this example, <code>original.txt</code> and <code>hardlink.txt</code> are hard links to the same file. The inode number (123456) is the same for both files.</p>
+<h2>Soft Links</h2>
+<p>Soft Links, also known as Symbolic Links or Symlinks, are a type of link in Unix-like operating systems that point to another file or directory. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>What they are</strong>: Soft Links are essentially pointers to another file or directory. They don't contain the data of the target file, but rather a reference to it.</p>
+</li>
+<li>
+<p><strong>How they work</strong>: When you access a soft link, the system follows the link to the target file or directory. Any changes made to the target file or directory are immediately reflected in the soft link.</p>
+</li>
+<li>
+<p><strong>Creation</strong>: Soft Links are created using the <code>ln</code> command followed by the target file or directory path. For example, to create a soft link to a file named <code>target.txt</code>, you would use <code>ln -s target.txt mylink.txt</code>.</p>
+</li>
+<li>
+<p><strong>Deletion</strong>: Deleting a soft link doesn't delete the target file or directory. Only the link itself is removed.</p>
+</li>
+<li>
+<p><strong>Use cases</strong>: Soft Links are useful when you want to access a file or directory from a different location, or when you want to have multiple names for the same file or directory. They're also used in backups and version control systems.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<pre><code class="language-bash">$ ln -s /path/to/target.txt mylink.txt
+$ ls -l
+total 8
+-rw-r--r-- 2 user group 0 Jun  1 12:00 mylink.txt
+$ cat mylink.txt
+This is the content of target.txt
+</code></pre>
+<p>In this example, <code>mylink.txt</code> is a soft link to <code>target.txt</code>. When you cat <code>mylink.txt</code>, it shows the content of <code>target.txt</code>.</p>
+<h2>Alias Resolution</h2>
+<p>Alias Resolution in the context of shells (command-line interpreters used in operating systems) is a feature that allows users to create shortcuts or alternative names for complex commands or sequences of commands. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of alias resolution is to make it easier and faster to execute frequently used commands or tasks. It also helps in maintaining consistency and reducing typos by providing a consistent, shorter name for a command.</p>
+</li>
+<li>
+<p><strong>Syntax</strong>: In most shells, you can create an alias using the <code>alias</code> command. Here's the basic syntax:</p>
+</li>
+</ol>
+<pre><code>   alias [alias-name]='[command or sequence of commands]'
+</code></pre>
+<p>For example, to create an alias <code>ls</code> for the command <code>ls -l -h</code>, you would type:</p>
+<pre><code>   alias ls='ls -l -h'
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Usage</strong>: Once an alias is created, you can use the alias name instead of the full command. So, instead of typing <code>ls -l -h</code>, you can simply type <code>ls</code>.</p>
+</li>
+<li>
+<p><strong>Temporary vs. Permanent Aliases</strong>: Aliases can be temporary (lasting only for the current shell session) or permanent (persisting across sessions). To make an alias permanent, you typically add it to your shell's configuration file (like <code>.bashrc</code> or <code>.zshrc</code>).</p>
+</li>
+<li>
+<p><strong>Removing Aliases</strong>: You can remove an alias using the <code>unalias</code> command. For example, to remove the <code>ls</code> alias, you would type:</p>
+</li>
+</ol>
+<pre><code>   unalias ls
+</code></pre>
+<ol start="6">
+<li><strong>Listing Aliases</strong>: To list all currently defined aliases, you can use the <code>alias</code> command without any arguments.</li>
+</ol>
+<h2>Environment Variables (Aliases)</h2>
+<p>Environment variables, often referred to as aliases in the context of shells, are dynamic values that can be used within operating systems and shells like Bash, Zsh, or PowerShell. They allow you to store frequently used values, commands, or paths, and then reference them by name, making your work more efficient and less error-prone.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Environment variables are used to store information that can be accessed and used by various processes and programs. They can hold values like the current user's home directory, the system's path to the kernel, or even complex commands that you use frequently.</p>
+</li>
+<li>
+<p><strong>Syntax</strong>: In most shells, you can set an environment variable using the following syntax:</p>
+</li>
+</ol>
+<pre><code>   VARIABLE_NAME=value
+</code></pre>
+<p>For example, to set an environment variable named <code>MY_VAR</code> with the value <code>hello</code>, you would type:</p>
+<pre><code>   MY_VAR=hello
+</code></pre>
+<ol start="3">
+<li><strong>Accessing</strong>: You can access the value of an environment variable using the syntax <code>${VARIABLE_NAME}</code> or <code>$VARIABLE_NAME</code> (depending on your shell). For instance, to print the value of <code>MY_VAR</code>, you would use:</li>
+</ol>
+<pre><code>   echo $MY_VAR
+</code></pre>
+<ol start="4">
+<li><strong>Aliases</strong>: In shells, environment variables can also be used to create aliases, which are shortcuts for longer commands or sequences of commands. For example, you can create an alias for the <code>ls</code> command with the <code>-l</code> (long format) and <code>-h</code> (human-readable) options like this:</li>
+</ol>
+<pre><code>   alias ll='ls -lh'
+</code></pre>
+<p>Now, typing <code>ll</code> will run <code>ls -lh</code>.</p>
+<ol start="5">
+<li>
+<p><strong>Persistence</strong>: Environment variables are typically not persistent across sessions. To make them permanent, you need to set them in the appropriate configuration file (like <code>~/.bashrc</code> or <code>~/.zshrc</code>) or use the <code>export</code> command to make them available to all child processes and subshells.</p>
+</li>
+<li>
+<p><strong>System-wide</strong>: Some environment variables are system-wide and are set when the system boots. These are usually stored in system-wide configuration files like <code>/etc/environment</code> or <code>/etc/profile</code>.</p>
+</li>
+</ol>
+<h2>Paths (Aliases)</h2>
+<p>In the context of shells (command-line interpreters) in operating systems, a path (or alias) is a shortcut or an alternative name for a command or a file. Here's a brief explanation of both:</p>
+<ol>
+<li><strong>Path</strong>: A path is a way to locate a file or directory in a file system. It's a sequence of directories and files separated by a specific delimiter (like <code>/</code> in Unix-based systems or <code>\</code> in Windows). For example, <code>/home/user/documents/file.txt</code> is a path that leads to the file <code>file.txt</code> located in the <code>documents</code> directory, which is inside the <code>user</code> directory, which is in the root directory <code>/home</code>.</li>
+</ol>
+<p>In the context of commands, paths are used to specify the location of executable files. When you type a command, the shell searches for it in a list of directories specified in the <code>PATH</code> environment variable. This allows you to run commands without typing their full path.</p>
+<ol start="2">
+<li><strong>Alias</strong>: An alias is a user-defined shortcut or alternative name for a command or a sequence of commands. It's a way to make your work easier and faster by replacing a longer or complex command with a shorter, easier-to-remember alias.</li>
+</ol>
+<p>For example, you can create an alias <code>ls</code> for the command <code>ls -l -h -a -t</code>, which lists files in long format, shows file sizes in human-readable format, shows hidden files, and sorts by modification time. Then, whenever you type <code>ls</code>, it will execute the longer command.</p>
+<p>Here's how you can create an alias in Bash (a common Unix-based shell):</p>
+<pre><code class="language-bash">alias myalias='mycommand -arg1 -arg2'
+</code></pre>
+<p>And to list all your aliases:</p>
+<pre><code class="language-bash">alias
+</code></pre>
+<p>To remove an alias:</p>
+<pre><code class="language-bash">unalias myalias
+</code></pre>
+<h2>Shell Aliases</h2>
+<p>Shell aliases are a feature in Unix-like operating systems' command-line interfaces (like bash, zsh, or ksh) that allow you to define shortcuts or alternative names for complex commands or sequences of commands. They help to improve productivity and make the command line more user-friendly by reducing the need to type out long or complex commands.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: An alias is a shortcut that maps to a longer command or a sequence of commands. For example, you can create an alias <code>ls</code> to <code>ls -l</code> (which lists files in long format), so typing <code>ls</code> will execute <code>ls -l</code>.</p>
+</li>
+<li>
+<p><strong>Syntax</strong>: The basic syntax to create an alias is:</p>
+</li>
+</ol>
+<pre><code>   alias [alias-name]=['command']
+</code></pre>
+<p>For instance, to create an alias <code>ll</code> for <code>ls -l</code>, you would type:</p>
+<pre><code>   alias ll='ls -l'
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Usage</strong>: Once defined, you can use the alias just like any other command. For example, typing <code>ll</code> will now list files in long format.</p>
+</li>
+<li>
+<p><strong>Persistence</strong>: Aliases are typically defined in the <code>~/.bashrc</code> or <code>~/.zshrc</code> file for bash and zsh respectively. To make an alias persistent, you add it to this file, and the alias will be available every time you open a new terminal.</p>
+</li>
+<li>
+<p><strong>Removal</strong>: To remove an alias, you can use the <code>unalias</code> command followed by the alias name, like so:</p>
+</li>
+</ol>
+<pre><code>   unalias ll
+</code></pre>
+<p>Here's an example of creating, using, and removing an alias:</p>
+<ul>
+<li>Create an alias <code>greet</code> for <code>echo Hello, World!</code>:</li>
+</ul>
+<pre><code>  alias greet='echo Hello, World!'
+</code></pre>
+<ul>
+<li>Use the alias:</li>
+</ul>
+<pre><code>  greet  # Outputs: Hello, World!
+</code></pre>
+<ul>
+<li>Remove the alias:</li>
+</ul>
+<pre><code>  unalias greet
+</code></pre>
+<h2>Command Aliases</h2>
+<p>Command aliases in shells (like Bash, Zsh, or Fish) are a way to create shortcuts or alternative names for complex or frequently used commands. They help to improve productivity and make the command line interface more user-friendly. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Aliases allow you to replace a potentially long or complex command with a shorter, easier-to-type alias. For example, you might create an alias <code>ls</code> for the command <code>ls --color --human-readable --sort=time</code>.</p>
+</li>
+<li>
+<p><strong>Syntax</strong>: The basic syntax to create an alias is:</p>
+</li>
+</ol>
+<pre><code>   alias [alias_name]=['command']
+</code></pre>
+<p>For instance, to create an alias <code>ll</code> for <code>ls -l</code>, you would type:</p>
+<pre><code>   alias ll='ls -l'
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Usage</strong>: Once defined, you can use the alias instead of the full command. So, typing <code>ll</code> will execute <code>ls -l</code>.</p>
+</li>
+<li>
+<p><strong>Persistence</strong>: Aliases are typically stored in the shell's startup file (like <code>~/.bashrc</code> or <code>~/.zshrc</code>) so they're loaded every time you start a new shell session.</p>
+</li>
+<li>
+<p><strong>Removal</strong>: To remove an alias, use the <code>unalias</code> command followed by the alias name:</p>
+</li>
+</ol>
+<pre><code>   unalias ll
+</code></pre>
+<p>Here's an example of creating, using, and removing an alias:</p>
+<pre><code class="language-bash"># Create an alias
+alias grep='grep --color=auto'
+
+# Use the alias
+grep -r &quot;search_term&quot; /path/to/dir
+
+# Remove the alias
+unalias grep
+</code></pre>
+
+</body>
+</html>

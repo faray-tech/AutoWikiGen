@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Retention (Backup Frequency)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Retention (Backup Frequency)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Retention, in the context of backups, refers to the duration for which backup data is kept before it's either overwritten or deleted. Backup frequency, on the other hand, determines how often a backup is taken. Here's a brief explanation of both:</p>
+<ol>
+<li>
+<p><strong>Retention (Backup Duration):</strong></p>
+<ul>
+<li>Retention policy defines how long backup data will be stored.</li>
+<li>It's crucial to have a retention policy to prevent data loss and ensure compliance with regulations.</li>
+<li>For example, if your retention policy is 30 days, then every 30 days, the oldest backup will be deleted to make space for the new one.</li>
+<li>Retention periods can vary greatly depending on the type of data, industry regulations, and business needs.</li>
+</ul>
+</li>
+<li>
+<p><strong>Backup Frequency:</strong></p>
+<ul>
+<li>Backup frequency determines how often a backup is taken.</li>
+<li>It's important to balance the frequency to ensure that not too much data is lost in case of a failure (too low frequency) and to not waste storage space (too high frequency).</li>
+<li>Backup frequencies can range from real-time (continuous data protection) to daily, weekly, monthly, or even yearly, depending on the criticality of the data and the Recovery Time Objective (RTO).</li>
+<li>For instance, a critical database might have a backup frequency of every hour, while a less critical system might have a weekly backup frequency.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, retention is about how long you keep your backups, and backup frequency is about how often you create new backups. Both are essential aspects of a comprehensive backup strategy.</p>
+<h2>RPO (Backup - Recovery Time)</h2>
+<p>In the context of data backup and recovery, Recovery Point Objective (RPO) is a measure of how much data loss an organization can tolerate in the event of a disaster or system failure. It's essentially the point in time to which you want to recover your data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Recovery Time</strong>: This is the time taken to restore data from a backup to a functional state. It includes the time to retrieve the backup data, apply any necessary updates, and bring the system back online.</p>
+</li>
+<li>
+<p><strong>Recovery Point Objective (RPO)</strong>: This is the maximum acceptable amount of data loss that an organization can tolerate in the event of a disruption. It's typically expressed in time, such as &quot;We can tolerate up to 24 hours of data loss.&quot;</p>
+<ul>
+<li>For example, if your RPO is 24 hours, it means that after a disruption, your data should be restored to a point no more than 24 hours old.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of backup recovery time, RPO helps determine the frequency of backups. If your RPO is 4 hours, you would need to perform backups more frequently (e.g., every 4 hours) to meet this objective. If your RPO is 24 hours, you could perform backups less frequently (e.g., once a day).</p>
+<p>RPO is a critical aspect of business continuity planning, as it helps ensure that your organization can recover from disruptions with minimal data loss and downtime.</p>
+<h2>RTO (Backup - Recovery Time)</h2>
+<p>In the context of data backup and recovery, Recovery Time Objective (RTO) is a metric used to measure the duration of time within which a business process must be restored after a disruption, such as a system failure or data loss. It's essentially the target time within which the business process must be restored to avoid unacceptable consequences associated with a break in continuity.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>RTO = Time to Detect + Time to Recover</strong></p>
+</li>
+<li>
+<p><strong>Time to Detect</strong>: This is the time taken to identify that a disruption has occurred and that a backup needs to be restored.</p>
+</li>
+<li>
+<p><strong>Time to Recover</strong>: This is the time taken to restore the backup and bring the business process back online.</p>
+</li>
+</ol>
+<p>For example, if your RTO is 4 hours, it means that after detecting a disruption, you should aim to have your business process up and running again within 4 hours. This is a crucial aspect of business continuity planning, as it helps ensure that critical systems and data are restored in a timely manner to minimize downtime and potential losses.</p>
+<h2>Backup Window (Retention - Backup Frequency)</h2>
+<p>In the context of backups, the term &quot;Backup Window&quot; is often used to refer to the time period during which a backup operation is scheduled to occur. This window is typically defined by the system administrator to ensure that the backup process doesn't interfere with normal system operations or user activities.</p>
+<p>The &quot;Retention&quot; part of &quot;Backup Window (Retention - Backup Frequency)&quot; refers to the duration for which backup data is kept. This is crucial for disaster recovery purposes, as it determines how far back you can restore data in case of a loss or corruption.</p>
+<p>&quot;Backup Frequency&quot; is the regular interval at which backups are taken. This could be daily, weekly, monthly, or even more frequently depending on the criticality of the data and the Recovery Time Objective (RTO).</p>
+<p>So, combining these, &quot;Backup Window (Retention - Backup Frequency)&quot; essentially means the time period during which backups are taken (Backup Window), the duration for which these backups are stored (Retention), and how often these backups are taken (Backup Frequency). For example, a backup window of 2 hours every night, with a retention period of 30 days, and a backup frequency of daily would mean that a new backup is taken every night for 2 hours, and these backups are kept for 30 days.</p>
+<h2>Incremental (Retention - Backup Frequency)</h2>
+<p>In the context of backup frequency, &quot;Incremental (Retention - Backup Frequency)&quot; refers to a backup strategy where only the changes made since the last backup are saved, and these incremental backups are retained for a specific period or number of backups. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Incremental</strong>: Instead of creating a full backup every time, an incremental backup only captures the changes that have occurred since the last backup. This makes the backup process faster and uses less storage space.</p>
+</li>
+<li>
+<p><strong>Retention</strong>: The retention policy determines how many of these incremental backups are kept. For example, if you set a retention policy of 7, the system will keep the last 7 incremental backups. This ensures that you can restore data from any point within the last 7 backups.</p>
+</li>
+<li>
+<p><strong>Backup Frequency</strong>: This is how often the backup process occurs. It could be daily, weekly, monthly, etc. In an incremental retention backup strategy, the frequency of full backups is less frequent (like monthly), while the frequency of incremental backups is more frequent (like daily).</p>
+</li>
+</ol>
+<p>So, in essence, Incremental (Retention - Backup Frequency) is a backup strategy that combines the efficiency of incremental backups with the safety of a retention policy, providing a balance between storage space, backup speed, and data recovery options.</p>
+<p><a href="../Differential__Backup_Frequency/index.html">Differential (Backup Frequency)</a></p>
+<p><a href="../Full__Backup_Frequency/index.html">Full (Backup Frequency)</a></p>
+<h2>SLA (Recovery Time Objective)</h2>
+<p>In the context of backups and security, Recovery Time Objective (RTO) is a critical concept. It's a part of a broader disaster recovery planning process, specifically focused on the time it takes to restore a backup after a disruption or disaster. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: Recovery Time Objective is the duration of time within which a business process must be restored, after a disruption, to avoid unacceptable consequences associated with a break in continuity.</p>
+</li>
+<li>
+<p><strong>Purpose</strong>: The primary goal of RTO is to minimize the impact of disruptions or disasters on business operations. It helps organizations set realistic expectations and plan their backup and recovery strategies accordingly.</p>
+</li>
+<li>
+<p><strong>Calculation</strong>: RTO is typically expressed in time (e.g., minutes, hours, days), and it's determined by considering factors such as:</p>
+<ul>
+<li>The criticality of the data or system to business operations.</li>
+<li>The acceptable downtime for the system or data.</li>
+<li>The complexity of the recovery process.</li>
+<li>The availability of resources for recovery.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: If a company determines that its customer relationship management (CRM) system can't be down for more than 4 hours without significant impact, and it takes 2 hours to restore the system from backup, then the RTO would be 4 hours.</p>
+</li>
+</ol>
+<p>In essence, RTO is a key metric in ensuring business continuity and minimizing potential losses due to disruptions or disasters. It's a crucial aspect of a comprehensive backup and security strategy.</p>
+<h2>Recovery (Retention - Backup Frequency)</h2>
+<p>In the context of backup frequency, Recovery (Retention - Backup Frequency) refers to the strategy of maintaining multiple copies of backups over a period of time to ensure that you can recover data from a point in time that is suitable for your needs. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This is the regular interval at which you create a backup of your data. It could be daily, weekly, monthly, or any other interval that suits your needs and the criticality of your data.</p>
+</li>
+<li>
+<p><strong>Retention</strong>: This is the period of time during which you keep the backups. It determines how far back you can recover your data. For example, if you have a retention policy of 30 days, you can recover data from any point within the last 30 days.</p>
+</li>
+<li>
+<p><strong>Recovery (Retention - Backup Frequency)</strong>: This is the combination of the above two. It's the process of restoring data from a backup that is both recent enough (based on backup frequency) and old enough (based on retention policy) to meet your recovery needs. For instance, if you have a backup frequency of daily and a retention policy of 30 days, you can recover data from any point within the last 30 days, with the most recent backup being from yesterday.</p>
+</li>
+</ol>
+<p>The goal of this strategy is to balance the need for frequent backups (to protect against recent data loss) with the need to keep backups for a sufficient period of time (to protect against data loss that occurred some time ago). It's particularly useful in scenarios where data might need to be recovered from a point in time before the most recent backup, such as in cases of accidental deletion or data corruption.</p>
+<h2>Schedule (Retention - Backup Frequency)</h2>
+<p>In the context of backup frequency, &quot;Schedule (Retention - Backup Frequency)&quot; refers to the predefined time intervals at which data is backed up and the duration for which these backups are retained. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This is the regular interval at which data is backed up. It could be daily, weekly, monthly, or even more frequently, depending on how critical the data is and how quickly it changes. For example:</p>
+<ul>
+<li>Daily: Backups are created every 24 hours.</li>
+<li>Weekly: Backups are created once a week, typically on a specific day (e.g., Sunday).</li>
+<li>Monthly: Backups are created once a month, usually on a specific day (e.g., the first day of the month).</li>
+</ul>
+</li>
+<li>
+<p><strong>Retention</strong>: This refers to the duration for which backup data is kept. Retention policies are crucial for ensuring that you have access to data for a certain period, but also for managing storage space. For instance, you might retain:</p>
+<ul>
+<li>Daily backups for a week.</li>
+<li>Weekly backups for a month.</li>
+<li>Monthly backups for a year.</li>
+</ul>
+</li>
+</ol>
+<p>So, a schedule that combines these two aspects might look like this:</p>
+<ul>
+<li>
+<p><strong>Daily backups</strong> with a <strong>7-day retention</strong> policy: This means that a new backup is created every day, and each backup is kept for 7 days before being deleted to make room for the next one.</p>
+</li>
+<li>
+<p><strong>Weekly backups</strong> with a <strong>4-week retention</strong> policy: A new backup is created once a week, and each weekly backup is kept for 4 weeks before being deleted.</p>
+</li>
+<li>
+<p><strong>Monthly backups</strong> with a <strong>1-year retention</strong> policy: A new backup is created once a month, and each monthly backup is kept for a year before being deleted.</p>
+</li>
+</ul>
+<h2>Testing (Backup - Recovery Time)</h2>
+<p>In the context of Recovery Time (Backup), Testing (Backup - Recovery Time) refers to the process of validating that your backup and recovery procedures work as expected within a specific time frame. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of your data that can be used to restore it in case of data loss or corruption.</p>
+</li>
+<li>
+<p><strong>Recovery Time</strong>: This is the duration it takes to restore your data from a backup. It includes the time taken to access the backup, restore it, and verify its integrity.</p>
+</li>
+<li>
+<p><strong>Testing Backup - Recovery Time</strong>: This involves simulating a data loss scenario and then measuring the time taken to recover the data from the backup. This test helps ensure that:</p>
+<ul>
+<li>Your backups are complete and usable.</li>
+<li>Your recovery procedures are correct and efficient.</li>
+<li>You can meet your Recovery Time Objective (RTO), which is the duration of time within which the business process must be restored, after a disruption, to avoid unacceptable consequences associated with a break in continuity.</li>
+</ul>
+</li>
+</ol>
+<p>During the test, you should also verify that the recovered data is accurate and that the business processes can resume normally.</p>
+<p>Regular testing of backup and recovery time is crucial to ensure business continuity and to meet compliance requirements. It helps identify and address any potential issues before they cause downtime or data loss.</p>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Versioning (Backup Frequency)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Versioning (Backup Frequency)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Versioning in the context of backups refers to the practice of keeping multiple versions of a backed-up file or data set, allowing you to restore not just the most recent backup, but also previous versions. This is particularly useful when you need to recover data that was accidentally deleted or modified before a certain point in time.</p>
+<p>Backup frequency, on the other hand, refers to how often you create a new backup. This could be daily, weekly, monthly, or even more frequently depending on how critical your data is and how much data you can afford to lose if a backup needs to be restored.</p>
+<p>When combined, versioning and backup frequency determine your Recovery Point Objective (RPO), which is the point in time to which a business process must be restored after a disruption. For example, if you're backing up your data daily and keeping 7 versions, your RPO is 24 hours, meaning you could potentially lose up to a day's worth of data in a recovery scenario.</p>
+<h2>Incremental (Versioning - Backup Frequency)</h2>
+<p>Incremental (Versioning - Backup Frequency) in the context of backup frequency refers to a backup strategy where only the changes made since the last backup are saved. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: This is the initial backup where all data is saved. It serves as a baseline for subsequent backups.</p>
+</li>
+<li>
+<p><strong>Incremental Backup</strong>: After the full backup, instead of saving all data again, only the changes made since the last backup are saved. This includes new, modified, or deleted files. This process is repeated at regular intervals (like daily, weekly, etc.).</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: This is the ability to recover previous versions of a file. Incremental backups with versioning allow you to restore not just the most recent backup, but also previous states of your data.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>You perform a full backup on Monday.</li>
+<li>On Tuesday, you make some changes to your files. You perform an incremental backup, saving only those changes.</li>
+<li>On Wednesday, you make more changes. Another incremental backup is performed, saving only the changes made since Tuesday's backup.</li>
+</ul>
+<p>In this way, you have a full backup and two incremental backups, allowing you to recover your data to its state on Monday, Tuesday, or Wednesday. The frequency of these backups depends on how often you want to capture changes and how much storage space you have available.</p>
+<p><a href="../Differential__Backup_Frequency/index.html">Differential (Backup Frequency)</a></p>
+<p><a href="../Full__Backup_Frequency/index.html">Full (Backup Frequency)</a></p>
+<h2>Retention (Backup - Recovery Time)</h2>
+<p>In the context of data backup and recovery, &quot;Retention (Backup - Recovery Time)&quot; is a metric that measures the time taken to restore data from a backup to a functional state after a disruption or loss. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of data that can be used to restore the original in case of data loss or corruption.</p>
+</li>
+<li>
+<p><strong>Recovery Time</strong>: This is the time taken to restore data from a backup to a usable state. It includes the time taken to access the backup, restore it to the production environment, and ensure it's functioning correctly.</p>
+</li>
+<li>
+<p><strong>Retention (Backup - Recovery Time)</strong>: This is the difference between the time when the backup was created and the time when the data was successfully restored. It's essentially the time during which data could potentially be lost or inaccessible.</p>
+</li>
+</ol>
+<p>For example, if you backed up your data at 12:00 PM and were able to restore it to a functional state by 1:30 PM, your Retention (Backup - Recovery Time) would be 1.5 hours. This metric helps organizations understand how quickly they can recover from data loss and maintain business continuity.</p>
+<h2>Schedule (Versioning - Backup Frequency)</h2>
+<p>In the context of backup frequency, &quot;Schedule (Versioning - Backup Frequency)&quot; refers to the predefined intervals at which backups are automatically created and stored, along with their versioning history. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Schedule</strong>: This is the time interval at which backups are taken. It could be daily, weekly, monthly, or even more frequently, depending on the criticality of the data and the organization's backup policy.</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: Versioning in backups refers to maintaining multiple copies of data at different points in time. Each backup taken at a specific interval is a new version of the data. This allows you to restore data to a specific point in time if needed, rather than just the most recent backup.</p>
+</li>
+<li>
+<p><strong>Backup Frequency</strong>: This is essentially the interval at which backups are taken. It's determined by the schedule set for the backups. For example, if you have a daily backup schedule, the backup frequency is once a day.</p>
+</li>
+</ol>
+<p>So, &quot;Schedule (Versioning - Backup Frequency)&quot; essentially means the regular intervals at which backups are taken and stored, along with their version history. This ensures that you have multiple points of recovery in case of data loss or corruption.</p>
+<h2>Frequency (Backup - Recovery Time)</h2>
+<p>In the context of data backup and recovery, Frequency (Backup - Recovery Time) is a measure of how often a backup is performed and how quickly data can be restored from that backup in case of a loss or disaster. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how regularly you create a backup of your data. It could be daily, weekly, monthly, or any other interval. The frequency depends on how critical your data is and how much data you can afford to lose. For example, a business with critical data might need daily backups, while a personal user might be fine with weekly backups.</p>
+</li>
+<li>
+<p><strong>Recovery Time</strong>: This is the time taken to restore data from a backup to a functional state after a loss or disaster. It includes the time taken to identify the problem, locate the backup, restore the data, and test the restored data to ensure it's working correctly.</p>
+</li>
+<li>
+<p><strong>Backup - Recovery Time</strong>: This is the combined time taken for both creating a backup and recovering data from it. It's important to consider both aspects because a backup is only useful if you can recover data from it quickly and efficiently when needed.</p>
+</li>
+</ol>
+<p>So, in essence, Frequency (Backup - Recovery Time) is about understanding how often you're protecting your data and how quickly you can get it back if something goes wrong. It's a key aspect of any data backup strategy.</p>
+<h2>Rotation (Versioning - Backup Frequency)</h2>
+<p>In the context of backup frequency, &quot;Rotation&quot; or &quot;Versioning&quot; refers to the practice of keeping multiple versions of backed-up data over time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This is the regular interval at which you create backups. It could be daily, weekly, monthly, etc.</p>
+</li>
+<li>
+<p><strong>Rotation/Versioning</strong>: This is the strategy of maintaining multiple backups, each representing a specific point in time. Here are a few common rotation strategies:</p>
+<ul>
+<li>
+<p><strong>Grandfather-Father-Son (GFS) Rotation</strong>: This is a three-tiered backup strategy where:<br />
+- The &quot;Son&quot; backup is the most recent and is updated frequently (daily or hourly).<br />
+- The &quot;Father&quot; backup is less frequent (weekly or monthly) and serves as a recovery point if the &quot;Son&quot; backup is corrupted or incomplete.<br />
+- The &quot;Grandfather&quot; backup is the least frequent (yearly) and acts as a long-term archive.</p>
+</li>
+<li>
+<p><strong>Incremental Rotation</strong>: In this method, only the changes since the last backup are saved. This is efficient in terms of storage space but can be complex to restore from.</p>
+</li>
+<li>
+<p><strong>Full + Incremental Rotation</strong>: This combines the best of both worlds. A full backup is taken at a specific interval (like weekly), and then incremental backups are taken daily. This makes restores faster and more efficient.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>The goal of rotation is to provide multiple recovery points in case of data loss or corruption, and to ensure that you can restore data to a specific point in time. It's a crucial aspect of a comprehensive backup strategy.</p>
+<h2>Snapshots (Versioning - Backup Frequency)</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>In the context of backup frequency, snapshots, also known as versioning, refer to the process of capturing the state of a system or data at a specific point in time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how often you create backups. It could be daily, weekly, monthly, or any other interval that suits your needs. The frequency depends on how critical your data is and how much data loss you're willing to tolerate in case of a disaster.</p>
+</li>
+<li>
+<p><strong>Snapshots (Versioning)</strong>: Within these backup intervals, snapshots allow you to create multiple points of recovery. Instead of just having one backup per interval, you have several. Each snapshot is a point-in-time copy of your data.</p>
+<ul>
+<li>
+<p><strong>Incremental Snapshots</strong>: These are snapshots that only capture changes since the last snapshot. They're space-efficient but can be time-consuming to restore from.</p>
+</li>
+<li>
+<p><strong>Full Snapshots</strong>: These capture all data at the time of the snapshot. They're quicker to restore from but use more storage space.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Backup Frequency and Snapshots</strong>: The frequency of your backups determines how many snapshots you keep. For example, if you're doing daily backups, you might keep 7-30 days' worth of snapshots, depending on your retention policy.</p>
+</li>
+</ol>
+<p>The benefit of snapshots is that they provide more flexibility in recovery. If you realize you need to restore data from a specific point in time, you can do so without having to rely on a single backup. However, they do use more storage space, so there's a trade-off to consider.</p>
+
+</body>
+</html>

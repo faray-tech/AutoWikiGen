@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Paths (Shells)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Paths (Shells)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, particularly Unix-like systems such as Linux and macOS, a path (also known as a shell path) is a sequence of directories that the shell uses to search for executable files. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary purpose of a path is to allow users to run commands and access files without specifying their full path. For example, typing <code>ls</code> instead of <code>/bin/ls</code> to list files in the current directory.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: A path is a colon-separated list of directories. For instance, <code>:/bin:/usr/bin</code> is a path where the shell will search for commands in the following order: the current directory (represented by <code>:</code>), <code>/bin</code>, and <code>/usr/bin</code>.</p>
+</li>
+<li>
+<p><strong>Types of Paths</strong>: There are two main types of paths in Unix-like systems:</p>
+<ul>
+<li><strong>Search Path (PATH)</strong>: This is used to search for executable files (commands). It's an environment variable that you can view with <code>echo $PATH</code>.</li>
+<li><strong>Directory Path (PWD)</strong>: This represents the current working directory. You can view it with <code>pwd</code> (print working directory) command.</li>
+</ul>
+</li>
+<li>
+<p><strong>Adding to Path</strong>: You can add directories to your path using the <code>export</code> command in the terminal. For example, to add <code>/usr/local/bin</code> to your path, you would type <code>export PATH=&quot;/usr/local/bin:$PATH&quot;</code>.</p>
+</li>
+<li>
+<p><strong>Path Resolution</strong>: When you enter a command without a full path, the shell searches for it in the directories listed in your path, in the order they appear. The first occurrence of the command is the one that will be executed.</p>
+</li>
+</ol>
+<h2>File System</h2>
+<p>A file system is a logical structure used by the operating system to organize, manage, and store data on a storage device such as a hard disk or SSD. It defines how files are stored, named, and accessed. Here's a brief explanation of file systems in the context of shells (command-line interfaces) in operating systems:</p>
+<ol>
+<li>
+<p><strong>File System Hierarchy</strong>: Most file systems have a hierarchical structure, with a root directory (denoted by <code>/</code> on Unix-based systems like Linux and macOS, or <code>\</code> on Windows) at the top. Directories (or folders) can contain other directories and files.</p>
+</li>
+<li>
+<p><strong>File Operations</strong>: Shells allow users to perform various operations on files and directories, such as:</p>
+<ul>
+<li>Creating (<code>mkdir</code>, <code>touch</code>)</li>
+<li>Reading (<code>cat</code>, <code>less</code>, <code>type</code>)</li>
+<li>Writing (<code>echo &gt;</code>, <code>vi</code>, <code>nano</code>)</li>
+<li>Deleting (<code>rm</code>, <code>rmdir</code>)</li>
+<li>Moving/Copying (<code>mv</code>, <code>cp</code>)</li>
+<li>Listing (<code>ls</code>)</li>
+<li>Changing permissions (<code>chmod</code>, <code>chown</code>)</li>
+</ul>
+</li>
+<li>
+<p><strong>File System Types</strong>: Different operating systems use different file systems. Some common ones are:</p>
+<ul>
+<li><strong>Unix-based systems</strong>:<br />
+- ext4 (Linux)<br />
+- HFS+ (macOS, deprecated in newer versions)<br />
+- APFS (macOS, introduced in macOS High Sierra)</li>
+<li><strong>Windows</strong>:<br />
+- NTFS (New Technology File System)<br />
+- FAT32 (File Allocation Table 32)<br />
+- exFAT (Extended File Allocation Table)</li>
+</ul>
+</li>
+<li>
+<p><strong>File System Commands</strong>: Shells provide commands to interact with the file system. Here are a few examples:</p>
+<ul>
+<li><code>pwd</code>: Print Working Directory (show the full path of the current directory)</li>
+<li><code>cd</code>: Change Directory (navigate to a different directory)</li>
+<li><code>ls</code>: List (show the contents of a directory)</li>
+<li><code>cp</code>: Copy (create a copy of a file or directory)</li>
+<li><code>mv</code>: Move (rename or move a file or directory)</li>
+<li><code>rm</code>: Remove (delete a file or directory)</li>
+<li><code>touch</code>: Create an empty file or update the access time of a file</li>
+<li><code>cat</code>: Concatenate and display file content</li>
+<li><code>less</code>: View file content page by page</li>
+<li><code>chmod</code>: Change file permissions</li>
+<li><code>chown</code>: Change file ownership</li>
+</ul>
+</li>
+</ol>
+<h2>Directories (Paths)</h2>
+<p>In the context of shells (command-line interfaces) in operating systems, directories (also known as folders) are a fundamental concept used to organize and store files. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Directory Structure</strong>: Directories are arranged in a hierarchical structure, often referred to as a directory tree. The top of this tree is the root directory, represented by a forward slash (<code>/</code>) in Unix-based systems (like Linux and macOS) and a backslash (<code>\</code>) in Windows.</p>
+</li>
+<li>
+<p><strong>Path</strong>: A path is the route to a file or directory in the directory tree. It's a string that specifies the location of a file or directory relative to the root directory. For example, <code>/home/user/documents</code> is a path to a directory named 'documents' located inside the 'user' directory, which is inside the 'home' directory.</p>
+</li>
+<li>
+<p><strong>Absolute Path</strong>: An absolute path starts from the root directory and specifies the exact location of a file or directory. For instance, <code>/home/user/documents/file.txt</code> is the absolute path to a file named 'file.txt' located in the 'documents' directory.</p>
+</li>
+<li>
+<p><strong>Relative Path</strong>: A relative path is based on the current working directory (CWD), which is the directory where you are currently located in the file system. Relative paths are useful because they allow you to access files and directories without having to specify their full location from the root. For example, if you're in the 'documents' directory, you can refer to 'file.txt' simply as 'file.txt', which is a relative path.</p>
+</li>
+<li>
+<p><strong>Commands</strong>: Shells provide commands to work with directories and paths. Some common commands include:</p>
+<ul>
+<li><code>pwd</code>: Print Working Directory - shows the full path of the current working directory.</li>
+<li><code>ls</code>: List - lists the contents of a directory. You can specify a path to list the contents of a different directory.</li>
+<li><code>cd</code>: Change Directory - changes the current working directory to the specified path.</li>
+<li><code>mkdir</code>: Make Directory - creates a new directory.</li>
+<li><code>rmdir</code>: Remove Directory - removes an empty directory.</li>
+<li><code>cp</code>: Copy - copies a file or directory from one location to another.</li>
+<li><code>mv</code>: Move - moves or renames a file or directory.</li>
+<li><code>touch</code>: creates an empty file or updates the timestamp of an existing file.</li>
+</ul>
+</li>
+</ol>
+<p><a href="../../File_Systems__Operating_Systems/Inodes__File_Systems_-_Operating_Systems/index.html">Inodes (File Systems - Operating Systems)</a></p>
+<h2>Links (Paths)</h2>
+<p>In the context of shells (command-line interpreters) in operating systems, a link or path is a way to locate and access files, directories, or other resources on a computer system. Here are two main types of links/paths:</p>
+<ol>
+<li>
+<p><strong>Absolute Path</strong>: This is the full path from the root directory (/) to the desired file or directory. It starts with a forward slash (/) and includes all the necessary subdirectories. For example, in a Unix-based system like Linux or macOS, the absolute path to the home directory of the current user would be <code>/home/username</code>.</p>
+<ul>
+<li>Example: <code>/usr/bin/python3</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Relative Path</strong>: This is a path relative to the current working directory. It doesn't start with a forward slash and can use symbols like <code>.</code> (current directory) and <code>..</code> (parent directory) to navigate. For instance, if you're in your home directory and want to access your Documents folder, you could use <code>./Documents</code> or simply <code>Documents</code>.</p>
+<ul>
+<li>Example: <code>./scripts/script.sh</code></li>
+</ul>
+</li>
+</ol>
+<p>Additionally, there are two types of links that allow you to access files or directories:</p>
+<ul>
+<li>
+<p><strong>Symbolic Link (Symlink)</strong>: This is a type of link that points to another file or directory. It's essentially a reference to the original file or directory. If you change the original file, the symlink will reflect those changes. Symbolic links are useful for creating shortcuts or providing access to files in different locations.</p>
+<ul>
+<li>Example: <code>ln -s /path/to/original /path/to/symlink</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Hard Link</strong>: This is a direct reference to the same file as the original. Any changes made to the original file will be reflected in the hard link, and vice versa. Unlike symbolic links, hard links cannot point to directories, only files.</p>
+<ul>
+<li>Example: <code>ln /path/to/original /path/to/hardlink</code></li>
+</ul>
+</li>
+</ul>
+<h2>Pathnames</h2>
+<p>Pathnames in the context of shells and operating systems are used to locate files and directories (folders) on a computer's file system. They are essentially a way of specifying the location of a file or directory in relation to a starting point, known as the root directory.</p>
+<p>Here are some key points about pathnames:</p>
+<ol>
+<li>
+<p><strong>Structure</strong>: A pathname consists of a series of directory names separated by a specific delimiter (like <code>/</code> on Unix-based systems or <code>\</code> on Windows). For example, <code>/home/user/documents</code> is a pathname that specifies a location in the file system.</p>
+</li>
+<li>
+<p><strong>Root Directory</strong>: The root directory is the top-level directory in a file system. In Unix-based systems, it's represented by a single slash (<code>/</code>), while in Windows, it's a drive letter followed by a colon (e.g., <code>C:\</code>).</p>
+</li>
+<li>
+<p><strong>Absolute and Relative Pathnames</strong>: There are two types of pathnames:</p>
+<ul>
+<li><strong>Absolute Pathnames</strong>: These start from the root directory. For example, <code>/home/user</code> is an absolute pathname.</li>
+<li><strong>Relative Pathnames</strong>: These start from the current working directory (the directory where you are currently located in the file system). For example, if you're in the <code>/home/user</code> directory, <code>documents</code> is a relative pathname to the <code>documents</code> folder in your home directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Special Directories</strong>: Some pathnames have special meanings. For example, <code>.</code> refers to the current directory, and <code>..</code> refers to the parent directory.</p>
+</li>
+<li>
+<p><strong>File Operations</strong>: Pathnames are used in various file operations like creating, reading, writing, deleting, and listing files and directories. For instance, to read a file named <code>data.txt</code> located in the <code>/home/user/documents</code> directory, you would use the command <code>cat /home/user/documents/data.txt</code>.</p>
+</li>
+</ol>
+<h2>Absolute</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>Absolute shells, also known as command-line interpreters or command-line shells, are a type of shell in operating systems that provide a command-line interface to the user. Here are a few key points about them:</p>
+<ol>
+<li>
+<p><strong>Command-Line Interface</strong>: Absolute shells interact with users through a command line, where users type commands to perform tasks. This is in contrast to graphical user interfaces (GUIs), where users interact with menus, icons, and windows.</p>
+</li>
+<li>
+<p><strong>Text-Based</strong>: They are text-based, meaning they display and accept text input. This makes them highly customizable and scriptable, as commands can be written into scripts for automation.</p>
+</li>
+<li>
+<p><strong>Interpreter</strong>: Absolute shells are interpreters, meaning they interpret and execute commands directly, without the need for compilation. This makes them fast for simple tasks, but they can be slower for complex tasks compared to compiled programs.</p>
+</li>
+<li>
+<p><strong>Examples</strong>: Some popular examples of absolute shells include:</p>
+<ul>
+<li>Bourne Shell (sh) and its derivatives like Bourne Again Shell (bash), Z Shell (zsh), and Korn Shell (ksh) on Unix-like systems (like Linux and macOS).</li>
+<li>Command Prompt (cmd.exe) and PowerShell on Windows.</li>
+</ul>
+</li>
+<li>
+<p><strong>Features</strong>: Absolute shells typically provide features like command history, tab completion, and the ability to pipe (redirect) the output of one command as input to another, allowing for powerful and flexible command chaining.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: They are often used for tasks like file management, process management, scripting, and system administration. They also provide a way to interact with the system at a lower level, giving users more control and flexibility.</p>
+</li>
+</ol>
+<h2>Relative</h2>
+<p>In the context of operating systems, &quot;shells&quot; refer to the user interfaces that allow users to interact with the system. The term &quot;relative&quot; in this context typically refers to the concept of relative paths, which are used to specify file locations based on the current working directory, rather than absolute paths which are based on the root directory.</p>
+<p>Here's a brief explanation of these concepts:</p>
+<ol>
+<li>
+<p><strong>Shells</strong>: Shells are command-line interpreters or terminal emulators that provide a command-line interface to the operating system. They allow users to execute commands, run scripts, and manage system resources. Some popular shells include:</p>
+<ul>
+<li>Bourne Shell (sh)</li>
+<li>Bourne Again Shell (bash)</li>
+<li>C Shell (csh)</li>
+<li>TENEX C Shell (tcsh)</li>
+<li>Z Shell (zsh)</li>
+</ul>
+</li>
+<li>
+<p><strong>Relative Paths</strong>: Relative paths are used to specify the location of a file or directory in relation to the current working directory. They start with a dot ('.') to indicate the current directory, or two dots ('..') to indicate the parent directory. Here are some examples:</p>
+<ul>
+<li><code>.</code>: the current directory</li>
+<li><code>..</code>: the parent directory</li>
+<li><code>./file.txt</code>: the file 'file.txt' in the current directory</li>
+<li><code>../dir/file.txt</code>: the file 'file.txt' in the 'dir' directory, which is in the parent directory of the current directory</li>
+</ul>
+</li>
+</ol>
+<p>Using relative paths can make commands and scripts more portable and easier to understand, as they don't rely on the system's absolute path structure.</p>
+<h2>Current Working Directory</h2>
+<p>The Current Working Directory (CWD) in a shell (command-line interface) of an operating system is the directory (folder) where the shell is currently operating. It's the default location where commands are executed and files are searched for, unless a full path is provided.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Default Directory</strong>: When you first open a shell, the CWD is usually your home directory. For example, on Unix-based systems like Linux and macOS, it's typically <code>/home/username</code>, and on Windows, it's the user's profile directory, like <code>C:\Users\Username</code>.</p>
+</li>
+<li>
+<p><strong>Change Directory (cd)</strong>: You can change the CWD using the <code>cd</code> command followed by the directory path. For instance, <code>cd /etc</code> will change the CWD to the <code>/etc</code> directory.</p>
+</li>
+<li>
+<p><strong>List Directory (ls or dir)</strong>: To see the contents of the current directory, use <code>ls</code> on Unix-based systems or <code>dir</code> on Windows.</p>
+</li>
+<li>
+<p><strong>Absolute and Relative Paths</strong>: When you specify a path, it can be either absolute (full path from the root directory) or relative (path from the current directory).</p>
+</li>
+<li>
+<p><strong>PWD Command</strong>: To see the full path of the current working directory, use the <code>pwd</code> command in Unix-based systems or <code>cd</code> without any argument in Windows.</p>
+</li>
+</ol>
+<p>For example, if your CWD is <code>/home/user</code> and you run <code>ls</code>, it will list the contents of the <code>/home/user</code> directory. If you then run <code>cd docs</code> and <code>ls</code>, it will list the contents of the <code>docs</code> directory inside your home directory.</p>
+<h2>Root Directory (Paths)</h2>
+<p>In the context of shells and operating systems, the root directory, often denoted as &quot;/&quot;, is the top-level directory in a hierarchical file system. It's the starting point for all paths and is the first directory that the system sees when it boots up. Here are a few key points about the root directory:</p>
+<ol>
+<li>
+<p><strong>Location</strong>: The root directory is located at the top of the file system hierarchy. It's the first directory that the system encounters when it starts up.</p>
+</li>
+<li>
+<p><strong>Contents</strong>: The root directory contains several important directories and files, such as:</p>
+<ul>
+<li><code>/bin</code>: Essential command binaries.</li>
+<li><code>/etc</code>: System-wide configuration files.</li>
+<li><code>/var</code>: Variable files, such as logs and databases.</li>
+<li><code>/usr</code>: User-related files, like binaries and libraries.</li>
+<li><code>/home</code>: User home directories.</li>
+<li><code>/root</code>: The home directory for the root user.</li>
+<li><code>/boot</code>: Files needed to boot the system.</li>
+<li><code>/dev</code>: Device files.</li>
+<li><code>/proc</code> and <code>/sys</code>: Virtual filesystems providing information about the system's processes and hardware.</li>
+</ul>
+</li>
+<li>
+<p><strong>Access</strong>: The root directory is owned by the root user (superuser) and has permissions that allow only the root user to write to it. This is a security measure to prevent unauthorized changes to the system's core files.</p>
+</li>
+<li>
+<p><strong>Paths</strong>: In Unix-like systems, paths are specified relative to the root directory. For example, <code>/etc/passwd</code> refers to the <code>passwd</code> file located in the <code>etc</code> directory, which is a child of the root directory.</p>
+</li>
+<li>
+<p><strong>Special Symbol</strong>: The root directory is often represented by a single slash (<code>/</code>) in paths. For instance, <code>/usr/bin</code> refers to the <code>bin</code> directory located inside the <code>usr</code> directory, which is a child of the root directory.</p>
+</li>
+</ol>
+<h2>Path Resolution</h2>
+<p>Path Resolution in the context of shells (command-line interpreters) in operating systems refers to the process of finding the full path to a command or executable file when only the file name is provided. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Search Path</strong>: When you enter a command in the shell, it doesn't know where to find the executable unless you provide the full path. So, it searches for the command in a list of directories specified in the <code>PATH</code> environment variable.</p>
+</li>
+<li>
+<p><strong>PATH Variable</strong>: The <code>PATH</code> variable is a colon-separated (<code>:</code> on Unix-based systems, <code>;</code> on Windows) list of directories. For example, on a Unix-based system, it might look like this: <code>PATH=/usr/bin:/bin:/usr/sbin:/sbin</code>.</p>
+</li>
+<li>
+<p><strong>Path Resolution Process</strong>: When you enter a command, the shell does the following:</p>
+<ul>
+<li>It takes the first directory in the <code>PATH</code> and appends the command name to it.</li>
+<li>It checks if a file with that name exists and is executable.</li>
+<li>If it finds such a file, it runs it. If not, it moves on to the next directory in the <code>PATH</code>.</li>
+<li>If it can't find the command in any of the directories listed in <code>PATH</code>, it returns an error.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: If your <code>PATH</code> is <code>/usr/bin:/bin</code> and you type <code>ls</code>, the shell will first try to run <code>/usr/bin/ls</code>, and if that fails, it will try to run <code>/bin/ls</code>. If both of these fail, you'll get a &quot;command not found&quot; error.</p>
+</li>
+<li>
+<p><strong>Absolute and Relative Paths</strong>: If you provide an absolute path to the command (like <code>/usr/bin/ls</code>), the shell doesn't need to search the <code>PATH</code>; it runs the command directly. Relative paths (like <code>bin/ls</code>) are also possible, but they're less common.</p>
+</li>
+</ol>
+<h2>File Operations (Paths)</h2>
+<p>In the context of shells (command-line interpreters) in operating systems, file operations involving paths are crucial for locating and manipulating files and directories. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Path</strong>: A path is a unique identifier of a file or directory's location in the file system hierarchy. It's a string that starts from the root directory (/) and follows the directory structure down to the file or directory.</p>
+</li>
+<li>
+<p><strong>Absolute Path</strong>: An absolute path starts from the root directory (/) and specifies the exact location of a file or directory. For example, in Unix-based systems (like Linux or macOS), <code>/home/user/documents/file.txt</code> is an absolute path.</p>
+</li>
+<li>
+<p><strong>Relative Path</strong>: A relative path is based on the current working directory (CWD), which is the directory where you are currently located in the file system. Relative paths are useful because they don't change regardless of where you are in the file system. For example, if your CWD is <code>/home/user</code> and you want to access <code>documents/file.txt</code>, you can use the relative path <code>./documents/file.txt</code>.</p>
+</li>
+<li>
+<p><strong>File Operations</strong>: Shells provide several commands to perform file operations using paths. Here are a few common ones:</p>
+<ul>
+<li>
+<p><strong>cd (Change Directory)</strong>: Changes the current working directory to the specified path. For example, <code>cd /home/user</code> changes the CWD to <code>/home/user</code>.</p>
+</li>
+<li>
+<p><strong>ls (List)</strong>: Lists the contents of the current directory or the directory specified by the path. For example, <code>ls /home/user</code> lists the contents of <code>/home/user</code>.</p>
+</li>
+<li>
+<p><strong>cp (Copy)</strong>: Copies a file or directory from the source path to the destination path. For example, <code>cp /home/user/file.txt /tmp</code> copies <code>file.txt</code> from <code>/home/user</code> to <code>/tmp</code>.</p>
+</li>
+<li>
+<p><strong>mv (Move)</strong>: Moves or renames a file or directory from the source path to the destination path. For example, <code>mv /home/user/file.txt /tmp</code> moves <code>file.txt</code> from <code>/home/user</code> to <code>/tmp</code>.</p>
+</li>
+<li>
+<p><strong>rm (Remove)</strong>: Removes (deletes) a file or directory at the specified path. For example, <code>rm /home/user/file.txt</code> deletes <code>file.txt</code> from <code>/home/user</code>.</p>
+</li>
+<li>
+<p><strong>touch</strong>: Creates an empty file at the specified path. For example, <code>touch /home/user/newfile.txt</code> creates an empty file named <code>newfile.txt</code> in <code>/home/user</code>.</p>
+</li>
+<li>
+<p><strong>pwd (Print Working Directory)</strong>: Displays the full path of the current working directory.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Understanding file paths and these basic file operations is essential for navigating and manipulating files and directories in the shell.</p>
+<h2>File Permissions (Paths)</h2>
+<p>File permissions in the context of shells (command-line interfaces) in operating systems like Unix/Linux or macOS are a set of rules that control who can access, read, write, or execute files and directories. These permissions are crucial for maintaining security and controlling access to your system's resources. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Types of Permissions</strong>: There are three types of permissions for files and directories:</p>
+<ul>
+<li><strong>Read (r)</strong>: Allows users to open and read the contents of a file or list the contents of a directory.</li>
+<li><strong>Write (w)</strong>: Allows users to modify or delete a file, or add/remove files from a directory.</li>
+<li><strong>Execute (x)</strong>: Allows users to run a file as a program or traverse a directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Users</strong>: There are three types of users in Unix/Linux:</p>
+<ul>
+<li><strong>Owner (u)</strong>: The user who created the file or directory.</li>
+<li><strong>Group (g)</strong>: A collection of users. Every file is associated with a group, and users can be members of multiple groups.</li>
+<li><strong>Others (o)</strong>: All other users on the system who are not the owner or in the file's group.</li>
+</ul>
+</li>
+<li>
+<p><strong>Permission Levels</strong>: Permissions can be set at three levels:</p>
+<ul>
+<li><strong>User (u)</strong>: Applies to the owner of the file.</li>
+<li><strong>Group (g)</strong>: Applies to the group the file belongs to.</li>
+<li><strong>Others (o)</strong>: Applies to all other users.</li>
+</ul>
+</li>
+<li>
+<p><strong>Setting Permissions</strong>: You can set permissions using the <code>chmod</code> command in the shell. For example, to give the owner read, write, and execute permissions, and give the group and others only read and execute permissions, you would use:</p>
+</li>
+</ol>
+<pre><code>   chmod u=rwx,g=rx,o=rx file_name
+</code></pre>
+<p>Alternatively, you can use symbolic representations like <code>+rwx</code>, <code>-rw-</code>, etc. For instance, to give the owner read, write, and execute permissions, and give the group and others only read and execute permissions, you would use:</p>
+<pre><code>   chmod u+rx,g+rx,o+rx file_name
+</code></pre>
+<ol start="5">
+<li><strong>Directory Permissions</strong>: Directory permissions are slightly different. The read permission allows users to list the contents of the directory, the write permission allows users to create, rename, or delete files in the directory, and the execute permission allows users to enter the directory (i.e., change their current directory to it).</li>
+</ol>
+<p>To view the permissions of a file or directory, you can use the <code>ls -l</code> command in the shell.</p>
+<h2>File Attributes (Inodes)</h2>
+<p>In file systems, especially Unix-like operating systems, a file's metadata is stored in data structures called inodes (short for &quot;index nodes&quot;). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Metadata</strong>: Inodes store metadata about a file, which includes information like the file's ownership, permissions, size, and location on disk. This is separate from the file's actual content (data).</p>
+</li>
+<li>
+<p><strong>Unique Identifier</strong>: Each file has a unique inode number, which is used to identify the file within the file system. This number is used instead of the file's name for internal operations.</p>
+</li>
+<li>
+<p><strong>Data Blocks</strong>: Inodes also point to the data blocks on disk where the file's content is stored. The number of data blocks an inode can point to is limited by the file system's design, which is why very large files can have their own inode.</p>
+</li>
+<li>
+<p><strong>Direct and Indirect Blocks</strong>: Inodes use a hierarchical approach to point to data blocks. The first 12 (or 24, depending on the file system) blocks are pointed to directly. For larger files, inodes use indirect blocks, which point to other blocks that in turn point to the data blocks.</p>
+</li>
+<li>
+<p><strong>Inode Table</strong>: The file system maintains an inode table, which is a data structure that stores all the inodes in the file system. When you create, delete, or modify a file, the operating system updates the corresponding inode in the inode table.</p>
+</li>
+</ol>
+<p>Here's a simple representation:</p>
+<pre><code>Inode Table
+- Inode 1: (metadata) -&gt; (data blocks)
+- Inode 2: (metadata) -&gt; (data blocks)
+- ...
+- Inode N: (metadata) -&gt; (data blocks)
+</code></pre>
+<p>This design allows the file system to efficiently manage files and directories, and it also helps with features like hard links, where multiple names can point to the same inode and thus the same file.</p>
+<h2>File Metadata (Paths)</h2>
+<p>In the context of shells (command-line interfaces) in operating systems, file metadata, including paths, is crucial for file management and navigation. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>File Metadata</strong>: This is information about a file that the system maintains. It includes details like the file's name, size, creation date, permissions, ownership, and location (path). In shells, you can view and manipulate this metadata using various commands.</p>
+</li>
+<li>
+<p><strong>Paths</strong>: A path is a way to locate a file or directory in a file system. It's a string that starts from the root directory (/) and follows the directory hierarchy to reach the desired file or directory. There are two types of paths:</p>
+<ul>
+<li>
+<p><strong>Absolute Path</strong>: This starts from the root directory (/) and specifies the exact location of a file or directory. For example, <code>/home/user/documents/file.txt</code>.</p>
+</li>
+<li>
+<p><strong>Relative Path</strong>: This is relative to the current working directory. It's useful for navigating within the current directory and its subdirectories. For example, if you're in <code>/home/user</code>, <code>documents/file.txt</code> would point to <code>/home/user/documents/file.txt</code>.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here are a few basic commands to interact with file metadata and paths in shells:</p>
+<ul>
+<li>
+<p><code>ls</code>: List files and directories in the current directory. You can use options like <code>-l</code> for detailed listing (including permissions, ownership, size, etc.) and <code>-a</code> to show hidden files.</p>
+</li>
+<li>
+<p><code>pwd</code>: Print the full path of the current working directory.</p>
+</li>
+<li>
+<p><code>cd</code>: Change the current working directory. You can use relative paths here.</p>
+</li>
+<li>
+<p><code>touch</code>: Change or create an empty file. It also updates the file's metadata, like the access and modification times.</p>
+</li>
+<li>
+<p><code>chmod</code>: Change file permissions, which is a part of file metadata.</p>
+</li>
+<li>
+<p><code>chown</code>: Change file ownership, another part of file metadata.</p>
+</li>
+<li>
+<p><code>stat</code>: Display detailed file metadata, including paths.</p>
+</li>
+</ul>
+<h2>File Descriptors (Paths)</h2>
+<p>In the context of shells and operating systems, a file descriptor is a unique identifier (an integer) that represents an open file or input/output (I/O) device. It's used to perform I/O operations like reading, writing, or closing a file. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Standard File Descriptors</strong>: Every process in Unix-like operating systems has three standard file descriptors open by default:</p>
+<ul>
+<li><strong>Standard Input (stdin)</strong>: File descriptor 0, used for reading input. It's typically connected to the keyboard or a terminal.</li>
+<li><strong>Standard Output (stdout)</strong>: File descriptor 1, used for writing output. It's typically connected to the terminal.</li>
+<li><strong>Standard Error (stderr)</strong>: File descriptor 2, used for writing error messages. It's also typically connected to the terminal.</li>
+</ul>
+</li>
+<li>
+<p><strong>File Paths</strong>: File paths are used to locate files on the file system. They can be absolute (starting from the root directory, e.g., <code>/home/user/file.txt</code>) or relative (starting from the current directory, e.g., <code>./file.txt</code>). When a file is opened, the file path is used to locate the file, and a new file descriptor is returned.</p>
+</li>
+<li>
+<p><strong>Opening and Closing Files</strong>: You can open a file using the <code>open()</code> system call, which takes a file path and a set of flags indicating the mode (read, write, append, etc.). It returns a new file descriptor. To close a file, you use the <code>close()</code> system call, passing the file descriptor as an argument.</p>
+</li>
+</ol>
+<p>Here's a simple example in Bash:</p>
+<pre><code class="language-bash"># Open a file for writing and get a new file descriptor
+exec 3&lt;&gt;/path/to/file.txt
+
+# Write to the file using the new file descriptor
+echo &quot;Hello, World!&quot; &gt;&amp;3
+
+# Close the file descriptor
+exec 3&gt;&amp;-
+</code></pre>
+<p>In this example, <code>3</code> is a new file descriptor opened for writing to <code>file.txt</code>. The <code>&gt;&amp;-</code> syntax is used to close the file descriptor.</p>
+<h2>Path Traversal</h2>
+<p>Path Traversal, also known as Directory Traversal, is a technique used to access files or directories that are stored outside of the intended directory. This is typically done by exploiting vulnerabilities in file handling functions of an application or operating system. The attacker manipulates the input to the file handling function to access files that they should not have access to, often by using special characters like &quot;..&quot; to traverse up the directory hierarchy. This can lead to unauthorized data access, data modification, or even data theft. Path Traversal attacks are a type of security vulnerability that can be exploited in various contexts, including web applications, file uploads, and command-line interfaces.</p>
+<h2>Pathname Parsing</h2>
+<p>Pathname Parsing in the context of shells and operating systems refers to the process of breaking down a given file path into its constituent components, such as the drive, directory, base name, and extension. This process is crucial for various operations like file and directory manipulation, navigation, and execution. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Components of a Pathname</strong>:</p>
+<ul>
+<li><strong>Drive</strong>: The drive letter (e.g., 'C:' in Windows) or the root directory (e.g., '/' in Unix/Linux/MacOS).</li>
+<li><strong>Directories</strong>: The hierarchical folders that contain files and other directories.</li>
+<li><strong>Base Name</strong>: The name of the file without its extension (e.g., 'example' in 'example.txt').</li>
+<li><strong>Extension</strong>: The file type or format identifier (e.g., '.txt' in 'example.txt').</li>
+</ul>
+</li>
+<li>
+<p><strong>Parsing Process</strong>:</p>
+<ul>
+<li>The shell receives a command with a pathname, e.g., <code>ls /home/user/documents/file.txt</code> or <code>dir C:\Users\User\Documents\file.txt</code>.</li>
+<li>It splits the pathname at the delimiters (usually '/', '', or ':') to separate the components.</li>
+<li>It then processes each component to perform the desired operation, such as listing files in a directory, changing the current directory, or executing a file.</li>
+</ul>
+</li>
+<li>
+<p><strong>Examples</strong>:</p>
+<ul>
+<li>In <code>ls /home/user/documents/file.txt</code>, the parsing would result in:<br />
+- Drive/Root: '/'<br />
+- Directories: 'home', 'user', 'documents'<br />
+- Base Name: 'file'<br />
+- Extension: '.txt'</li>
+<li>The shell would then list the file 'file.txt' in the 'documents' directory under the 'user' user's home directory.</li>
+</ul>
+</li>
+</ol>
+<p>Pathname parsing is essential for shells to understand and execute user commands efficiently and accurately.</p>
+<h2>Pathname Canonicalization</h2>
+<p>Pathname Canonicalization is a process in operating systems and shells that converts a given pathname into a standard, absolute form. This process helps to resolve any ambiguities or inconsistencies in the pathname, making it easier to work with and ensuring consistent behavior across the system.</p>
+<p>Here's a brief explanation of how it works:</p>
+<ol>
+<li>
+<p><strong>Absolute Path</strong>: The process begins with an absolute or relative pathname. An absolute pathname starts with a root directory (like <code>/</code> on Unix-based systems or <code>C:\</code> on Windows), while a relative pathname is based on the current working directory.</p>
+</li>
+<li>
+<p><strong>Resolution of Symbolic Links</strong>: If the pathname contains symbolic links, they are resolved to their actual targets during canonicalization.</p>
+</li>
+<li>
+<p><strong>Resolution of '..' and '.'</strong>: Any occurrences of <code>..</code> (parent directory) and <code>.</code> (current directory) are resolved. For example, <code>/home/../users</code> would be canonicalized to <code>/users</code>.</p>
+</li>
+<li>
+<p><strong>Removal of Repeated Separators</strong>: Repeated separators (like <code>/</code> on Unix-based systems or <code>\</code> on Windows) are removed. For instance, <code>/home//users</code> would be canonicalized to <code>/home/users</code>.</p>
+</li>
+<li>
+<p><strong>Normalization of Case</strong>: On case-insensitive filesystems, the canonical path is typically converted to a consistent case. For example, <code>/Home/Users</code> might be canonicalized to <code>/home/users</code>.</p>
+</li>
+<li>
+<p><strong>Result</strong>: The final output is an absolute pathname that represents the same location as the original pathname, but in a standardized form.</p>
+</li>
+</ol>
+<p>Here's an example in bash:</p>
+<pre><code class="language-bash">$ pwd
+/home/user
+$ readlink -f ../users
+/users
+</code></pre>
+<p>In this example, <code>../users</code> is a relative pathname that, when canonicalized, points to the same location as <code>/users</code>.</p>
+<h2>Pathname Normalization</h2>
+<p>Pathname normalization in shells (operating systems) is a process that ensures a given pathname is in a canonical form, making it easier to compare paths and perform operations like file existence checks or directory listings. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Absolute vs Relative Paths</strong>: Pathnames can be absolute (starting from the root directory, e.g., <code>/home/user</code>) or relative (starting from the current directory, e.g., <code>./documents</code>).</p>
+</li>
+<li>
+<p><strong>Normalization Process</strong>: Normalization converts a pathname into a standard form. This involves several steps:</p>
+<ul>
+<li><strong>Removing redundant separators</strong>: Multiple consecutive separators (like <code>/</code> on Unix-based systems or <code>\</code> on Windows) are replaced with a single one.</li>
+<li><strong>Resolving <code>.</code> and <code>..</code></strong>: The current directory (<code>.</code>) and parent directory (<code>..</code>) are resolved. For example, <code>/home/.//user/../user</code> is normalized to <code>/home/user</code>.</li>
+<li><strong>Resolving symbolic links</strong>: On systems that support symbolic links, normalization may also resolve them to their target paths.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of Normalization</strong>: Normalization helps in:</p>
+<ul>
+<li><strong>Comparing paths</strong>: Normalized paths can be easily compared. For instance, <code>/home/user</code> and <code>/home/user/</code> are considered equal after normalization.</li>
+<li><strong>Performing operations</strong>: Normalized paths ensure consistent results when performing operations like checking if a file exists or listing directory contents.</li>
+<li><strong>Portability</strong>: Normalized paths are more portable between different shells and operating systems.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example in Bash (Unix-based system):</p>
+<pre><code class="language-bash">$ pwd  # Print Working Directory
+/home/user/../user/documents
+$ pwd -P  # Print Working Directory, without any symlinks
+/home/user/documents
+</code></pre>
+<p>In this example, <code>pwd</code> shows the current path with symbolic links resolved, while <code>pwd -P</code> shows the normalized path.</p>
+<h2>Pathname Resolution</h2>
+<p>Pathname Resolution in the context of shells (command-line interpreters) in operating systems is the process of finding the full path to a file or directory when only a relative or partial path is provided. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Relative Paths</strong>: When you use a relative path, it's interpreted relative to the current working directory. For example, if you're in <code>/home/user</code> and you type <code>ls docs</code>, it will list the contents of the <code>docs</code> directory in the current user's home directory.</p>
+</li>
+<li>
+<p><strong>Absolute Paths</strong>: Absolute paths start from the root directory (<code>/</code> on Unix-based systems, <code>C:\</code> on Windows). They always point to the same location, regardless of the current working directory. For instance, <code>/home/user/docs</code> will always point to the <code>docs</code> directory in the user's home directory.</p>
+</li>
+<li>
+<p><strong>Pathname Resolution</strong>: When you enter a command with a file or directory, the shell needs to find the full path to that file or directory. Here's how it works:</p>
+<ul>
+<li>
+<p>If the path is absolute, the shell uses it as is.</p>
+</li>
+<li>
+<p>If the path is relative, the shell prepends the current working directory to it.</p>
+</li>
+<li>
+<p>If the path is just a filename (without any slashes), the shell searches for it in the following order, as defined by the <code>PATH</code> environment variable:</p>
+<pre><code>  - The current working directory.
+  - Directories listed in `PATH`, separated by `:` on Unix-based systems or `;` on Windows.
+</code></pre>
+</li>
+<li>
+<p>If the shell finds the file in any of these locations, it uses that path. If not, it returns an error.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here's an example:</p>
+<ul>
+<li>If you're in <code>/home/user</code> and you type <code>ls docs</code>, the shell resolves this to <code>/home/user/docs</code>.</li>
+<li>If you type <code>ls man</code>, the shell searches for <code>man</code> in the directories listed in <code>PATH</code>, and if found, uses that path.</li>
+</ul>
+<h2>Pathname Search</h2>
+<p>Pathname Search, also known as Path Search, is a mechanism used by shells (command-line interpreters) in operating systems to locate executable files. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: When you enter a command in a shell, the shell needs to find the executable file associated with that command. It doesn't know the full path to the executable, so it uses pathname search to find it.</p>
+</li>
+<li>
+<p><strong>Process</strong>: The shell searches for the command in a list of directories, known as the <code>PATH</code> variable. The <code>PATH</code> variable is a colon-separated list of directories. For example, it might look like this: <code>/usr/bin:/bin:/usr/sbin:/sbin</code>.</p>
+</li>
+<li>
+<p><strong>Search Order</strong>: The shell searches each directory in the <code>PATH</code> list, in order, for the command. If it finds an executable file with the same name as the command in any of the directories, it uses that file.</p>
+</li>
+<li>
+<p><strong>Example</strong>: If you type <code>ls</code> in a shell, it will search for an executable file named <code>ls</code> in the directories listed in <code>PATH</code>. If it finds one in <code>/bin</code>, it will execute that file.</p>
+</li>
+<li>
+<p><strong>Default Behavior</strong>: If the shell doesn't find an executable file with the same name as the command in any of the directories listed in <code>PATH</code>, it will display an error message saying the command was not found.</p>
+</li>
+<li>
+<p><strong>Setting PATH</strong>: You can set or modify the <code>PATH</code> variable in your shell's configuration file (like <code>.bashrc</code> or <code>.zshrc</code> for bash or zsh) to add or remove directories where the shell should search for commands.</p>
+</li>
+</ol>
+<p>Here's how you can view your current <code>PATH</code> in bash:</p>
+<pre><code class="language-bash">echo $PATH
+</code></pre>
+<p>And in zsh:</p>
+<pre><code class="language-zsh">echo $PATH
+</code></pre>
+<h2>Pathname Expansion</h2>
+<p>Pathname expansion, also known as globbing, is a feature in shells (command-line interpreters) used in operating systems like Unix/Linux and Windows (PowerShell). It's a mechanism that allows users to use wildcard characters to match and expand filenames or paths that match a specified pattern. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Wildcard Characters</strong>: The most common wildcard characters used in pathname expansion are:</p>
+<ul>
+<li><code>*</code>: Matches any number of any characters (including none).</li>
+<li><code>?</code>: Matches exactly one character.</li>
+<li><code>[]</code>: Matches any one character from the set inside the brackets.</li>
+</ul>
+</li>
+<li>
+<p><strong>Expansion</strong>: When you enter a command with wildcards, the shell automatically replaces the wildcard with the actual filenames or paths that match the pattern. For example:</p>
+<ul>
+<li><code>ls *.txt</code> will list all files ending with <code>.txt</code> in the current directory.</li>
+<li><code>rm *.o</code> will delete all files ending with <code>.o</code>.</li>
+<li><code>cp *.{txt,doc} /backup</code> will copy all <code>.txt</code> and <code>.doc</code> files to the <code>/backup</code> directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Metacharacters</strong>: Some characters have special meanings in pathname expansion and need to be escaped with a backslash (<code>\</code>) to treat them as literal characters. For example, to match a file named <code>*.txt</code>, you would use <code>*.txt</code> (without escaping the <code>.</code>).</p>
+</li>
+<li>
+<p><strong>Pathname Expansion vs. Filename Expansion</strong>: Both terms refer to the same concept, but &quot;pathname expansion&quot; is more accurate as it can also match directories and full paths, not just filenames.</p>
+</li>
+<li>
+<p><strong>Disable Pathname Expansion</strong>: You can disable pathname expansion temporarily using the <code>set -f</code> command in Bash, for instance. To re-enable it, use <code>set +f</code>.</p>
+</li>
+</ol>
+<h2>Pathname Substitution</h2>
+<p>Pathname substitution is a feature in shells (command-line interpreters) of operating systems that allows users to replace parts of a file path with special characters or variables. This is particularly useful for working with files and directories in a more efficient and flexible way. Here are a few key aspects of pathname substitution:</p>
+<ol>
+<li>
+<p><strong>Tilde (~)</strong>: Replaces the home directory of the current user. For example, <code>~/Documents</code> refers to the Documents folder in the home directory of the current user.</p>
+</li>
+<li>
+<p><strong>Dot (.)</strong>: Represents the current directory. For instance, <code>./script.sh</code> runs a script located in the current directory.</p>
+</li>
+<li>
+<p><strong>Double Dot (..)</strong>: Represents the parent directory. Using <code>../file</code> refers to the file in the parent directory of the current one.</p>
+</li>
+<li>
+<p><strong>Star (*)</strong>: Acts as a wildcard, matching any number of any characters. For example, <code>*.txt</code> matches all files with a .txt extension in the current directory.</p>
+</li>
+<li>
+<p><strong>Question Mark (?)</strong>: Matches any single character. For instance, <code>data?.txt</code> matches files like data1.txt, dataX.txt, but not data.txt or data123.txt.</p>
+</li>
+<li>
+<p><strong>Brace Expansion</strong>: Allows you to generate multiple file names or paths at once. For example, <code>{file1,file2,file3}.txt</code> expands to <code>file1.txt file2.txt file3.txt</code>.</p>
+</li>
+<li>
+<p><strong>Variable Substitution</strong>: Shell variables can be used to store frequently used paths or values, and then inserted into commands using the <code>$</code> symbol. For instance, if <code>MYDIR</code> is set to <code>/path/to/dir</code>, then <code>$MYDIR</code> can be used to refer to that directory.</p>
+</li>
+</ol>
+<p>These pathname substitution features help users to write more concise and powerful commands, and to automate tasks by reducing the need to type out full paths or repeat common operations.</p>
+<h2>Pathname Manipulation</h2>
+<p>Pathname manipulation in shells (operating systems) refers to the process of working with file paths or directories using commands within a shell environment. This includes tasks like navigating directories, creating, renaming, moving, or deleting files and directories. Here are some basic pathname manipulation commands:</p>
+<ol>
+<li>
+<p><strong>Change Directory (cd)</strong>: Used to navigate between directories.</p>
+<ul>
+<li><code>cd /path/to/directory</code></li>
+<li><code>cd ..</code> (move up one level)</li>
+<li><code>cd ~</code> (move to home directory)</li>
+</ul>
+</li>
+<li>
+<p><strong>List Directory Contents (ls)</strong>: Displays the contents of a directory.</p>
+<ul>
+<li><code>ls</code></li>
+<li><code>ls -l</code> (long format, showing permissions, ownership, size, etc.)</li>
+<li><code>ls -a</code> (include hidden files)</li>
+<li><code>ls -h</code> (human-readable file sizes)</li>
+</ul>
+</li>
+<li>
+<p><strong>Create Directory (mkdir)</strong>: Creates a new directory.</p>
+<ul>
+<li><code>mkdir directory_name</code></li>
+<li><code>mkdir -p /path/to/new/directory</code> (create parent directories as needed)</li>
+</ul>
+</li>
+<li>
+<p><strong>Copy/Move/Rename Files/Directories (cp, mv, mv)</strong>:</p>
+<ul>
+<li><code>cp source destination</code> (copy a file or directory)</li>
+<li><code>mv source destination</code> (move or rename a file or directory)</li>
+</ul>
+</li>
+<li>
+<p><strong>Delete Files/Directories (rm, rmdir, rm -r)</strong>:</p>
+<ul>
+<li><code>rm file_name</code> (remove a file)</li>
+<li><code>rmdir directory_name</code> (remove an empty directory)</li>
+<li><code>rm -r directory_name</code> (remove a directory and its contents recursively)</li>
+</ul>
+</li>
+<li>
+<p><strong>Absolute and Relative Pathnames</strong>: Pathnames can be absolute (starting from the root directory, e.g., <code>/home/user/file.txt</code>) or relative (starting from the current directory, e.g., <code>./file.txt</code>).</p>
+</li>
+</ol>
+<p>These commands are available in various shells like Bash, Zsh, and others, with slight syntax differences. They allow users to interact with the file system and perform common tasks efficiently.</p>
+<h2>Pathname Interpretation</h2>
+<p>Pathname Interpretation in the context of shells (command-line interpreters) in operating systems refers to the process of resolving a given pathname to find the actual file or directory it represents. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Absolute Pathnames</strong>: These are complete paths starting from the root directory (usually <code>/</code> on Unix-based systems and <code>\</code> on Windows). The shell doesn't need to interpret these; it knows exactly where to find the file or directory. For example:</p>
+<ul>
+<li><code>/home/user/documents/file.txt</code></li>
+<li><code>C:\Users\User\Documents\file.txt</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Relative Pathnames</strong>: These are paths relative to the current working directory (CWD). The shell needs to interpret these by starting from the CWD and following the path. For example:</p>
+<ul>
+<li><code>documents/file.txt</code> (in this case, the shell will look for <code>documents</code> in the CWD, then <code>file.txt</code> inside that directory)</li>
+<li><code>..\file.txt</code> (in this case, the shell will go up one level from the CWD, then look for <code>file.txt</code>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Pathname Resolution</strong>: When you enter a command with a pathname, the shell does the following:</p>
+<ul>
+<li>It checks if the pathname is absolute. If it is, it uses it as is.</li>
+<li>If it's relative, it starts from the CWD and follows the path.</li>
+<li>If the path contains symbolic links (on Unix-based systems) or junction points (on Windows), the shell follows these to find the actual file or directory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Path Searching</strong>: When you enter a command without a full pathname, the shell searches for it in a list of directories specified in the <code>PATH</code> environment variable (on Unix-based systems) or <code>PATH</code> environment variable and system32 folder (on Windows). This is how commands like <code>ls</code> or <code>dir</code> work without needing their full path.</p>
+</li>
+</ol>
+<p>In summary, pathname interpretation is the process by which the shell figures out where to find the file or directory you're referring to, based on the type of pathname you've provided.</p>
+<h2>Pathname Translation</h2>
+<p>Pathname Translation in the context of shells (operating systems) is the process of converting a user-provided pathname into an absolute pathname that the system can understand and use to locate a file or directory. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Relative Pathnames</strong>: Users often use relative pathnames, which are paths relative to the current working directory. For example, if the current working directory is <code>/home/user</code> and the user types <code>documents/file.txt</code>, the shell understands this as <code>/home/user/documents/file.txt</code>.</p>
+</li>
+<li>
+<p><strong>Absolute Pathnames</strong>: These are full paths starting from the root directory (<code>/</code>). For instance, <code>/home/user/documents/file.txt</code> is an absolute pathname.</p>
+</li>
+<li>
+<p><strong>Pathname Translation</strong>: When a user enters a command with a pathname, the shell performs the following steps to translate it:</p>
+<ul>
+<li>If the pathname is relative, the shell prepends the current working directory to it.</li>
+<li>If the pathname is absolute, it's already in a format the system can understand.</li>
+<li>The shell then checks if the resulting absolute pathname exists and is accessible.</li>
+</ul>
+</li>
+<li>
+<p><strong>Symbolic Links</strong>: The shell also handles symbolic links during pathname translation. If a symbolic link is encountered, the shell follows it to the target it points to and continues the translation process.</p>
+</li>
+<li>
+<p><strong>Error Handling</strong>: If the pathname translation results in a non-existent or inaccessible path, the shell typically returns an error message.</p>
+</li>
+</ol>
+<p>This process allows users to interact with the file system using relative pathnames, making it more convenient and intuitive to work with directories and files.</p>
+<h2>Pathname Mapping</h2>
+<p>Pathname Mapping in the context of shells (operating systems) is a mechanism that allows you to specify a file's location using a relative path instead of an absolute path. This is particularly useful when you want to refer to a file or directory that's located relative to your current working directory.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Absolute Path</strong>: This is the full path from the root directory to the file or directory you want to access. For example, in Unix-based systems like Linux or macOS, <code>/home/user/documents/file.txt</code> is an absolute path.</p>
+</li>
+<li>
+<p><strong>Relative Path</strong>: This is a path that's relative to your current working directory. For instance, if you're in the <code>/home/user</code> directory and you want to access <code>documents/file.txt</code>, you can use the relative path <code>./documents/file.txt</code>.</p>
+</li>
+<li>
+<p><strong>Pathname Mapping</strong>: This is the process of converting a relative path to an absolute path. The shell does this automatically when you run a command with a relative path. For example, if you're in <code>/home/user</code> and you run <code>ls ./documents</code>, the shell will convert <code>./documents</code> to <code>/home/user/documents</code> before executing the <code>ls</code> command.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<pre><code class="language-bash">$ pwd  # Print Working Directory
+/home/user
+
+$ ls ./documents  # List files in the 'documents' directory relative to the current directory
+file1.txt  file2.txt
+
+$ ls /home/user/documents  # Same as above, but with the absolute path
+file1.txt  file2.txt
+</code></pre>
+<p>In this example, <code>./documents</code> is a relative path that the shell maps to the absolute path <code>/home/user/documents</code>.</p>
+<h2>Pathname Redirection</h2>
+<p>Pathname Redirection is a feature in shells (command-line interpreters) of operating systems that allows the output of a command to be directed to a file instead of the standard output (usually the terminal). This is done using special symbols or operators, typically <code>&gt;</code> for overwriting the file or <code>&gt;&gt;</code> for appending to the file.</p>
+<p>Here's a simple example:</p>
+<ol>
+<li><strong>Overwriting a file:</strong></li>
+</ol>
+<pre><code>   echo &quot;Hello, World!&quot; &gt; output.txt
+</code></pre>
+<p>This command will create a new file named <code>output.txt</code> with the content &quot;Hello, World!&quot;. If the file already exists, it will be overwritten.</p>
+<ol start="2">
+<li><strong>Appending to a file:</strong></li>
+</ol>
+<pre><code>   echo &quot;This is a new line.&quot; &gt;&gt; output.txt
+</code></pre>
+<p>This command will append the string &quot;This is a new line.&quot; to the end of <code>output.txt</code>. If the file doesn't exist, it will be created.</p>
+<p>Pathname Redirection is useful for saving the output of commands for later use, creating files, or even for input redirection (using <code>&lt;</code> symbol) to feed data to commands from files. It's a fundamental feature of shells that helps in automating tasks and scripting.</p>
+<h2>Pathname Aliasing</h2>
+<p>Pathname Aliasing in shells (operating systems) is a feature that allows you to create shortcuts or alternative names for long or complex file paths. This is particularly useful when you frequently access files or directories located in deep or complex directory structures. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of pathname aliasing is to make it easier and faster to work with files and directories by using shorter, more memorable names instead of typing out the full path.</p>
+</li>
+<li>
+<p><strong>Syntax</strong>: The syntax for creating aliases varies depending on the shell you're using. Here are a few examples:</p>
+<ul>
+<li>In Bash (Unix/Linux/MacOS):</li>
+</ul>
+</li>
+</ol>
+<pre><code>     alias myalias='long/complex/path'
+</code></pre>
+<pre><code>- In PowerShell (Windows):
+</code></pre>
+<pre><code>     Set-Alias myalias 'C:\long\complex\path'
+</code></pre>
+<pre><code>- In Fish Shell (Unix/Linux/MacOS):
+</code></pre>
+<pre><code>     alias myalias='long/complex/path'
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Usage</strong>: Once an alias is set, you can use the alias name instead of the full path. For example, if you've set an alias <code>myalias</code> for <code>/home/user/documents</code>, you can use <code>myalias</code> instead of typing <code>/home/user/documents</code> in your commands.</p>
+</li>
+<li>
+<p><strong>Removal</strong>: You can remove an alias when it's no longer needed. The commands to do this are similar to those used to create an alias:</p>
+<ul>
+<li>In Bash:</li>
+</ul>
+</li>
+</ol>
+<pre><code>     unalias myalias
+</code></pre>
+<pre><code>- In PowerShell:
+</code></pre>
+<pre><code>     Remove-Item alias:myalias
+</code></pre>
+<pre><code>- In Fish Shell:
+</code></pre>
+<pre><code>     unalias myalias
+</code></pre>
+<h2>Pathname Caching</h2>
+<p>Pathname Caching, also known as Pathname Resolution Caching, is a feature used by many operating systems and shells to optimize the process of resolving pathnames. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Pathname Resolution</strong>: When you enter a command with a pathname, like <code>ls /home/user</code>, the shell needs to resolve the pathname to find the actual file or directory. This involves traversing the directory hierarchy from the root (/) to the specified path.</p>
+</li>
+<li>
+<p><strong>Caching</strong>: Pathname Caching is a technique where the shell stores (or caches) the results of recent pathname resolutions. This is done to avoid the overhead of traversing the directory hierarchy repeatedly for the same path.</p>
+</li>
+<li>
+<p><strong>Benefits</strong>: The main benefits of Pathname Caching are:</p>
+<ul>
+<li><strong>Speed</strong>: Since the shell can retrieve the cached result immediately, it can execute commands faster.</li>
+<li><strong>Resource Efficiency</strong>: By avoiding redundant pathname resolutions, the system can save CPU cycles and reduce I/O operations.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cache Expiration</strong>: Caches are not infinite, and the shell will eventually need to refresh the cached information. This can happen due to changes in the file system (like file creation, deletion, or renaming) or after a certain period of inactivity.</p>
+</li>
+<li>
+<p><strong>Implementation</strong>: Different shells and operating systems may implement Pathname Caching differently. Some may cache only absolute pathnames, while others may cache relative pathnames as well. Some may cache only directories, while others may cache both files and directories.</p>
+</li>
+</ol>
+<p>In summary, Pathname Caching is a technique used by shells to store the results of recent pathname resolutions, helping to speed up command execution and reduce system resource usage.</p>
+<h2>Pathname History</h2>
+<p>Pathname History in shells (operating systems) refers to the feature that keeps track of the directories (or paths) you've navigated to using the <code>cd</code> command. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The main purpose of pathname history is to allow users to easily return to previously visited directories. This is particularly useful in complex directory structures or when you frequently switch between specific directories.</p>
+</li>
+<li>
+<p><strong>Activation</strong>: The history is activated automatically whenever you use the <code>cd</code> command. For example, if you've navigated through the following directories:</p>
+<ul>
+<li><code>/home</code></li>
+<li><code>/home/user</code></li>
+<li><code>/home/user/documents</code></li>
+</ul>
+</li>
+</ol>
+<p>And then you want to go back to <code>/home</code>, you can do so using the history feature.</p>
+<ol start="3">
+<li>
+<p><strong>Navigation</strong>: To navigate through the pathname history, you can use the following commands:</p>
+<ul>
+<li>
+<p><code>cd -</code>: This takes you to the previous directory. For instance, if you're currently in <code>/home/user/documents</code>, using <code>cd -</code> will take you back to <code>/home/user</code>.</p>
+</li>
+<li>
+<p><code>cd ~</code>: This takes you to your home directory. It's a shortcut that's always available, regardless of where you are in the directory structure.</p>
+</li>
+<li>
+<p><code>cd /</code>: This takes you to the root directory (<code>/</code>). Again, this is a shortcut that's always available.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Limitation</strong>: The pathname history only keeps track of the last directory you were in, not a full list of directories you've visited. To go back multiple directories, you'll need to use <code>cd -</code> repeatedly.</p>
+</li>
+<li>
+<p><strong>Shell-specific</strong>: The pathname history feature is shell-specific, meaning it's a feature of the shell (like Bash, Zsh, or Ksh) you're using, not a feature of the operating system itself. However, it's a common feature in most modern shells.</p>
+</li>
+</ol>
+<h2>Pathname Completion</h2>
+<p>Pathname completion is a feature in many command-line shells (like Bash, Zsh, or Fish) that helps users complete file and directory paths more efficiently. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Basic Concept</strong>: When you start typing a path (e.g., <code>cd som</code>), the shell can suggest the full path based on the available directories and files in the current directory.</p>
+</li>
+<li>
+<p><strong>Activation</strong>: You can activate pathname completion by pressing the <code>Tab</code> key after typing a partial path. If there's only one possible completion, the shell will fill in the rest of the path. If there are multiple possibilities, pressing <code>Tab</code> again will show them all.</p>
+</li>
+<li>
+<p><strong>Customization</strong>: You can customize pathname completion to suit your needs. For example, in Bash, you can add or modify completion rules in the <code>~/.bashrc</code> or <code>~/.bash_completion</code> files.</p>
+</li>
+<li>
+<p><strong>Benefits</strong>: Pathname completion saves time and reduces typos. It's particularly useful when dealing with long or complex paths.</p>
+</li>
+</ol>
+<p>Here's a simple example in Bash:</p>
+<ul>
+<li>You're in the directory <code>/home/user/documents</code>.</li>
+<li>You type <code>cd som</code> and press <code>Tab</code>.</li>
+<li>If there's a directory named <code>sometext</code> in the current directory, the shell will complete the path to <code>cd sometext/</code>.</li>
+</ul>
+<h2>Pathname Editing</h2>
+<p>Pathname editing in shells (operating systems) refers to the process of manipulating file paths or directories using various commands and techniques within a command-line interface. This is essential for navigating, managing, and working with files and directories in a file system. Here are some basic pathname editing techniques:</p>
+<ol>
+<li>
+<p><strong>Absolute Pathnames</strong>: These start from the root directory (/) and specify the full path to a file or directory. For example, <code>/home/user/documents/file.txt</code>.</p>
+</li>
+<li>
+<p><strong>Relative Pathnames</strong>: These are based on the current working directory. They can be relative to the current directory (<code>.</code>), the parent directory (<code>..</code>), or any other directory in the file system. For instance, if you're in <code>/home/user</code> and want to access <code>documents/file.txt</code>, you can use <code>./documents/file.txt</code> or simply <code>documents/file.txt</code>.</p>
+</li>
+<li>
+<p><strong>Pathname Editing Commands</strong>: Shells provide commands to edit pathnames. Some common ones are:</p>
+<ul>
+<li>
+<p><code>cd</code>: Change the current directory. For example, <code>cd /home/user</code> changes the current directory to <code>/home/user</code>.</p>
+</li>
+<li>
+<p><code>pwd</code>: Print the full pathname of the current directory. For instance, <code>pwd</code> might output <code>/home/user</code>.</p>
+</li>
+<li>
+<p><code>ls</code>: List the contents of a directory. You can use it with pathnames to list the contents of a specific directory, like <code>ls /home/user</code>.</p>
+</li>
+<li>
+<p><code>cp</code>, <code>mv</code>, <code>rm</code>, and other commands can also take pathnames as arguments to perform operations on files or directories.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Wildcards and Patterns</strong>: Shells support wildcards (like <code>*</code>, <code>?</code>, and <code>[]</code>) to match patterns in pathnames. For example, <code>ls *.txt</code> lists all files ending with <code>.txt</code> in the current directory.</p>
+</li>
+<li>
+<p><strong>Environment Variables</strong>: Some shells also allow you to use environment variables in pathnames. For instance, <code>$HOME</code> might expand to <code>/home/user</code>, so <code>cd $HOME/documents</code> would change the current directory to <code>/home/user/documents</code>.</p>
+</li>
+</ol>
+<h2>Pathname Validation</h2>
+<p>Pathname validation in shells (operating systems) is a process to check if a given file or directory path exists and is accessible. This is crucial to prevent errors and ensure the correctness of operations like file/directory creation, deletion, reading, or writing. Here's a brief explanation using Bash (a popular shell on Unix-like operating systems):</p>
+<ol>
+<li><strong>Basic Validation</strong>: The most basic form of pathname validation is simply trying to access the path. If the access is successful, the path is considered valid. For example:</li>
+</ol>
+<pre><code class="language-bash">   if [ -e &quot;/path/to/file&quot; ]; then
+       echo &quot;Path exists&quot;
+   else
+       echo &quot;Path does not exist&quot;
+   fi
+</code></pre>
+<p>The <code>-e</code> option checks if the file or directory exists.</p>
+<ol start="2">
+<li><strong>Checking for Specific Types</strong>: You can also check if the path is a file, directory, or other types using options like <code>-f</code> (file), <code>-d</code> (directory), etc.</li>
+</ol>
+<pre><code class="language-bash">   if [ -f &quot;/path/to/file&quot; ]; then
+       echo &quot;Path is a file&quot;
+   elif [ -d &quot;/path/to/dir&quot; ]; then
+       echo &quot;Path is a directory&quot;
+   fi
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Absolute vs Relative Paths</strong>: Pathnames can be absolute (starting from the root, e.g., <code>/home/user</code>) or relative (starting from the current directory, e.g., <code>./file</code>). Both can be validated.</p>
+</li>
+<li>
+<p><strong>Error Handling</strong>: In many cases, pathname validation is done implicitly when performing operations. If the path is invalid, the operation will fail and an error message will be displayed. For example, trying to read from a non-existent file:</p>
+</li>
+</ol>
+<pre><code class="language-bash">   cat non_existent_file
+</code></pre>
+<p>This will result in an error message like <code>cat: non_existent_file: No such file or directory</code>.</p>
+<ol start="5">
+<li><strong>Tools for Validation</strong>: Some shells and operating systems provide tools specifically for pathname validation, like <code>test</code> command in Bash or <code>PathCheck</code> in Windows PowerShell.</li>
+</ol>
+<h2>Pathname Sanitization</h2>
+<p>Pathname sanitization in the context of shells (operating systems) is a process to make user-supplied paths safe to use in system operations, such as file access or execution of commands. This is crucial to prevent path traversal attacks, where an attacker exploits the use of relative paths to access or manipulate sensitive files or directories.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>User Input</strong>: A user provides a path, for example, <code>../../../etc/passwd</code>.</p>
+</li>
+<li>
+<p><strong>Sanitization</strong>: The system processes the path to ensure it's safe. This often involves:</p>
+<ul>
+<li><strong>Normalizing the path</strong>: Converting the path to a standard format (e.g., Unix-style <code>/</code> or Windows-style <code>\</code>).</li>
+<li><strong>Resolving relative paths</strong>: Expanding relative paths to their absolute equivalents.</li>
+<li><strong>Trimming and validating</strong>: Removing any leading, trailing, or excessive separators, and checking the path doesn't contain invalid characters or sequences.</li>
+</ul>
+</li>
+<li>
+<p><strong>Safe Path</strong>: After sanitization, the path is safe to use. For example, the sanitized version of <code>../../../etc/passwd</code> might be <code>/etc/passwd</code>.</p>
+</li>
+<li>
+<p><strong>Security</strong>: By sanitizing paths, the system ensures that user-supplied paths can't be used to access or manipulate files outside the intended directory, preventing path traversal attacks.</p>
+</li>
+</ol>
+<p>Here's a simple example in Python using the <code>pathlib</code> library:</p>
+<pre><code class="language-python">from pathlib import Path
+
+def sanitize_path(user_path):
+    return Path(user_path).resolve()
+
+user_path = &quot;../../../etc/passwd&quot;
+sanitized_path = sanitize_path(user_path)
+print(sanitized_path)  # Output: /etc/passwd
+</code></pre>
+<h2>Pathname Escaping</h2>
+<p>Pathname escaping in shells (operating systems) is a technique used to safely handle special characters or whitespace in file paths. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Special Characters</strong>: Some characters like space, tab, newline, and certain symbols (like *, ?, !, &amp;, |, &lt;, &gt;, #, ;, ', &quot;, , ~, and ^) have special meanings in shells. If these characters appear in a file path, they can cause issues or be interpreted differently than intended.</p>
+</li>
+<li>
+<p><strong>Whitespace</strong>: Spaces, tabs, and newlines in file paths can also cause problems, as they separate words (or arguments) in the shell.</p>
+</li>
+<li>
+<p><strong>Escaping</strong>: To avoid these issues, you can &quot;escape&quot; these special characters or whitespace by prefixing them with a backslash (). This tells the shell to treat the next character literally, rather than as a special character or the end of an argument.</p>
+</li>
+</ol>
+<p>Here are a few examples:</p>
+<ul>
+<li>To represent a file named <code>my file.txt</code>, you would escape the space like this: <code>my\ file.txt</code></li>
+<li>To represent a file named <code>*.txt</code>, you would escape the asterisk like this: <code>*.txt</code></li>
+<li>To represent a file named <code>script.sh</code> in a directory with a space, you would escape the space like this: <code>./script.sh</code></li>
+</ul>
+<p>In some cases, you might also see paths enclosed in quotes, like <code>&quot;my file.txt&quot;</code>. This is another way to handle special characters and whitespace, and it's often preferred because it's more readable and less error-prone than escaping. However, escaping is sometimes necessary, especially when dealing with complex paths or when working with tools that don't handle quoting correctly.</p>
+<h2>Pathname Quoting</h2>
+<p>Pathname Quoting in shells (operating systems) is a mechanism used to handle special characters, like spaces, tabs, or other characters that have special meanings in the shell, within file paths or command-line arguments. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Special Characters</strong>: In shells like Bash, certain characters have special meanings. For example, space is used to separate arguments, and <code>*</code> is a wildcard character that matches any number of any characters.</p>
+</li>
+<li>
+<p><strong>Pathname Quoting</strong>: When you want to use these special characters as part of a file path or argument, you need to &quot;quote&quot; them to tell the shell to treat them as literal characters, not special ones. This is called pathname quoting.</p>
+</li>
+<li>
+<p><strong>Types of Quoting</strong>:</p>
+<ul>
+<li><strong>Single Quotes (<code>'</code>)</strong>: This type of quoting prevents any interpretation of special characters. For example, <code>'foo bar'</code> will be treated as a single argument <code>foo bar</code>, not two arguments <code>foo</code> and <code>bar</code>.</li>
+<li><strong>Double Quotes (<code>&quot;</code>)</strong>: This type of quoting allows for variable expansion and arithmetic expansion, but it still treats most special characters literally. For example, <code>&quot;foo bar&quot;</code> will be treated as a single argument <code>foo bar</code>, but if <code>foo</code> is a variable containing a value, it will be expanded.</li>
+<li><strong>Backslash (<code>\</code>)</strong>: This is used to escape a single character. For example, <code>\ </code> will treat the space as a literal space, not a separator between arguments.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: If you have a file named <code>foo bar.txt</code>, you can use it in a command like this:</p>
+<ul>
+<li><code>cat 'foo bar.txt'</code> (using single quotes)</li>
+<li><code>cat &quot;foo bar.txt&quot;</code> (using double quotes)</li>
+<li><code>cat foo\ bar.txt</code> (using backslash)</li>
+</ul>
+</li>
+</ol>
+<h2>Pathname</h2>
+<p>In the context of shells and operating systems, a pathname is a string that specifies a location in the file system hierarchy. It's used to locate a file or directory relative to a certain point in the hierarchy. Pathnames are composed of components separated by a delimiter, which is typically a slash (/). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Absolute Pathname</strong>: This starts from the root directory (/) and specifies the complete path to a file or directory. For example, in Unix-based systems like Linux or macOS, <code>/home/user/documents/file.txt</code> is an absolute pathname.</p>
+</li>
+<li>
+<p><strong>Relative Pathname</strong>: This specifies a location relative to the current working directory. For instance, if the current working directory is <code>/home/user</code>, the relative pathname <code>documents/file.txt</code> would refer to <code>/home/user/documents/file.txt</code>.</p>
+</li>
+<li>
+<p><strong>Pathname Components</strong>: These are the individual parts of a pathname, separated by the delimiter. For example, in <code>/home/user/documents</code>, the components are <code>home</code>, <code>user</code>, and <code>documents</code>.</p>
+</li>
+<li>
+<p><strong>Wildcards</strong>: Some shells also support wildcards in pathnames. For instance, <code>*.txt</code> matches all files with a <code>.txt</code> extension in the current directory.</p>
+</li>
+<li>
+<p><strong>Pathname Resolution</strong>: When you enter a command with a pathname, the shell searches for the file or directory along the path specified. If the pathname is not found, the shell may search other locations based on environment variables like <code>PATH</code> for executable files.</p>
+</li>
+</ol>
+<p>Here's a simple example in a Unix-like shell:</p>
+<ul>
+<li><code>pwd</code> (print working directory): Shows the current working directory, e.g., <code>/home/user</code></li>
+<li><code>ls documents</code> (list directory contents): Lists the contents of the <code>documents</code> directory in the current working directory.</li>
+<li><code>cd ..</code> (change directory): Moves up one level in the directory hierarchy.</li>
+<li><code>ls /etc</code> (list directory contents of /etc): Lists the contents of the <code>/etc</code> directory.</li>
+</ul>
+
+</body>
+</html>

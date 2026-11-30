@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Race Condition</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Race Condition</h1>
+<p><a href="../index.html">Back</a></p>
+<p>A race condition in operating systems is a type of concurrency issue that occurs when two or more processes or threads access and manipulate shared data concurrently, and the final result depends on the relative timing or interleaving of their actions. Here's a brief explanation:</p>
+<ol>
+<li><strong>Shared Data</strong>: Multiple processes or threads have access to the same data.</li>
+<li><strong>Concurrent Access</strong>: These processes or threads access and manipulate the data at the same time.</li>
+<li><strong>Non-deterministic Results</strong>: The final state of the data depends on the exact timing of the actions, making the behavior unpredictable and often incorrect.</li>
+</ol>
+<p>Here's a simple example to illustrate a race condition:</p>
+<p>Consider two processes, P1 and P2, and a shared variable <code>x</code> initialized to 0.</p>
+<ul>
+<li>P1: <code>x = x + 1</code></li>
+<li>P2: <code>x = x + 1</code></li>
+</ul>
+<p>If both processes run concurrently, the final value of <code>x</code> should be 2. However, due to a race condition, it's possible that both processes read the initial value of <code>x</code> (which is 0) before either can write their incremented value. As a result, both processes will write 1 to <code>x</code>, leading to a final value of 1 instead of 2.</p>
+<p>To prevent race conditions, synchronization mechanisms like locks, semaphores, or atomic operations are used to ensure that only one process or thread can access and manipulate the shared data at a time.</p>
+<h2>Concurrency (Synchronization - Threads)</h2>
+<p>In the context of operating systems and threads, concurrency and synchronization are crucial concepts that allow multiple threads to execute simultaneously while sharing resources and data. Here's a brief explanation:</p>
+<ol>
+<li><strong>Concurrency</strong>: This is a property of systems in which several processes or threads can start, interact with each other, and proceed independently. In the context of threads, concurrency refers to the ability of multiple threads to run at the same time within a single process. This is achieved by time-sharing, where the operating system rapidly switches between threads, giving the illusion that they are running simultaneously.</li>
+</ol>
+<p>Key aspects of concurrency include:</p>
+<pre><code>- **Thread creation**: A process can create multiple threads to perform different tasks concurrently.
+- **Resource sharing**: Threads within the same process share resources like memory, which can lead to data inconsistency if not managed properly.
+- **Non-deterministic behavior**: Due to the unpredictable nature of thread scheduling, the order in which threads execute can vary, leading to non-deterministic behavior.
+</code></pre>
+<ol start="2">
+<li><strong>Synchronization</strong>: Since threads share resources and run concurrently, it's crucial to ensure that they access and modify shared data in a controlled manner to avoid inconsistencies and errors. This is where synchronization comes into play. Synchronization mechanisms allow threads to coordinate their actions and ensure data consistency.</li>
+</ol>
+<p>Common synchronization techniques include:</p>
+<pre><code>- **Mutual exclusion**: Ensuring that only one thread can access a shared resource at a time. This is typically achieved using locks or mutexes.
+- **Condition variables**: Allowing threads to wait for a specific condition to be met before proceeding. This is useful for implementing producer-consumer patterns and other similar scenarios.
+- **Semaphores**: Providing a more general synchronization mechanism that can control access to multiple instances of a resource.
+- **Monitors**: High-level synchronization constructs that combine mutual exclusion and condition variables to provide a safe and convenient way to synchronize threads.
+</code></pre>
+<p>In summary, concurrency enables multiple threads to run simultaneously within a process, while synchronization ensures that these threads access and modify shared data in a controlled and consistent manner, preventing race conditions and other concurrency-related issues.</p>
+<h2>Shared Variables</h2>
+<p>In the context of operating systems and threads, shared variables are global variables that can be accessed and modified by multiple threads within a process. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Global Scope</strong>: Shared variables are defined outside of any function or block, making them accessible throughout the entire program.</p>
+</li>
+<li>
+<p><strong>Shared Among Threads</strong>: Each thread within a process can read and write to these variables. This allows threads to communicate and synchronize their activities.</p>
+</li>
+<li>
+<p><strong>Shared Memory</strong>: The shared variables are stored in a shared memory space that is accessible to all threads in the process.</p>
+</li>
+<li>
+<p><strong>Critical Section</strong>: Accessing and modifying shared variables can be a critical section, meaning it should be done in a way that ensures data consistency and prevents race conditions. This is often managed using synchronization primitives like mutexes, semaphores, or monitors.</p>
+</li>
+</ol>
+<p>Here's a simple example in C:</p>
+<pre><code class="language-c">int shared_var = 0;
+
+void* thread_func(void* arg) {
+    shared_var++; // Accessing and modifying shared variable
+    return NULL;
+}
+
+int main() {
+    pthread_t t;
+    pthread_create(&amp;t, NULL, thread_func, NULL);
+    pthread_join(t, NULL);
+    printf(&quot;Shared variable value: %d\n&quot;, shared_var); // Output might be 1 or 2 due to thread scheduling
+    return 0;
+}
+</code></pre>
+<p>In this example, both the main thread and the created thread can access and modify the <code>shared_var</code>. However, due to thread scheduling, the final value of <code>shared_var</code> can be either 1 or 2.</p>
+<h2>Atomicity</h2>
+<p>In the context of operating systems and threads, atomicity refers to an operation or set of operations that appears to the system as a single, indivisible unit of work. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Indivisible</strong>: An atomic operation cannot be interrupted or broken down into smaller parts. It either happens completely or not at all.</p>
+</li>
+<li>
+<p><strong>Atomicity in Threads</strong>: When multiple threads are accessing and modifying shared data, it's crucial to ensure that the operations are atomic to prevent inconsistencies or data corruption. For example, consider two threads trying to increment a shared counter:</p>
+<ul>
+<li>Thread 1 reads the counter's value (e.g., 5).</li>
+<li>Thread 2 reads the counter's value (still 5).</li>
+<li>Both threads increment the counter, resulting in two writes: one from Thread 1 and one from Thread 2.</li>
+</ul>
+</li>
+</ol>
+<p>If the increment operation is not atomic, the final counter value will be 6 instead of the expected 7. To prevent this, the increment operation should be atomic, ensuring that only one thread can execute it at a time.</p>
+<ol start="3">
+<li><strong>Atomic Operations</strong>: Many programming languages and operating systems provide built-in atomic operations, such as <code>atomicIncrement</code>, <code>atomicDecrement</code>, <code>atomicExchange</code>, etc. These operations are guaranteed to be executed atomically, ensuring data consistency and preventing race conditions.</li>
+</ol>
+<p><a href="../Synchronization__Threads/index.html">Synchronization (Threads)</a></p>
+<h2>Deadlock (Race Condition)</h2>
+<p>In the context of threads in operating systems, a deadlock and a race condition are both concurrency-related issues, but they manifest differently. Let's briefly explain each:</p>
+<ol>
+<li><strong>Race Condition</strong>: This occurs when two or more threads can access and manipulate shared data concurrently, and the final result depends on the interleaving of their actions. Race conditions can lead to unpredictable and incorrect results, often referred to as &quot;non-deterministic&quot; behavior. Here's a simple example:</li>
+</ol>
+<pre><code class="language-python">   # Thread 1
+   balance = 100
+   Thread1: balance -= 50
+   Thread2: balance -= 50
+</code></pre>
+<p>If both threads run concurrently, the final balance could be either 0 (if Thread1 runs first) or -50 (if Thread2 runs first). The correct behavior would be a final balance of 0, but due to the race condition, this is not guaranteed.</p>
+<ol start="2">
+<li>
+<p><strong>Deadlock</strong>: A deadlock occurs when two or more threads are blocked forever, waiting for each other to release resources. Here's a classic example of a deadlock involving two threads and two resources (A and B):</p>
+<ul>
+<li>Thread 1 holds resource A and is waiting for resource B.</li>
+<li>Thread 2 holds resource B and is waiting for resource A.</li>
+</ul>
+</li>
+</ol>
+<p>Both threads are blocked and cannot proceed, leading to a deadlock. Here's a simple representation:</p>
+<pre><code>   Thread 1: Hold(A), Wait(B)
+   Thread 2: Hold(B), Wait(A)
+</code></pre>
+<p>To prevent deadlocks, operating systems use strategies like resource ordering (e.g., always request resources in the same order) or deadlock avoidance algorithms (e.g., Banker's algorithm).</p>
+<p>In summary, while both race conditions and deadlocks are concurrency issues, a race condition leads to unpredictable results due to concurrent access to shared data, while a deadlock occurs when threads are blocked waiting for each other to release resources.</p>
+<h2>Critical Section (Race Condition)</h2>
+<p>In the context of threads in operating systems, a critical section is a piece of code that accesses and manipulates shared data, and it's crucial that only one thread can execute this code at a time to avoid inconsistencies or errors. This is because shared data can be modified by multiple threads concurrently, leading to a race condition.</p>
+<p>A race condition occurs when the correctness of a program depends on the relative timing or interleaving of multiple threads. In other words, if the order in which threads access shared data changes, the program's output may also change, leading to unpredictable results or bugs.</p>
+<p>To manage access to critical sections and prevent race conditions, synchronization mechanisms are used. These include:</p>
+<ol>
+<li>
+<p><strong>Mutual Exclusion</strong>: Ensuring that only one thread can execute the critical section at a time. This is typically achieved using locks or semaphores.</p>
+</li>
+<li>
+<p><strong>Synchronization Primitives</strong>: These are higher-level constructs like monitors, mutexes, and condition variables that help manage access to critical sections and ensure thread safety.</p>
+</li>
+<li>
+<p><strong>Atomic Operations</strong>: Some operations, like incrementing a counter, can be made atomic, meaning they appear to happen instantaneously and cannot be interrupted by another thread.</p>
+</li>
+</ol>
+<p>By properly managing critical sections and preventing race conditions, we can ensure that our multithreaded programs behave predictably and consistently.</p>
+<h2>Race Hazard</h2>
+<p>In the context of operating systems and multithreading, a &quot;race hazard&quot; or &quot;race condition&quot; is a type of concurrency bug that occurs when two or more threads can access and manipulate shared data concurrently, and the final value of the data depends on the relative timing or interleaving of the threads' actions. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Data</strong>: Imagine two threads, A and B, sharing a common variable, <code>counter</code>, initialized to 0.</p>
+</li>
+<li>
+<p><strong>Concurrent Access</strong>: Both threads try to increment the <code>counter</code> at the same time.</p>
+</li>
+<li>
+<p><strong>Interleaving</strong>: Due to the non-deterministic nature of thread scheduling, the actual execution order can vary. Here's a possible interleaving:</p>
+<ul>
+<li>Thread A reads <code>counter</code> (still 0)</li>
+<li>Thread B reads <code>counter</code> (still 0)</li>
+<li>Thread A increments <code>counter</code> to 1</li>
+<li>Thread B increments <code>counter</code> to 1</li>
+</ul>
+</li>
+</ol>
+<p>In a sequential scenario, we'd expect the final value of <code>counter</code> to be 2. However, due to the interleaving, both threads saw the initial value of 0 and incremented it, resulting in a final value of 1. This is a race hazard.</p>
+<ol start="4">
+<li><strong>Detecting and Preventing</strong>: Race hazards can be difficult to detect and reproduce due to their non-deterministic nature. To prevent them, you can use synchronization primitives like locks, mutexes, or atomic operations to ensure that only one thread can access and modify the shared data at a time.</li>
+</ol>
+
+</body>
+</html>

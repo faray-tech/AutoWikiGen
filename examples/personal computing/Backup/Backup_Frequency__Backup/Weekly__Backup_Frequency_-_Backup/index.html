@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Weekly (Backup Frequency - Backup)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Weekly (Backup Frequency - Backup)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of backups, &quot;Weekly (Backup Frequency - Backup)&quot; means that a backup process is scheduled to occur once a week. Here's a brief explanation:</p>
+<ul>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how often a backup is performed. It could be daily, weekly, monthly, or even less frequently, depending on the importance and sensitivity of the data.</p>
+</li>
+<li>
+<p><strong>Weekly</strong>: In this case, the backup is done once a week. The specific day of the week might be defined, such as every Sunday at midnight, or it could be a flexible schedule, like &quot;every 7 days.&quot;</p>
+</li>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of data that can be used to restore the original data in case of data loss or corruption.</p>
+</li>
+</ul>
+<p>So, &quot;Weekly (Backup Frequency - Backup)&quot; means that a full copy of your data is created and stored in a secure location once every week. This frequency balances the need to protect data with the resources required to perform the backup. If data is critical and changes frequently, a daily backup might be more appropriate. For less critical data, a monthly backup might suffice.</p>
+<h2>Incremental Backups (Weekly)</h2>
+<p>Incremental backups, when performed weekly, are a type of data backup strategy that offers a balance between storage requirements and recovery time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: Weekly backups are performed once a week, typically on the same day each week (e.g., every Sunday). This frequency is suitable for data that doesn't change rapidly but needs to be protected from potential data loss.</p>
+</li>
+<li>
+<p><strong>Incremental Nature</strong>: Incremental backups only capture changes since the last backup. In this case, they only back up data that has changed since the last Sunday's backup. This is different from full backups, which save all data regardless of changes.</p>
+</li>
+<li>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li><strong>Storage Efficiency</strong>: Incremental backups use less storage space because they only save changes, not the entire dataset.</li>
+<li><strong>Faster Backup Time</strong>: Backups are faster because only changes are processed.</li>
+<li><strong>Reduced Network Load</strong>: For remote backups, this method reduces network traffic.</li>
+</ul>
+</li>
+<li>
+<p><strong>Drawbacks</strong>:</p>
+<ul>
+<li><strong>Longer Recovery Time</strong>: To restore data to a specific point in time, you'd need to restore the full backup and then apply all the incremental backups leading up to that point. This can take time, especially if the full backup is old.</li>
+<li><strong>Complexity</strong>: Managing incremental backups can be more complex than full backups, as you need to keep track of multiple backup files.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Let's say you perform a full backup on Sunday and then incremental backups every day of the week. If you want to restore your data to Tuesday's state, you'd need to restore Sunday's full backup and then apply Tuesday's incremental backup.</p>
+</li>
+</ol>
+<h2>Retention Policies (Weekly)</h2>
+<p>Retention Policies in the context of Backup Frequency refer to the rules or guidelines that determine how long backup data will be stored before it's either archived or deleted. Here's a brief explanation of how they work with different backup frequencies, specifically focusing on weekly backups:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: Weekly backups are performed once a week, typically on a specific day (e.g., Sunday) or at a regular interval (e.g., every 7 days).</p>
+</li>
+<li>
+<p><strong>Retention Policies</strong>: These policies dictate how many weekly backups are kept and for how long. Here are a few common retention policy scenarios:</p>
+<ul>
+<li>
+<p><strong>Short-term Retention (e.g., 1-4 weeks)</strong>: In this case, only the most recent 1 to 4 weekly backups are kept. This is useful for quick recovery from minor issues or human errors. For example:<br />
+- Retention Policy: Keep the last 4 weekly backups.<br />
+- Backup Schedule: Every Sunday.<br />
+- Result: Backups from the last 4 Sundays are kept. Any backup older than 4 weeks is deleted.</p>
+</li>
+<li>
+<p><strong>Long-term Retention (e.g., 1 year or more)</strong>: This approach keeps weekly backups for an extended period, allowing for recovery from major incidents or disasters. For example:<br />
+- Retention Policy: Keep weekly backups for 1 year.<br />
+- Backup Schedule: Every Sunday.<br />
+- Result: Backups from every Sunday for the past year are kept. Once a backup reaches 1 year old, it's deleted.</p>
+</li>
+<li>
+<p><strong>Incremental Forever Retention</strong>: In this scenario, all weekly backups are kept indefinitely, but only the changes (incremental differences) between backups are stored after the first full backup. This approach provides the most comprehensive recovery options but requires more storage space over time.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>By combining these retention policies with a weekly backup frequency, you can create a robust data protection strategy that balances storage requirements with recovery needs.</p>
+<h2>Rotation Strategies</h2>
+<p>Rotation Strategies, in the context of backups, refer to the scheduling or frequency at which you create and maintain your backup copies. Here are three common rotation strategies:</p>
+<ol>
+<li>
+<p><strong>Grandfather-Father-Son (GFS) Rotation:</strong></p>
+<ul>
+<li><strong>Grandfather (Monthly):</strong> Keeps a monthly backup.</li>
+<li><strong>Father (Weekly):</strong> Keeps a weekly backup.</li>
+<li><strong>Son (Daily):</strong> Keeps a daily backup.</li>
+<li>This strategy provides a good balance between storage requirements and recovery flexibility.</li>
+</ul>
+</li>
+<li>
+<p><strong>Full-Incremental Rotation:</strong></p>
+<ul>
+<li><strong>Full Backup (Weekly):</strong> A complete backup of all data is taken weekly.</li>
+<li><strong>Incremental Backups (Daily):</strong> Every day, only the changes since the last full backup are saved.</li>
+<li>This strategy minimizes storage space but requires more time for recovery as each day's changes must be applied.</li>
+</ul>
+</li>
+<li>
+<p><strong>Full-Weekly-Incremental Rotation:</strong></p>
+<ul>
+<li><strong>Full Backup (Weekly):</strong> A complete backup is taken once a week.</li>
+<li><strong>Incremental Backups (Daily):</strong> Every day, only the changes since the last full or incremental backup are saved.</li>
+<li>This strategy balances storage space and recovery time, as you only need to apply changes from the last full or incremental backup.</li>
+</ul>
+</li>
+</ol>
+<p>Each strategy has its own advantages and disadvantages, and the best choice depends on your specific needs, such as recovery time objectives, storage capacity, and the importance of data.</p>
+<h2>Off-site Storage (Weekly)</h2>
+<p>Off-site Storage (Weekly) in the context of Backup Frequency refers to a backup strategy where data is backed up once a week and stored at a location separate from the original data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how often you create a copy of your data. In this case, it's weekly, meaning a backup is made once every seven days.</p>
+</li>
+<li>
+<p><strong>Off-site Storage</strong>: This refers to storing the backup at a location different from the original data. This is crucial for disaster recovery, as it ensures that if something happens to the original data (like a fire, flood, or theft), you still have a copy of your data safe elsewhere.</p>
+</li>
+</ol>
+<p>So, &quot;Off-site Storage (Weekly)&quot; means that you're creating a backup of your data once a week and storing it at a different location. This could be a physical location like a safe deposit box or a separate building, or it could be a digital location like a cloud storage service. This strategy helps protect against data loss due to both hardware failures and disasters.</p>
+<h2>RPO (Weekly)</h2>
+<p>In the context of backup frequency, RPO (Recovery Point Objective) weekly means that the backup strategy aims to restore data to a point in time no more than one week old. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Recovery Point Objective (RPO)</strong>: This is a measure of the point in time to which a business process must be restored after a disruption. It's a part of your business continuity plan and is typically expressed in time (e.g., daily, weekly, hourly).</p>
+</li>
+<li>
+<p><strong>Backup Frequency</strong>: This refers to how often you create backups of your data. It could be daily, weekly, monthly, etc.</p>
+</li>
+</ol>
+<p>So, when you say &quot;RPO (Weekly)&quot;, it means:</p>
+<ul>
+<li>You're creating backups with a certain frequency (let's say daily).</li>
+<li>In case of a data loss event, you're prepared to restore your data to a state no more than one week old.</li>
+</ul>
+<p>For example, if you're backing up your data daily, and your RPO is weekly, you're prepared to lose up to 6 days' worth of data in case of a disaster. This is because you can restore your data to the point it was at the end of the last backup cycle (which is one week old, according to your RPO).</p>
+<h2>RTO (Weekly)</h2>
+<p>In the context of backup frequency, RTO (Recovery Time Objective) refers to the duration of time within which a business process must be restored after a disruption, such as a system failure or data loss. When used in a weekly context, it means that the business aims to restore its operations within the specified timeframe after a disruption, once a week. This is often paired with RPO (Recovery Point Objective), which determines how much data loss is acceptable. For example, if a business has an RTO of 24 hours and an RPO of 7 days, it means they aim to restore their operations within 24 hours after a disruption, and they're willing to accept up to 7 days of data loss.</p>
+<h2>SLA (Weekly)</h2>
+<p>In the context of backup frequency, SLA (Service Level Agreement) weekly refers to a commitment or agreement between a service provider and a client regarding the frequency of data backups. Here's a brief explanation:</p>
+<ul>
+<li>
+<p><strong>Weekly Backup</strong>: This means that the service provider will create a full backup of the client's data once every week. This frequency is suitable for data that doesn't change rapidly but needs to be protected against loss or corruption.</p>
+</li>
+<li>
+<p><strong>SLA (Service Level Agreement)</strong>: This is a contract between a service provider and its internal or external customers that documents what services the provider will deliver and defines the service standards the provider is obligated to meet. In the context of backups, an SLA might specify that a weekly backup will be performed, and perhaps also that the backup will be tested regularly to ensure its integrity.</p>
+</li>
+</ul>
+<p>So, &quot;SLA (Weekly)&quot; in backup frequency means that the service provider has agreed to create a full backup of the client's data once every week, as per the terms of their Service Level Agreement.</p>
+<h2>Test Restores (Weekly)</h2>
+<p>In the context of backup frequency, a &quot;Test Restore (Weekly)&quot; refers to a backup strategy where you perform a full backup of your data and then test the restoration process once a week. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: A full backup is taken where all data is backed up. This ensures that you have a complete copy of your data.</p>
+</li>
+<li>
+<p><strong>Weekly Frequency</strong>: The full backup is performed once a week. This frequency balances the need to have recent data (in case of a restore) and the storage space required for frequent backups.</p>
+</li>
+<li>
+<p><strong>Test Restore</strong>: After the backup is completed, a test restore is performed. This involves restoring the backed-up data to a temporary location or a separate environment to ensure that:</p>
+<ul>
+<li>The backup process was successful.</li>
+<li>The data is intact and can be restored.</li>
+<li>The restore process works correctly and the restored data is usable.</li>
+</ul>
+</li>
+</ol>
+<p>The purpose of a Test Restore (Weekly) strategy is to ensure that your backups are working correctly and that you can recover your data in case of a loss or disaster. It also helps to identify any issues with the backup or restore process early, allowing you to fix them before they become major problems.</p>
+<h2>Logical Backups</h2>
+<p>Logical backups, also known as file-level or application consistent backups, are a type of data backup that captures data at the logical level, such as files and directories, rather than the physical level like block-level backups. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency (Backup)</strong>:</p>
+<ul>
+<li><strong>Full Backup</strong>: This is the most comprehensive type of backup where all data is backed up. It's typically performed less frequently, like once a week or once a month, due to its time and storage requirements.</li>
+<li><strong>Incremental Backup</strong>: This type of backup captures only the changes since the last full backup. It's usually performed more frequently, such as daily or even more often, as it's faster and uses less storage.</li>
+<li><strong>Differential Backup</strong>: Similar to incremental, differential backups capture all changes since the last full backup. However, they're typically performed less frequently than incrementals, like once a week, and can grow in size over time.</li>
+</ul>
+</li>
+<li>
+<p><strong>Advantages of Logical Backups</strong>:</p>
+<ul>
+<li><strong>Ease of Restoration</strong>: Logical backups are easy to restore as they're in a format that's easily understood by the application or operating system.</li>
+<li><strong>Application Consistency</strong>: They capture data at the point of backup, ensuring that the data is consistent with the application's state.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages of Logical Backups</strong>:</p>
+<ul>
+<li><strong>Backup Time</strong>: They can take longer to perform as they need to read and process each file.</li>
+<li><strong>Storage Requirements</strong>: They can use more storage space compared to physical backups, especially for incremental and differential backups.</li>
+</ul>
+</li>
+</ol>
+<h2>Physical Backups</h2>
+<p>Physical backups are a type of data backup where data is stored on a physical medium, such as tapes, disks, or external hard drives. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Frequency (Backup)</strong> - This refers to how often you create a backup. The frequency depends on how critical your data is and how much data you can afford to lose. Here are some common backup frequencies:</p>
+<ul>
+<li><strong>Hourly</strong>: Ideal for highly critical data that changes frequently. It ensures minimal data loss in case of a disaster.</li>
+<li><strong>Daily</strong>: Suitable for data that changes daily. It's a good balance between data protection and backup management.</li>
+<li><strong>Weekly</strong>: Useful for data that doesn't change much during the week. It's less frequent than daily but still provides a recent backup.</li>
+<li><strong>Monthly</strong>: For data that doesn't change often. It's the least frequent but still important for long-term data protection.</li>
+</ul>
+</li>
+<li>
+<p><strong>Physical Backups</strong>: These backups are stored on physical media, which can be taken off-site for safekeeping. Here are some types:</p>
+<ul>
+<li><strong>Tape Backups</strong>: Tapes are durable and can store large amounts of data. They're often used for long-term storage and archiving.</li>
+<li><strong>Disk Backups</strong>: These use hard disks or solid-state drives (SSDs) for backup. They're faster and more convenient than tapes but can be more expensive.</li>
+<li><strong>External Hard Drive Backups</strong>: These are portable and easy to use. They're great for backing up data from a single computer.</li>
+</ul>
+</li>
+</ol>
+<p>Physical backups are important because they provide an offline, tangible copy of your data. They can be used to restore data in case of hardware failure, software corruption, or even natural disasters. However, they require manual management and can be more time-consuming than other backup methods.</p>
+
+</body>
+</html>

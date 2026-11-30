@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Scheduler (Kernels)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Scheduler (Kernels)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, a scheduler (also known as a kernel scheduler) is a crucial component responsible for managing and allocating processing time to various processes or threads in a system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process Management</strong>: The scheduler's primary role is to manage processes. A process is an instance of a program in execution, and it requires CPU time to perform its tasks. The scheduler ensures that each process gets a fair share of the CPU time.</p>
+</li>
+<li>
+<p><strong>Thread Management</strong>: In modern operating systems, schedulers also manage threads. A thread is a lightweight process within another process. It allows concurrent execution of multiple parts of the same program for maximum utilization of CPU.</p>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: The scheduler uses various algorithms to decide which process or thread to run at any given moment. Some common scheduling algorithms include:</p>
+<ul>
+<li><strong>First Come First Serve (FCFS)</strong>: The simplest algorithm where processes are served in the order they arrive in the ready queue.</li>
+<li><strong>Shortest Job Next (SJN)</strong>: The scheduler chooses the process with the smallest estimated execution time.</li>
+<li><strong>Round Robin (RR)</strong>: Each process is given a small unit of CPU time (called a time slice or quantum) in a cyclic order.</li>
+<li><strong>Priority Scheduling</strong>: Each process is assigned a priority, and the scheduler always selects the process with the highest priority.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the scheduler decides to switch from one process to another, it performs a context switch. This involves saving the current process's state (CPU registers, program counter, etc.), loading the new process's state, and transferring control to the new process.</p>
+</li>
+<li>
+<p><strong>Multilevel Queue Scheduling</strong>: Modern schedulers often use multilevel queue scheduling, which maintains multiple queues for different types of processes (e.g., interactive, batch, system, etc.) and uses different scheduling algorithms for each queue.</p>
+</li>
+</ol>
+<p>In essence, the scheduler is the heart of an operating system, ensuring that processes and threads are managed efficiently and fairly, maximizing CPU utilization, and providing a responsive user experience.</p>
+<h2>Process Priority</h2>
+<p>In operating systems, process priority is a value assigned to a process that determines how much CPU time the process should receive relative to other processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>High Priority</strong>: Processes with high priority are given more CPU time and are executed more frequently. They are considered more important or urgent, so the system tries to complete them as soon as possible. Examples include real-time processes or critical system services.</p>
+</li>
+<li>
+<p><strong>Low Priority</strong>: Processes with low priority are given less CPU time and are executed less frequently. They are considered less urgent and can wait longer for CPU time. Examples include background tasks or idle processes.</p>
+</li>
+<li>
+<p><strong>Dynamic and Static Priority</strong>: Some operating systems use static priority, which means the priority is set when the process is created and doesn't change. Others use dynamic priority, which adjusts the priority based on factors like how long a process has been waiting, its CPU usage, or its I/O activity.</p>
+</li>
+<li>
+<p><strong>Nice Value (Linux)</strong>: In Linux, the nice command is used to adjust the priority of a process. A lower nice value means higher priority, and a higher nice value means lower priority. The range is typically -20 (highest priority) to 19 (lowest priority).</p>
+</li>
+<li>
+<p><strong>Priority Inversion</strong>: This is a situation where a high-priority process is waiting for a low-priority process to release a resource, leading to a deadlock or decreased system performance. Some operating systems have mechanisms to prevent or mitigate priority inversion.</p>
+</li>
+</ol>
+<p>In essence, process priority is a way for the operating system to manage and allocate CPU time fairly and efficiently among multiple processes running concurrently.</p>
+<h2>Queue Management</h2>
+<p>Queue Management in the context of Operating Systems, specifically kernels, refers to the way the kernel handles and manages multiple processes or threads waiting for a shared resource, such as CPU time, I/O devices, or memory. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process/Thread Queue</strong>: The kernel maintains a queue of processes or threads waiting for CPU time. This is often called the &quot;ready queue&quot;. When a process finishes or is blocked (e.g., waiting for I/O), it's added to this queue.</p>
+</li>
+<li>
+<p><strong>Priority</strong>: Each process or thread in the queue has a priority. The kernel uses this to decide which process to run next. Higher priority processes are served first. Priority can be based on factors like process type (e.g., system processes have higher priority), process ID, or CPU burst time.</p>
+</li>
+<li>
+<p><strong>Queue Scheduling</strong>: The kernel uses a scheduling algorithm to decide which process to run from the ready queue. Common scheduling algorithms include:</p>
+<ul>
+<li>First Come First Served (FCFS)</li>
+<li>Shortest Job Next (SJN)</li>
+<li>Priority Scheduling</li>
+<li>Round Robin (RR)</li>
+<li>Multilevel Queue (MLQ)</li>
+<li>Completely Fair Scheduler (CFS) - used in Linux</li>
+</ul>
+</li>
+<li>
+<p><strong>Queue Management in I/O</strong>: For I/O devices, the kernel maintains a queue of processes waiting for the device. When a process needs to perform I/O, it's added to this queue. The kernel uses a similar scheduling mechanism to decide which process to service next.</p>
+</li>
+<li>
+<p><strong>Queue Management in Memory</strong>: In virtual memory systems, the kernel manages a queue of pages waiting to be moved from main memory to secondary storage (swapping). It uses a scheduling algorithm (like Second Chance) to decide which pages to swap out.</p>
+</li>
+</ol>
+<p>The goal of queue management in kernels is to ensure fairness, prevent starvation, and maximize system throughput and response time.</p>
+<h2>CPU Scheduling (Scheduler)</h2>
+<p>CPU Scheduling, in the context of operating systems and kernels, refers to the process of managing and deciding which process or thread should run at any given moment on a CPU. The kernel's scheduler is responsible for this task. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process/Thread Management</strong>: The scheduler maintains a queue of processes or threads waiting for CPU time. When the CPU is idle, the scheduler selects a process from the queue and allocates the CPU to it.</p>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: Different scheduling algorithms are used to decide which process to run next. Some common algorithms are:</p>
+<ul>
+<li><strong>First Come First Serve (FCFS)</strong>: The simplest algorithm where the process that arrives first is served first.</li>
+<li><strong>Shortest Job First (SJF)</strong>: The scheduler selects the process with the smallest estimated execution time.</li>
+<li><strong>Round Robin (RR)</strong>: Each process is given a small unit of CPU time (called a time slice or quantum) in a cyclic order.</li>
+<li><strong>Priority Scheduling</strong>: Each process is assigned a priority, and the scheduler selects the process with the highest priority.</li>
+<li><strong>Multilevel Queue (MLQ) and Multilevel Feedback Queue (MLFQ)</strong>: These are more advanced algorithms that use multiple queues with different priorities to manage processes more efficiently.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the scheduler decides to run a new process, it performs a context switch. This involves saving the current process's state (CPU registers, program counter, etc.), loading the new process's state, and transferring control to the new process.</p>
+</li>
+<li>
+<p><strong>Preemptive vs Non-Preemptive</strong>: Some schedulers are preemptive, meaning they can stop a process currently running on the CPU and give it to another process if a higher priority process arrives. Non-preemptive schedulers do not stop a process once it has started running.</p>
+</li>
+</ol>
+<p>The goal of CPU scheduling is to maximize CPU utilization, minimize process response time, and ensure fairness among processes. The specific scheduling algorithm used can greatly impact these factors.</p>
+<h2>I/O Scheduling (Scheduler)</h2>
+<p>I/O Scheduling, or Input/Output Scheduling, is a crucial component of operating systems, specifically in the kernel, that manages and prioritizes the order in which I/O requests from processes are sent to devices for execution. The goal of an I/O scheduler is to maximize throughput, minimize response time, and ensure fairness among processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Request Queue</strong>: When a process needs to perform I/O (like reading from or writing to disk), it sends a request to the kernel. The kernel adds this request to an I/O request queue.</p>
+</li>
+<li>
+<p><strong>Scheduler</strong>: The I/O scheduler then picks requests from the queue and sends them to the appropriate device driver. The scheduler uses various algorithms to decide which request to service next. Some common scheduling algorithms are:</p>
+<ul>
+<li>
+<p><strong>First-Come, First-Served (FCFS)</strong>: The simplest algorithm, where requests are served in the order they arrive in the queue. However, it can lead to long waiting times for requests that arrive later.</p>
+</li>
+<li>
+<p><strong>Shortest Seek Time First (SSTF)</strong>: This algorithm selects the request whose next track is the closest to the current head position. It minimizes head movement but can lead to starvation for requests that are far away.</p>
+</li>
+<li>
+<p><strong>Elevator Algorithm (SCAN, C-SCAN, LOOK)</strong>: These algorithms mimic the movement of an elevator in a multi-story building. They service requests in a back-and-forth manner, reducing head movement and improving throughput.</p>
+</li>
+<li>
+<p><strong>Completely Fair Scheduler (CFS)</strong>: In Linux, the CFS scheduler is used for CPU scheduling, but it also influences I/O scheduling. It aims to provide a fair share of CPU time to each process, and it can also help in reducing I/O wait times.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Device Driver</strong>: Once a request is selected, the scheduler sends it to the appropriate device driver, which then communicates with the hardware to perform the I/O operation.</p>
+</li>
+<li>
+<p><strong>Completion</strong>: After the I/O operation is complete, the device driver notifies the scheduler, which then removes the request from the queue and sends a completion signal to the process that initiated the request.</p>
+</li>
+</ol>
+<p>Effective I/O scheduling can significantly improve the performance of an operating system by reducing the time processes spend waiting for I/O operations to complete.</p>
+<h2>Preemptive vs Non-Preemptive</h2>
+<p>In the context of operating systems and process management, preemptive and non-preemptive are two different approaches to handling processes. Here's a brief explanation of each:</p>
+<ol>
+<li>
+<p><strong>Non-Preemptive (Cooperative Multitasking):</strong></p>
+<ul>
+<li>In a non-preemptive system, a process runs to completion without interruption.</li>
+<li>The operating system does not forcibly stop or suspend a process. Instead, it relies on the process to voluntarily give up control when it's idle or waiting for an event (like I/O).</li>
+<li>Examples: Early versions of MS-DOS and some real-time systems.</li>
+<li>Drawbacks: If a process goes into an infinite loop or doesn't voluntarily yield control, it can lead to system freeze or unresponsiveness.</li>
+</ul>
+</li>
+<li>
+<p><strong>Preemptive (Preemptive Multitasking):</strong></p>
+<ul>
+<li>In a preemptive system, the operating system can forcibly stop or suspend a process at any time and switch to another process.</li>
+<li>The OS uses a scheduler to decide which process should run at any given moment, based on factors like priority, CPU usage, and I/O wait time.</li>
+<li>Examples: Modern operating systems like Windows, macOS, Linux, and Unix.</li>
+<li>Benefits: It prevents a single process from monopolizing the CPU, ensuring fairness and responsiveness. It's particularly useful in multi-user and multi-tasking environments.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple comparison:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Non-Preemptive</th>
+<th>Preemptive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Control</strong></td>
+<td>Process decides when to yield</td>
+<td>OS decides when to preempt</td>
+</tr>
+<tr>
+<td><strong>Switching</strong></td>
+<td>Voluntary</td>
+<td>Forced</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td>Early MS-DOS</td>
+<td>Modern OS like Windows, macOS, Linux</td>
+</tr>
+<tr>
+<td><strong>Responsiveness</strong></td>
+<td>Can lead to system freeze</td>
+<td>Prevents a single process from monopolizing the CPU</td>
+</tr>
+</tbody>
+</table>
+<h2>Context Switching (Scheduler)</h2>
+<p>Context switching in the context of kernels (operating systems) refers to the process of suspending one process and resuming another, so that multiple processes can share a single CPU. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process Suspension</strong>: When a process is waiting for an event (like I/O operation), the kernel suspends it by saving its state (CPU registers, program counter, etc.) in its process control block (PCB). This is called the process's context.</p>
+</li>
+<li>
+<p><strong>Switching</strong>: The kernel then selects another process from the ready queue to run. It loads the new process's context into the CPU, effectively switching from one process to another.</p>
+</li>
+<li>
+<p><strong>Process Resumption</strong>: When the suspended process's event occurs, the kernel resumes it by restoring its context. The process continues from where it left off.</p>
+</li>
+</ol>
+<p>This process is managed by the kernel's scheduler, which decides which process to run at any given time based on scheduling algorithms like First Come First Serve (FCFS), Shortest Job Next (SJN), Round Robin (RR), etc.</p>
+<p>Context switching allows multiple processes to share a single CPU, giving the illusion that they are running concurrently, even though the CPU can only execute one process at a time. However, context switching has a cost in terms of CPU time and can impact system performance, so it's important to keep it efficient.</p>
+<h2>Round Robin</h2>
+<p>In the context of operating systems, a Round Robin (RR) is a process scheduling algorithm that allows each process to execute a fixed time slice, or quantum, before moving on to the next process in the queue. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Fixed Time Slice</strong>: Each process gets a fixed amount of CPU time, known as a time slice or quantum. This is typically a small value, like 10-100 milliseconds.</p>
+</li>
+<li>
+<p><strong>Circular Queue</strong>: Processes are kept in a circular queue. The scheduler picks the first process from the queue, gives it the CPU, and sets a timer for the time slice.</p>
+</li>
+<li>
+<p><strong>Preemptive</strong>: If the process doesn't complete within its time slice, the scheduler preempts it (takes away the CPU) and moves it to the end of the queue. The next process in the queue is then given the CPU.</p>
+</li>
+<li>
+<p><strong>Fairness</strong>: The main advantage of Round Robin is its fairness. It ensures that each process gets a fair share of the CPU time. No process can monopolize the CPU.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: However, it can lead to high context switch overhead if there are many processes in the queue, as the scheduler has to switch between processes frequently.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<p>Let's say we have processes P1, P2, P3 with time slices of 10ms each.</p>
+<ul>
+<li>At t=0, P1 gets the CPU and runs for 10ms.</li>
+<li>At t=10ms, P1 is moved to the end of the queue, and P2 gets the CPU and runs for 10ms.</li>
+<li>At t=20ms, P2 is moved to the end of the queue, and P3 gets the CPU and runs for 10ms.</li>
+<li>At t=30ms, P3 is moved to the end of the queue, and P1 gets the CPU again. This cycle continues.</li>
+</ul>
+<h2>Shortest Job First</h2>
+<p>Shortest Job First (SJF) is a scheduling algorithm used in operating systems to manage and allocate CPU time to processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority</strong>: SJF assigns priority to processes based on the estimated time they will take to complete. The shorter the estimated time, the higher the priority.</p>
+</li>
+<li>
+<p><strong>Goal</strong>: The primary goal of SJF is to minimize the average waiting time for all processes. It does this by giving priority to smaller, quicker jobs, reducing the time they spend waiting in the ready queue.</p>
+</li>
+<li>
+<p><strong>Process Selection</strong>: When the CPU is free, the SJF scheduler selects the process with the smallest estimated execution time from the ready queue.</p>
+</li>
+<li>
+<p><strong>Example</strong>:</p>
+<ul>
+<li>Consider three processes A, B, and C with estimated times of 6, 3, and 1 respectively.</li>
+<li>If they arrive at the same time, SJF will schedule them as: C → B → A</li>
+<li>This results in a total waiting time of (0 + 3 + 6) = 9 time units, which is less than if they were scheduled in any other order.</li>
+</ul>
+</li>
+<li>
+<p><strong>Drawbacks</strong>: While SJF minimizes average waiting time, it can lead to starvation for longer processes, as they may never get scheduled if shorter processes keep arriving. To mitigate this, some systems use a variant called Shortest Remaining Time (SRT), which considers the remaining time rather than the initial estimate.</p>
+</li>
+</ol>
+<h2>Highest Response Ratio Next</h2>
+<p>Highest Response Ratio Next (HRRN) is a process scheduling algorithm used in operating systems. It's an improvement over the Shortest Job Next (SJN) algorithm, which can lead to starvation for longer processes. Here's a brief explanation of HRRN:</p>
+<ol>
+<li><strong>Response Ratio</strong>: HRRN calculates a response ratio for each process. The response ratio is defined as the ratio of the total waiting time (including the time the process has already waited) to the CPU burst time. Mathematically, it's represented as:</li>
+</ol>
+<p>Response Ratio = (Waiting Time + CPU Burst Time) / CPU Burst Time</p>
+<ol start="2">
+<li>
+<p><strong>Next</strong>: The scheduler selects the process with the highest response ratio. This means it favors processes that have been waiting longer or have shorter CPU burst times.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Consider the following processes with their arrival times (AT) and CPU burst times (BT):</p>
+<ul>
+<li>P1: AT = 0, BT = 10</li>
+<li>P2: AT = 2, BT = 5</li>
+<li>P3: AT = 4, BT = 8</li>
+</ul>
+</li>
+</ol>
+<p>If P1 is currently running and completes at time 10, the response ratios at that time would be:</p>
+<pre><code>- P2: (2 + 0) / 5 = 0.4
+- P3: (4 + 0) / 8 = 0.5
+</code></pre>
+<p>So, P3 would be selected next.</p>
+<p>HRRN aims to reduce the average waiting time and prevent starvation by giving priority to processes that have been waiting longer or have shorter CPU burst times. However, it requires knowing the CPU burst time in advance, which might not always be possible.</p>
+<h2>Multilevel Queue</h2>
+<p>A Multilevel Queue (MLQ) is a scheduling algorithm used in operating systems to manage multiple queues for different priority levels. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Multiple Queues</strong>: MLQ maintains multiple queues, each for a different priority level. The highest priority processes are placed in the highest priority queue, and so on.</p>
+</li>
+<li>
+<p><strong>Round Robin Scheduling</strong>: Within each queue, processes are scheduled using a round robin (RR) algorithm. This means that each process gets a small unit of CPU time (called a time slice or quantum), and if the process doesn't complete within that time, it's moved to the end of the queue.</p>
+</li>
+<li>
+<p><strong>Priority-based</strong>: When the CPU is idle, the scheduler selects a process from the highest non-empty queue. If all queues are empty, the scheduler waits until a process arrives.</p>
+</li>
+<li>
+<p><strong>Preemptive</strong>: MLQ is a preemptive scheduling algorithm, meaning that if a higher priority process arrives while a lower priority process is running, the lower priority process is preempted (stopped) and moved to the end of its queue.</p>
+</li>
+</ol>
+<p>Here's a simple illustration:</p>
+<pre><code>Highest Priority Queue (Q1) -&gt; Medium Priority Queue (Q2) -&gt; Lowest Priority Queue (Q3)
+</code></pre>
+<p>In this way, MLQ combines the fairness of round robin with the responsiveness of priority scheduling. However, it can lead to starvation of low priority processes if not managed properly.</p>
+<h2>Aging (Scheduler)</h2>
+<p>Aging in the context of kernels (operating systems) refers to a mechanism used to manage and prioritize processes or threads that have been waiting for a resource (like CPU time) for an extended period. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process/Thread State</strong>: In an operating system, processes or threads can be in various states, such as running, waiting, or ready. When a process is waiting for an event (like I/O completion) or a resource (like CPU time), it's in the waiting state.</p>
+</li>
+<li>
+<p><strong>Aging</strong>: If a process remains in the waiting state for a long time, it's said to be &quot;aging&quot;. The kernel keeps track of the time a process has spent waiting.</p>
+</li>
+<li>
+<p><strong>Aging Queue</strong>: Some operating systems maintain an aging queue to keep track of these aged processes. This queue is separate from the regular ready queue.</p>
+</li>
+<li>
+<p><strong>Aging Policy</strong>: When a process ages, the kernel can apply different policies:</p>
+<ul>
+<li><strong>Preemptive Aging</strong>: The aged process is preempted (removed from the waiting state) and placed back in the ready queue, giving it another chance to run.</li>
+<li><strong>Non-Preemptive Aging</strong>: The aged process is simply given a higher priority, moving it closer to the front of the ready queue.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of Aging</strong>: Aging helps prevent processes from being starved (never getting a chance to run) and promotes fairness by giving older processes a higher priority or another chance to run.</p>
+</li>
+<li>
+<p><strong>Implementation</strong>: The specific implementation of aging can vary between different operating systems and kernels. Some may use a simple timer, while others may use more complex algorithms to determine when a process is considered &quot;aged&quot;.</p>
+</li>
+</ol>
+<h2>Fairness (Scheduler)</h2>
+<p>In the context of operating systems and kernels, fairness in scheduling refers to a scheduling policy that ensures each process or thread gets a fair share of the CPU time. Here are a few key aspects of fairness in scheduling:</p>
+<ol>
+<li>
+<p><strong>Preemptive vs Non-preemptive</strong>: Fairness can be achieved through both preemptive and non-preemptive scheduling.</p>
+<ul>
+<li>Preemptive scheduling allows a process to be interrupted and paused if a higher priority process arrives. This ensures that higher priority processes get CPU time immediately, maintaining fairness among different priorities.</li>
+<li>Non-preemptive scheduling doesn't allow processes to be interrupted once they've started. Fairness is maintained by ensuring that each process gets a fair share of CPU time when it's its turn.</li>
+</ul>
+</li>
+<li>
+<p><strong>Round Robin (RR)</strong>: This is a simple and fair scheduling algorithm where processes are served in a round-robin fashion. Each process gets a small unit of CPU time (called a time slice or quantum) in turn. If a process doesn't complete within its time slice, it's preempted and moved to the end of the queue. This ensures that each process gets a fair share of CPU time.</p>
+</li>
+<li>
+<p><strong>Shortest Job Next (SJN) and Shortest Remaining Time (SRT)</strong>: These algorithms aim to minimize the average waiting time by giving priority to the process with the smallest estimated execution time. While they can improve system throughput, they may not be fair as shorter processes can starve longer processes.</p>
+</li>
+<li>
+<p><strong>Fair Share Scheduling</strong>: This is a more advanced form of fairness where each process or user is allocated a certain amount of CPU time based on their historical usage or other factors. This ensures that each user or process gets a fair share of the CPU, preventing a single user or process from hogging the CPU.</p>
+</li>
+</ol>
+<p>In all these cases, fairness ensures that each process or user gets a reasonable share of the CPU time, preventing any single process or user from monopolizing the system's resources.</p>
+<h2>Real-time Scheduling (Scheduler)</h2>
+<p>Real-time scheduling in the context of kernels (operating systems) refers to the process of managing and allocating resources (like CPU time) to processes or tasks in a way that ensures critical deadlines are met. Here are some key aspects:</p>
+<ol>
+<li>
+<p><strong>Priority-based</strong>: Real-time schedulers often use priority-based algorithms. Tasks are assigned priorities based on their deadlines and importance. The scheduler always selects the task with the highest priority to run.</p>
+</li>
+<li>
+<p><strong>Preemptive</strong>: Real-time schedulers are typically preemptive, meaning they can interrupt a running task to start a higher-priority task immediately. This ensures that critical tasks don't have to wait for their turn in the queue.</p>
+</li>
+<li>
+<p><strong>Guaranteed Latency</strong>: The goal of real-time scheduling is to provide a guarantee on the maximum latency (time from when a task arrives to when it starts executing) and the maximum execution time. This is crucial in systems where missing a deadline can lead to system failure or safety issues, like in autonomous vehicles or airbag systems.</p>
+</li>
+<li>
+<p><strong>Types of Real-time Systems</strong>: Real-time systems can be further categorized into:</p>
+<ul>
+<li>Hard real-time systems: Missing a deadline is catastrophic (e.g., aircraft control systems).</li>
+<li>Soft real-time systems: Missing a deadline is undesirable but not catastrophic (e.g., streaming audio or video).</li>
+<li>Firm real-time systems: Fall between hard and soft, with missing a deadline being critical but not catastrophic (e.g., some automotive systems).</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: Some common real-time scheduling algorithms include:</p>
+<ul>
+<li>Rate Monotonic Scheduling (RMS)</li>
+<li>Earliest Deadline First (EDF)</li>
+<li>Least Laxity First (LLF)</li>
+<li>Priority Inheritance Protocol (PIP)</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

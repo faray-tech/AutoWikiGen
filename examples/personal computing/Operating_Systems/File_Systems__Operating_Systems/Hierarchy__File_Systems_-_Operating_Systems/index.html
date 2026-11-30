@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hierarchy (File Systems - Operating Systems)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Hierarchy (File Systems - Operating Systems)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, a hierarchy in a file system refers to the logical structure that organizes and relates files and directories (folders) in a systematic manner. This structure allows users to easily store, locate, and manage files. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Root Directory (/)</strong>: The hierarchy starts with a root directory, represented by a single slash (/). It's the top-level directory in the file system, containing all other files and directories.</p>
+</li>
+<li>
+<p><strong>Directories (Folders)</strong>: Directories are containers for files and other directories. They help organize files into logical groups. Each directory can contain files and other directories, creating a tree-like structure.</p>
+</li>
+<li>
+<p><strong>Files</strong>: Files are the basic data storage units in a file system. They contain data or executable code.</p>
+</li>
+<li>
+<p><strong>Path</strong>: The path is the route from the root directory to a specific file or directory. It's represented by a string of directory names separated by a specific delimiter (like '/' in Unix-based systems or '' in Windows).</p>
+</li>
+</ol>
+<p>Here's a simple example of a file system hierarchy:</p>
+<pre><code>/ (root)
+├── home
+│   ├── user1
+│   │   ├── documents
+│   │   │   ├── report1.txt
+│   │   │   └── report2.txt
+│   │   └── pictures
+│   │       ├── vacation.jpg
+│   │       └── family.jpg
+│   └── user2
+│       ├── music
+│       │   ├── song1.mp3
+│   │   └── song2.mp3
+│       └── videos
+│           ├── movie1.avi
+│           └── movie2.avi
+└── etc
+    └── passwd
+</code></pre>
+<p>In this hierarchy:</p>
+<ul>
+<li><code>home</code> is a directory.</li>
+<li><code>user1</code> and <code>user2</code> are directories within <code>home</code>.</li>
+<li><code>documents</code>, <code>pictures</code>, <code>music</code>, and <code>videos</code> are directories within <code>user1</code> and <code>user2</code>.</li>
+<li><code>report1.txt</code>, <code>report2.txt</code>, <code>vacation.jpg</code>, etc., are files within their respective directories.</li>
+<li><code>/</code> is the root directory, and <code>etc/passwd</code> is a file within the <code>etc</code> directory.</li>
+</ul>
+<h2>Process (Hierarchy)</h2>
+<p>In the context of file systems in operating systems, a process hierarchy, also known as a process tree, is a tree-like structure that represents the parent-child relationship between processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Root Process (init/Idle)</strong>: The root of the process hierarchy is the init or idle process, which is the first process started by the operating system during bootstrapping. It has a process ID (PID) of 0 and is responsible for managing other processes.</p>
+</li>
+<li>
+<p><strong>Parent-Child Relationship</strong>: Each process in the hierarchy can create new processes, which become its children. These children can, in turn, create their own children, forming a tree-like structure. The parent process is responsible for managing its child processes, including their creation, termination, and resource allocation.</p>
+</li>
+<li>
+<p><strong>Process Groups and Sessions</strong>: Related processes can be grouped together into process groups, and these groups can be further organized into sessions. This helps in managing processes that are related to a specific user activity or task.</p>
+</li>
+<li>
+<p><strong>Process Hierarchy Example</strong>: Consider a simple web browsing session. The web browser process is a child of the init process. When you open a new tab, a new process is created as a child of the browser process. If you play a video, another process is created as a child of the tab process. This forms a hierarchy where each process is a child of its parent, and they all share resources and communicate with each other through inter-process communication (IPC) mechanisms.</p>
+</li>
+</ol>
+<p>Understanding the process hierarchy is crucial for system management tasks like process monitoring, debugging, and resource allocation, as it provides a clear view of how processes are related to each other and how they interact.</p>
+<p><a href="../../Processes__Operating_Systems/Thread__Processes/index.html">Thread (Processes)</a></p>
+<h2>PCB</h2>
+<p>A PCB, or Process Control Block, is a data structure used by an operating system to manage processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process vs PCB</strong>: In an operating system, a process is an instance of a program in execution. Each process has an associated PCB, which is a data structure that the operating system uses to keep track of the process's state and other relevant information.</p>
+</li>
+<li>
+<p><strong>PCB Fields</strong>: The PCB contains several fields that store information about the process. Some of the most important fields are:</p>
+<ul>
+<li><strong>Process ID (PID)</strong>: A unique identifier for the process.</li>
+<li><strong>Process Counter</strong>: Stores the address of the next instruction to be executed.</li>
+<li><strong>CPU Scheduling Information</strong>: Includes the priority of the process and other information used by the CPU scheduler.</li>
+<li><strong>I/O Status Information</strong>: Keeps track of the I/O devices allocated to the process.</li>
+<li><strong>Accounting Information</strong>: Stores information about the process's CPU and I/O usage for accounting purposes.</li>
+<li><strong>Memory Limits</strong>: Specifies the maximum amount of memory that can be allocated to the process.</li>
+<li><strong>File Descriptors</strong>: Lists the files that the process has open.</li>
+</ul>
+</li>
+<li>
+<p><strong>PCB and File Systems</strong>: While PCBs are not directly related to file systems, they interact with them in several ways. For instance, when a process needs to read or write to a file, the operating system uses the file descriptors in the process's PCB to perform the I/O operation. Also, when a process terminates, the operating system updates the file system to reflect the changes in file usage.</p>
+</li>
+<li>
+<p><strong>PCB and Operating Systems</strong>: Different operating systems may have different PCB designs, but the basic concept remains the same. The PCB is a crucial component of an operating system, as it allows the system to manage multiple processes efficiently.</p>
+</li>
+</ol>
+<h2>Scheduler (Hierarchy)</h2>
+<p>In the context of file systems and operating systems, a scheduler is a component responsible for managing and prioritizing processes or tasks that are waiting for access to shared resources, such as CPU time, disk I/O, or network bandwidth. Here's a brief explanation of the scheduler hierarchy in file systems:</p>
+<ol>
+<li>
+<p><strong>CPU Scheduler (Highest Level)</strong>: This is the main scheduler in an operating system, responsible for managing processes and threads, deciding which one should run at any given moment. It ensures fairness, prevents starvation, and maximizes throughput and CPU utilization. The CPU scheduler interacts with other schedulers, like the disk scheduler, to manage process priorities effectively.</p>
+</li>
+<li>
+<p><strong>Disk Scheduler (Lower Level)</strong>: The disk scheduler is responsible for managing and prioritizing I/O requests from processes to the disk. It decides the order in which these requests are serviced to minimize disk head movement and improve overall throughput. The disk scheduler works closely with the CPU scheduler to ensure that processes with pending I/O requests don't starve while waiting for disk access.</p>
+</li>
+<li>
+<p><strong>Network Scheduler (Lower Level)</strong>: In some operating systems, a network scheduler is responsible for managing and prioritizing network packets sent or received by processes. It ensures that network resources are used efficiently and that critical processes or packets are given priority.</p>
+</li>
+<li>
+<p><strong>File System Scheduler (Lowest Level)</strong>: The file system scheduler manages and prioritizes file operations, such as read and write requests, from processes. It ensures that these operations are performed in a fair and efficient manner, taking into account factors like file location, size, and access patterns. The file system scheduler works closely with the disk scheduler to optimize disk I/O operations.</p>
+</li>
+</ol>
+<p>In this hierarchy, the CPU scheduler is at the highest level, making decisions based on the state of processes and the availability of resources. Lower-level schedulers, like the disk and network schedulers, provide feedback to the CPU scheduler to help it make informed decisions. The file system scheduler is at the lowest level, focusing on optimizing file operations within the file system. This hierarchical structure allows the operating system to manage resources efficiently and provide fair access to processes.</p>
+<h2>Kernel (Hierarchy)</h2>
+<p>In the context of file systems and operating systems, a kernel is the core component that manages system resources and facilitates communication between hardware and software. Here's a brief explanation of the kernel hierarchy:</p>
+<ol>
+<li>
+<p><strong>Kernel Mode</strong>: This is a privileged mode of operation where the kernel runs. It has full access to all system hardware and can perform any operation. User mode processes, on the other hand, are restricted and can only access resources that the kernel allows.</p>
+</li>
+<li>
+<p><strong>User Mode</strong>: This is a non-privileged mode where user applications run. User mode processes have limited access to system resources and can only interact with the kernel through system calls.</p>
+</li>
+<li>
+<p><strong>Kernel Hierarchy</strong>: The kernel can be further divided into several layers or components, each responsible for a specific task. Here's a common hierarchy:</p>
+<ul>
+<li>
+<p><strong>Hardware Abstraction Layer (HAL)</strong>: This is the lowest layer that interacts directly with the hardware. It provides a consistent interface to the rest of the kernel, hiding the differences between different hardware platforms.</p>
+</li>
+<li>
+<p><strong>Device Drivers</strong>: These are software components that enable the kernel to communicate with specific hardware devices, such as printers, keyboards, or network interfaces.</p>
+</li>
+<li>
+<p><strong>Executive</strong>: This is the main part of the kernel that manages system resources like processes, memory, and files. It includes components like:</p>
+<pre><code>  - **Process Manager**: Handles process creation, termination, and management.
+  - **Memory Manager**: Manages virtual and physical memory.
+  - **File System Manager**: Handles file operations and maintains the file system.
+  - **Network Stack**: Manages network communication.
+</code></pre>
+</li>
+<li>
+<p><strong>System Call Interface</strong>: This is the boundary between user mode and kernel mode. It provides a set of system calls that user applications can use to request kernel services.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In the context of file systems, the kernel's file system manager is responsible for reading and writing files, managing directories, and ensuring data integrity and security. It interacts with the hardware through device drivers and the executive to perform these tasks.</p>
+<h2>User Mode (Hierarchy)</h2>
+<p>In the context of file systems and operating systems, User Mode, also known as User Space, is one of the two modes of operation in a system, the other being Kernel Mode. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>User Mode (User Space)</strong>:</p>
+<ul>
+<li><strong>Purpose</strong>: User Mode is designed for running user applications and processes. It provides a safe and isolated environment for user programs to run, preventing them from directly accessing or modifying the system's hardware or other processes' memory.</li>
+<li><strong>Privileges</strong>: User Mode processes have limited privileges. They can only access resources that they have been explicitly granted access to. This is enforced by the operating system's memory management and process isolation mechanisms.</li>
+<li><strong>Examples</strong>: All user applications, like web browsers, word processors, and games, run in User Mode.</li>
+</ul>
+</li>
+<li>
+<p><strong>Kernel Mode (Kernel Space)</strong>:</p>
+<ul>
+<li><strong>Purpose</strong>: Kernel Mode is used by the operating system's kernel and device drivers. It provides unrestricted access to system resources and hardware.</li>
+<li><strong>Privileges</strong>: Kernel Mode processes have full privileges, allowing them to manage system resources, handle interrupts, and interact directly with hardware.</li>
+<li><strong>Examples</strong>: The operating system's core services, like process management, memory management, and device drivers, run in Kernel Mode.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of file systems, User Mode processes interact with the file system through system calls, which are requests to the kernel to perform a specific task, like reading or writing a file. The kernel, running in Kernel Mode, handles these requests and performs the necessary operations on the file system. This separation ensures that user processes can't directly manipulate the file system or other system resources, enhancing system stability and security.</p>
+<h2>Kernel Mode</h2>
+<p>Kernel Mode in the context of File Systems and Operating Systems refers to a mode of operation where the system is running with elevated privileges, allowing it to access hardware directly and perform tasks that user mode applications cannot. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Privileged Mode</strong>: Kernel Mode is also known as privileged mode because it allows the kernel (the core of the operating system) to access and manipulate hardware components directly. This is necessary for tasks like memory management, process scheduling, and device drivers.</p>
+</li>
+<li>
+<p><strong>Ring Architecture</strong>: In many systems, including x86 and x86-64 architectures, the concept of rings is used to represent different privilege levels. Kernel Mode operates in Ring 0, which is the most privileged level.</p>
+</li>
+<li>
+<p><strong>File Systems</strong>: In the context of file systems, Kernel Mode is crucial for several reasons:</p>
+<ul>
+<li><strong>File Operations</strong>: The kernel manages file operations like read, write, create, delete, etc. These operations require direct access to hardware (like the disk) and memory, which is only possible in Kernel Mode.</li>
+<li><strong>File System Integrity</strong>: The kernel ensures the integrity of the file system by managing access to files and directories. It enforces permissions and prevents unauthorized access, which is a critical security function.</li>
+<li><strong>System Calls</strong>: User mode applications can't directly interact with the hardware. They use system calls to request services from the kernel, which then operates in Kernel Mode to fulfill these requests.</li>
+</ul>
+</li>
+<li>
+<p><strong>Security</strong>: While Kernel Mode provides necessary privileges for the kernel to function, it also poses a security risk. If a malicious process gains Kernel Mode access, it can cause significant damage. Therefore, modern operating systems implement various security measures to protect Kernel Mode and limit its use.</p>
+</li>
+</ol>
+<p><a href="../../Interrupts__Operating_Systems/index.html">Interrupts (Operating Systems)</a></p>
+<h2>I/O (Hierarchy)</h2>
+<p>In the context of file systems and operating systems, I/O (Input/Output) hierarchy refers to the layered structure of software and hardware components that facilitate data transfer between user applications and physical storage devices. This hierarchy ensures efficient, reliable, and controlled data flow, allowing users to interact with files and directories seamlessly. Here's a brief explanation of the I/O hierarchy:</p>
+<ol>
+<li>
+<p><strong>Application Layer</strong>: This is the topmost layer where user applications, such as text editors, web browsers, or databases, reside. These applications generate I/O requests to read or write data.</p>
+</li>
+<li>
+<p><strong>File System Layer</strong>: The file system layer (e.g., ext4, NTFS, HFS+) is responsible for managing and organizing data on storage devices. It provides a logical view of data using files and directories. When an application requests I/O, the file system layer translates file names and operations into a format understandable by the lower layers.</p>
+</li>
+<li>
+<p><strong>Virtual File System (VFS) Layer</strong>: The VFS layer acts as an abstraction that allows the file system layer to interact with various physical file systems. It provides a common interface for accessing different types of file systems, making the I/O process more uniform and transparent to the upper layers.</p>
+</li>
+<li>
+<p><strong>Device Driver Layer</strong>: This layer includes device drivers specific to each storage device (e.g., SATA, SCSI, USB). Device drivers communicate with the hardware using a standardized interface provided by the operating system's kernel. They translate the logical block addresses (LBA) provided by the VFS layer into physical addresses on the storage device.</p>
+</li>
+<li>
+<p><strong>Hardware Layer</strong>: The bottom-most layer consists of the physical storage devices, such as hard disks, SSDs, or USB drives. These devices store and retrieve data based on the commands sent by the device drivers.</p>
+</li>
+</ol>
+<p>In this I/O hierarchy, data flows downwards from the application layer to the hardware layer for write operations (e.g., saving a file) and upwards from the hardware layer to the application layer for read operations (e.g., opening a file). Each layer in the hierarchy performs specific tasks, allowing for modularity, flexibility, and efficient management of I/O operations in file systems.</p>
+<h2>Device Drivers (Hierarchy)</h2>
+<p>Device drivers in the context of file systems and operating systems are software components that enable communication between the operating system and hardware devices. They act as translators, converting generic commands from the OS into device-specific instructions, and vice versa. Here's a brief hierarchy of device drivers relevant to file systems:</p>
+<ol>
+<li>
+<p><strong>Character Device Drivers</strong>: These are the simplest type of device drivers. They handle character-based input/output (I/O) devices like keyboards, mice, and serial ports. Character drivers are typically used for low-level, byte-stream devices. They are registered with the kernel using the <code>register_chrdev()</code> function.</p>
+</li>
+<li>
+<p><strong>Block Device Drivers</strong>: Block drivers handle storage devices like hard disks, SSDs, and CD-ROMs. They deal with data in fixed-size blocks rather than individual characters. Block drivers are registered with the kernel using the <code>register_blkdev()</code> function. Examples include SCSI, IDE, and USB storage drivers.</p>
+</li>
+<li>
+<p><strong>Network Device Drivers</strong>: These drivers handle network interfaces like Ethernet or Wi-Fi cards. They are responsible for sending and receiving data packets over the network. Network drivers are registered with the kernel using the <code>register_netdevice()</code> function.</p>
+</li>
+<li>
+<p><strong>File System Device Drivers</strong>: These drivers are a specific type of block driver that understands the file system structure on a storage device. They translate high-level file operations (like read, write, delete) into low-level block operations. Examples include ext4, NTFS, and FAT file system drivers.</p>
+</li>
+</ol>
+<p>Here's a simplified hierarchy:</p>
+<pre><code>Operating System
+│
+├─ Device Drivers
+│  ├─ Character Device Drivers
+│  │  ├─ Keyboard Driver
+│  │  ├─ Mouse Driver
+│  │  └─ ...
+│  │
+│  ├─ Block Device Drivers
+│  │  ├─ SCSI Driver
+│  │  ├─ IDE Driver
+│  │  ├─ USB Storage Driver
+│  │  └─ ...
+│  │
+│  ├─ Network Device Drivers
+│  │  ├─ Ethernet Driver
+│  │  ├─ Wi-Fi Driver
+│  │  └─ ...
+│  │
+│  └─ File System Device Drivers
+│     ├─ ext4 Driver
+│     ├─ NTFS Driver
+│     ├─ FAT Driver
+│     └─ ...
+</code></pre>
+<p>In this hierarchy, file system device drivers are a subset of block device drivers, which in turn are a subset of all device drivers. Each driver has a specific role in enabling communication between the OS and hardware, allowing the OS to manage file systems and perform I/O operations efficiently.</p>
+
+</body>
+</html>

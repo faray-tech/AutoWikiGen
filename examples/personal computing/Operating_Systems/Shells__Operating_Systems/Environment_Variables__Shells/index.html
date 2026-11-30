@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Environment Variables (Shells)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Environment Variables (Shells)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Environment variables in the context of operating systems are dynamic values that can affect the behavior of processes running on the system. They are stored in the system's memory and can be accessed and modified by various processes, including shells (command-line interpreters like bash, sh, or zsh). Here are some key aspects of environment variables in shells:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Environment variables are used to store information that can be accessed and used by processes. This information can include paths, usernames, hostnames, and other system-related data. They also allow users to customize their shell environment, such as setting preferred text editor, default shell, or preferred programming language.</p>
+</li>
+<li>
+<p><strong>Accessing and Modifying</strong>: You can access and modify environment variables directly in the shell using commands like <code>export</code> (to set or modify a variable) and <code>echo</code> or <code>printenv</code> (to display the value of a variable). For example:</p>
+<ul>
+<li>To set a variable: <code>export MY_VAR=&quot;Hello, World!&quot;</code></li>
+<li>To display the value of a variable: <code>echo $MY_VAR</code> or <code>printenv MY_VAR</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Scope</strong>: Environment variables have a scope that determines where they are accessible. By default, environment variables set in a shell are only accessible within that shell and its child processes. To make a variable available to all processes, you can set it in a shell script or in the shell's startup file (like <code>.bashrc</code> or <code>.zshrc</code>).</p>
+</li>
+<li>
+<p><strong>System-wide Variables</strong>: Some environment variables are set by the operating system and are available to all users and processes. These variables are typically stored in system-wide configuration files, such as <code>/etc/environment</code> or <code>/etc/profile</code> for Unix-based systems, or <code>system.ini</code> for Windows.</p>
+</li>
+<li>
+<p><strong>Shell-specific Variables</strong>: Shells also have their own built-in variables, which are specific to the shell and are not considered environment variables. For example, <code>PS1</code> is a built-in variable in bash that controls the primary prompt string.</p>
+</li>
+</ol>
+<p>In summary, environment variables in shells allow users to customize their environment and provide a way for processes to access and share information. They play a crucial role in making operating systems flexible and adaptable to different use cases.</p>
+<h2>PATH (Environment Variables)</h2>
+<p>PATH is an environment variable used in operating systems, particularly in Unix-based systems like Linux and macOS, and also in Windows, to specify a set of directories where executable programs are located. This variable is used by the shell to search for commands when you type them into the terminal.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The PATH variable helps your shell to find the location of the executables associated with the commands you type. Without setting the PATH variable, you'd have to provide the full path to the executable every time you want to run a command.</p>
+</li>
+<li>
+<p><strong>Syntax</strong>: The PATH variable is a colon-separated (<code>:</code>) list of directories on Unix-based systems, and a semicolon-separated (<code>;</code>) list on Windows. For example, on a Unix-based system, it might look like this:</p>
+</li>
+</ol>
+<pre><code>   /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+</code></pre>
+<p>And on Windows, it might look like this:</p>
+<pre><code>   C:\Windows\system32;C:\Windows;C:\Program Files (x86)\Git\bin
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Setting PATH</strong>: You can set or modify the PATH variable in your shell's configuration file (like <code>.bashrc</code> or <code>.zshrc</code> for Bash and Zsh, respectively, on Unix-based systems, or <code>.bash_profile</code> for Windows Subsystem for Linux on Windows), or you can set it temporarily in your current shell session.</p>
+</li>
+<li>
+<p><strong>Adding to PATH</strong>: To add a new directory to the PATH, you append the directory path to the existing value, separated by the appropriate delimiter (colon on Unix-based systems, semicolon on Windows). For example, to add <code>/home/user/bin</code> to the PATH on a Unix-based system, you would set the PATH to:</p>
+</li>
+</ol>
+<pre><code>   /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/user/bin
+</code></pre>
+<ol start="5">
+<li><strong>Using PATH</strong>: When you type a command in your shell, it searches each directory in the PATH, in order, for an executable file with that name. The first occurrence of the executable is the one that will be run.</li>
+</ol>
+<h2>HOME</h2>
+<p>HOME in the context of shells (command-line interpreters) in operating systems, particularly Unix-like systems (like Linux and macOS), is a special shell variable that represents the user's home directory. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The HOME variable is used to store the path of the user's home directory. This is where the user's personal files, folders, and settings are typically stored.</p>
+</li>
+<li>
+<p><strong>Default Value</strong>: By default, HOME is set to the user's home directory when the shell starts. For example, on most systems, it's set to <code>/home/username</code> on Linux or <code>/Users/username</code> on macOS.</p>
+</li>
+<li>
+<p><strong>Usage</strong>: You can use the HOME variable in commands to refer to the home directory. For instance, to create a new file in your home directory, you can use <code>touch $HOME/newfile</code>.</p>
+</li>
+<li>
+<p><strong>Setting HOME</strong>: You can also set the HOME variable manually. For example, to temporarily change your home directory to <code>/tmp</code>, you can run <code>export HOME=/tmp</code>. However, this is not recommended for security reasons.</p>
+</li>
+<li>
+<p><strong>Difference from $HOME</strong>: In some shells, like Bash, you might see $HOME instead of HOME. They refer to the same thing, but $HOME is a read-only version of HOME. It's recommended to use $HOME in scripts and HOME in interactive sessions.</p>
+</li>
+</ol>
+<h2>USER (Environment Variables)</h2>
+<p>In the context of shells and operating systems, USER environment variables are dynamic values that can be used within scripts or commands to represent the current user's username. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The USER variable is set by the operating system when a user logs in. It contains the username of the currently logged-in user. This is useful in scripts or commands where you want to reference the current user's name dynamically.</p>
+</li>
+<li>
+<p><strong>Availability</strong>: USER is a standard environment variable supported by most shells, including Bourne Shell (sh), Bourne Again Shell (bash), C Shell (csh), and Korn Shell (ksh), on Unix-like operating systems like Linux and macOS. It's also available in Windows command prompt and PowerShell as %USERNAME%.</p>
+</li>
+<li>
+<p><strong>Usage</strong>: You can use the USER variable in various ways:</p>
+<ul>
+<li><strong>In scripts</strong>: To greet the user, for example:</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-bash">     echo &quot;Hello, $USER!&quot;
+</code></pre>
+<pre><code>- **In commands**: To create a directory in the user's home folder:
+</code></pre>
+<pre><code class="language-bash">     mkdir ~/Documents/$USER
+</code></pre>
+<pre><code>- **In conditionals**: To check if the user is a specific user:
+</code></pre>
+<pre><code class="language-bash">     if [ &quot;$USER&quot; == &quot;admin&quot; ]; then
+         echo &quot;Welcome, admin!&quot;
+     fi
+</code></pre>
+<ol start="4">
+<li><strong>Difference from other user-related variables</strong>: While USER contains the username, other variables like UID (User ID) and LOGNAME contain the user's ID number and login name, respectively. These variables can also be useful in certain situations.</li>
+</ol>
+<h2>HOSTNAME</h2>
+<p>In the context of shells and operating systems, <code>HOSTNAME</code> is an environment variable that stores the name of the current host or machine. It's used to identify the system on a network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The <code>HOSTNAME</code> variable is used to provide a unique name for a host on a network. It's often used in scripts, commands, or services that need to reference the current machine's name.</p>
+</li>
+<li>
+<p><strong>Value</strong>: The value of <code>HOSTNAME</code> is typically a string that follows the DNS naming conventions, like <code>example.com</code> or <code>myhost</code>. It can also be a simple hostname like <code>myhost</code> or <code>localhost</code>.</p>
+</li>
+<li>
+<p><strong>Accessing it</strong>: You can access the <code>HOSTNAME</code> variable in most shells (like Bash, Zsh, etc.) using the following command:</p>
+</li>
+</ol>
+<pre><code>   echo $HOSTNAME
+</code></pre>
+<ol start="4">
+<li><strong>Setting it</strong>: The <code>HOSTNAME</code> can be set or changed using the <code>hostname</code> command with the <code>-s</code> or <code>--short</code> option. For example:</li>
+</ol>
+<pre><code>   sudo hostname -s new_hostname
+</code></pre>
+<h2>SHELL (Environment Variables)</h2>
+<p>In the context of shells and operating systems, SHELL refers to the command-line interpreter or terminal used to interact with the operating system. It's a program that takes commands from the keyboard and gives them to the operating system to perform.</p>
+<p>Environment variables are dynamic values that can be changed during the execution of a program. They are used to store information that may change, such as the location of files or the current user's home directory. In the context of shells, environment variables are used to customize the shell's behavior and provide information about the current environment.</p>
+<p>Here are a few examples of environment variables in common shells:</p>
+<ol>
+<li>
+<p><strong>BASH (Bourne Again SHell)</strong>:</p>
+<ul>
+<li><code>PATH</code>: Specifies a colon-separated list of directories where executable files are located.</li>
+<li><code>HOME</code>: Stores the path of the user's home directory.</li>
+<li><code>USER</code>: Stores the current username.</li>
+<li><code>SHELL</code>: Stores the path of the current shell being used.</li>
+</ul>
+</li>
+<li>
+<p><strong>ZSH (Z Shell)</strong>:</p>
+<ul>
+<li><code>ZSH</code>: Stores the path of the ZSH executable.</li>
+<li><code>ZSH_VERSION</code>: Stores the version of ZSH being used.</li>
+<li><code>ZSH_NAME</code>: Stores the name of the ZSH executable.</li>
+</ul>
+</li>
+</ol>
+<p>You can view and manage environment variables using commands like <code>env</code>, <code>printenv</code>, <code>set</code>, and <code>unset</code> in the shell. For example, to view all environment variables, you can use <code>env</code> or <code>printenv</code>. To set a new environment variable, you can use <code>export</code> in BASH or <code>export</code> or <code>set</code> in ZSH. To unset an environment variable, you can use <code>unset</code>.</p>
+<h2>TERM</h2>
+<p>TERM is an environment variable in Unix-like operating systems that specifies the type of terminal or terminal emulator being used. It's used by programs to determine the capabilities and features of the terminal, such as the number of columns and rows, whether it supports colors, etc. This information is crucial for programs to display their output correctly in the terminal.</p>
+<p>The TERM variable is typically set automatically by the terminal emulator when it starts, but it can also be set manually by the user. Some common values for TERM include:</p>
+<ul>
+<li><code>xterm</code>: for the X Window System's xterm terminal emulator.</li>
+<li><code>vt100</code>: for old-style virtual terminals.</li>
+<li><code>screen</code>: for the GNU Screen terminal multiplexer.</li>
+<li><code>linux</code>: for Linux consoles.</li>
+</ul>
+<p>For example, to set the TERM variable to <code>xterm</code>, you would run:</p>
+<pre><code class="language-bash">export TERM=xterm
+</code></pre>
+<h2>LANG</h2>
+<p>In the context of shells in operating systems, <code>LANG</code> is an environment variable that determines the language and character set used by the system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Language</strong>: The <code>LANG</code> variable specifies the language setting for your system. For example, if you set <code>LANG=en_US.utf8</code>, it means the system will use English (en) as the language and UTF-8 as the character encoding.</p>
+</li>
+<li>
+<p><strong>Character Set/Encoding</strong>: The <code>LANG</code> variable also specifies the character set or encoding used by the system. UTF-8 is a popular choice as it supports a wide range of characters and is backward-compatible with ASCII.</p>
+</li>
+<li>
+<p><strong>Shells</strong>: Many shells (like Bash, Zsh, Ksh, etc.) use the <code>LANG</code> variable to determine the language and character set for their internal operations, as well as for external commands and utilities. For instance, it affects the sorting order of output, the format of date and time, and the behavior of certain commands.</p>
+</li>
+<li>
+<p><strong>Setting LANG</strong>: You can set the <code>LANG</code> variable in your shell's startup script (like <code>~/.bashrc</code> or <code>~/.zshrc</code>) or in your system's global configuration file (like <code>/etc/environment</code> or <code>/etc/default/locale</code>). For example:</p>
+</li>
+</ol>
+<pre><code class="language-bash">   export LANG=en_US.utf8
+</code></pre>
+<ol start="5">
+<li><strong>Locale</strong>: In some systems, <code>LANG</code> is just a shortcut for a more specific locale setting. The <code>LC_ALL</code> variable takes precedence over <code>LANG</code>, and both can be overridden by more specific variables like <code>LC_CTYPE</code>, <code>LC_NUMERIC</code>, etc.</li>
+</ol>
+<h2>TZ</h2>
+<p>TZ, or Time Zone, in the context of shells (command-line interfaces) and operating systems, refers to the way the system manages and displays time based on a specific time zone. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Time Zone Setting</strong>: Each system has a time zone setting, which is typically set during installation or can be changed manually. This setting determines how the system interprets and displays time.</p>
+</li>
+<li>
+<p><strong>UTC (Coordinated Universal Time)</strong>: Most systems use UTC as their internal time representation. UTC is a standard used worldwide as a basis for civil time.</p>
+</li>
+<li>
+<p><strong>TZ Environment Variable</strong>: In Unix-like operating systems, the <code>TZ</code> environment variable is used to set the time zone. For example, to set the time zone to Pacific Standard Time (PST), you would set <code>TZ=&quot;PST8PDT&quot;</code> (where PST is the standard time, and PDT is daylight saving time).</p>
+</li>
+<li>
+<p><strong>tzselect and tzdata</strong>: Some systems use the <code>tzselect</code> command to help choose a time zone, and <code>tzdata</code> files to provide the actual time zone information.</p>
+</li>
+<li>
+<p><strong>Time Zone Conversion</strong>: When you view the time using commands like <code>date</code>, the system converts the UTC time to the time zone specified by the <code>TZ</code> variable and displays it.</p>
+</li>
+</ol>
+<p>Here's an example of how to view the current time zone setting:</p>
+<pre><code class="language-bash">echo $TZ
+</code></pre>
+<p>And here's how to change the time zone temporarily:</p>
+<pre><code class="language-bash">export TZ=&quot;America/Los_Angeles&quot;
+date
+</code></pre>
+<p>To make the change permanent, you would need to update the <code>TZ</code> variable in your shell's configuration file (like <code>.bashrc</code> or <code>.zshrc</code>) and then reload or restart the shell.</p>
+<h2>LD_LIBRARY_PATH</h2>
+<p><code>LD_LIBRARY_PATH</code> is an environment variable used in Unix-like operating systems (like Linux and macOS) to specify a colon-separated list of directories where shared libraries (also known as dynamic libraries) are located. When an application is executed, the dynamic linker (ld-linux) searches for the required shared libraries in the directories listed in <code>LD_LIBRARY_PATH</code>, in addition to the default system directories.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: To help the system find shared libraries that are not in the default system directories.</p>
+</li>
+<li>
+<p><strong>Syntax</strong>: It's a colon-separated list of directories. For example:</p>
+</li>
+</ol>
+<pre><code>   LD_LIBRARY_PATH=/usr/local/lib:/opt/mylibs
+</code></pre>
+<ol start="3">
+<li><strong>Setting it temporarily</strong>: You can set it temporarily in your current shell session like this:</li>
+</ol>
+<pre><code>   export LD_LIBRARY_PATH=/usr/local/lib:/opt/mylibs
+</code></pre>
+<ol start="4">
+<li><strong>Setting it permanently</strong>: To set it permanently, add the line to your shell's configuration file (e.g., <code>~/.bashrc</code> or <code>~/.zshrc</code>) and reload the file:</li>
+</ol>
+<pre><code>   echo &quot;export LD_LIBRARY_PATH=/usr/local/lib:/opt/mylibs&quot; &gt;&gt; ~/.bashrc
+   source ~/.bashrc
+</code></pre>
+<ol start="5">
+<li><strong>Checking the current value</strong>: You can check the current value with the <code>echo</code> command:</li>
+</ol>
+<pre><code>   echo $LD_LIBRARY_PATH
+</code></pre>
+
+</body>
+</html>

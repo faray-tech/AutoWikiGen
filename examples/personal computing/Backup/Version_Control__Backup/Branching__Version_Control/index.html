@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Branching (Version Control)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Branching (Version Control)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Branching in version control, like the one used in Git, is a way to create an isolated line of development for a project. It's like creating a new path or a fork in the road where you can work on new features, fix bugs, or experiment with new ideas without affecting the main project (often called the &quot;master&quot; or &quot;main&quot; branch).</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Main Branch (Master/Main)</strong>: This is the primary branch where the stable, production-ready code lives. It's what you deploy to your users.</p>
+</li>
+<li>
+<p><strong>Branching</strong>: When you want to work on a new feature or fix a bug, you create a new branch from the main branch. This creates a copy of the codebase at that point in time, allowing you to work independently.</p>
+</li>
+<li>
+<p><strong>Development</strong>: You make changes, add new features, or fix issues on this new branch. Other developers can also create their own branches for their tasks, and you can all work simultaneously without stepping on each other's toes.</p>
+</li>
+<li>
+<p><strong>Merging</strong>: Once you're done with your changes, you can merge your branch back into the main branch. This combines your changes with the main codebase. If there are no conflicts (i.e., no changes were made to the same part of the code in both branches), the merge happens automatically.</p>
+</li>
+<li>
+<p><strong>Conflict Resolution</strong>: If there are conflicts, Git will mark them, and you'll need to resolve them manually before merging.</p>
+</li>
+</ol>
+<p>In the context of backup, branching is not typically used. Backups are usually about preserving the state of the main branch at specific points in time, not about creating isolated lines of development. However, some teams might use branching strategies to manage different environments (like development, staging, and production) or to roll back to a previous state if something goes wrong.</p>
+<h2>Incremental (Branching)</h2>
+<p>Incremental (Branching) in the context of Version Control (Backup) refers to a strategy where you create a new branch for each new feature or bug fix, rather than working directly on the main branch (like master or main). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Main Branch (e.g., master/main)</strong>: This is the stable, production-ready version of your project. It should always be in a working state.</p>
+</li>
+<li>
+<p><strong>Branching</strong>: When you want to work on a new feature or fix a bug, you create a new branch from the main branch. This allows you to isolate your changes and work independently without affecting the main branch.</p>
+</li>
+<li>
+<p><strong>Incremental</strong>: Instead of making one big branch for all features or fixes, you create a new branch for each small, incremental change. This makes it easier to track changes, understand the purpose of each branch, and merge them back into the main branch.</p>
+</li>
+</ol>
+<p>Here's a simple workflow:</p>
+<ul>
+<li>Start a new branch for a specific task (e.g., <code>git checkout -b new-feature</code>).</li>
+<li>Make changes, commit them locally (e.g., <code>git add .; git commit -m &quot;Commit message&quot;</code>).</li>
+<li>Once done, push the branch to the remote repository (e.g., <code>git push origin new-feature</code>).</li>
+<li>To integrate your changes into the main branch, create a Pull Request (PR). This allows others to review your changes before they're merged into the main branch.</li>
+<li>After the PR is approved, merge your branch into the main branch (e.g., <code>git checkout main; git merge new-feature</code>).</li>
+<li>Delete the branch (e.g., <code>git branch -d new-feature; git push origin --delete new-feature</code>).</li>
+</ul>
+<p>This workflow helps maintain a clean, organized, and easy-to-understand version history of your project. It's particularly useful in collaborative environments where multiple people are working on the same project.</p>
+<p><a href="../../Backup_Frequency__Backup/Differential__Backup_Frequency/index.html">Differential (Backup Frequency)</a></p>
+<h2>Full (Branching)</h2>
+<p>In the context of version control systems, &quot;Full&quot; or &quot;Branching&quot; refers to the process of creating a new line of development from an existing branch or the main branch (often called &quot;master&quot; or &quot;main&quot;). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of branching is to isolate changes to a specific feature or bug fix, preventing them from affecting the main codebase until they're ready to be merged back in. This is particularly useful in large projects with multiple developers working simultaneously.</p>
+</li>
+<li>
+<p><strong>Creation</strong>: A new branch is created from a specific commit in the repository. This commit becomes the first commit of the new branch. All subsequent commits will be made on this new branch, not affecting the original branch.</p>
+</li>
+<li>
+<p><strong>Types of Branches</strong>:</p>
+<ul>
+<li><strong>Feature Branches</strong>: These are used to develop new features. Once the feature is complete, the branch is merged back into the main branch.</li>
+<li><strong>Release Branches</strong>: These are used to stabilize a release. Once the release is out, the branch is merged into the main branch and deleted.</li>
+<li><strong>Hotfix Branches</strong>: These are used to quickly fix critical bugs. They are similar to feature branches but are usually merged back into the main branch and the release branch.</li>
+</ul>
+</li>
+<li>
+<p><strong>Merging</strong>: Once the work on a branch is complete, it's merged back into the main branch (or another branch, depending on the project's branching strategy). Merging combines the changes from the branch into the target branch.</p>
+</li>
+<li>
+<p><strong>Conflicts</strong>: When merging, if the same part of the code has been modified in both branches, a conflict occurs. The developer needs to resolve these conflicts manually.</p>
+</li>
+</ol>
+<p>In essence, branching allows developers to work on isolated parts of the codebase, reducing the risk of introducing bugs or breaking existing functionality. It's a fundamental aspect of version control and collaborative software development.</p>
+<h2>Snapshot (Branching)</h2>
+<p>In the context of version control systems like Git, a &quot;Snapshot&quot; or &quot;Branching&quot; is a way to create a separate line of development for a project. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Snapshot</strong>: This term is often used interchangeably with &quot;commit&quot; in Git. When you create a snapshot, you're essentially taking a picture of your project at a specific point in time, including all the files and their respective versions. This snapshot is given a unique commit hash, allowing you to track changes and revert back to this state if needed.</p>
+</li>
+<li>
+<p><strong>Branching</strong>: Branching is a feature that allows you to create a new line of development, separate from the main branch (usually called 'master' or 'main'). Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Creating a Branch</strong>: You can create a new branch at any point in your project's history. This new branch starts at the commit where you created it. For example, if you're working on a new feature, you might create a branch called 'new-feature' from the 'master' branch.</p>
+</li>
+<li>
+<p><strong>Working on a Branch</strong>: Once you've created a branch, you can make changes, create new commits (snapshots), and work on that branch independently. Other developers can also work on their own branches simultaneously without affecting each other's work.</p>
+</li>
+<li>
+<p><strong>Merging Branches</strong>: When you're ready to integrate your branch's changes into the main branch, you can merge your branch into 'master'. This combines the changes from your branch with the changes that have happened on 'master' since you created your branch.</p>
+</li>
+<li>
+<p><strong>Deleting a Branch</strong>: Once a branch has been merged into 'master', it's common to delete the branch to keep your repository clean and organized.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In essence, snapshots (commits) and branching are fundamental features of version control systems that allow you to track changes, collaborate with others, and manage different lines of development in your project.</p>
+<h2>Versioning (Branching)</h2>
+<p>Versioning and branching are fundamental concepts in version control systems, which are used to manage changes to source code or any set of files over time. Here's a brief explanation of both:</p>
+<ol>
+<li>
+<p><strong>Versioning (also known as Revision Control):</strong></p>
+<ul>
+<li>Versioning is the process of tracking and managing changes to a file or set of files over time.</li>
+<li>In version control, each time you save your work, a new version (or revision) is created. This allows you to keep a history of changes, revert to previous versions if needed, and compare differences between versions.</li>
+<li>Versioning helps in understanding who made what changes, when, and why. It's like having a time machine for your files.</li>
+</ul>
+</li>
+<li>
+<p><strong>Branching:</strong></p>
+<ul>
+<li>Branching is a feature that allows you to create an independent line of development for a project. It's like creating a new path or road for your project, separate from the main road (called the 'main' or 'master' branch).</li>
+<li>When you branch, you're creating a new line of development that's isolated from the main branch. This means you can make changes, add features, or fix bugs in this new branch without affecting the main branch or other branches.</li>
+<li>Branching is useful for several reasons:<br />
+- <strong>Isolation:</strong> It allows developers to work on new features or fix bugs independently without affecting the main codebase.<br />
+- <strong>Experimentation:</strong> You can try out new ideas or approaches without fear of breaking the main project.<br />
+- <strong>Collaboration:</strong> Multiple developers can work on different branches simultaneously, reducing the risk of merge conflicts.</li>
+<li>Once you're done with the work on a branch, you can merge it back into the main branch, combining your changes with the rest of the project.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, versioning is about tracking changes to files over time, while branching is about creating isolated lines of development for a project. Both are crucial for effective collaboration, experimentation, and maintaining a healthy project history in version control systems.</p>
+<h2>Retention (Branching)</h2>
+<p>In the context of version control systems, retention (or branching) is a feature that allows you to create separate lines of development, called branches, from a main line, often called the trunk or main branch. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Main Branch (Trunk)</strong>: This is the primary line of development. It represents the most stable and production-ready version of your project.</p>
+</li>
+<li>
+<p><strong>Branching</strong>: When you need to work on a new feature, fix a bug, or experiment with a new idea without affecting the main codebase, you create a new branch. This branch is a copy of the main branch at the point where you created it.</p>
+</li>
+<li>
+<p><strong>Development on Branches</strong>: You can make changes, commit them, and push them to the branch. Other developers can also work on the same branch simultaneously, allowing for collaboration on specific features or tasks.</p>
+</li>
+<li>
+<p><strong>Merging</strong>: Once the work on the branch is complete and tested, you can merge it back into the main branch. This combines the changes from the branch into the main line of development.</p>
+</li>
+<li>
+<p><strong>Retention</strong>: Retention refers to the practice of keeping these branches around even after they've been merged into the main branch. This is useful for several reasons:</p>
+<ul>
+<li><strong>History</strong>: It preserves the history of how the code evolved over time.</li>
+<li><strong>Rollback</strong>: If a merge causes issues, you can easily switch back to a previous commit on the branch or even delete the branch entirely.</li>
+<li><strong>Feature Tracking</strong>: It allows you to track the progress of specific features or releases.</li>
+</ul>
+</li>
+<li>
+<p><strong>Deletion</strong>: While retention is important, branches that are no longer needed can be deleted to keep your repository clean and organized.</p>
+</li>
+</ol>
+<p>In summary, retention (or branching) in version control is about creating and maintaining separate lines of development to manage changes, facilitate collaboration, and preserve history.</p>
+<h2>Offsite (Branching)</h2>
+<p>Offsite (Branching) in the context of Version Control (Backup) refers to the practice of creating a copy (or branch) of your project's repository at a remote location, separate from your local machine or primary server. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Primary Repository</strong>: This is where your main project lives. It's typically on your local machine or a central server where your team collaborates.</p>
+</li>
+<li>
+<p><strong>Offsite (Branching)</strong>: You create a copy of this primary repository on a remote server or a different location. This is often called an &quot;offsite backup&quot; or &quot;branching&quot;.</p>
+</li>
+<li>
+<p><strong>Purpose</strong>: The main purpose of offsite branching is to protect your work in case of data loss or disasters. If something happens to your primary repository, you can restore your project from the offsite backup.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: Depending on the version control system you're using (like Git, SVN, or Mercurial), the process might differ slightly. But generally, you push or export your repository to the offsite location. Some systems also allow you to set up automatic backups.</p>
+</li>
+<li>
+<p><strong>Updating</strong>: To keep your offsite backup up-to-date, you need to periodically push or sync changes from your primary repository to the offsite location.</p>
+</li>
+</ol>
+<p>Here's a simple example using Git:</p>
+<ul>
+<li>You have a project on your local machine (primary repository).</li>
+<li>You create a new repository on a remote server (offsite location).</li>
+<li>You push your local project to the remote server: <code>git push origin master</code>.</li>
+<li>To keep it up-to-date, you run <code>git push origin master</code> whenever you make significant changes.</li>
+</ul>
+<h2>Cloud (Branching)</h2>
+<p>In the context of version control and backup, &quot;cloud branching&quot; refers to the practice of creating and managing branches in a version control system that are hosted on a remote cloud-based repository. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Version Control</strong>: This is a system that records changes to a file or set of files over time so that you can recall specific versions later. It's essential for tracking changes in software development, allowing teams to collaborate effectively and maintain a history of their work.</p>
+</li>
+<li>
+<p><strong>Branching</strong>: In version control, branching is a feature that allows you to create a new line of development. It's like creating a new pathway where you can make changes without affecting the main line (usually called the 'master' or 'main' branch). This is particularly useful for working on new features, fixing bugs, or experimenting with new ideas.</p>
+</li>
+<li>
+<p><strong>Cloud Branching</strong>: When you use a cloud-based version control system like GitHub, GitLab, or Bitbucket, you can create and manage branches remotely. Here's why this is beneficial:</p>
+<ul>
+<li>
+<p><strong>Collaboration</strong>: Cloud branching allows multiple people to work on different branches simultaneously without stepping on each other's toes. They can merge their changes into the main branch once they're ready.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: Since the branches are hosted on the cloud, they're automatically backed up. This means you won't lose your work if your local machine crashes or you accidentally delete something.</p>
+</li>
+<li>
+<p><strong>Accessibility</strong>: You can access your branches from anywhere with an internet connection. This is particularly useful for remote work or when you're working on multiple devices.</p>
+</li>
+<li>
+<p><strong>Pull Requests</strong>: Many cloud-based version control systems support pull requests, which allow you to propose changes from one branch to another. This encourages code review and helps maintain code quality.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In essence, cloud branching combines the benefits of version control and branching with the convenience and security of cloud storage. It's a powerful tool for modern software development and collaboration.</p>
+<h2>Encryption (Branching)</h2>
+<p>Encryption in the context of version control (backup) is a process that transforms plaintext (readable data) into an unreadable format called ciphertext, using mathematical algorithms. Here's how it branches into two main types in version control:</p>
+<ol>
+<li>
+<p><strong>At-Rest Encryption</strong>: This type of encryption is applied to data when it's stored, i.e., at rest. In version control systems, this means your data is encrypted on the server or your local machine when it's not being actively used. At-rest encryption ensures that even if someone gains unauthorized access to the storage device or server, they won't be able to read your data without the decryption key.</p>
+<ul>
+<li><em>Example</em>: Git LFS (Large File Storage) supports at-rest encryption for storing large files securely.</li>
+</ul>
+</li>
+<li>
+<p><strong>In-Transit Encryption</strong>: This type of encryption is applied to data during transfer, i.e., in transit. In version control, this means your data is encrypted when it's being pushed or pulled from a remote repository. In-transit encryption protects your data from being intercepted and read by unauthorized parties while it's being transmitted over the network.</p>
+<ul>
+<li><em>Example</em>: Git uses SSH (Secure Shell) for in-transit encryption when communicating with remote repositories. HTTPS with TLS/SSL is also commonly used for encrypted data transfer.</li>
+</ul>
+</li>
+</ol>
+<p>In both cases, encryption ensures that your version control data remains secure and protected from unauthorized access. It's an essential practice, especially when dealing with sensitive or proprietary information.</p>
+<h2>Verification (Branching)</h2>
+<p>In the context of version control systems, verification or branching is a feature that allows you to create a separate line of development from the main codebase (usually called the 'master' or 'main' branch). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary purpose of branching is to isolate changes being made for a specific feature, bug fix, or experiment. This way, those changes don't affect the main codebase until they're tested and ready to be integrated.</p>
+</li>
+<li>
+<p><strong>Creation</strong>: You can create a new branch at any point in the project's history. This creates a new line of development that starts from that point.</p>
+</li>
+<li>
+<p><strong>Development</strong>: Once a branch is created, you can make changes to it without affecting the main branch or other branches. This is particularly useful when working in a team, as it prevents changes from overwriting each other.</p>
+</li>
+<li>
+<p><strong>Merging</strong>: Once the changes in the branch are complete and tested, they can be merged back into the main branch. This combines the changes from the branch into the main codebase.</p>
+</li>
+<li>
+<p><strong>Conflict Resolution</strong>: Sometimes, changes made on the main branch and the branch you're working on might conflict (e.g., both try to modify the same line of code). In such cases, you'll need to resolve these conflicts manually before merging.</p>
+</li>
+</ol>
+<p>Here's a simple example using Git, a popular version control system:</p>
+<ul>
+<li>You're on the 'main' branch: <code>git checkout main</code></li>
+<li>You create a new branch called 'feature': <code>git checkout -b feature</code></li>
+<li>You make changes, commit them: <code>git add .</code> and <code>git commit -m &quot;Your commit message&quot;</code></li>
+<li>You switch back to the 'main' branch: <code>git checkout main</code></li>
+<li>You merge your 'feature' branch into 'main': <code>git merge feature</code></li>
+</ul>
+
+</body>
+</html>

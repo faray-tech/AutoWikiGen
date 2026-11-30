@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Backup (Recovery)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Backup (Recovery)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of troubleshooting, a backup (or backup and recovery) is a critical process that involves creating copies of valuable data, applications, or entire systems to protect against data loss or system failures. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of data or a system at a specific point in time. Backups can be full (everything is backed up), incremental (only changes since the last backup), or differential (all changes since the last full backup). They can be stored locally or offsite, depending on your recovery goals and risk tolerance.</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: This is the process of restoring data or a system from a backup when there's a problem or failure. Recovery can be performed at different levels:</p>
+<ul>
+<li><strong>File-level recovery</strong>: Restoring individual files or folders.</li>
+<li><strong>System-level recovery</strong>: Restoring the entire system to a previous state, often used when there's a major issue like a failed operating system update or hardware failure.</li>
+<li><strong>Disaster recovery</strong>: Restoring systems and data to an offsite location or cloud environment in case of a major disaster, like a fire or natural disaster.</li>
+</ul>
+</li>
+</ol>
+<p>In troubleshooting, having a good backup and recovery strategy is crucial for several reasons:</p>
+<ul>
+<li><strong>Data Loss Prevention</strong>: If a problem causes data loss, you can restore the lost data from the backup.</li>
+<li><strong>System Recovery</strong>: If a system failure occurs, you can restore the system to a working state using a backup.</li>
+<li><strong>Testing</strong>: Backups can be used to test system changes or updates in a safe environment before implementing them on the live system.</li>
+<li><strong>Compliance</strong>: Many industries have regulations requiring regular backups and data protection.</li>
+</ul>
+<p>When troubleshooting, it's important to remember that backups should be tested regularly to ensure they're working correctly and that data can be recovered when needed.</p>
+<h2>RTO (Backup - Recovery)</h2>
+<p>RTO, or Recovery Time Objective, is a critical concept in the context of backup and recovery, particularly when troubleshooting. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: RTO is the duration of time within which a business process must be restored after a disruption, such as a system failure or data loss, to avoid unacceptable consequences associated with a break in continuity.</p>
+</li>
+<li>
+<p><strong>Purpose</strong>: RTO is used to measure the maximum acceptable downtime for a business process. It helps organizations set recovery goals and test their backup and recovery processes to ensure they can meet these objectives.</p>
+</li>
+<li>
+<p><strong>Calculation</strong>: RTO is typically calculated based on the criticality of the business process, the impact of downtime on the organization, and the resources available for recovery. It's often expressed in time units, such as hours or minutes.</p>
+</li>
+<li>
+<p><strong>Example</strong>: If a company determines that its customer service system can tolerate a maximum of 4 hours of downtime without significant business impact, their RTO would be 4 hours.</p>
+</li>
+</ol>
+<p>In the context of troubleshooting, understanding RTO is crucial for the following reasons:</p>
+<ul>
+<li>It helps prioritize recovery efforts by identifying which systems and data are most critical to restore first.</li>
+<li>It sets a clear goal for recovery teams, enabling them to plan and execute recovery procedures efficiently.</li>
+<li>It allows for testing and validation of backup and recovery processes to ensure they can meet the organization's RTO objectives.</li>
+</ul>
+<p>By understanding and adhering to RTO, organizations can minimize downtime, reduce the impact of disruptions, and maintain business continuity.</p>
+<h2>RPO (Backup - Recovery)</h2>
+<p>RPO, or Recovery Point Objective, is a term used in the context of backup and recovery, particularly in troubleshooting and disaster recovery scenarios. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Recovery Point</strong>: This refers to the specific point in time to which a business' data can be restored after a disruption (like a system crash, data corruption, or even a natural disaster).</p>
+</li>
+<li>
+<p><strong>Recovery Point Objective (RPO)</strong>: This is a measure of the maximum acceptable amount of data loss, measured in time. It's a service level agreement (SLA) between a business and its service provider, indicating how much data (or time) a business is willing to lose in case of a disruption.</p>
+</li>
+</ol>
+<p>For example, if your RPO is 4 hours, it means that in the event of a disruption, your data can be restored to a state no more than 4 hours old. If you have a backup system that runs every hour, you're meeting your RPO.</p>
+<p>In troubleshooting, understanding the RPO is crucial because it helps determine:</p>
+<ul>
+<li><strong>How far back in time you need to restore data</strong>: If the RPO is 24 hours, you can restore data from a backup taken 24 hours ago.</li>
+<li><strong>The frequency of backups</strong>: To meet an RPO of 4 hours, you need to take a backup every 4 hours.</li>
+<li><strong>The potential data loss</strong>: If a disruption occurs, you could lose up to the amount of time specified in the RPO.</li>
+</ul>
+<p>So, in essence, RPO is about managing expectations and minimizing data loss in case of disruptions. It's a key aspect of business continuity planning and disaster recovery strategies.</p>
+<h2>Backup Types (Backup - Recovery)</h2>
+<p>In the context of recovery and troubleshooting, backup types can be categorized based on the level of data protection they provide and the time it takes to restore data. Here are three main types of backups:</p>
+<ol>
+<li>
+<p><strong>Full Backup:</strong></p>
+<ul>
+<li><em>Description:</em> A full backup captures all data on a system or storage device at a specific point in time.</li>
+<li><em>Recovery Time:</em> Fastest recovery time as it's a complete copy of the data.</li>
+<li><em>Storage Space:</em> Requires the most storage space as it contains all data.</li>
+<li><em>Use Case:</em> Typically performed once a week or once a month, depending on the criticality of data.</li>
+</ul>
+</li>
+<li>
+<p><strong>Incremental Backup:</strong></p>
+<ul>
+<li><em>Description:</em> An incremental backup only captures changes made since the last backup (full or incremental).</li>
+<li><em>Recovery Time:</em> Slower recovery time as each incremental backup needs to be restored before the full backup.</li>
+<li><em>Storage Space:</em> Requires less storage space as it only stores changes.</li>
+<li><em>Use Case:</em> Often used for daily backups, providing a balance between storage space and recovery time.</li>
+</ul>
+</li>
+<li>
+<p><strong>Differential Backup:</strong></p>
+<ul>
+<li><em>Description:</em> A differential backup captures all changes since the last full backup, but unlike incremental, it doesn't rely on previous differential backups.</li>
+<li><em>Recovery Time:</em> Faster recovery time compared to incremental but slower than full backups.</li>
+<li><em>Storage Space:</em> Requires more storage space than incremental but less than full backups.</li>
+<li><em>Use Case:</em> Often used for daily backups, providing a balance between storage space and recovery time, similar to incremental.</li>
+</ul>
+</li>
+</ol>
+<p>In troubleshooting, the type of backup used depends on the Recovery Time Objective (RTO) and Recovery Point Objective (RPO) defined for the system or data:</p>
+<ul>
+<li>RTO: The duration of time within which a business process must be restored, after a disruption, to avoid unacceptable consequences.</li>
+<li>RPO: The point in time to which a business process must be restored after a disruption.</li>
+</ul>
+<p>For example, if the RTO is short and data loss up to a few hours is acceptable (RPO of a few hours), an incremental backup strategy might be sufficient. However, if data loss is not acceptable (RPO of zero), a full backup strategy would be necessary.</p>
+<h2>Retention Policies (Backup - Recovery)</h2>
+<p>Retention Policies in the context of Backup and Recovery, especially for troubleshooting, are crucial for ensuring that you can restore data or systems to a known good state in case of data loss, corruption, or system failure. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: This is the process of creating copies of data that can be used to restore the original in case of data loss or corruption. Backups can be full (entire dataset), incremental (only changes since the last backup), or differential (all changes since the last full backup).</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: This is the process of restoring data or systems from a backup. Recovery can be partial (restoring specific files or databases) or full (restoring an entire system or server).</p>
+</li>
+<li>
+<p><strong>Retention Policies</strong>: These policies determine how long and how many backups are kept. They are vital for troubleshooting because they allow you to:</p>
+<ul>
+<li><strong>Rollback to a previous state</strong>: If a recent change caused an issue, you can restore to a previous backup.</li>
+<li><strong>Identify the point of failure</strong>: By having multiple backups, you can compare them to pinpoint when the issue started.</li>
+<li><strong>Meet compliance requirements</strong>: Many industries have regulations that require data to be kept for a certain period.</li>
+</ul>
+</li>
+</ol>
+<p>Here are some key aspects of retention policies:</p>
+<ul>
+<li><strong>Backup Frequency</strong>: How often backups are taken (daily, weekly, etc.).</li>
+<li><strong>Backup Rotation</strong>: How many backups are kept. This could be a simple rotation (e.g., keep the last 7 days' worth of backups) or a more complex scheme like the Grandfather-Father-Son (GFS) rotation.</li>
+<li><strong>Backup Storage</strong>: Where backups are stored (on-site, off-site, cloud, etc.).</li>
+<li><strong>Backup Verification</strong>: Ensuring that backups are valid and can be restored.</li>
+</ul>
+<p>In the context of troubleshooting, having a well-defined retention policy ensures that you have the necessary data to recover from issues and identify the root cause. It's also important to regularly test your backups and recovery processes to ensure they work as expected.</p>
+<h2>Recovery Methods (Backup - Recovery)</h2>
+<p>In the context of troubleshooting and recovery, backup and recovery methods are crucial strategies used to protect data and systems, and to restore them in case of failures, disasters, or errors. Here's a brief explanation of each:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: This is the process of creating and storing copies of data or systems in a separate location, allowing for recovery in case of data loss or system failure. Backups can be full (entire system or data), incremental (only changes since the last backup), or differential (all changes since the last full backup). They can be stored onsite (for quick recovery) or offsite (for protection against physical disasters). Backups can be automated using tools and scripts to ensure regular and consistent data protection.</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: Recovery is the process of restoring data or systems from backup copies to a functional state. This can be done at various levels:</p>
+<ul>
+<li><strong>File-level recovery</strong>: Restoring individual files or folders that have been deleted or corrupted.</li>
+<li><strong>System-level recovery</strong>: Restoring the entire system to a previous state, often using system restore points or bare-metal recovery tools.</li>
+<li><strong>Disaster recovery</strong>: Restoring systems and data after a major disaster, such as a fire, flood, or cyberattack, using offsite backups and recovery strategies.</li>
+</ul>
+</li>
+</ol>
+<p>Recovery methods can include:</p>
+<pre><code>- **Restoring from backups**: Using the backup copies to replace lost or corrupted data or systems.
+- **System restore**: Using built-in tools (like System Restore in Windows) to revert the system to a previous, working state.
+- **Disk imaging**: Restoring a complete system image to a new or reformatted drive.
+- **Data migration**: Transferring data from a failed system to a new, functioning one.
+</code></pre>
+<p>Effective backup and recovery methods help minimize data loss, reduce downtime, and simplify troubleshooting and problem resolution. It's essential to test backups regularly to ensure they can be restored successfully.</p>
+<h2>Test Restores (Backup - Recovery)</h2>
+<p>Test Restores, also known as Backup and Recovery, are crucial processes in the context of recovery and troubleshooting. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of your data that can be used to restore your system or data in case of a failure or loss. Backups can be full (entire system or data), incremental (only changes since the last backup), or differential (all changes since the last full backup). They can be stored locally or offsite for added safety.</p>
+</li>
+<li>
+<p><strong>Restore (Recovery)</strong>: This is the process of retrieving and reloading data from the backup to a usable state. Recovery can be performed at different levels:</p>
+<ul>
+<li><strong>File-level recovery</strong>: Restoring specific files or folders.</li>
+<li><strong>Partition-level recovery</strong>: Restoring an entire partition or volume.</li>
+<li><strong>System-level recovery</strong>: Restoring the entire system to a previous state.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of troubleshooting, test restores serve several purposes:</p>
+<ul>
+<li>
+<p><strong>Verification of Backup Integrity</strong>: Regular test restores ensure that your backups are complete and usable. If a backup fails to restore, it's an indication that the backup might be corrupted or incomplete.</p>
+</li>
+<li>
+<p><strong>Practice and Familiarization</strong>: Test restores allow you to practice the recovery process, helping you become familiar with the steps involved. This can be particularly useful in high-pressure situations where you need to recover data quickly.</p>
+</li>
+<li>
+<p><strong>Identifying Potential Issues</strong>: Test restores can help identify potential issues with your backup or recovery process before a real failure occurs. For example, you might discover that a certain application doesn't restore properly, or that your backup storage is full.</p>
+</li>
+<li>
+<p><strong>Proof of Concept</strong>: In some cases, test restores can serve as a proof of concept, demonstrating that a particular recovery strategy or tool will work as expected.</p>
+</li>
+</ul>
+<p>In summary, test restores are an essential part of a comprehensive backup and recovery strategy, helping to ensure that you can quickly and effectively recover from data loss or system failures.</p>
+<h2>Offsite Storage (Backup - Recovery)</h2>
+<p>Offsite Storage, in the context of backup and recovery, is a strategy where data is stored at a location separate from the primary site, typically in a different geographical area. Here's how it relates to recovery and troubleshooting:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of offsite storage is to protect data from physical disasters that could destroy or make the primary site inaccessible, such as fires, floods, or earthquakes. It's a crucial part of a comprehensive disaster recovery plan.</p>
+</li>
+<li>
+<p><strong>Backup Types</strong>: Offsite storage can be achieved through various methods:</p>
+<ul>
+<li><strong>Physical Media</strong>: Data is backed up to removable media (like tapes or external drives) and then physically transported to the offsite location.</li>
+<li><strong>Cloud Backup</strong>: Data is backed up to a remote server over the internet. This is often automated and more convenient than physical media.</li>
+<li><strong>Replication</strong>: Data is continuously copied to an offsite location in real-time or near real-time.</li>
+</ul>
+</li>
+<li>
+<p><strong>Recovery Process</strong>: When a disaster occurs at the primary site, the offsite data can be used to restore operations. This involves:</p>
+<ul>
+<li><strong>Data Retrieval</strong>: Accessing the offsite data, either by physically retrieving the media or initiating a data transfer from the cloud.</li>
+<li><strong>Restoration</strong>: Restoring the data to a replacement or temporary system, or to the primary system once it's been restored.</li>
+<li><strong>Testing</strong>: Verifying that the data has been restored correctly and that systems are functioning as expected.</li>
+</ul>
+</li>
+<li>
+<p><strong>Troubleshooting</strong>: Offsite storage can help in troubleshooting by providing a clean, unaffected version of data and systems. If a problem is caused by a local issue (like a software bug or hardware failure), restoring from an offsite backup can bypass that issue. Additionally, having offsite backups can help in diagnosing problems by providing a point of comparison with the current system state.</p>
+</li>
+</ol>
+<p>In summary, offsite storage is a critical component of a recovery strategy, as it allows for data and systems to be restored in the event of a disaster at the primary site. It also plays a role in troubleshooting by providing a clean, unaffected version of data and systems.</p>
+<h2>Incremental Backups (Backup - Recovery)</h2>
+<p>Incremental Backups are a type of data backup strategy that only saves changes made since the last backup, rather than creating a new full backup every time. Here's how they work in the context of recovery and troubleshooting:</p>
+<ol>
+<li>
+<p><strong>Initial Full Backup</strong>: The first backup is always a full backup, capturing all data at that point in time.</p>
+</li>
+<li>
+<p><strong>Incremental Backups</strong>: After the initial full backup, subsequent backups are incremental. They only save the changes that have occurred since the last backup. For example, if you perform an incremental backup daily, each backup will only contain the data that has changed since the last backup.</p>
+</li>
+<li>
+<p><strong>Recovery Process</strong>: When you need to recover data, you'll typically use the following process:</p>
+<ul>
+<li>
+<p><strong>Restore the Full Backup</strong>: You start by restoring the most recent full backup. This gets your data back to the point in time when that full backup was taken.</p>
+</li>
+<li>
+<p><strong>Apply Incremental Backups</strong>: Then, you apply each incremental backup in order, starting from the most recent full backup. Each incremental backup brings your data forward in time, incorporating all the changes that were saved in those backups.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here's why this is useful in troubleshooting:</p>
+<ul>
+<li>
+<p><strong>Space Efficiency</strong>: Incremental backups take up less storage space because they only save changes, not the entire dataset.</p>
+</li>
+<li>
+<p><strong>Faster Backup Times</strong>: Backups are faster because only changes are being saved, not the entire dataset.</p>
+</li>
+<li>
+<p><strong>Flexible Recovery Points</strong>: You can choose to recover to any point in time for which you have a full backup and the subsequent incremental backups.</p>
+</li>
+<li>
+<p><strong>Easier Troubleshooting</strong>: If a problem occurs, you can easily recover to a known good state by restoring a full backup and applying the relevant incremental backups. This can help isolate issues and get your system back to a working state quickly.</p>
+</li>
+</ul>
+<p>However, there are a few things to consider:</p>
+<ul>
+<li>
+<p><strong>Recovery Time</strong>: While backups are faster, recovery can take longer because you have to apply multiple incremental backups.</p>
+</li>
+<li>
+<p><strong>Backup Storage</strong>: You need to keep all the incremental backups to ensure you can recover to any point in time.</p>
+</li>
+<li>
+<p><strong>Backup Chain</strong>: If you lose or corrupt an incremental backup, you may not be able to recover to the point in time it represents.</p>
+</li>
+</ul>
+<h2>Versioning (Backup - Recovery)</h2>
+<p>Versioning, in the context of recovery and troubleshooting, is a strategy that involves maintaining multiple copies of a system, application, or data at different points in time. This is often referred to as backup and recovery. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of data or a system at a specific point in time. Backups can be full (a complete copy of everything), incremental (only changes since the last backup), or differential (all changes since the last full backup). The frequency of backups depends on the criticality of the data and the Recovery Time Objective (RTO), which is the duration of time within which a business process must be restored after a disruption.</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: This is the practice of maintaining multiple backups, each representing a different version or state of the data or system. For example, you might have a backup from yesterday, last week, and last month. This allows you to recover to a specific point in time if needed.</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: This is the process of restoring data or a system from a backup. Recovery can be partial (restoring a single file or database) or full (restoring an entire system). The goal is to get the system or data back to a working state as quickly as possible, with minimal data loss.</p>
+</li>
+</ol>
+<p>In troubleshooting, versioning is crucial because it allows you to:</p>
+<ul>
+<li><strong>Rollback</strong>: If a change or update causes issues, you can revert to a previous version (backup) where the system was working correctly.</li>
+<li><strong>Diagnose</strong>: By comparing different versions, you can identify when issues started and potentially what caused them.</li>
+<li><strong>Test</strong>: You can test changes or updates in a controlled environment (using a backup) before implementing them in the live system.</li>
+</ul>
+<p>Effective versioning strategies help minimize downtime and data loss, and can significantly speed up the troubleshooting and recovery process.</p>
+<h2>Verification (Backup - Recovery)</h2>
+<p>In the context of recovery and troubleshooting, Verification (Backup - Recovery) is a crucial process that involves several steps to ensure data integrity and system functionality after a backup and restore operation. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: The first step is to create a backup of the data or system. This is done to have a copy of the current state that can be used to restore the system or data in case of data loss, system failure, or other disasters.</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: This is the process of restoring the backed-up data or system to a functional state. Recovery can be performed at various levels, such as:</p>
+<ul>
+<li><strong>File-level recovery</strong>: Restoring specific files or folders.</li>
+<li><strong>Partition-level recovery</strong>: Restoring an entire partition or disk.</li>
+<li><strong>System-level recovery</strong>: Restoring the entire system to a functional state.</li>
+</ul>
+</li>
+<li>
+<p><strong>Verification</strong>: After the recovery process, it's essential to verify that the data or system has been restored correctly. This involves several checks:</p>
+<ul>
+<li>
+<p><strong>Data Integrity</strong>: Ensure that the restored data is complete and accurate. This can be done by comparing the restored data with the original data or by performing consistency checks (like checksums or hashes).</p>
+</li>
+<li>
+<p><strong>System Functionality</strong>: Check if the restored system is working as expected. This includes testing various features, applications, and services to ensure they are functioning correctly.</p>
+</li>
+<li>
+<p><strong>Backup Validation</strong>: Verify that the backup used for recovery is valid and complete. This can be done by comparing the backup with the original data or by performing a test restore.</p>
+</li>
+<li>
+<p><strong>Log Review</strong>: Review any logs generated during the backup and recovery process to ensure there were no errors or warnings.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>By thoroughly verifying the backup and recovery process, you can ensure that your data and system are protected and that you can quickly recover in case of any issues.</p>
+
+</body>
+</html>

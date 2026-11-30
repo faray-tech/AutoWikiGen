@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>FAT</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>FAT</h1>
+<p><a href="../index.html">Back</a></p>
+<p>FAT, or File Allocation Table, is a data structure used by file systems to keep track of where each file is stored on a disk. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: FAT is used to manage and organize files on a disk, such as hard drives or removable media like USB drives. It helps the operating system locate the pieces of a file scattered across the disk.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: The FAT consists of a table that contains an entry for each cluster on the disk. Each entry points to the next cluster in the file, forming a linked list. The first entry in the table is always 0, indicating the start of the file.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are several versions of FAT, with FAT32 and exFAT being the most common today. FAT32 is used on older systems and smaller drives, while exFAT is used on modern systems and supports larger files and drives.</p>
+</li>
+<li>
+<p><strong>Advantages</strong>: FAT is simple, efficient, and widely supported. It's used by many operating systems, including Windows, macOS, and Linux, making it a good choice for removable media that needs to be accessible across different platforms.</p>
+</li>
+<li>
+<p><strong>Disadvantages</strong>: FAT has some limitations, such as a lack of support for file permissions and ownership, and it can waste space on the disk due to its cluster-based allocation system.</p>
+</li>
+</ol>
+<h2>File Allocation Table (FAT)</h2>
+<p>The File Allocation Table (FAT) is a critical component of many file systems, particularly in the context of operating systems. It's a data structure used by the file system to keep track of where all the files are stored on a disk. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: FAT's primary purpose is to map the clusters on the disk to the files and directories stored on it. It helps the operating system locate the pieces of a file scattered across the disk, a process known as file fragmentation.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: The FAT is divided into entries, where each entry corresponds to a cluster on the disk. Each entry contains a value that indicates whether the cluster is in use or free, and if it's in use, which cluster comes next in the file.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are several versions of FAT, with FAT32 and exFAT being the most common today. FAT32 is used in older systems and has a maximum file size limit of 4GB, while exFAT is used in modern systems and has no such limit.</p>
+</li>
+<li>
+<p><strong>Location</strong>: The FAT is typically located near the beginning of the disk, along with the boot sector and other critical system information. This is to ensure that the system can access it quickly and reliably.</p>
+</li>
+<li>
+<p><strong>Usage</strong>: FAT is used in various operating systems, including Windows (for removable drives and older versions of the NTFS file system), macOS (for compatibility with Windows), and Linux (for compatibility with other systems).</p>
+</li>
+</ol>
+<p>In essence, the FAT is like a roadmap for the file system, guiding it to the correct locations on the disk where the files are stored.</p>
+<p><a href="../../../Storage/File_Systems__Storage/FAT32/index.html">FAT32</a></p>
+<h2>FAT16</h2>
+<p>FAT16, or File Allocation Table 16, is a file system format used in early versions of Microsoft Windows and MS-DOS. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>File Allocation Table (FAT)</strong>: FAT is a data structure that keeps track of where each piece of a file is stored on the disk. In FAT16, each entry in the FAT is 16 bits long, hence the name.</p>
+</li>
+<li>
+<p><strong>Directory Structure</strong>: FAT16 uses a simple directory structure. Each directory contains a list of files and subdirectories, along with their attributes (like read-only, hidden, etc.) and timestamps.</p>
+</li>
+<li>
+<p><strong>Cluster Size</strong>: FAT16 uses clusters to allocate space on the disk. The size of a cluster is determined by the number of sectors it spans. The maximum cluster size is 64KB.</p>
+</li>
+<li>
+<p><strong>Limited File Sizes and Partition Size</strong>: FAT16 has some limitations. It can only handle files up to 2GB in size and partitions up to 2TB in size. It also has a limit of 65,535 files per directory.</p>
+</li>
+<li>
+<p><strong>No Journaling</strong>: Unlike some modern file systems, FAT16 does not support journaling. This means it doesn't keep a record of changes to be made to the file system, which can lead to inconsistencies in case of a sudden power loss or system crash.</p>
+</li>
+<li>
+<p><strong>Used in Early Windows and DOS</strong>: FAT16 was widely used in early versions of Windows and MS-DOS, but it has largely been replaced by more advanced file systems like NTFS (used in modern Windows systems) and exFAT (used in modern macOS and Windows systems, and on many USB drives).</p>
+</li>
+</ol>
+<h2>FAT64</h2>
+<p>FAT64, or File Allocation Table 64, is a file system format used in modern Windows operating systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>File Allocation Table (FAT)</strong>: FAT is a data structure used by the file system to keep track of where each file's data is stored on the disk. In FAT64, the table is 64 bits wide, allowing it to handle large drives and files.</p>
+</li>
+<li>
+<p><strong>64-bit Cluster Addressing</strong>: FAT64 uses 64-bit cluster addresses, which means it can address up to 2^64 clusters. This allows it to support drives up to 2TB in size and files up to 16EB (exabytes) in size.</p>
+</li>
+<li>
+<p><strong>Cluster Sizes</strong>: FAT64 uses cluster sizes that are powers of 2, ranging from 128 bytes to 32MB. Larger cluster sizes are used on larger drives to reduce the overhead of maintaining the FAT.</p>
+</li>
+<li>
+<p><strong>Compatibility</strong>: FAT64 is compatible with older FAT file systems (FAT16, FAT32) and can be read by most operating systems, including Windows, macOS, and Linux.</p>
+</li>
+<li>
+<p><strong>Limitation</strong>: While FAT64 can handle large drives and files, it's not as efficient as other file systems like NTFS (used in Windows) or ext4 (used in Linux) for large drives. This is because FAT64 has a fixed cluster size, which can lead to wasted space on large drives.</p>
+</li>
+</ol>
+<p>In summary, FAT64 is a file system that's designed to handle large drives and files, and it's widely compatible with different operating systems. However, it may not be the most efficient choice for large drives.</p>
+<h2>Cluster</h2>
+<p>A cluster file system in the context of operating systems is a type of distributed file system that allows multiple computers to access and share a single file system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Storage</strong>: Cluster file systems use a shared storage device that is accessible to all the computers in the cluster. This could be a single disk, a RAID array, or a storage area network (SAN).</p>
+</li>
+<li>
+<p><strong>Global Namespace</strong>: They provide a single, global namespace that appears as a single file system to all the clients in the cluster. This means that all the computers in the cluster see the same files and directories.</p>
+</li>
+<li>
+<p><strong>Metadata Management</strong>: Cluster file systems manage metadata (like file permissions, ownership, and timestamps) consistently across all nodes. This ensures that all clients see the same information about a file.</p>
+</li>
+<li>
+<p><strong>High Availability and Fault Tolerance</strong>: One of the key benefits of cluster file systems is high availability. If one node fails, another can take over without any downtime. This is because the file system and its metadata are replicated across all nodes.</p>
+</li>
+<li>
+<p><strong>Examples</strong>: Some popular cluster file systems include:</p>
+<ul>
+<li>Google File System (GFS)</li>
+<li>Hadoop Distributed File System (HDFS)</li>
+<li>Lustre</li>
+<li>GlusterFS</li>
+<li>CephFS</li>
+</ul>
+</li>
+</ol>
+<p>These file systems are often used in high-performance computing, big data processing, and cloud storage systems.</p>
+<h2>Directory</h2>
+<p>A directory, also known as a folder, is a fundamental concept in file systems used by operating systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: A directory is used to organize and store files on a computer's storage devices. It's like a container that holds files and other directories.</p>
+</li>
+<li>
+<p><strong>Hierarchical Structure</strong>: Directories are arranged in a hierarchical structure, much like a tree. The top of the hierarchy is called the root directory (often represented as '/'). Each directory can contain files and other directories, creating a tree-like structure.</p>
+</li>
+<li>
+<p><strong>Path</strong>: To locate a file, you need to specify its path, which is the location of the file in the directory hierarchy. For example, in a Unix-based system like Linux or macOS, the path &quot;/home/user/documents/file.txt&quot; indicates that the file &quot;file.txt&quot; is located in the &quot;documents&quot; directory, which is inside the &quot;user&quot; directory, which is inside the &quot;home&quot; directory, which is the root directory.</p>
+</li>
+<li>
+<p><strong>Operations</strong>: You can perform various operations on directories using commands or graphical user interfaces provided by your operating system. These operations include creating, deleting, renaming, moving, and copying directories, as well as listing their contents.</p>
+</li>
+<li>
+<p><strong>Attributes</strong>: Directories have attributes like permissions, ownership, and timestamps, just like files. These attributes control access to the directory and its contents.</p>
+</li>
+</ol>
+<p>In essence, directories are a way for operating systems to organize and manage data on storage devices, making it easier for users to find, access, and manipulate files.</p>
+<h2>Root Directory (FAT)</h2>
+<p>In the context of file systems, particularly the File Allocation Table (FAT) used in MS-DOS and Windows, the Root Directory is a special directory that serves as the starting point for file and directory access in the file system. Here are a few key points about it:</p>
+<ol>
+<li>
+<p><strong>Location</strong>: The Root Directory is located at the top level of the file system hierarchy, directly under the drive (e.g., C:, D:, etc.). It's the first directory you see when you open a drive in Windows Explorer.</p>
+</li>
+<li>
+<p><strong>Contents</strong>: It contains entries for files and subdirectories that are directly stored on the drive. Each entry consists of a filename, extension, and attributes (like read-only, hidden, system, etc.), followed by the file's starting cluster number.</p>
+</li>
+<li>
+<p><strong>Purpose</strong>: The Root Directory helps organize files and directories on the drive. It's where you'd typically find important system files and directories, like the Windows directory (e.g., C:\Windows) or system files like IO.SYS and MSDOS.SYS in older systems.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: In FAT file systems, the Root Directory is a fixed-size structure, meaning it has a set number of entries (like 512 in FAT16 or 256 in FAT32 for a 16GB drive) regardless of how much space is actually used. This is why you might see empty or seemingly unused space in the Root Directory.</p>
+</li>
+<li>
+<p><strong>Access</strong>: The Root Directory is always accessible, as long as the drive is formatted with a FAT file system and is not write-protected or otherwise locked.</p>
+</li>
+</ol>
+<h2>File Attributes (FAT)</h2>
+<p>File Allocation Table (FAT) is a data structure used by file systems to keep track of where each file is stored on a disk. It's a simple and efficient way to manage files, making it popular in early operating systems and still used in some modern systems, like in USB drives and SD cards.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: FAT's primary purpose is to map files to clusters on the disk. A cluster is a contiguous group of sectors that a file occupies. FAT helps in managing these clusters and ensures that files are stored and retrieved efficiently.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: FAT is a simple array of 16-bit or 32-bit numbers. Each entry in the array represents a cluster on the disk. The value in each entry points to the next cluster in the file, or 0 if it's the last cluster.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are three types of FAT file systems:</p>
+<ul>
+<li>FAT12: Used on small disks (up to 16MB), with 12-bit entries.</li>
+<li>FAT16: Used on larger disks (up to 2GB), with 16-bit entries.</li>
+<li>FAT32: Used on larger disks (up to 2TB), with 32-bit entries. It's an improvement over FAT16, supporting larger files and disks.</li>
+</ul>
+</li>
+<li>
+<p><strong>Advantages</strong>: FAT is simple, efficient, and easy to implement. It allows for easy file management and supports interoperability between different operating systems.</p>
+</li>
+<li>
+<p><strong>Disadvantages</strong>: FAT has some limitations. It doesn't support file security, file permissions, or journaling (which can lead to data loss in case of power failures). It also has a limit on the maximum file size and the total size of the file system.</p>
+</li>
+</ol>
+<p>In modern operating systems, FAT is often used in conjunction with other file systems, like NTFS (New Technology File System) in Windows, to provide compatibility with older systems and devices.</p>
+<h2>Boot Sector</h2>
+<p>A boot sector is a specific sector on a storage device, such as a hard drive or a USB drive, that contains the initial instructions for a computer's firmware (like BIOS or UEFI) to load and execute an operating system (OS). Here's a brief explanation of boot sectors in the context of file systems and operating systems:</p>
+<ol>
+<li>
+<p><strong>Boot Sector Format</strong>: The boot sector is typically located at the very beginning of the storage device, at cylinder 0, head 0, sector 1 (CHS: 0,0,1). It's usually 512 bytes in size. The format of a boot sector can vary depending on the file system and the operating system it's designed for.</p>
+</li>
+<li>
+<p><strong>Master Boot Record (MBR) and GUID Partition Table (GPT)</strong>: In traditional PC systems, the boot sector is part of the Master Boot Record (MBR). In modern systems, especially those using UEFI, the boot sector is part of the GUID Partition Table (GPT).</p>
+</li>
+<li>
+<p><strong>Boot Loader</strong>: The boot sector contains a boot loader, which is a small program responsible for loading the operating system into memory. The boot loader performs a few initial tasks, such as checking the system's hardware and loading the kernel of the operating system.</p>
+</li>
+<li>
+<p><strong>File System Information</strong>: Apart from the boot loader, the boot sector also contains information about the file system used on the partition. This includes the file system type (like NTFS, FAT32, ext4, etc.) and other metadata necessary for the operating system to access the files on the partition.</p>
+</li>
+<li>
+<p><strong>Operating System Compatibility</strong>: The format and content of the boot sector are specific to the operating system that will be booted. For example, Windows uses a specific boot sector format, while Linux and macOS use different formats. This is why you can't boot an operating system from a storage device formatted for a different operating system without the appropriate boot sector.</p>
+</li>
+</ol>
+<p>In summary, the boot sector is a critical component of the boot process, containing the initial instructions for loading the operating system and providing essential information about the file system used on the storage device.</p>
+<h2>Partition Table</h2>
+<p>A Partition Table is a data structure used by a computer's operating system to manage how data is stored on a storage device, such as a hard disk or SSD. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary purpose of a partition table is to divide a physical disk into smaller, logical units called partitions. Each partition can be formatted with a different file system and can be mounted as a separate drive or volume in the operating system.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: A partition table is typically located at the beginning of the disk, in the first sector (also known as the Master Boot Record or MBR). It contains information about the partitions on the disk, including their starting and ending sectors, size, and type (file system used, like NTFS, FAT32, ext4, etc.).</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are two main types of partition tables:</p>
+<ul>
+<li><strong>Master Boot Record (MBR)</strong>: Used on older systems and disks smaller than 2TB. It supports up to four primary partitions or three primary and one extended partition (which can contain multiple logical partitions).</li>
+<li><strong>GUID Partition Table (GPT)</strong>: Introduced with the release of the Extensible Firmware Interface (EFI) specification, GPT is used on modern systems and supports disks up to 18 exabytes in size. It can have an unlimited number of partitions.</li>
+</ul>
+</li>
+<li>
+<p><strong>Relationship with File Systems</strong>: Partition tables are not file systems themselves, but they define the layout of the disk and where different file systems reside. Each partition in the table can have its own file system, which is responsible for organizing and managing data within that partition.</p>
+</li>
+</ol>
+<p>In summary, a partition table is a crucial component of a storage device that helps organize and manage the data stored on it by dividing it into smaller, more manageable partitions, each with its own file system.</p>
+<h2>File Operations (FAT)</h2>
+<p>In the context of file systems in operating systems, File Allocation Table (FAT) is a data structure used by the file system to keep track of where all the files are stored on a disk. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: FAT is used to map files to their locations on the disk. It helps the operating system find the clusters (contiguous areas on the disk) where a file's data is stored.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: The FAT is a table that contains an entry for each cluster on the disk. Each entry points to the next cluster in the file, or to a special value (like 0) that indicates the end of the file.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are several versions of FAT, with FAT32 and exFAT being the most common today. FAT32 is used on older systems and smaller drives, while exFAT is used on modern systems and supports larger files and drives.</p>
+</li>
+<li>
+<p><strong>Advantages</strong>:</p>
+<ul>
+<li><strong>Simplicity</strong>: FAT is simple and easy to implement, making it suitable for embedded systems and removable media.</li>
+<li><strong>Portability</strong>: FAT is widely supported across different operating systems, making it a good choice for interoperability.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages</strong>:</p>
+<ul>
+<li><strong>Wasted Space</strong>: FAT can waste space because it uses a fixed-size table, even if not all clusters are in use.</li>
+<li><strong>Limited File Size</strong>: FAT32 has a limit of 4GB for individual files, which can be restrictive for modern use cases.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, FAT is a crucial component of file systems, helping to manage and locate files on disk, and it's widely used due to its simplicity and portability. However, it also has some limitations that newer file systems, like NTFS (used in Windows) and ext4 (used in Linux), have addressed.</p>
+<h2>File Access</h2>
+<p>File Access, in the context of File Systems and Operating Systems, refers to the way users and programs interact with files stored on storage devices like hard disks or SSDs. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>File Operations</strong>: File access involves performing operations like read, write, create, delete, and modify on files. These operations are performed using system calls provided by the operating system.</p>
+</li>
+<li>
+<p><strong>File Descriptors</strong>: When a file is opened, the operating system assigns a unique identifier called a file descriptor to it. This descriptor is used to reference the file for subsequent operations.</p>
+</li>
+<li>
+<p><strong>File Access Modes</strong>: Files can be opened in different modes, which determine the type of access allowed. Common modes are:</p>
+<ul>
+<li>Read (r): Opens the file for reading.</li>
+<li>Write (w): Opens the file for writing, truncating it first if it already exists.</li>
+<li>Append (a): Opens the file for writing at the end of the file, creating it if it doesn't exist.</li>
+<li>Read/Write (r+ or w+ or a+): Opens the file for reading and writing.</li>
+</ul>
+</li>
+<li>
+<p><strong>File Access Control</strong>: The operating system also manages file access control, ensuring that users can only access files they have permission to. This is typically enforced through file permissions and ownership.</p>
+</li>
+<li>
+<p><strong>File Systems and File Access</strong>: Different file systems (like FAT, NTFS, ext4) have their own ways of organizing and managing files on disk, but they all provide these basic file access operations to the operating system, which in turn provides them to users and applications.</p>
+</li>
+</ol>
+<p>Here's a simple example in C:</p>
+<pre><code class="language-c">#include &lt;fcntl.h&gt;
+
+int main() {
+    int fd = open(&quot;example.txt&quot;, O_RDONLY); // Open the file for reading
+    if (fd == -1) {
+        perror(&quot;Error opening file&quot;);
+        return 1;
+    }
+
+    char buf[1024];
+    read(fd, buf, sizeof(buf)); // Read from the file
+    close(fd); // Close the file descriptor
+
+    return 0;
+}
+</code></pre>
+<h2>File Permissions (FAT)</h2>
+<p>File permissions in the context of file systems and operating systems, particularly in the context of the File Allocation Table (FAT) file system, refer to the access control mechanisms that determine what operations can be performed on a file by different users or processes. In FAT, file permissions are simple and straightforward, as FAT is a legacy file system designed for MS-DOS and later adopted by Windows and other operating systems for compatibility with removable media like USB drives.</p>
+<p>In FAT, each file has a set of permissions associated with it, stored in the directory entry of the file. These permissions are represented by a single byte, with the most significant bit indicating the file's attributes (like read-only, hidden, system, etc.), and the remaining 7 bits representing the permissions for three groups: the owner (or user), the group (not used in FAT), and others (everyone else).</p>
+<p>Here's a breakdown of the permission bits:</p>
+<ul>
+<li>
+<p><strong>Read (4 bits)</strong>: These bits control read access. Setting these bits allows the respective group to read the file.</p>
+<ul>
+<li>Bit 0: Owner (User)</li>
+<li>Bit 1: Group (Not used in FAT)</li>
+<li>Bit 2: Others</li>
+<li>Bit 3: All (If set, all the above bits are set)</li>
+</ul>
+</li>
+<li>
+<p><strong>Write (3 bits)</strong>: These bits control write access. Setting these bits allows the respective group to modify the file.</p>
+<ul>
+<li>Bit 4: Owner (User)</li>
+<li>Bit 5: Group (Not used in FAT)</li>
+<li>Bit 6: Others</li>
+<li>Bit 7: All (If set, all the above bits are set)</li>
+</ul>
+</li>
+</ul>
+<p>To change file permissions in FAT, you can use the <code>attrib</code> command in the command prompt or use third-party tools that provide a more user-friendly interface. For example, to make a file named <code>example.txt</code> read-only, you would use the command <code>attrib +r example.txt</code>.</p>
+<p>While FAT file permissions are simple and effective for basic access control, modern file systems like NTFS (used in Windows) and ext4 (used in Linux) offer more advanced permission schemes with support for access control lists (ACLs) and more granular permission settings.</p>
+<h2>File System Management</h2>
+<p>File System Management is a crucial aspect of operating systems, responsible for how data is stored, organized, and retrieved on storage devices like hard disks, SSDs, or even network-attached storage. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>File</strong>: A file is a named collection of related information stored on a storage device. It can be a document, an image, a program, or any other type of data.</p>
+</li>
+<li>
+<p><strong>Directory (or Folder)</strong>: Directories are used to organize files hierarchically. They can contain both files and other directories, creating a tree-like structure.</p>
+</li>
+<li>
+<p><strong>File System</strong>: A file system is a logical structure used by the operating system to manage how data is stored and accessed on storage devices. It defines the way files and directories are organized, named, and accessed.</p>
+</li>
+<li>
+<p><strong>File System Management</strong>: This involves various operations and tasks performed by the operating system to manage files and directories. Here are some key aspects:</p>
+<ul>
+<li>
+<p><strong>File Operations</strong>: These include creating, reading, writing, deleting, and renaming files. For example, when you save a document, the operating system performs a write operation to create or update the file.</p>
+</li>
+<li>
+<p><strong>Directory Operations</strong>: These involve creating, deleting, and navigating directories. The operating system maintains a directory structure to help users organize and locate files.</p>
+</li>
+<li>
+<p><strong>File Allocation</strong>: The operating system manages how and where files are stored on the storage device. It ensures that files are stored contiguously and that free space is managed efficiently.</p>
+</li>
+<li>
+<p><strong>File Access Control</strong>: The operating system manages who can access, read, write, or execute files. It enforces security policies and user permissions.</p>
+</li>
+<li>
+<p><strong>File Sharing</strong>: In networked environments, the operating system manages how files are shared among multiple users or computers.</p>
+</li>
+<li>
+<p><strong>File System Maintenance</strong>: This includes tasks like checking for errors, optimizing performance, and managing disk space. For example, the operating system performs disk defragmentation to improve read/write speeds.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Some common file systems used in modern operating systems include FAT32, NTFS (used in Windows), ext4 (used in Linux), and HFS+ or APFS (used in macOS). Each has its own way of organizing and managing files and directories.</p>
+
+</body>
+</html>

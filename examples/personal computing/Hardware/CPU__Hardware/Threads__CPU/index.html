@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Threads (CPU)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Threads (CPU)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In hardware, a thread is a lightweight process within a process. It's a unit of execution within an operating system, and it's scheduled by the operating system's kernel. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Lightweight</strong>: Unlike processes, threads share the same memory space and resources. This makes them more efficient to create and switch between, as they don't require the overhead of process creation.</p>
+</li>
+<li>
+<p><strong>Concurrency</strong>: Threads allow for concurrent execution of tasks. This means that multiple threads can run at the same time, giving the appearance of parallelism. However, in a single-core system, only one thread can be physically executed at a time. The operating system rapidly switches between threads, giving the illusion of parallelism.</p>
+</li>
+<li>
+<p><strong>CPU Scheduling</strong>: The operating system's kernel is responsible for scheduling threads onto available CPU cores. It decides which thread to run at any given moment based on various factors like thread priority, CPU usage, and I/O wait.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the kernel switches from one thread to another, it saves the current thread's state (context) and loads the next thread's context. This is called context switching.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are two main types of threads:</p>
+<ul>
+<li><strong>User-level threads</strong>: These are managed entirely by user-level thread libraries and are scheduled onto kernel threads.</li>
+<li><strong>Kernel-level threads</strong>: These are managed by the operating system's kernel and are scheduled onto CPU cores.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of hardware, threads are a crucial aspect of modern operating systems, enabling efficient use of CPU resources and improving overall system performance.</p>
+<h2>Context Switching (Threads - CPU)</h2>
+<p>Context switching in the context of CPU (Hardware) and threads refers to the process of saving the current state of a CPU (including the program counter, CPU registers, and memory management information) and loading the state of another thread or process. This allows multiple threads or processes to share a single CPU core, giving the illusion that they are running concurrently.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Current State Save</strong>: When a thread is paused or stopped, the CPU saves its current state in the Thread Control Block (TCB) or Process Control Block (PCB) in memory. This includes:</p>
+<ul>
+<li>Program Counter (PC): The address of the next instruction to be executed.</li>
+<li>CPU Registers: The contents of all CPU registers (like EAX, EBX, ECX, etc. in x86 architecture).</li>
+<li>Memory Management Information: The page tables or segment registers that define the memory layout for the thread.</li>
+</ul>
+</li>
+<li>
+<p><strong>New State Load</strong>: The CPU then loads the state of another thread or process from its TCB/PCB. This includes setting the program counter to the next instruction to be executed, loading the CPU registers with their new values, and updating the memory management information.</p>
+</li>
+<li>
+<p><strong>Context Switch Time</strong>: The time taken to save and load the context is called the context switch time. This includes the time to save and restore the CPU registers, update the memory management information, and perform any necessary bookkeeping (like updating the process scheduler).</p>
+</li>
+<li>
+<p><strong>Preemption and Cooperative Multitasking</strong>: Context switches can be initiated by the operating system (preemptive multitasking) or by the threads themselves (cooperative multitasking). In preemptive multitasking, the OS can pause a thread at any time to run another thread, while in cooperative multitasking, threads must explicitly yield control to the OS to switch to another thread.</p>
+</li>
+<li>
+<p><strong>Context Switch Overhead</strong>: While context switching allows multiple threads to share a single CPU core, it also incurs an overhead. Each context switch requires some time, and if the context switch rate is too high, the overhead can significantly impact performance. This is often referred to as &quot;context switch overhead&quot; or &quot;scheduling overhead&quot;.</p>
+</li>
+</ol>
+<h2>Concurrency (Synchronization - Threads)</h2>
+<p>In the context of operating systems and threads, concurrency and synchronization are crucial concepts that allow multiple threads to execute simultaneously while sharing resources and data. Here's a brief explanation:</p>
+<ol>
+<li><strong>Concurrency</strong>: This is a property of systems in which several processes or threads can start, interact with each other, and proceed independently. In the context of threads, concurrency refers to the ability of multiple threads to run at the same time within a single process. This is achieved by time-sharing, where the operating system rapidly switches between threads, giving the illusion that they are running simultaneously.</li>
+</ol>
+<p>Key aspects of concurrency include:</p>
+<pre><code>- **Thread creation**: A process can create multiple threads to perform different tasks concurrently.
+- **Resource sharing**: Threads within the same process share resources like memory, which can lead to data inconsistency if not managed properly.
+- **Non-deterministic behavior**: Due to the unpredictable nature of thread scheduling, the order in which threads execute can vary, leading to non-deterministic behavior.
+</code></pre>
+<ol start="2">
+<li><strong>Synchronization</strong>: Since threads share resources and run concurrently, it's crucial to ensure that they access and modify shared data in a controlled manner to avoid inconsistencies and errors. This is where synchronization comes into play. Synchronization mechanisms allow threads to coordinate their actions and ensure data consistency.</li>
+</ol>
+<p>Common synchronization techniques include:</p>
+<pre><code>- **Mutual exclusion**: Ensuring that only one thread can access a shared resource at a time. This is typically achieved using locks or mutexes.
+- **Condition variables**: Allowing threads to wait for a specific condition to be met before proceeding. This is useful for implementing producer-consumer patterns and other similar scenarios.
+- **Semaphores**: Providing a more general synchronization mechanism that can control access to multiple instances of a resource.
+- **Monitors**: High-level synchronization constructs that combine mutual exclusion and condition variables to provide a safe and convenient way to synchronize threads.
+</code></pre>
+<p>In summary, concurrency enables multiple threads to run simultaneously within a process, while synchronization ensures that these threads access and modify shared data in a controlled and consistent manner, preventing race conditions and other concurrency-related issues.</p>
+<h2>Synchronization (Threads - CPU)</h2>
+<p>In the context of CPU hardware, synchronization in multithreading refers to the process of controlling access to shared resources or critical sections of code to prevent data inconsistencies and race conditions. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Resources</strong>: When multiple threads are running concurrently, they often need to access and manipulate shared data, such as global variables or data structures. Without proper synchronization, threads can interfere with each other, leading to unpredictable results.</p>
+</li>
+<li>
+<p><strong>Critical Section</strong>: A critical section is a section of code that accesses and manipulates shared data. Only one thread should execute a critical section at a time to maintain data consistency.</p>
+</li>
+<li>
+<p><strong>Synchronization Primitives</strong>: CPU hardware provides several synchronization primitives to manage access to critical sections. These include:</p>
+<ul>
+<li>
+<p><strong>Mutex (Mutual Exclusion)</strong>: A mutex is a lock that a thread must acquire before entering a critical section. Only one thread can hold the lock at a time. Other threads that try to enter the critical section while the lock is held will be blocked until the lock is released.</p>
+</li>
+<li>
+<p><strong>Semaphores</strong>: Semaphores are more general than mutexes and can be used to control access to multiple instances of a resource. They are initialized with a count, and threads decrement the count when they acquire the resource and increment it when they release it.</p>
+</li>
+<li>
+<p><strong>Atomic Operations</strong>: Some operations, like incrementing a counter, can be performed atomically, meaning they are executed as a single, indivisible operation. This ensures that the operation is performed without interruption, preventing race conditions.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Hardware Support</strong>: Modern CPUs provide hardware-level support for synchronization primitives to ensure that they are executed atomically and efficiently. For example, they use special instructions (like <code>lock</code> prefix on x86 architectures) to ensure that a critical section is executed without interruption.</p>
+</li>
+<li>
+<p><strong>Deadlocks and Starvation</strong>: Improper use of synchronization primitives can lead to deadlocks (when two or more threads are blocked forever, waiting for each other to release resources) and starvation (when a thread is unable to gain regular access to shared resources because other threads are always acquiring them first). Careful design and coordination are required to avoid these issues.</p>
+</li>
+</ol>
+<p>In summary, synchronization in the context of CPU hardware is about managing access to shared resources and critical sections to ensure data consistency and prevent race conditions when multiple threads are running concurrently.</p>
+<h2>Atomic Operations (Threads - CPU)</h2>
+<p>Atomic operations in the context of CPU hardware, specifically regarding threads, refer to operations that are executed as a single, indivisible unit. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Indivisible</strong>: An atomic operation is not interrupted once started. If a process is interrupted midway, it will resume from the beginning once the CPU regains control.</p>
+</li>
+<li>
+<p><strong>Thread Context</strong>: In the context of threads, atomic operations are crucial for ensuring data consistency and preventing race conditions. When a thread performs an atomic operation, it ensures that no other thread can interrupt and modify the data being operated on.</p>
+</li>
+<li>
+<p><strong>CPU Instructions</strong>: Many CPUs provide specific instructions for atomic operations, such as:</p>
+<ul>
+<li><strong>Test and Set (TAS)</strong>: This instruction tests a memory location and sets it to 1 if it was previously 0. It's often used for simple locking mechanisms.</li>
+<li><strong>Fetch and Add (FAA)</strong>: This instruction fetches the current value of a memory location, adds a specified value to it, and stores the result back to the memory location. It's useful for incrementing counters atomically.</li>
+<li><strong>Compare and Swap (CAS)</strong>: This instruction compares the contents of a memory location with a given value, and if they are the same, it writes a new value to that location. It's used for more complex locking mechanisms and data structures like caches.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cache Coherence</strong>: Modern CPUs with multiple cores also need to ensure atomicity across caches. Protocols like MESI (Modified, Exclusive, Shared, Invalid) help maintain cache coherence and ensure atomicity across cores.</p>
+</li>
+</ol>
+<p>In summary, atomic operations in CPU hardware are essential for maintaining data consistency and preventing race conditions when multiple threads access and modify shared data.</p>
+<h2>Thread Local Storage (Threads - CPU)</h2>
+<p>Thread Local Storage (TLS) in the context of CPU hardware is a feature that allows each hardware thread (or software thread mapped to a hardware thread) to have its own private memory space, separate from other threads. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Private Memory Space</strong>: Each thread has its own copy of data, which is not shared with other threads. This is useful for storing thread-specific data like thread ID, local variables, or pointers to thread-local structures.</p>
+</li>
+<li>
+<p><strong>Hardware Support</strong>: Modern CPUs, like those from Intel (starting from Pentium 3) and AMD (since Athlon 64), have built-in support for TLS. They reserve a small amount of memory (usually 80KB to 256KB) for each thread, which is not cached or shared with other threads.</p>
+</li>
+<li>
+<p><strong>Access</strong>: TLS is accessed using special instructions (like <code>mov gs:xxx, eax</code> on x86 architectures). These instructions ensure that the access is thread-local and not affected by other threads' data.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: TLS is often used by operating systems and runtime environments (like Java's ThreadLocal or C++'s thread_local) to store thread-specific data. It's also used to implement thread-local storage for C++ static variables.</p>
+</li>
+</ol>
+<p>Here's a simple example of how TLS might be used in C++:</p>
+<pre><code class="language-cpp">thread_local int thread_id = 0;
+
+void some_function() {
+    thread_id++;
+    // thread_id is unique to this thread
+}
+</code></pre>
+<p>In this example, <code>thread_id</code> is unique to each thread, and changing it in one thread won't affect other threads.</p>
+<h2>Pthreads</h2>
+<p>Pthreads, short for &quot;POSIX Threads,&quot; is a standard for a C language application programming interface (API) for POSIX-compliant operating systems. It's used for creating and managing multiple threads of execution within a single process. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread</strong>: A thread is a lightweight process within another process. It's a unit of execution within a process, and multiple threads can exist within a single process. Each thread has its own stack and local variables, but they share the same memory space and resources.</p>
+</li>
+<li>
+<p><strong>Pthreads API</strong>: This API provides a set of functions for creating, managing, and synchronizing threads. Some of the key functions include:</p>
+<ul>
+<li><code>pthread_create</code>: Creates a new thread.</li>
+<li><code>pthread_join</code>: Waits for a thread to finish.</li>
+<li><code>pthread_exit</code>: Exits a thread.</li>
+<li><code>pthread_mutex_lock</code> and <code>pthread_mutex_unlock</code>: Used for mutual exclusion, ensuring only one thread can access a shared resource at a time.</li>
+<li><code>pthread_cond_wait</code> and <code>pthread_cond_signal</code>: Used for thread synchronization and communication.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of Pthreads</strong>: Pthreads allow for concurrent execution of tasks, which can improve performance on multi-core systems. They're also useful for I/O-bound tasks, where one thread can be blocked waiting for I/O while other threads continue to execute.</p>
+</li>
+<li>
+<p><strong>Pthreads vs. Processes</strong>: Unlike processes, threads share the same memory space, which makes communication between threads easier and more efficient. However, this also means that a bug in one thread can potentially affect other threads.</p>
+</li>
+</ol>
+<p>Here's a simple example of how to create and manage threads using Pthreads in C:</p>
+<pre><code class="language-c">#include &lt;pthread.h&gt;
+#include &lt;stdio.h&gt;
+
+void* print_message(void* ptr) {
+    printf(&quot;Thread %s\n&quot;, (char*)ptr);
+    return NULL;
+}
+
+int main() {
+    pthread_t thread1, thread2;
+
+    char* message1 = &quot;Thread 1&quot;;
+    char* message2 = &quot;Thread 2&quot;;
+
+    int iret1 = pthread_create(&amp;thread1, NULL, print_message, (void*)message1);
+    int iret2 = pthread_create(&amp;thread2, NULL, print_message, (void*)message2);
+
+    pthread_join(thread1, NULL);
+    pthread_join(thread2, NULL);
+
+    return 0;
+}
+</code></pre>
+<p>In this example, two threads are created, each printing a different message. The <code>pthread_join</code> function is used to wait for both threads to finish before the main thread exits.</p>
+<h2>Java Threads</h2>
+<p>Java threads are a way to achieve concurrency and parallelism in your applications. They are lightweight processes within a process, sharing the same memory space, which makes them more efficient than processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread vs Process</strong>: A process is an instance of a program in execution, while a thread is a lightweight subprocess within a process. Each thread has its own stack, but shares the same memory space with other threads in the same process.</p>
+</li>
+<li>
+<p><strong>Java's <code>Thread</code> Class</strong>: In Java, you can create a new thread by extending the <code>Thread</code> class and overriding its <code>run()</code> method, or by implementing the <code>Runnable</code> interface and providing an implementation for its <code>run()</code> method.</p>
+</li>
+</ol>
+<p>Example using <code>Thread</code> class:</p>
+<pre><code class="language-java">   public class MyThread extends Thread {
+       @Override
+       public void run() {
+           System.out.println(&quot;Thread is running&quot;);
+       }
+   }
+</code></pre>
+<p>Example using <code>Runnable</code> interface:</p>
+<pre><code class="language-java">   public class MyRunnable implements Runnable {
+       @Override
+       public void run() {
+           System.out.println(&quot;Thread is running&quot;);
+       }
+   }
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Starting a Thread</strong>: Once you have created a thread, you can start it using the <code>start()</code> method. This method calls the <code>run()</code> method in a separate thread.</p>
+</li>
+<li>
+<p><strong>Thread States</strong>: A thread can be in one of several states: New, Runnable, Running, Blocked, Waiting, Timed Waiting, and Terminated.</p>
+</li>
+<li>
+<p><strong>Thread Synchronization</strong>: To ensure that threads do not interfere with each other when accessing shared resources, Java provides synchronization mechanisms like <code>synchronized</code> blocks and methods, and the <code>java.util.concurrent.locks</code> package.</p>
+</li>
+<li>
+<p><strong>Thread Pools</strong>: For managing a group of threads, Java provides the <code>ExecutorService</code> interface and the <code>Executor</code> class. A common implementation is the <code>ThreadPoolExecutor</code> class, which allows you to manage a pool of threads and submit tasks to them.</p>
+</li>
+<li>
+<p><strong>Daemon Threads</strong>: Daemon threads are low-priority threads that run in the background. They are used for tasks that should not delay the shutdown of the JVM, like garbage collection. The <code>setDaemon(boolean)</code> method can be used to set a thread as a daemon thread.</p>
+</li>
+<li>
+<p><strong>Thread Priorities</strong>: Java provides 10 thread priorities, from <code>Thread.MIN_PRIORITY</code> (1) to <code>Thread.MAX_PRIORITY</code> (10). You can set the priority of a thread using the <code>setPriority(int)</code> method, but the actual scheduling of threads is up to the JVM and the operating system.</p>
+</li>
+</ol>
+<h2>C++ std::thread</h2>
+<p><code>std::thread</code> in C++ is a part of the Standard Template Library (STL) used for creating threads, which are lightweight processes within a process. Here's a brief explanation:</p>
+<ol>
+<li><strong>Thread Creation</strong>: You can create a new thread using <code>std::thread</code> by passing a function to be executed by the new thread as an argument. For example:</li>
+</ol>
+<pre><code class="language-cpp">   std::thread t(printHello); // where printHello is a function that prints &quot;Hello&quot;
+</code></pre>
+<ol start="2">
+<li><strong>Thread Join</strong>: To wait for a thread to finish its execution, you can use the <code>join()</code> function:</li>
+</ol>
+<pre><code class="language-cpp">   t.join();
+</code></pre>
+<ol start="3">
+<li><strong>Thread Detach</strong>: Alternatively, you can detach a thread, which allows it to run independently and the main program won't wait for it to finish:</li>
+</ol>
+<pre><code class="language-cpp">   t.detach();
+</code></pre>
+<ol start="4">
+<li><strong>Thread ID</strong>: You can get the ID of the thread using <code>get_id()</code>:</li>
+</ol>
+<pre><code class="language-cpp">   std::thread::id t_id = t.get_id();
+</code></pre>
+<ol start="5">
+<li><strong>Thread Safety</strong>: <code>std::thread</code> is not thread-safe, meaning you should not use it in a multithreaded environment without proper synchronization.</li>
+</ol>
+<p>Here's a simple example:</p>
+<pre><code class="language-cpp">#include &lt;thread&gt;
+#include &lt;iostream&gt;
+
+void printHello() {
+    std::cout &lt;&lt; &quot;Hello from thread!\n&quot;;
+}
+
+int main() {
+    std::thread t(printHello);
+    t.join();
+    return 0;
+}
+</code></pre>
+<p>In terms of CPU (Hardware), each thread is mapped to a CPU core for execution. Modern CPUs can handle multiple threads simultaneously through a process called multithreading, which is managed by the operating system's scheduler.</p>
+<h2>Multicore Processors</h2>
+<p>Multicore processors, often referred to as multicore CPUs, are central processing units (CPUs) that contain two or more processing units called cores on the same silicon chip. Each core is an independent processor that can execute instructions concurrently, allowing for improved performance and efficiency in handling multiple tasks or threads.</p>
+<p>Here are some key points about multicore processors:</p>
+<ol>
+<li>
+<p><strong>Parallel Processing</strong>: Multicore processors enable parallel processing, meaning they can perform multiple tasks or parts of a task simultaneously. This is particularly useful in multitasking environments and for applications that can be broken down into smaller, independent tasks.</p>
+</li>
+<li>
+<p><strong>Improved Performance</strong>: With more cores, a multicore processor can handle more instructions per clock cycle, leading to faster processing speeds and improved overall performance. This is especially noticeable in tasks that are parallelizable, such as video rendering, 3D modeling, and scientific computations.</p>
+</li>
+<li>
+<p><strong>Efficiency</strong>: Multicore processors can also improve energy efficiency. Instead of running a single, powerful core at high speeds, multiple cores can work together at lower speeds to achieve the same result, consuming less power and generating less heat.</p>
+</li>
+<li>
+<p><strong>Symmetrical and Asymmetrical Multiprocessing</strong>: Multicore processors can be designed for symmetrical multiprocessing (SMP), where all cores have equal access to system resources, or asymmetrical multiprocessing (AMP), where cores have different roles and access to resources.</p>
+</li>
+<li>
+<p><strong>Examples</strong>: Some popular multicore processors include:</p>
+<ul>
+<li>Intel's Core i series (dual-core to 12-core)</li>
+<li>AMD's Ryzen series (up to 16 cores)</li>
+<li>ARM-based processors (common in mobile devices, often with multiple cores)</li>
+</ul>
+</li>
+</ol>
+<h2>Cache Coherence (Threads - CPU)</h2>
+<p>Cache coherence in the context of CPU hardware refers to a mechanism that ensures that all processors in a shared memory multiprocessor system see a consistent view of the memory, even when multiple copies of the same data are stored in different caches. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Private Caches</strong>: Each CPU has its own private cache (L1, L2, or L3) to store frequently accessed data for faster access. These caches are private, meaning each CPU can only access its own cache.</p>
+</li>
+<li>
+<p><strong>Shared Memory</strong>: All CPUs share a common main memory (RAM). When a CPU needs data, it first checks its private cache. If the data is not found (cache miss), it fetches the data from the shared memory.</p>
+</li>
+<li>
+<p><strong>Cache Coherence Problem</strong>: If multiple CPUs access the same data, they might end up with different copies in their private caches. If one CPU updates its local copy, the other CPUs might still be using the stale data, leading to inconsistencies.</p>
+</li>
+<li>
+<p><strong>Cache Coherence Protocols</strong>: To maintain consistency, cache coherence protocols are used. These protocols ensure that whenever a CPU wants to modify a cache line (a block of memory), it first checks if any other CPU has a copy of that line. If so, the other CPU's copy is invalidated or updated, and the modifying CPU gets exclusive access to the line.</p>
+</li>
+<li>
+<p><strong>Types of Coherence Protocols</strong>: There are several cache coherence protocols, including:</p>
+<ul>
+<li>MESI (Modified, Exclusive, Shared, Invalid): Used in many modern CPUs. It allows for efficient handling of cache coherence in a multiprocessor system.</li>
+<li>MOESI (Modified, Owned, Exclusive, Shared, Invalid): An extension of MESI that adds an 'Owned' state to handle non-uniform memory access (NUMA) systems.</li>
+<li>Dragon: Used in some IBM POWER processors, it's a directory-based protocol that keeps track of which CPUs have copies of each cache line.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, cache coherence ensures that all CPUs see a consistent view of the shared memory, even when they have their own private caches. This is crucial for correct and efficient operation of multiprocessor systems.</p>
+
+</body>
+</html>

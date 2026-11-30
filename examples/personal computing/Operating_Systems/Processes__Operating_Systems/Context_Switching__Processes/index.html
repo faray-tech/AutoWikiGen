@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Context Switching (Processes)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Context Switching (Processes)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Context switching in the context of operating systems refers to the process of saving the current state of a process (also known as a task) and loading the saved state of another process, so that the second process can resume its execution where it left off. This is done by the operating system's scheduler to manage multiple processes efficiently on a single CPU.</p>
+<p>Here's a brief explanation of the process:</p>
+<ol>
+<li>
+<p><strong>Saving Context (Context Switch Out):</strong></p>
+<ul>
+<li>The current process's state, including its program counter (PC), CPU registers, and memory management information, is saved to its process control block (PCB) in memory.</li>
+<li>This is also known as &quot;saving the context&quot; or &quot;saving the state&quot; of the process.</li>
+</ul>
+</li>
+<li>
+<p><strong>Switching Context:</strong></p>
+<ul>
+<li>The operating system's scheduler selects another process from the ready queue to run.</li>
+<li>The CPU's program counter is set to the new process's instruction pointer.</li>
+</ul>
+</li>
+<li>
+<p><strong>Loading Context (Context Switch In):</strong></p>
+<ul>
+<li>The new process's state is loaded from its PCB into the CPU registers and memory management unit (MMU).</li>
+<li>This is also known as &quot;loading the context&quot; or &quot;loading the state&quot; of the process.</li>
+</ul>
+</li>
+<li>
+<p><strong>Resuming Execution:</strong></p>
+<ul>
+<li>The new process resumes its execution from where it left off, as if there was no interruption.</li>
+</ul>
+</li>
+</ol>
+<p>Context switching allows multiple processes to share a single CPU, giving the illusion that they are running concurrently. However, only one process can execute at a time on a single CPU, so the scheduler must switch between processes quickly to ensure that each process gets enough CPU time. The time taken to perform a context switch is often referred to as the &quot;overhead&quot; of context switching.</p>
+<h2>Process States (Context Switching - Processes)</h2>
+<p>In the context of operating systems, process states and context switching are crucial concepts for understanding how processes are managed and scheduled. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process States</strong>: A process goes through several states during its lifetime. The most common process states are:</p>
+<ul>
+<li><strong>New</strong>: The process is being created but has not yet been allocated memory.</li>
+<li><strong>Ready</strong>: The process is ready to run and is waiting for the CPU to become available.</li>
+<li><strong>Running</strong>: The process is currently executing on the CPU.</li>
+<li><strong>Waiting</strong>: The process is blocked, waiting for an event (like I/O operation to complete) before it can continue.</li>
+<li><strong>Terminated</strong>: The process has finished execution.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When a process moves from one state to another, or when the CPU switches from one process to another, a context switch occurs. Context switching involves saving the current process's context (CPU registers, program counter, etc.) and loading the new process's context. This allows multiple processes to share a single CPU, giving the illusion that they are running concurrently.</p>
+</li>
+</ol>
+<p>There are two types of context switches:</p>
+<pre><code>- **Voluntary Context Switch**: The process voluntarily gives up the CPU, usually because it's waiting for an event (like I/O). For example, a process might be waiting for user input.
+
+- **Involuntary Context Switch**: The operating system forces a process to give up the CPU. This can happen due to an interrupt (like a timer interrupt) or when the process's time slice expires.
+</code></pre>
+<p>Context switching is an essential mechanism that enables multitasking and allows multiple processes to share a single CPU. However, it's also a costly operation in terms of CPU time, as it involves saving and restoring the context of each process. Therefore, efficient context switching is a key goal of operating system design.</p>
+<h2>Scheduling Algorithms (CPU Scheduling)</h2>
+<p>In the context of operating systems, CPU scheduling is the mechanism by which the operating system (OS) decides which process to run at any given moment. The goal of CPU scheduling is to maximize CPU utilization, minimize process response time, and ensure fairness among processes. Here are some common CPU scheduling algorithms:</p>
+<ol>
+<li>
+<p><strong>First-Come, First-Served (FCFS)</strong>:</p>
+<ul>
+<li>The simplest scheduling algorithm.</li>
+<li>The CPU scheduler selects the process that has been waiting the longest (first in the queue).</li>
+<li>Easy to implement but can lead to convoying, where short processes wait behind a long process.</li>
+</ul>
+</li>
+<li>
+<p><strong>Shortest Job First (SJF)</strong>:</p>
+<ul>
+<li>The scheduler selects the process with the smallest estimated execution time.</li>
+<li>Minimizes average waiting time but can lead to starvation for long processes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Priority Scheduling</strong>:</p>
+<ul>
+<li>Each process is assigned a priority, and the scheduler selects the process with the highest priority.</li>
+<li>Priorities can be based on process type, memory requirement, or other factors.</li>
+<li>Can lead to starvation for low-priority processes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Round Robin (RR)</strong>:</p>
+<ul>
+<li>Each process is given a small unit of CPU time (called a time slice or quantum).</li>
+<li>After a process's time slice expires, it is preempted and placed at the end of the queue.</li>
+<li>Fair and minimizes response time, but can lead to high context switch overhead if the time slice is too small.</li>
+</ul>
+</li>
+<li>
+<p><strong>Shortest Remaining Time First (SRTF)</strong>:</p>
+<ul>
+<li>An extension of the SJF algorithm that considers the remaining time of processes.</li>
+<li>The scheduler selects the process with the smallest remaining execution time.</li>
+<li>Can lead to high context switch overhead due to frequent preemptions.</li>
+</ul>
+</li>
+<li>
+<p><strong>Highest Response Ratio Next (HRRN)</strong>:</p>
+<ul>
+<li>The scheduler selects the process with the highest response ratio, which is calculated as (waiting time + execution time) / execution time.</li>
+<li>Minimizes average waiting time and prevents starvation.</li>
+</ul>
+</li>
+</ol>
+<p>Each of these algorithms has its own strengths and weaknesses, and the choice of algorithm depends on the specific requirements and constraints of the system. Some operating systems also use a combination of these algorithms or implement their own custom scheduling algorithms.</p>
+<h2>Context Data</h2>
+<p>In the context of operating systems, context data, also known as process context or process state, refers to the information that an operating system maintains about each process that it manages. This information is used to manage and control the execution of processes, and to switch between them when necessary. Here's a brief explanation of the key components of context data:</p>
+<ol>
+<li>
+<p><strong>Process ID (PID)</strong>: A unique identifier assigned to each process by the operating system.</p>
+</li>
+<li>
+<p><strong>Program Counter (PC)</strong>: Stores the address of the next instruction to be executed by the process.</p>
+</li>
+<li>
+<p><strong>Processor Registers</strong>: Contains the values of the processor's registers, such as CPU registers (like EAX, EBX, ECX, etc. in x86 architecture) and segment registers.</p>
+</li>
+<li>
+<p><strong>Memory Limits</strong>: Defines the boundaries of the process's address space in memory.</p>
+</li>
+<li>
+<p><strong>I/O Status Information</strong>: Keeps track of the process's open files and devices, and their current status.</p>
+</li>
+<li>
+<p><strong>Accounting Information</strong>: Includes the process's CPU and memory usage statistics, user and system time, and other accounting-related data.</p>
+</li>
+<li>
+<p><strong>Process State</strong>: Indicates the current state of the process, such as running, waiting, ready, or terminated.</p>
+</li>
+<li>
+<p><strong>Parent and Child Process Information</strong>: Records the parent and child processes, if any, to maintain the process tree hierarchy.</p>
+</li>
+</ol>
+<p>When a process is suspended or a context switch occurs, the operating system saves the current context data to the process's kernel stack or process control block (PCB). When the process is scheduled to run again, the operating system restores the context data, allowing the process to resume execution from where it left off. This enables the operating system to manage multiple processes efficiently and fairly.</p>
+<h2>Registers (Context Switching - Processes)</h2>
+<p>In the context of operating systems and processes, registers are a set of special-purpose hardware components in a computer's CPU that store data or addresses temporarily for quick access. Here's how they relate to context switching in processes:</p>
+<ol>
+<li>
+<p><strong>Context Switching</strong>: When an operating system switches from one process to another, it needs to save the current process's state and load the next process's state. This is called context switching.</p>
+</li>
+<li>
+<p><strong>Registers' Role</strong>: Registers play a crucial role in this process because they hold the most frequently used data and addresses that a process needs to access quickly. During a context switch, the contents of these registers must be saved and restored to ensure that each process has its own state and doesn't interfere with others.</p>
+</li>
+</ol>
+<p>Here are some key registers that are typically saved and restored during a context switch:</p>
+<pre><code>- **Program Counter (PC)**: Stores the address of the next instruction to be executed. It's crucial to save and restore this register to maintain the flow of execution for each process.
+
+- **Processor Status Register (PSR)**: Stores the current state of the processor, including flags like the condition codes (e.g., zero, carry, overflow) and other status information.
+
+- **General-Purpose Registers**: These registers (like EAX, EBX, ECX, EDX in x86 architecture) are used for general data manipulation. Their contents need to be saved and restored to preserve the process's data.
+
+- **Stack Pointer (SP)**: Points to the top of the process's stack, where local variables and function return addresses are stored. It needs to be saved and restored to maintain the process's stack frame.
+
+- **Frame Pointer (FP) / Base Pointer (BP)**: In some architectures, these registers point to the bottom of the current stack frame. They also need to be saved and restored during context switches.
+</code></pre>
+<p>When a context switch occurs, the operating system saves the contents of these registers to the process's kernel stack or process control block (PCB), and then loads the contents of the next process's registers from its PCB. This ensures that each process has its own context and can resume execution where it left off when it's scheduled again.</p>
+<h2>CPU Modes</h2>
+<p>In computer operating systems, a process is an instance of a program in execution. It's a dynamic entity that has its own memory space, open files, system resources, and process ID (PID). Here's a brief explanation of the different CPU modes related to processes:</p>
+<ol>
+<li>
+<p><strong>User Mode (User Space):</strong></p>
+<ul>
+<li>This is the normal mode where most processes run.</li>
+<li>In this mode, processes have limited privileges for security reasons. They can only access their own memory space and can't directly access hardware or perform certain system-level operations.</li>
+<li>User mode is also known as non-privileged mode or ring 3 in some architectures.</li>
+</ul>
+</li>
+<li>
+<p><strong>Kernel Mode (Kernel Space):</strong></p>
+<ul>
+<li>This mode is used by the operating system's kernel and device drivers.</li>
+<li>In kernel mode, processes have full access to system resources and can perform privileged operations, like accessing hardware directly or modifying system data structures.</li>
+<li>It's also known as privileged mode or ring 0 in some architectures.</li>
+</ul>
+</li>
+<li>
+<p><strong>System Call:</strong></p>
+<ul>
+<li>A system call is a mechanism that allows a user process to request a service from the kernel.</li>
+<li>When a process makes a system call, the CPU switches from user mode to kernel mode, allowing the kernel to perform the requested operation.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switch:</strong></p>
+<ul>
+<li>A context switch is the process of suspending one process and resuming another, saving the state of the current process and loading the state of the new process.</li>
+<li>This happens when a process is waiting for an event (like I/O), when the process's time slice expires, or when a system call is made.</li>
+</ul>
+</li>
+<li>
+<p><strong>Interrupt:</strong></p>
+<ul>
+<li>An interrupt is a signal to the processor emitted by hardware or software indicating an event that needs immediate attention.</li>
+<li>When an interrupt occurs, the CPU temporarily stops the current process and switches to the interrupt handler in kernel mode to service the interrupt.</li>
+</ul>
+</li>
+</ol>
+<p>These concepts are fundamental to understanding how processes interact with the CPU and the operating system.</p>
+<p><a href="../../Interrupts__Operating_Systems/index.html">Interrupts (Operating Systems)</a></p>
+<h2>System Calls (Context Switching - Processes)</h2>
+<p>System calls are a mechanism used by user applications to interact with the operating system's kernel. They allow processes to request services from the kernel, such as reading from or writing to files, creating new processes, or communicating with other processes. When a process makes a system call, it transitions from user mode to kernel mode, giving it temporary access to the kernel's protected resources and functionality.</p>
+<p>In the context of processes, system calls are crucial for inter-process communication (IPC) and process management. Here's how they relate to context switching:</p>
+<ol>
+<li>
+<p><strong>Context Switching</strong>: When a process makes a system call, the CPU must switch from the user mode (where the process is running) to the kernel mode (where the system call is handled). This involves saving the current process's context (CPU registers, program counter, etc.) and loading the kernel's context. This is known as a context switch.</p>
+</li>
+<li>
+<p><strong>Blocking and Non-blocking System Calls</strong>: Some system calls, like reading from a file, can take a significant amount of time to complete. If the process were to wait for this to complete, it would be blocked, preventing it from doing other work. To avoid this, many system calls are designed to be non-blocking. When a non-blocking system call is made, the process is put to sleep and the CPU is given to another process. When the system call completes, the process is awakened and control is returned to it. This is another form of context switching.</p>
+</li>
+<li>
+<p><strong>Process Management</strong>: System calls are used to create new processes (fork), wait for other processes to complete (wait), and manage process attributes (setuid, setgid, etc.). These system calls involve context switching, as they require the kernel to manage the process table and schedule processes.</p>
+</li>
+</ol>
+<p>In summary, system calls are a fundamental part of process management in operating systems. They enable processes to interact with the kernel, and the context switching that occurs during system calls is a key part of how processes share the CPU and other resources.</p>
+<h2>Preemption (Context Switching - Processes)</h2>
+<p>Preemption in the context of processes in operating systems refers to the ability of the operating system to temporarily suspend a process that is currently executing and switch to another process. This is also known as context switching.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Current Process Suspension</strong>: The operating system (OS) stops the currently running process, saving its state (including the program counter, CPU registers, etc.) in its process control block (PCB). This is called context saving.</p>
+</li>
+<li>
+<p><strong>Process Switching</strong>: The OS selects another process from the ready queue to run. It loads the process's context (i.e., the saved state) into the CPU, making it the current process.</p>
+</li>
+<li>
+<p><strong>New Process Execution</strong>: The newly selected process starts executing where it left off. This is called context restoration.</p>
+</li>
+</ol>
+<p>Preemption is often used to ensure fairness and prevent a single process from monopolizing the CPU. It can also be used to handle higher priority processes or system processes that need immediate attention, like handling user input or managing hardware.</p>
+<p>There are two types of preemption:</p>
+<ul>
+<li>
+<p><strong>Voluntary Preemption</strong>: A process gives up the CPU voluntarily, usually because it's waiting for an event (like user input or I/O completion).</p>
+</li>
+<li>
+<p><strong>Involuntary Preemption</strong>: The OS takes the CPU away from a process without its consent, usually because a higher priority process needs to run or the process has used up its time slice.</p>
+</li>
+</ul>
+<h2>Atomic Operations (Context Switching - Processes)</h2>
+<p>Atomic Operations, in the context of processes in operating systems, are operations that are executed as a single, indivisible unit. They are crucial for maintaining data consistency and preventing race conditions, especially in multi-process environments where multiple processes might be accessing and modifying shared data concurrently.</p>
+<p>Here's a brief explanation of Atomic Operations in relation to Context Switching:</p>
+<ol>
+<li>
+<p><strong>Context Switching</strong>: This is a process where the operating system saves the state of the current process (including its CPU registers, memory management information, etc.) and loads the state of another process, effectively switching from one process to another. Context switching is necessary for multitasking, allowing multiple processes to share a single CPU.</p>
+</li>
+<li>
+<p><strong>Atomic Operations</strong>: When a process needs to update shared data in an atomic manner, it ensures that the operation is performed as a single, indivisible unit. This means that the operation cannot be interrupted by a context switch, and the data will be in a consistent state throughout the operation. Here's how it works in the context of context switching:</p>
+<ul>
+<li>
+<p><strong>Before the Atomic Operation</strong>: The process is scheduled to run on the CPU. It's in its critical section, where it's accessing and modifying shared data.</p>
+</li>
+<li>
+<p><strong>Atomic Operation</strong>: The process performs an atomic operation, such as a test-and-set instruction or a compare-and-swap instruction. These instructions are designed to be indivisible; they cannot be interrupted by a context switch.</p>
+</li>
+<li>
+<p><strong>After the Atomic Operation</strong>: Once the atomic operation is complete, the process leaves its critical section. It's now safe for the process to be context-switched out, as the shared data is in a consistent state.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Atomic operations are essential for ensuring data integrity and preventing race conditions. They allow processes to safely access and modify shared data even in a multi-tasking environment where context switching is frequent.</p>
+
+</body>
+</html>

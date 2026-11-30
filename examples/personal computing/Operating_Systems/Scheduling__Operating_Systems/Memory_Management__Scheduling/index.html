@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Memory Management (Scheduling)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Memory Management (Scheduling)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Memory management in operating systems is a crucial process that deals with how the operating system (OS) manages the primary memory (RAM) of a computer. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process Management</strong>: The OS keeps track of which processes (running programs) are using which parts of memory. It ensures that each process has its own private memory space and prevents processes from interfering with each other's memory.</p>
+</li>
+<li>
+<p><strong>Allocation and Deallocation</strong>: The OS allocates and deallocates memory to/from processes as needed. When a process needs more memory (e.g., for loading a new module or growing a data structure), the OS allocates it. Conversely, when a process no longer needs memory (e.g., when it terminates), the OS deallocates it.</p>
+</li>
+<li>
+<p><strong>Virtual Memory</strong>: Modern operating systems use virtual memory, which allows processes to use more memory than is physically available on the machine. The OS manages this by moving pages of memory between RAM and disk storage as needed.</p>
+</li>
+<li>
+<p><strong>Memory Scheduling</strong>: When multiple processes need memory, the OS uses a scheduling algorithm to decide which process gets memory and when. Some common scheduling algorithms include:</p>
+<ul>
+<li><strong>First Come, First Served (FCFS)</strong>: The simplest algorithm, where the OS allocates memory to processes in the order they request it.</li>
+<li><strong>Best Fit</strong>: The OS finds the smallest free block of memory that can satisfy the request. This can lead to more efficient use of memory but is more complex to implement.</li>
+<li><strong>Worst Fit</strong>: The opposite of Best Fit, where the OS finds the largest free block of memory. This can help prevent external fragmentation but may lead to more internal fragmentation.</li>
+<li><strong>Next Fit</strong>: A variant of Best Fit, where the OS keeps track of where the last allocation was made and starts searching for the next allocation from there.</li>
+</ul>
+</li>
+<li>
+<p><strong>Memory Protection</strong>: The OS ensures that processes can only access their own memory and not the memory of other processes. This is crucial for maintaining system stability and security.</p>
+</li>
+<li>
+<p><strong>Memory Clearing</strong>: When a process terminates, the OS clears its memory to prevent other processes from accidentally accessing or modifying it.</p>
+</li>
+</ol>
+<p>In essence, memory management is about efficiently using the available memory resources to support the execution of processes while ensuring the stability and security of the system.</p>
+<h2>Paging (Memory Management - Scheduling)</h2>
+<p>Paging is a memory management technique used in operating systems to allow computers to use virtual memory. It's a form of demand paging, where each process is divided into fixed-size blocks called pages, and the operating system keeps track of these pages in a page table. Here's a brief explanation in the context of scheduling:</p>
+<ol>
+<li>
+<p><strong>Process Scheduling</strong>: When a process is ready to run, the operating system loads its pages into the main memory (RAM) from secondary storage (like a hard disk). The scheduler decides which process to run based on scheduling algorithms like First-Come-First-Served (FCFS), Shortest Job Next (SJN), or more complex ones like Round Robin (RR) or Multilevel Feedback Queue (MLFQ).</p>
+</li>
+<li>
+<p><strong>Page Scheduling</strong>: Once a process is scheduled to run, the hardware and operating system work together to manage the pages. When a process needs a page that's not currently in memory (a page fault), the following happens:</p>
+<ul>
+<li>The operating system searches for a free frame in memory to load the required page.</li>
+<li>If there are no free frames, the operating system uses a page replacement algorithm (like First-In-First-Out (FIFO), Least Recently Used (LRU), or Second Chance) to select a page to remove from memory.</li>
+<li>The selected page is written back to secondary storage if it has been modified (a process called paging out or writing back).</li>
+<li>The required page is then read from secondary storage into the free frame (a process called paging in or reading in).</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: If a process needs to wait for an I/O operation or is preempted by a higher-priority process, the operating system saves the process's current state (including the page table) and loads the next process's state. This is called a context switch.</p>
+</li>
+<li>
+<p><strong>Page Table Management</strong>: The operating system maintains a page table for each process, mapping virtual addresses to physical addresses. When a process resumes, the operating system reloads its page table, allowing the process to continue executing where it left off.</p>
+</li>
+</ol>
+<p>In essence, paging allows processes to use more memory than is physically available on the machine, improving system throughput and resource utilization. It also enables efficient process scheduling by allowing processes to be swapped in and out of memory as needed.</p>
+<h2>Segmentation (Memory Management - Scheduling)</h2>
+<p>In the context of operating systems and memory management, segmentation is a memory management technique that divides a process's address space into variable-length, contiguous blocks called segments. Each segment has its own address range and can be of different types, such as code, data, stack, or heap. Here's a brief explanation of segmentation in the context of scheduling:</p>
+<ol>
+<li>
+<p><strong>Address Binding</strong>: In segmentation, address binding is performed at runtime (dynamic binding). This means that the addresses for segments are determined when the process is loaded into memory, allowing for more efficient use of memory compared to fixed-size blocks used in simple paging.</p>
+</li>
+<li>
+<p><strong>Segment Table</strong>: To manage segments, the operating system maintains a segment table for each process. This table contains information about each segment, including its starting address, length, and access rights (read, write, execute). The segment table base register (STBR) points to the base of the segment table, and the segment table length register (STLR) indicates the number of valid entries in the table.</p>
+</li>
+<li>
+<p><strong>Segment Registers</strong>: Modern processors have segment registers (e.g., CS, DS, SS, ES, FS, and GS in x86 architectures) that store the segment table index and the limit of the segment. These registers are used to access segments during instruction execution.</p>
+</li>
+<li>
+<p><strong>Segmentation in Scheduling</strong>: When a process is scheduled, the operating system updates the process control block (PCB) with the new segment table and sets the appropriate segment registers. This allows the process to access its memory segments correctly when it resumes execution. The scheduler ensures that each process has its own private address space, preventing interference between processes.</p>
+</li>
+<li>
+<p><strong>Advantages of Segmentation</strong>:</p>
+<ul>
+<li><strong>Memory Protection</strong>: Segmentation provides better memory protection as each segment has its own access rights.</li>
+<li><strong>Shared Libraries</strong>: It allows for efficient sharing of code and data segments among processes, reducing memory usage.</li>
+<li><strong>Growth and Shrinkage</strong>: Segments can grow and shrink independently, making efficient use of memory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages of Segmentation</strong>:</p>
+<ul>
+<li><strong>Complexity</strong>: Segmentation is more complex to implement than simple paging or paging with segmentation.</li>
+<li><strong>Performance Overhead</strong>: The dynamic address binding and segment table lookups can introduce performance overhead.</li>
+<li><strong>Hardware Support</strong>: Modern processors often provide better support for paging, making segmentation less common in current systems.</li>
+</ul>
+</li>
+</ol>
+<p><a href="../../Memory_Management__Operating_Systems/Virtual_Memory__Memory_Management_-_Operating_Systems/index.html">Virtual Memory (Memory Management - Operating Systems)</a></p>
+<h2>Cache (Memory Management - Scheduling)</h2>
+<p>In the context of operating systems and scheduling, cache refers to a high-speed data storage layer in the memory hierarchy between the processor and the main memory (RAM). The cache stores frequently accessed data and instructions to improve the performance of the system by reducing the time taken to access this data. Here's a brief explanation of how cache fits into memory management and scheduling:</p>
+<ol>
+<li>
+<p><strong>Memory Hierarchy</strong>: The memory hierarchy consists of the CPU registers, cache, RAM, virtual memory, and storage devices (like hard disks or SSDs). Cache sits between the CPU and RAM, providing faster access to data.</p>
+</li>
+<li>
+<p><strong>Cache Types</strong>: There are two main types of cache in modern systems:</p>
+<ul>
+<li><strong>L1 Cache</strong>: This is the closest to the CPU and is further divided into L1 Data Cache (L1D) and L1 Instruction Cache (L1I). It's small, fast, and private to each processor core.</li>
+<li><strong>L2 Cache</strong>: This is larger than L1 and serves as a unified cache for both instructions and data. It's also private to each processor core.</li>
+<li><strong>L3 Cache</strong>: This is even larger and serves as a shared cache among all processor cores in a multi-core system.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cache Scheduling</strong>: Cache scheduling is the process of managing which data and instructions are stored in the cache. The most common cache scheduling algorithms are:</p>
+<ul>
+<li><strong>Least Recently Used (LRU)</strong>: This algorithm replaces the least recently used block in the cache when it's full. It's ideal but has high overhead due to tracking usage.</li>
+<li><strong>First-In-First-Out (FIFO)</strong>: This simple algorithm replaces the block that has been in the cache the longest. However, it can suffer from Belady's anomaly, where performance decreases as cache size increases.</li>
+<li><strong>Least Frequently Used (LFU)</strong>: This algorithm replaces the block that has been accessed the least. It's less prone to Belady's anomaly but has higher overhead than LRU.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cache Misses and Hits</strong>: A cache hit occurs when the required data is found in the cache, resulting in fast access. A cache miss occurs when the data is not in the cache, leading to slower access from RAM. The goal of cache scheduling is to minimize misses.</p>
+</li>
+</ol>
+<p>In the context of scheduling in operating systems, cache management is crucial for efficient process scheduling. A scheduler should aim to keep processes that frequently access their working set in memory to take advantage of the cache. This is often referred to as &quot;cache-aware scheduling&quot; or &quot;cache-conscious scheduling&quot;.</p>
+<h2>Thrashing (Memory Management - Scheduling)</h2>
+<p>Thrashing in the context of memory management and scheduling in operating systems refers to a situation where a system spends most of its time swapping pages between main memory (RAM) and secondary storage (like a hard disk or SSD) due to a lack of available memory. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Page Faults</strong>: When a process needs a page (a fixed-size block of memory) that's not in RAM, a page fault occurs. The OS brings the required page from secondary storage into RAM.</p>
+</li>
+<li>
+<p><strong>Thrashing</strong>: If there aren't enough free pages in RAM, the OS has to evict some pages to make room for the new one. If this happens frequently, and the evicted pages are needed again soon, a cycle of page faults and evictions begins. This is thrashing.</p>
+</li>
+<li>
+<p><strong>Symptoms of Thrashing</strong>:</p>
+<ul>
+<li>High CPU usage by the OS (due to constant paging activity).</li>
+<li>Low throughput for user processes (as they spend most of their time waiting for I/O operations).</li>
+<li>High I/O activity (due to frequent disk access for paging).</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention and Mitigation</strong>:</p>
+<ul>
+<li><strong>Increase Physical Memory</strong>: Adding more RAM can help reduce thrashing by providing more space for pages.</li>
+<li><strong>Improve Memory Management Algorithms</strong>: The OS can use algorithms like Second Chance or Clock to minimize page faults and thrashing.</li>
+<li><strong>Process Termination</strong>: If a system is heavily loaded, the OS might need to terminate some processes to free up memory and prevent thrashing.</li>
+</ul>
+</li>
+</ol>
+<h2>Allocation (Memory Management - Scheduling)</h2>
+<p>In the context of operating systems and memory management, allocation refers to the process of dividing and assigning memory space to different processes or tasks. This is a crucial function of the memory manager or the operating system's kernel. Here are two common allocation strategies:</p>
+<ol>
+<li>
+<p><strong>First-Come, First-Served (FCFS)</strong>: In this simple strategy, the first process that requests memory gets it. The main disadvantage of FCFS is that it can lead to external fragmentation, where there are small gaps of free memory between allocated blocks, making it difficult to allocate larger blocks of memory to new processes.</p>
+</li>
+<li>
+<p><strong>Best Fit</strong>: This strategy aims to minimize external fragmentation by placing new memory requests in the first block that is large enough to satisfy the request. It keeps a list of free memory blocks and their sizes, sorted by address or size. When a request comes in, it finds the first block that is large enough to satisfy the request. This reduces external fragmentation but can be less efficient in terms of time complexity as it requires searching through the list.</p>
+</li>
+</ol>
+<p>Other allocation strategies include:</p>
+<ul>
+<li><strong>Worst Fit</strong>: Places the new memory request in the largest free block, which can help reduce external fragmentation but can lead to larger gaps of free memory.</li>
+<li><strong>Next Fit</strong>: Similar to Best Fit, but it keeps track of where the last allocation was made and starts the search for the next allocation from there. This can reduce the time complexity of the search.</li>
+<li><strong>Buddy System</strong>: Divides memory into blocks of equal size and keeps track of free blocks. When a process requests memory, it finds the smallest free block that is large enough and divides it into two 'buddies'. If one of the buddies is still larger than needed, it's divided again. This strategy reduces external fragmentation and has a low time complexity.</li>
+</ul>
+<p>Each of these strategies has its own trade-offs in terms of time complexity, space complexity, and the amount of external fragmentation they produce. The choice of strategy depends on the specific requirements and constraints of the operating system and the workload it's managing.</p>
+<h2>Deallocation (Memory Management - Scheduling)</h2>
+<p>In the context of operating systems and memory management, deallocation is the process of freeing up memory that was previously allocated to a process or a data structure. Here's a brief explanation in the context of scheduling:</p>
+<ol>
+<li>
+<p><strong>Allocation</strong>: Before deallocation, memory is allocated to a process or data structure. This could be done using various scheduling algorithms like First Fit, Best Fit, or Buddy System, which decide where to place the new memory block.</p>
+</li>
+<li>
+<p><strong>Deallocation</strong>: When a process or data structure no longer needs a portion of memory, that memory is deallocated. This could happen due to various reasons such as:</p>
+<ul>
+<li>The process has finished execution.</li>
+<li>The process no longer needs a particular data structure.</li>
+<li>The data structure is being resized to use less memory.</li>
+</ul>
+</li>
+<li>
+<p><strong>Free List Management</strong>: Deallocated memory is added back to a free list, which is a data structure that keeps track of available memory blocks. The free list helps the memory manager to quickly find a suitable block for future allocation requests.</p>
+</li>
+<li>
+<p><strong>Coalescing</strong>: If multiple adjacent blocks in the free list are combined, it's called coalescing. This helps to create larger free blocks, making it easier to allocate larger memory chunks in the future.</p>
+</li>
+<li>
+<p><strong>Memory Scheduling</strong>: Deallocation also plays a crucial role in memory scheduling. It allows the operating system to manage memory efficiently by reusing deallocated blocks, preventing external fragmentation (a situation where there are many small gaps of free memory that can't be used because they're too small).</p>
+</li>
+</ol>
+<p>In summary, deallocation is a key part of memory management in operating systems, enabling efficient use of memory by allowing it to be reused and preventing wastage.</p>
+<h2>Garbage Collection (Memory Management - Scheduling)</h2>
+<p>Garbage Collection (GC) in the context of memory management in operating systems is a form of automatic memory management. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of GC is to reclaim memory space occupied by objects that are no longer in use by the program. In the context of scheduling, it helps prevent memory leaks and ensures efficient use of system resources.</p>
+</li>
+<li>
+<p><strong>Process</strong>: GC works by identifying and deleting objects that are no longer referenced by the program. It marks objects that are still in use, then sweeps through memory to remove any unmarked objects. This process is typically done by a dedicated GC thread or daemon, which runs alongside user threads.</p>
+</li>
+<li>
+<p><strong>Types of GC</strong>: There are several GC algorithms, each with its own approach to marking and sweeping. Some common types include:</p>
+<ul>
+<li><strong>Stop-the-World</strong>: The entire application pauses while GC runs. This is simple and efficient but can cause noticeable pauses in real-time applications.</li>
+<li><strong>Copying Collector</strong>: Divides memory into two spaces, one for new objects and one for old objects. When the new space fills up, GC moves live objects to the old space and resets the new space.</li>
+<li><strong>Mark and Sweep</strong>: Marks all reachable objects, then sweeps through memory to remove unmarked objects. This is similar to the general explanation above.</li>
+<li><strong>Generational GC</strong>: Divides objects into different generations based on their age. Young objects are collected frequently using a fast, copying collector, while old objects are collected less frequently using a slower, mark-and-sweep collector.</li>
+</ul>
+</li>
+<li>
+<p><strong>Impact on Scheduling</strong>: GC can impact scheduling in several ways. It can cause pauses in application execution, which can be problematic in real-time systems. However, modern GC algorithms aim to minimize these pauses. Additionally, GC can affect CPU usage, as it requires processing time to run. Efficient GC algorithms can help minimize this impact.</p>
+</li>
+<li>
+<p><strong>GC and Scheduling Interaction</strong>: In some cases, the GC can interact with the operating system's scheduler. For example, some GC implementations may yield control to the scheduler during long pauses to allow other threads to run, improving overall system responsiveness.</p>
+</li>
+</ol>
+<h2>Swapping</h2>
+<p>Swapping, in the context of operating systems, is a memory management technique used to temporarily move pages or sections of memory from the main memory (RAM) to secondary storage devices like a hard disk or solid-state drive (SSD), and vice versa. This process is done to manage the limited amount of physical memory available in a system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Why Swapping?</strong></p>
+<ul>
+<li>To accommodate more processes than the available physical memory.</li>
+<li>To provide virtual memory, allowing processes to use more memory than is physically available.</li>
+<li>To manage memory efficiently by moving inactive or less frequently used pages to secondary storage.</li>
+</ul>
+</li>
+<li>
+<p><strong>Swapping Out (Page Out):</strong></p>
+<ul>
+<li>The operating system moves pages of memory from RAM to the disk space allocated for virtual memory (also known as the paging file or swap space).</li>
+<li>This frees up physical memory for other processes or data that need it.</li>
+<li>The page is marked as invalid in the page table, and future references to it will cause a page fault.</li>
+</ul>
+</li>
+<li>
+<p><strong>Swapping In (Page In):</strong></p>
+<ul>
+<li>When a process needs to access a page that has been swapped out, a page fault occurs.</li>
+<li>The operating system reads the page back from disk into RAM, making it available for the process to access.</li>
+<li>The page is marked as valid in the page table.</li>
+</ul>
+</li>
+<li>
+<p><strong>Swap Space:</strong></p>
+<ul>
+<li>The area on the disk used for swapping is called swap space.</li>
+<li>It's managed by the operating system and is typically configured during system setup.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages of Swapping:</strong></p>
+<ul>
+<li>Swapping can significantly impact performance, as disk I/O is much slower than RAM access.</li>
+<li>Excessive swapping can lead to a phenomenon known as &quot;thrashing,&quot; where the system spends most of its time swapping pages, leading to severe performance degradation.</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

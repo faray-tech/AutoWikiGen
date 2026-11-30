@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Concurrency (Threads - Operating Systems)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Concurrency (Threads - Operating Systems)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, concurrency refers to the ability of multiple tasks, threads, or processes to start, interact with each other, and execute in overlapping time intervals, even though they may not necessarily run at the exact same moment. Here's a brief explanation focusing on threads:</p>
+<ol>
+<li>
+<p><strong>Threads</strong>: A thread is a lightweight process within another process. It's a unit of execution within an operating system. A single process can have multiple threads, each executing a different part of the program concurrently.</p>
+</li>
+<li>
+<p><strong>Concurrency vs Parallelism</strong>: While concurrency and parallelism are related, they're not the same thing. Concurrency is a property of a system where multiple tasks are executing at the same time, but not necessarily in parallel. Parallelism, on the other hand, refers to the simultaneous execution of multiple tasks on multiple processors or cores.</p>
+</li>
+<li>
+<p><strong>Operating System's Role</strong>: The operating system (OS) manages concurrency by scheduling and dispatching threads to run on available processors. It ensures that each thread gets a fair share of the CPU time and prevents them from interfering with each other's memory or other resources.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: The OS switches between threads rapidly, giving the illusion that they're running simultaneously. This is called context switching. The OS saves the current thread's context (CPU registers, program counter, etc.) and loads the next thread's context.</p>
+</li>
+<li>
+<p><strong>Benefits of Concurrency</strong>: Concurrency allows for more efficient use of system resources, improved performance, and better responsiveness in applications. It enables tasks to run in parallel, reducing overall execution time.</p>
+</li>
+<li>
+<p><strong>Challenges</strong>: While concurrency offers many benefits, it also presents challenges. Threads can interfere with each other's data (race conditions), leading to unpredictable behavior. Synchronization primitives like locks, semaphores, and monitors are used to manage access to shared resources and prevent such issues.</p>
+</li>
+</ol>
+<p>In summary, concurrency in operating systems is about managing multiple threads within processes to achieve efficient, responsive, and often parallel execution of tasks.</p>
+<p><a href="../index.html">Threads (Operating Systems)</a></p>
+<h2>Processes (Concurrency)</h2>
+<p>In the context of operating systems and threads, processes and concurrency are related but distinct concepts. Let's break down each and then discuss their relationship:</p>
+<ol>
+<li>
+<p><strong>Process</strong>: A process is an instance of a program in execution. It's a dynamic entity that has its own memory space, open files, system resources, and program counter. When you run a program, the operating system creates a new process to manage its execution. Each process has at least one thread of execution, which is the basic unit of CPU utilization.</p>
+</li>
+<li>
+<p><strong>Thread</strong>: A thread is a lightweight process within another process. It's a unit of execution within a process. A thread has its own stack and local variables, but it shares the same memory space and system resources with other threads in the same process. This makes thread creation and context switching faster and more efficient than processes. Threads are used to achieve concurrency within a process.</p>
+</li>
+<li>
+<p><strong>Concurrency</strong>: Concurrency is a property of systems in which several processes or threads can start, interact with each other, and execute in overlapping time intervals. In other words, concurrency is a property of systems where things happen at the same time. It's important to note that concurrency doesn't necessarily mean that things happen at the exact same time; it's more about overlapping execution.</p>
+</li>
+</ol>
+<p>Now, in the context of threads, concurrency refers to the ability of multiple threads within a process to execute concurrently, i.e., overlapping in time. This is achieved by using techniques like time-sharing and multitasking, where the operating system rapidly switches between threads, giving each a small slice of CPU time. This creates the illusion that threads are executing simultaneously, even though the CPU can only execute one thread at a time.</p>
+<p>Here's a simple example: Consider a web browser. When you open multiple tabs, each tab is a separate process, but within each tab, there can be multiple threads for different tasks like rendering the webpage, handling user input, and managing network requests. These threads within a tab are concurrent, allowing the browser to handle multiple tasks seemingly at the same time.</p>
+<p><a href="../Synchronization__Threads/index.html">Synchronization (Threads)</a></p>
+<h2>Deadlocks (Concurrency)</h2>
+<p>Deadlocks in the context of threads and operating systems are a situation where two or more threads are blocked forever, waiting for each other to release resources. This happens when each thread holds some resource and is waiting for another resource held by another thread. Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Causes</strong>: Deadlocks occur due to four necessary conditions, known as Coffman conditions:</p>
+<ul>
+<li><strong>Mutual Exclusion</strong>: Only one thread can use a resource at a time.</li>
+<li><strong>Hold and Wait</strong>: A thread holding at least one resource is waiting to acquire additional resources held by other threads.</li>
+<li><strong>No Preemption</strong>: Resources can be released only voluntarily by the thread holding them after completion of its task.</li>
+<li><strong>Circular Wait</strong>: A set of threads are waiting for each other to release resources, and the resource allocation graph forms a cycle.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Consider two threads, T1 and T2, and two resources, R1 and R2.</p>
+<ul>
+<li>T1 holds R1 and is waiting for R2.</li>
+<li>T2 holds R2 and is waiting for R1.</li>
+<li>Here, both threads are blocked, waiting for the other to release a resource, leading to a deadlock.</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention and Avoidance</strong>: To handle deadlocks, strategies like resource ordering, timeouts, and deadlock detection algorithms can be used. However, prevention is often preferred, which involves ensuring that at least one of the Coffman conditions does not hold.</p>
+</li>
+<li>
+<p><strong>Detection and Recovery</strong>: If a deadlock is detected, one approach is to abort one or more processes to break the deadlock. However, this can lead to wastage of resources and time. Another approach is to use a deadlock detection algorithm to identify and recover from deadlocks without aborting processes.</p>
+</li>
+</ol>
+<h2>Atomic Operations (Synchronization - Processes)</h2>
+<p>Atomic Operations, also known as atomic actions or synchronization primitives, are crucial in the context of processes in operating systems to ensure data consistency and prevent race conditions. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Atomicity</strong>: An atomic operation is one that appears to the rest of the system as a single, indivisible operation. It either happens completely or not at all. This is crucial in a multiprocess environment where multiple processes may be accessing and modifying shared data concurrently.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: Synchronization is the process of controlling the access of multiple processes to shared resources to avoid inconsistencies and errors. Atomic operations are a key part of synchronization.</p>
+</li>
+<li>
+<p><strong>Atomic Operations in Processes</strong>: In the context of processes, atomic operations are used to ensure that certain critical sections of code are executed without interruption. Here are a few examples:</p>
+<ul>
+<li>
+<p><strong>Test and Set (TAS)</strong>: This is a simple atomic operation where a process tests a shared variable and sets it to a specific value. If another process tries to perform the same operation while the first process is still executing, it will have to wait until the first process is done.</p>
+</li>
+<li>
+<p><strong>Fetch and Add (FAA)</strong>: This operation fetches the current value of a shared variable, adds a given value to it, and stores the result back atomically. This is useful for implementing counters that can be safely incremented by multiple processes simultaneously.</p>
+</li>
+<li>
+<p><strong>Compare and Swap (CAS)</strong>: This operation compares the contents of a memory location with a given value, and if they are the same, it writes a new value to that location. This is often used in lock-free programming to achieve mutual exclusion.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Atomic Operations in Modern Systems</strong>: Modern operating systems and programming languages provide built-in support for atomic operations. For example, in C, you can use the <code>std::atomic</code> template class, and in Java, you can use the <code>AtomicInteger</code> class. On the system level, most modern CPUs provide instructions for performing atomic operations.</p>
+</li>
+</ol>
+<p>In essence, atomic operations are a fundamental tool for ensuring data consistency and preventing race conditions in multiprocess environments. They allow processes to safely share and manipulate data without interfering with each other's operations.</p>
+<h2>Locks (Concurrency)</h2>
+<p>In the context of concurrency and multithreading in operating systems, a lock is a synchronization mechanism for enforcing limits on access to a resource or data in a multi-threaded environment. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Locks are used to prevent data inconsistency and race conditions. A race condition occurs when two or more threads can access shared data and they try to change it at the same time, leading to unpredictable results.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: A lock is associated with a specific piece of data or a resource. When a thread wants to access or modify this data, it first needs to acquire the lock. If the lock is already held by another thread, the thread will wait until the lock is released.</p>
+</li>
+<li>
+<p><strong>Types of locks</strong>: There are several types of locks, including:</p>
+<ul>
+<li>
+<p><strong>Mutex (Mutual Exclusion)</strong>: A mutex allows only one thread to access the shared resource at a time. Once a thread finishes using the resource, it releases the lock, allowing other threads to acquire it.</p>
+</li>
+<li>
+<p><strong>Semaphore</strong>: A semaphore is a generalization of a mutex that allows a specified number of threads to access the shared resource simultaneously.</p>
+</li>
+<li>
+<p><strong>Read-Write Lock</strong>: This lock allows multiple threads to read the shared data simultaneously but only one thread to write to it at a time. This is useful when the read operation is more frequent than the write operation.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Deadlocks</strong>: While locks help prevent data inconsistency, they can also lead to deadlocks if not used carefully. A deadlock occurs when two or more threads are blocked forever, waiting for each other to release resources.</p>
+</li>
+</ol>
+<p>In summary, locks are essential for managing access to shared resources in multithreaded environments, ensuring data consistency and preventing race conditions. However, they should be used judiciously to avoid performance issues like contention and deadlocks.</p>
+<h2>Mutex (Concurrency)</h2>
+<p>In the context of threads in operating systems, a Mutex (short for Mutual Exclusion) is a synchronization mechanism used to control access to a shared resource or a critical section of code. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a Mutex is to ensure that only one thread can access the critical section at a time, preventing data races and inconsistencies that can occur when multiple threads access shared data concurrently.</p>
+</li>
+<li>
+<p><strong>Behavior</strong>: A Mutex has two states: locked and unlocked. Initially, it's unlocked. When a thread wants to access the critical section, it first tries to lock the Mutex. If the Mutex is unlocked, the thread locks it and proceeds to the critical section. If the Mutex is already locked by another thread, the thread has to wait (block) until the Mutex is unlocked.</p>
+</li>
+<li>
+<p><strong>Usage</strong>: Here's a simple example in C++ using the <code>std::mutex</code> class:</p>
+</li>
+</ol>
+<pre><code class="language-cpp">std::mutex mtx; // Declare a mutex
+
+void function1() {
+    mtx.lock(); // Lock the mutex
+    // Critical section
+    // Shared resource access
+    mtx.unlock(); // Unlock the mutex
+}
+
+void function2() {
+    mtx.lock(); // Lock the mutex
+    // Critical section
+    // Shared resource access
+    mtx.unlock(); // Unlock the mutex
+}
+</code></pre>
+<ol start="4">
+<li>
+<p><strong>Deadlock prevention</strong>: To prevent deadlocks, it's important to follow certain rules, such as always locking in the same order, or using a lock hierarchy.</p>
+</li>
+<li>
+<p><strong>Alternatives</strong>: Other synchronization primitives like semaphores, monitors, and condition variables can also be used for controlling access to shared resources, but Mutex is the most basic and commonly used one.</p>
+</li>
+</ol>
+<h2>Condition Variables (Concurrency)</h2>
+<p>Condition Variables in the context of threads and operating systems are synchronization mechanisms used to control access to shared resources and manage concurrency. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Resources</strong>: In a multithreaded environment, multiple threads can access and manipulate shared resources, like data structures or files. If not managed properly, this can lead to race conditions, where the outcome depends on the relative timing or interleaving of multiple threads, and can result in inconsistent or incorrect data.</p>
+</li>
+<li>
+<p><strong>Condition Variables</strong>: Condition variables are used to address this issue. They allow threads to wait until a certain condition is met, and then notify other threads that the condition has changed. This is particularly useful when multiple threads are waiting for the same event or condition to occur.</p>
+</li>
+<li>
+<p><strong>Wait and Notify</strong>: Here's how condition variables work:</p>
+<ul>
+<li>
+<p><strong>Wait</strong>: A thread can call <code>wait()</code> on a condition variable, which makes the thread release the lock on the shared resource and go to sleep. The thread will remain in this state until it is awakened by another thread calling <code>notify()</code> or <code>notify_all()</code> on the same condition variable.</p>
+</li>
+<li>
+<p><strong>Notify/Notify_All</strong>: When a thread has made changes to the shared resource and wants to wake up one or all waiting threads, it can call <code>notify()</code> or <code>notify_all()</code> on the condition variable. <code>notify()</code> wakes up one waiting thread, while <code>notify_all()</code> wakes up all waiting threads.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Pseudo Code Example</strong>:</p>
+</li>
+</ol>
+<pre><code class="language-python">condition_variable = threading.Condition()
+
+def worker(condition_variable):
+    with condition_variable:
+        while True:
+            condition_variable.wait()  # Release lock and go to sleep
+            # Do some work here
+
+def main():
+    condition_variable = threading.Condition()
+    worker_thread = threading.Thread(target=worker, args=(condition_variable,))
+    worker_thread.start()
+
+    # ... do some work ...
+
+    with condition_variable:
+        condition_variable.notify()  # Wake up the worker thread
+</code></pre>
+<p>In this example, the <code>worker</code> thread will wait until it is awakened by <code>notify()</code>, at which point it will acquire the lock and continue executing.</p>
+<h2>Concurrency Control</h2>
+<p>Concurrency Control in the context of operating systems and threads refers to the management of multiple tasks or processes that can run simultaneously, giving the appearance that they are executing concurrently. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Threads</strong>: These are lightweight processes within a process. A single process can have multiple threads, allowing it to perform multiple tasks at once. Each thread has its own stack and local variables, but they share the same memory space and resources.</p>
+</li>
+<li>
+<p><strong>Concurrency</strong>: It's a property of different tasks, threads, or processes when they start, interact with each other, and end in no particular order, without necessarily waiting for other tasks to complete. It's a key aspect of modern operating systems and programming languages.</p>
+</li>
+<li>
+<p><strong>Concurrency Control</strong>: This is the mechanism used by the operating system to manage and coordinate multiple threads or processes to ensure they work together correctly and efficiently. It involves several aspects:</p>
+<ul>
+<li>
+<p><strong>Scheduling</strong>: The OS decides which thread to run at any given moment. It switches between threads based on various algorithms like Round Robin, Priority Scheduling, etc.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the OS switches from one thread to another, it saves the current thread's state (context) and loads the next thread's context. This allows multiple threads to share a single CPU.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: This is crucial when threads need to access shared resources or communicate with each other. Mechanisms like locks, semaphores, and monitors are used to prevent race conditions and ensure data consistency.</p>
+</li>
+<li>
+<p><strong>Deadlock Prevention</strong>: When threads are waiting for each other to release resources, a deadlock can occur. The OS uses strategies like resource ordering or timeout to prevent this.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In essence, concurrency control is about managing the execution of multiple threads or processes to maximize efficiency and prevent issues like data inconsistency or deadlocks.</p>
+<h2>Parallelism (Concurrency)</h2>
+<p>Parallelism and concurrency are often used interchangeably in the context of threads and operating systems, but they have slightly different meanings:</p>
+<ol>
+<li>
+<p><strong>Concurrency</strong>: This is a property of systems in which several processes or threads can start, interact with each other, and end in no particular order, without necessarily waiting for other processes or threads to complete. In other words, concurrency is a property of a system where multiple things happen at the same time, but not necessarily in parallel. For example, consider a web browser with multiple tabs open. Each tab is a separate process, but they don't necessarily run at the same time; they're just interwoven in a way that makes it seem like they're happening simultaneously.</p>
+</li>
+<li>
+<p><strong>Parallelism</strong>: This is a property of systems where things happen at the same time, truly in parallel. In the context of threads and operating systems, parallelism refers to the ability to execute multiple tasks or threads at the same time, on different processors or cores. For example, consider a computer with multiple cores. If you're running a program that uses multithreading, each thread can run on a different core at the same time, providing true parallelism.</p>
+</li>
+</ol>
+<p>So, while concurrency is about doing many things at once, parallelism is about doing many things at once on different processors. A system can be concurrent without being parallel (like a single-core processor running multiple threads), and it can be parallel without being concurrent (like a multi-core processor running a single task), but often the terms are used together to describe systems that are both concurrent and parallel.</p>
+
+</body>
+</html>

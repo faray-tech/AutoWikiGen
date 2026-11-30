@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Rollbacks</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Rollbacks</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Rollbacks and updates are both terms used in the context of version control systems, like Git, to describe changes made to a project's history. Here's a brief explanation of each:</p>
+<ol>
+<li>
+<p><strong>Rollback</strong>: This term is often used when you want to revert a project to a previous state. A rollback can be done in a few ways:</p>
+<ul>
+<li><strong>Revert a commit</strong>: You can create a new commit that undoes the changes made in a previous commit. This is done using the <code>git revert</code> command.</li>
+<li><strong>Reset to a previous commit</strong>: You can move your HEAD (current branch pointer) back to a previous commit, effectively undoing all commits that came after it. This is done using the <code>git reset</code> command. Be careful with this, as it can permanently delete commits if not used with the <code>--soft</code> or <code>--mixed</code> option.</li>
+</ul>
+</li>
+<li>
+<p><strong>Update</strong>: In the context of version control, an update typically means bringing your local copy of a project up-to-date with the remote repository. This is usually done using the <code>git pull</code> command, which fetches and merges changes from the remote repository. Here's what happens during an update:</p>
+<ul>
+<li><strong>Fetch</strong>: Your local repository fetches changes from the remote repository.</li>
+<li><strong>Merge</strong>: Your local repository merges the fetched changes into your current branch. If there are any conflicts, you'll need to resolve them manually.</li>
+</ul>
+</li>
+</ol>
+<p>In both cases, it's important to understand the implications of these actions on your project's history and other collaborators' work. Always be careful when making changes to your project's history, and consider using tools like <code>git log</code> to understand what changes have been made.</p>
+<h2>Version Control (Rollbacks)</h2>
+<p>Version Control, in the context of software updates, is a system that records changes to a file or set of files over time so that you can recall specific versions later. Here's a brief explanation, including the concept of rollbacks:</p>
+<ol>
+<li>
+<p><strong>Versioning</strong>: When you make changes to your software code, version control systems like Git, SVN, or Mercurial assign a unique identifier (like a commit hash or revision number) to that specific state of the code. This allows you to track changes and compare different versions.</p>
+</li>
+<li>
+<p><strong>Branching</strong>: You can create separate branches for different features or releases. This helps in isolating changes and prevents them from affecting the main codebase (usually called 'master' or 'main').</p>
+</li>
+<li>
+<p><strong>Merging</strong>: When you're ready to integrate changes from one branch into another, you perform a 'merge'. This combines the changes from both branches into a single, cohesive version.</p>
+</li>
+<li>
+<p><strong>Rollbacks</strong>: If a change introduces a bug or causes issues, you can 'rollback' to a previous version. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Undoing a commit</strong>: If you've just made a commit that caused issues, you can undo it using the <code>git reset</code> command (or similar in other version control systems). This moves the HEAD (current commit) back to the previous commit, effectively undoing the changes.</p>
+</li>
+<li>
+<p><strong>Reverting a commit</strong>: If you want to keep the changes but still want to undo them, you can 'revert' the commit. This creates a new commit that undoes the changes from the commit you're reverting.</p>
+</li>
+<li>
+<p><strong>Rolling back to a previous tag or branch</strong>: If you want to go back to a specific release or version, you can checkout that tag or branch. This moves your working directory and HEAD to that specific version.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>By using version control and rollbacks, you can easily manage changes, track progress, and quickly revert to a working state if something goes wrong during software updates.</p>
+<h2>Revert (Rollbacks)</h2>
+<p>In the context of software updates, a revert (or rollback) is an action taken to undo a previous change or update. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a revert is to resolve issues or bugs introduced by a recent update. When an update causes problems, users or developers may decide to undo that update until a fix can be implemented.</p>
+</li>
+<li>
+<p><strong>Process</strong>: A revert typically involves restoring the previous version of the software or a specific component. This can be done by:</p>
+<ul>
+<li>Reinstalling an older version of the software.</li>
+<li>Using a system restore point (for operating systems).</li>
+<li>Reverting to a previous commit in version control systems (like Git).</li>
+</ul>
+</li>
+<li>
+<p><strong>Impact</strong>: Reverts can help mitigate the impact of problematic updates. However, they can also cause issues if not handled carefully, as they may reintroduce old bugs or incompatibilities with newer changes.</p>
+</li>
+<li>
+<p><strong>Temporary Measure</strong>: Reverts are usually intended as a temporary measure until a proper fix is available. Once the issue is resolved, the software is typically updated again to the latest version.</p>
+</li>
+</ol>
+<p>Here's a simple example: Imagine you've updated your word processing software, but the update causes formatting issues. You can revert to the previous version to resolve those issues, and then wait for the software company to release a fix for the problematic update.</p>
+<h2>Undo (Rollbacks)</h2>
+<p>In the context of software updates, &quot;Undo&quot; or &quot;Rollbacks&quot; refer to the ability to reverse or undo changes made by a software update. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of an undo or rollback feature is to provide a safety net for users in case an update causes issues, introduces bugs, or doesn't function as expected.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: When a software update is installed, the system typically keeps a record of the previous version's files or settings. If an undo or rollback is initiated, the system restores these previous files or settings, effectively reversing the changes made by the update.</p>
+</li>
+<li>
+<p><strong>Types of rollbacks</strong>:</p>
+<ul>
+<li><strong>System-wide rollbacks</strong>: Some operating systems allow you to roll back to a previous system state, undoing all updates and changes made since that state.</li>
+<li><strong>Application-specific rollbacks</strong>: Some applications allow you to roll back to a previous version of the application, undoing all updates made since that version.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits</strong>: Rollbacks help users to:</p>
+<ul>
+<li>Recover from problematic updates.</li>
+<li>Test new updates without fear of permanent changes.</li>
+<li>Easily revert to a known good state if an update causes issues.</li>
+</ul>
+</li>
+<li>
+<p><strong>Limitations</strong>: While rollbacks are useful, they're not a perfect solution. They can't always restore everything to a previous state, and some changes might be permanent. Also, frequent rollbacks can make it difficult to keep track of which updates have been tested and approved.</p>
+</li>
+</ol>
+<h2>Commit (Stash)</h2>
+<p>In the context of version control systems, especially Git, &quot;Commit&quot; and &quot;Stash&quot; are two important concepts that help manage changes to your codebase and keep your working directory clean. Here's a brief explanation of each:</p>
+<ol>
+<li><strong>Commit</strong>: A commit is a snapshot of your project at a particular point in time. It captures all the changes you've made to your files since the last commit. When you commit, Git takes a snapshot of your files, their content, and the commit message you provide. This creates a new entry in the commit history of your repository.</li>
+</ol>
+<p>Key aspects of a commit:</p>
+<pre><code>- It's a permanent record of changes.
+- It has a unique ID (commit hash) for identification.
+- It includes a commit message, describing the changes made.
+- It's associated with a specific branch.
+</code></pre>
+<p>To commit changes, you typically use the command <code>git commit</code>.</p>
+<ol start="2">
+<li><strong>Stash</strong>: Sometimes, you might want to save changes you've made without committing them, perhaps because they're not ready for commit, or you want to switch to another branch that has conflicts with your changes. This is where &quot;stash&quot; comes in.</li>
+</ol>
+<p>Stashing saves your changes temporarily, allowing you to switch branches or perform other operations without committing. The stashed changes can be reapplied later when you're ready to commit them.</p>
+<p>Key aspects of stashing:</p>
+<pre><code>- It's a temporary save of changes.
+- It doesn't create a new commit; instead, it saves changes as a &quot;stash entry&quot;.
+- You can apply, list, drop, or pop stashed changes as needed.
+- Stashed changes are associated with the repository, not a specific branch.
+</code></pre>
+<p>To stash changes, you typically use the command <code>git stash</code>. For example, <code>git stash save &quot;WIP changes&quot;</code> saves your changes with a specific message, and <code>git stash apply</code> reapplies the most recent stash entry.</p>
+<p>In summary, while both commits and stashes save changes, commits are permanent records in the commit history, and stashes are temporary saves that can be reapplied later.</p>
+<h2>History (Rollbacks)</h2>
+<p>In the context of software updates, a rollback is a process that allows you to revert a system or application to a previous state or version. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Rollbacks are primarily used to undo changes made by a recent update or upgrade if those changes cause issues, introduce bugs, or disrupt the system's functionality.</p>
+</li>
+<li>
+<p><strong>Types of Rollbacks</strong>:</p>
+<ul>
+<li><strong>System Rollback</strong>: This involves reverting the entire system to a previous state, often using a system restore point or a backup image. It's common in operating systems like Windows.</li>
+<li><strong>Application Rollback</strong>: This involves reverting an application to a previous version. Many software update systems, like those used by Microsoft or Google, support rollbacks for their applications.</li>
+</ul>
+</li>
+<li>
+<p><strong>Process</strong>: Here's how a rollback typically works:</p>
+<ul>
+<li>Before applying an update, the system or application creates a backup or save point.</li>
+<li>If the update causes problems, the user or administrator can initiate a rollback, which restores the system or application to the state it was in before the update.</li>
+<li>Rollbacks can be performed manually or automatically, depending on the system's capabilities.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits</strong>: Rollbacks help minimize downtime and data loss by allowing users to quickly revert to a working state when updates cause issues. They also provide a safety net, encouraging users to try out new updates without fear of permanent damage.</p>
+</li>
+<li>
+<p><strong>Limitations</strong>: While rollbacks can revert a system or application to a previous state, they can't undo changes made to data or files after the backup was created. It's always a good practice to backup important data before applying updates.</p>
+</li>
+</ol>
+<h2>Staging</h2>
+<p>Staging in software updates refers to a process where new or updated code is tested in a separate environment before it's deployed to the live or production environment. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The main goal of staging is to ensure that updates work as expected and don't cause issues in the live environment. It helps catch and fix bugs, performance issues, and compatibility problems before they affect end-users.</p>
+</li>
+<li>
+<p><strong>Process</strong>: Here's how it typically works:</p>
+<ul>
+<li>Developers create and test new features or updates in their local environments.</li>
+<li>Once they're satisfied with the changes, they push the code to a staging environment, which is a replica of the live environment.</li>
+<li>The QA (Quality Assurance) team, and sometimes other stakeholders, test the updates thoroughly in the staging environment.</li>
+<li>If any issues are found, they're reported back to the development team for fixes.</li>
+<li>Once the updates have been tested and approved, they're deployed to the live environment.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits</strong>: Staging provides several benefits, including:</p>
+<ul>
+<li>Reduced risk of downtime or service disruption in the live environment.</li>
+<li>Earlier detection of bugs and issues, making them easier and cheaper to fix.</li>
+<li>Better collaboration between development, QA, and other teams.</li>
+<li>Increased confidence in the stability and reliability of the live environment.</li>
+</ul>
+</li>
+</ol>
+<h2>Branching (Git)</h2>
+<p>In the context of version control, particularly with Git, branching is a powerful feature that allows you to create separate lines of development. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Main Branches</strong>: Every Git project has a main branch, often called <code>master</code> (or <code>main</code> in some projects), which represents the official release version of your project.</p>
+</li>
+<li>
+<p><strong>Feature Branches</strong>: When you want to work on a new feature or fix a bug, you create a new branch from <code>master</code>. This branch is called a feature branch. It allows you to make changes without affecting the main line of development.</p>
+</li>
+<li>
+<p><strong>Branching and Switching</strong>: You can switch between branches using the <code>git checkout</code> or <code>git switch</code> command. This allows you to work on different features or fix bugs in isolation.</p>
+</li>
+<li>
+<p><strong>Merging</strong>: Once you've finished working on a feature branch, you can merge it back into <code>master</code> (or another branch). This combines the changes from your feature branch into the main line of development.</p>
+</li>
+<li>
+<p><strong>Branching for Backup</strong>: While branching is primarily used for managing different lines of development, it can also serve as a form of backup. Each branch is a snapshot of your project at a specific point in time, so if you need to revert to a previous state, you can simply switch to an older branch.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>You're working on <code>master</code> and make a commit.</li>
+<li>You create a new branch called <code>feature-new</code> and switch to it.</li>
+<li>You make some changes, commit them, and switch back to <code>master</code>.</li>
+<li>You merge <code>feature-new</code> into <code>master</code>, combining your changes into the main line of development.</li>
+</ul>
+<p>This way, you can keep your main branch stable while working on new features or fixes.</p>
+<h2>Merge</h2>
+<p>Merge is a software update process that combines the changes from multiple updates into a single, cumulative update. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a merge update is to simplify the update process for users. Instead of applying many small updates one by one, users can apply a single, larger update that includes all the changes.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: When a software vendor releases a new version, they often provide a full installer and a patch (or update) that can be applied to the previous version. If there are multiple updates released between the old version and the new one, a merge update combines all these patches into one.</p>
+</li>
+<li>
+<p><strong>Advantages</strong>:</p>
+<ul>
+<li><strong>Simplified update process</strong>: Users only need to apply one update, making the process faster and easier.</li>
+<li><strong>Reduced download size</strong>: Instead of downloading multiple updates, users only need to download one.</li>
+<li><strong>Consistency</strong>: A merge update ensures that all changes are applied in the correct order and that no updates are missed.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages</strong>:</p>
+<ul>
+<li><strong>Larger download size</strong>: While it reduces the number of downloads, the individual merge update may be larger than some of the smaller, individual updates.</li>
+<li><strong>Potential conflicts</strong>: If two updates contain changes that affect the same part of the software, there could be conflicts that need to be resolved.</li>
+</ul>
+</li>
+</ol>
+<h2>Conflict (Rollbacks)</h2>
+<p>In the context of software updates, a conflict, often referred to as a &quot;merge conflict&quot; or &quot;update conflict,&quot; occurs when the same part of a file or database has been modified in two different ways by two different updates or changes. This can happen when two updates are applied simultaneously or in quick succession, and they attempt to modify the same data or code in different ways.</p>
+<p>Here's a simple example:</p>
+<ol>
+<li><strong>Update 1</strong>: Changes line 5 of a file from <code>x = 1</code> to <code>x = 5</code>.</li>
+<li><strong>Update 2</strong>: Changes the same line 5 from <code>x = 1</code> to <code>x = 3</code>.</li>
+</ol>
+<p>If both updates are applied at the same time, a conflict occurs. The system doesn't know which change to keep, so it marks the conflict and requires manual resolution.</p>
+<p>In a version control system like Git, conflicts are typically marked with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markers. For example:</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+x = 5
+=======
+x = 3
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; other_update
+</code></pre>
+<p>To resolve the conflict, a developer needs to decide which change to keep (<code>x = 5</code> or <code>x = 3</code>) and remove the conflict markers. This process is called a &quot;rollback&quot; or &quot;resolution&quot; of the conflict.</p>
+<p>In database terms, conflicts can occur when two transactions attempt to update the same record simultaneously. The system needs to ensure that the changes are applied in a consistent and correct manner, which may involve rolling back one of the transactions and retrying it after the other has completed.</p>
+<p>In both cases, the goal is to ensure that the system remains in a consistent state after the updates have been applied, and that no data is lost or corrupted due to the conflict.</p>
+
+</body>
+</html>

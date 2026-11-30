@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Backup (Retention Policy)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Backup (Retention Policy)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>A Backup Retention Policy is a set of rules that dictates how long and how many versions of backed-up data should be stored. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a backup retention policy is to ensure that data can be restored in case of loss or corruption, and to meet legal or compliance requirements.</p>
+</li>
+<li>
+<p><strong>Components</strong>:</p>
+<ul>
+<li><strong>Retention Period</strong>: This is the length of time that a backup is kept. It can vary depending on the type of data. For example, financial data might need to be retained for 7 years due to legal requirements, while temporary project files might only need to be retained for a few weeks.</li>
+<li><strong>Number of Versions</strong>: This specifies how many versions of a backup should be kept. For instance, you might want to keep the last 5 versions of a database backup to allow for recovery from accidental changes or errors.</li>
+</ul>
+</li>
+<li>
+<p><strong>Types of Retention Policies</strong>:</p>
+<ul>
+<li><strong>Grandfather-Father-Son (GFS)</strong>: In this scheme, three levels of backups are kept. The 'son' is the most recent, the 'father' is the backup from a week ago, and the 'grandfather' is the backup from a month ago.</li>
+<li><strong>Monthly, Weekly, Daily (MWD)</strong>: This scheme keeps a monthly full backup, weekly incremental backups, and daily differential backups.</li>
+</ul>
+</li>
+<li>
+<p><strong>Importance</strong>: A well-defined backup retention policy helps organizations to:</p>
+<ul>
+<li>Meet legal and compliance requirements.</li>
+<li>Ensure data can be restored in case of loss or corruption.</li>
+<li>Protect against ransomware attacks by providing clean backups to restore from.</li>
+<li>Manage storage costs by deleting old, unnecessary backups.</li>
+</ul>
+</li>
+</ol>
+<p><a href="../../../Troubleshooting/Backup__Troubleshooting/RTO__Backup_-_Troubleshooting/index.html">RTO (Backup - Troubleshooting)</a></p>
+<h2>RPO (Backup - Redundancy)</h2>
+<p>In the context of redundancy (backup), RPO stands for Recovery Point Objective. It's a measure of the point in time to which a business process must be restored after a disruption. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Recovery Point</strong>: This is the specific point in time to which you want to restore your data or system. It's the latest consistent version of your data that you're willing to lose in case of a disruption.</p>
+</li>
+<li>
+<p><strong>Recovery Point Objective (RPO)</strong>: This is the maximum acceptable amount of data loss measured in time. It's a service level agreement (SLA) between you and your backup provider, or within your own organization, stating how much data loss is tolerable in case of a disruption.</p>
+</li>
+</ol>
+<p>For example, if your RPO is 24 hours, it means you're willing to lose up to 24 hours of data in case of a disruption. After the disruption, your system should be restored to a point no more than 24 hours old.</p>
+<p>RPO is a crucial aspect of disaster recovery planning. It helps you determine the frequency and type of backups you need to meet your business continuity goals.</p>
+<h2>GFS</h2>
+<p>GFS, or Grandfather-Father-Son, is a backup retention policy that's designed to retain data for a longer period, allowing for recovery from different points in time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Grandfather (Monthly/Yearly)</strong>: This is the oldest backup in the cycle. It's typically a full backup taken once a month or once a year, depending on your organization's needs. This backup is kept for a longer period, usually 12 to 36 months, to protect against major disasters or long-term data loss.</p>
+</li>
+<li>
+<p><strong>Father (Weekly)</strong>: This backup is taken once a week and is kept for a shorter period than the Grandfather, usually 4 to 13 weeks. It's used to recover data from recent weeks.</p>
+</li>
+<li>
+<p><strong>Son (Daily)</strong>: This is the most recent backup, taken daily. It's kept for the shortest period, usually 1 to 7 days, to provide quick recovery from recent data loss.</p>
+</li>
+</ol>
+<p>Here's a simple representation:</p>
+<ul>
+<li>Grandfather: Full backup (Monthly/Yearly) → Kept for 12-36 months</li>
+<li>Father: Full backup (Weekly) → Kept for 4-13 weeks</li>
+<li>Son: Full backup (Daily) → Kept for 1-7 days</li>
+</ul>
+<p>This policy ensures that you have backups from various points in time, allowing you to recover data from different stages of your data lifecycle. It's particularly useful for environments where data needs to be protected against both short-term and long-term loss.</p>
+<h2>Grandfather-Father-Son</h2>
+<p>The Grandfather-Father-Son (GFS) backup, also known as the Generational backup, is a type of backup strategy that involves creating and maintaining multiple generations of backups. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Grandfather (Full Backup)</strong>:</p>
+<ul>
+<li>This is the most complete backup, containing all data.</li>
+<li>It's typically created once a week (or another suitable interval) and stored off-site for disaster recovery purposes.</li>
+<li>It serves as the foundation for the other generations.</li>
+</ul>
+</li>
+<li>
+<p><strong>Father (Incremental Backup)</strong>:</p>
+<ul>
+<li>This backup contains only the changes made since the last grandfather backup.</li>
+<li>It's usually created daily or every few days, and stored on-site for quick restores.</li>
+<li>It relies on the grandfather backup to restore data to a specific point in time.</li>
+</ul>
+</li>
+<li>
+<p><strong>Son (Differential Backup)</strong>:</p>
+<ul>
+<li>This backup contains all the changes since the last grandfather backup, just like the father backup.</li>
+<li>However, it's created more frequently, often daily, and also stored on-site.</li>
+<li>It allows for more frequent restores, but requires more storage space than the father backup.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple timeline to illustrate:</p>
+<ul>
+<li>Day 1: Grandfather backup (Full)</li>
+<li>Day 2: Father backup (Incremental)</li>
+<li>Day 3: Son backup (Differential)</li>
+<li>Day 4: Son backup (Differential)</li>
+<li>Day 5: Father backup (Incremental)</li>
+<li>Day 6: Son backup (Differential)</li>
+<li>Day 7: Grandfather backup (Full), and the cycle repeats.</li>
+</ul>
+<p>This strategy provides a balance between storage requirements, backup frequency, and restore flexibility. It's particularly useful in environments where data loss must be minimized, and quick restores are important.</p>
+<h2>Retention Period (Data Loss - Retention Policy)</h2>
+<p>In the context of a Retention Policy for backups, the Retention Period refers to the length of time that backup data will be retained before it is either archived or deleted. This period is crucial for data loss prevention and recovery, as it ensures that if data is accidentally deleted or lost, it can be restored from the backup within the retention period.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a retention period is to provide a safety net for data recovery. It helps organizations to meet compliance requirements, protect against accidental data loss, and ensure business continuity.</p>
+</li>
+<li>
+<p><strong>Duration</strong>: The retention period can vary greatly depending on the organization's needs, industry regulations, and the type of data being backed up. For example, some data might only need to be retained for a few days, while other sensitive data might need to be retained for years.</p>
+</li>
+<li>
+<p><strong>Data Loss Prevention</strong>: If data is lost or deleted within the retention period, it can be restored from the backup. This helps to minimize data loss and reduce the impact of accidents or disasters.</p>
+</li>
+<li>
+<p><strong>Archival</strong>: Once the retention period has passed, the backup data may be archived or deleted. Archival involves moving the data to a long-term storage solution, while deletion permanently removes the data.</p>
+</li>
+<li>
+<p><strong>Compliance</strong>: Many industries have regulations that dictate how long certain types of data must be retained. A well-defined retention period helps organizations to comply with these regulations.</p>
+</li>
+</ol>
+<p>In essence, the retention period is a key component of a comprehensive backup strategy, as it helps to balance the need for data protection with the need for efficient data management.</p>
+<h2>Data Lifecycle (Backup - Retention Policy)</h2>
+<p>In the context of data lifecycle management, especially regarding backups, a retention policy is a set of rules that dictate how long data should be kept and when it can be safely deleted or archived. Here's a brief explanation of how it fits into the data lifecycle, specifically for backups:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: The first stage in the data lifecycle is creating a backup. This is a copy of your data that's stored separately from the original, usually on different storage devices or in a different location. The goal is to have a copy that can be used to restore data in case of loss, corruption, or other disasters.</p>
+</li>
+<li>
+<p><strong>Retention</strong>: Once a backup is created, a retention policy comes into play. This policy determines how long the backup should be kept. The retention period depends on various factors such as legal and regulatory requirements, business needs, and risk tolerance. For example, some industries have strict data retention laws (like healthcare or finance), while others might have shorter needs (like daily user activity logs).</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: During the retention period, multiple backups might be created. A retention policy often includes rules for versioning, deciding which backups to keep and which to delete. This could be based on the age of the backup, the number of backups stored, or other criteria.</p>
+</li>
+<li>
+<p><strong>Archival</strong>: After the retention period is over, the backup data might be archived instead of deleted. Archiving moves the data to a long-term storage solution, often with reduced access or slower retrieval times. This is useful for data that needs to be kept for legal or historical purposes but isn't frequently accessed.</p>
+</li>
+<li>
+<p><strong>Deletion</strong>: If the data isn't archived, it's deleted once the retention period is over. This frees up storage space and helps manage the growing volume of backup data.</p>
+</li>
+</ol>
+<p>Here's a simple example of a retention policy:</p>
+<ul>
+<li>Daily backups are kept for 30 days.</li>
+<li>Weekly backups are kept for 6 months.</li>
+<li>Monthly backups are kept for 1 year.</li>
+<li>Quarterly backups are kept for 3 years.</li>
+<li>Annual backups are kept for 7 years (for legal and compliance purposes).</li>
+</ul>
+<p>This policy ensures that data is kept for a reasonable period, but not indefinitely, and that different types of backups are treated differently based on their importance and usage.</p>
+<p><a href="../../Backup_Frequency__Backup/Versioning__Backup_Frequency/index.html">Versioning (Backup Frequency)</a></p>
+<h2>Snapshots (Backup - Retention Policy)</h2>
+<p>In the context of backup and retention policy, a snapshot is a point-in-time copy of data that can be used to restore data in case of loss or corruption. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>What is a Snapshot?</strong></p>
+<ul>
+<li>A snapshot is a copy of data at a specific point in time. It captures the state of data at that moment, including all changes made since the last backup.</li>
+<li>Snapshots are typically read-only and do not affect the performance of the original data.</li>
+</ul>
+</li>
+<li>
+<p><strong>Snapshots in Retention Policy:</strong></p>
+<ul>
+<li>A retention policy determines how long and how many snapshots are kept. This is crucial for data protection and recovery.</li>
+<li>Here's how it works:<br />
+- <strong>Retention Period:</strong> This is the length of time a snapshot is kept. For example, if the retention period is 30 days, a snapshot will be deleted after 30 days.<br />
+- <strong>Number of Snapshots:</strong> This determines how many snapshots are kept at any given time. For example, if the policy is to keep the last 7 snapshots, once the 8th snapshot is created, the oldest one will be deleted.</li>
+<li>The retention policy helps ensure that you have multiple points to restore data from, while also managing storage space by deleting old snapshots.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use Cases:</strong></p>
+<ul>
+<li>Snapshots are used to restore data to a specific point in time, which can be useful in cases of accidental deletion, corruption, or ransomware attacks.</li>
+<li>They are also used to test and validate backups, and to meet compliance requirements that mandate data retention for a certain period.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, snapshots are a key component of a robust backup and disaster recovery strategy, providing multiple points for data restoration and helping to ensure business continuity.</p>
+<p><a href="../../../Troubleshooting/Backup__Troubleshooting/Incremental__Backup_-_Troubleshooting/index.html">Incremental (Backup - Troubleshooting)</a></p>
+<p><a href="../../Backup_Frequency__Backup/Differential__Backup_Frequency/index.html">Differential (Backup Frequency)</a></p>
+<h2>Full Backup (Backup - Retention Policy)</h2>
+<p>A Full Backup, in the context of a Retention Policy for backups, is a type of backup strategy where all data is backed up every time a backup is performed. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>All Data is Backed Up</strong>: In a full backup, every file and folder is backed up, including system files and user data. This ensures that you have a complete copy of your data at the time of the backup.</p>
+</li>
+<li>
+<p><strong>No Incremental or Differential Backups</strong>: Unlike incremental or differential backups, full backups don't rely on previous backups. Each full backup is a standalone copy of your data.</p>
+</li>
+<li>
+<p><strong>Retention Policy</strong>: In a retention policy, you decide how many full backups to keep. For example, you might choose to keep the last 7 full backups. This means that every week, the oldest full backup is deleted to make room for the new one.</p>
+</li>
+</ol>
+<p>Here's a simple example of a retention policy for full backups:</p>
+<ul>
+<li>Keep the last 7 full backups.</li>
+<li>Perform a full backup every Sunday.</li>
+<li>On the following Sunday, the full backup from the previous Sunday will be deleted to make room for the new one.</li>
+</ul>
+<p>The advantage of full backups is that they provide a complete snapshot of your data at a specific point in time. However, they also require more storage space and time to complete, as all data needs to be backed up each time.</p>
+
+</body>
+</html>

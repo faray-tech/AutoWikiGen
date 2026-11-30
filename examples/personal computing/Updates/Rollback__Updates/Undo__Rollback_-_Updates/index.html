@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Undo (Rollback - Updates)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Undo (Rollback - Updates)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of updates, &quot;Undo&quot; or &quot;Rollback&quot; refers to the process of reverting a system, database, or software to a previous state after an update has been applied. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Update</strong>: An update is a change made to the current state of a system, database, or software. It could be a software patch, a database schema change, or a system configuration modification.</p>
+</li>
+<li>
+<p><strong>Undo/Rollback</strong>: If the update causes issues, malfunctions, or doesn't meet expectations, you can undo or rollback the change. This involves restoring the system, database, or software to a state before the update was applied. Here's how it typically works:</p>
+<ul>
+<li>
+<p><strong>Backup</strong>: Before applying an update, it's crucial to have a backup of the current state. This backup serves as a safety net in case you need to rollback.</p>
+</li>
+<li>
+<p><strong>Rollback Process</strong>: The rollback process involves replacing the current state with the backed-up state. This can be done through various methods depending on the system or software, such as:<br />
+- Restoring from a backup (like restoring a database from a snapshot or a point-in-time recovery).<br />
+- Using version control systems to revert to a previous version.<br />
+- Reapplying the update in reverse (if possible).</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of Undo/Rollback</strong>: The primary benefits are:</p>
+<ul>
+<li><strong>Recovery</strong>: You can recover from failed updates or ones that cause unexpected issues.</li>
+<li><strong>Testing</strong>: It allows you to test updates in a safe environment before applying them to a live system.</li>
+<li><strong>Revert to Known Good State</strong>: If an update causes a system to become unstable or non-functional, you can quickly revert to a known good state.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, Undo/Rollback is a safety measure that allows you to recover from updates that don't go as planned.</p>
+<h2>Transaction Logs</h2>
+<p>Transaction logs, also known as redo logs or log files, are an integral part of database systems, particularly in SQL Server. They serve two primary purposes: ensuring data consistency and enabling point-in-time recovery.</p>
+<ol>
+<li>
+<p><strong>Ensuring Data Consistency (Rollback):</strong> When a transaction is started, the database system begins recording all changes made by that transaction in the transaction log. If, for any reason, the transaction needs to be rolled back (undone), the database can use the log to reverse the changes. This is crucial for maintaining data consistency. For example, if a transaction involves multiple steps and an error occurs midway, the database can use the log to undo all the steps, ensuring that the data remains in a consistent state.</p>
+</li>
+<li>
+<p><strong>Point-in-Time Recovery:</strong> Transaction logs also enable point-in-time recovery. If a database needs to be restored to a specific point in time, the transaction log can be used to redo all the transactions that occurred after the restore point, or undo all the transactions that occurred before the restore point. This is particularly useful in scenarios where a database needs to be restored to a specific state due to data corruption or human error.</p>
+</li>
+</ol>
+<p>In SQL Server, transaction logs are typically configured to automatically grow as needed, and they are usually backed up as part of the regular backup strategy to ensure that they can be used for recovery purposes.</p>
+<h2>Versioning (Undo)</h2>
+<p>Versioning or Undo in the context of Rollback (Updates) is a feature that allows you to revert changes made to a system, database, or codebase to a previous state. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Versioning</strong>: This is the process of tracking and managing changes to a resource over time. Each change creates a new version, and each version is immutable, meaning it can't be changed. This is often used in version control systems like Git, where every commit creates a new version of the codebase.</p>
+</li>
+<li>
+<p><strong>Undo</strong>: In the context of updates, Undo is a way to reverse the most recent change. It's like saying &quot;I don't want the effect of this last action.&quot; For example, if you've made a change to a document and then decide you don't want that change, you can &quot;undo&quot; it.</p>
+</li>
+<li>
+<p><strong>Rollback</strong>: Rollback is a more specific form of undo that's often used in database systems or software deployments. It's used to revert a system to a known good state after an error or failure. For instance, if a software update causes issues, you can rollback to the previous version of the software.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>You start with a document version 1.0.</li>
+<li>You make a change, creating version 1.1.</li>
+<li>You realize the change was incorrect, so you &quot;undo&quot; it, returning to version 1.0.</li>
+<li>If you want to completely reverse all changes made after a certain point, you &quot;rollback&quot; to version 1.0.</li>
+</ul>
+<p>In essence, versioning and undo/rollback are about managing change and providing a way to revert to previous states if needed.</p>
+<h2>Soft Delete</h2>
+<p>Soft Delete, also known as a &quot;logical delete&quot; or &quot;soft delete marker,&quot; is a technique used in database management systems to mark records as deleted without actually removing them from the database. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary purpose of soft delete is to maintain a record of deleted data for auditing, recovery, or historical purposes. It's often used in systems where data must be retained for legal, compliance, or other reasons.</p>
+</li>
+<li>
+<p><strong>Process</strong>: Instead of physically deleting the record, a soft delete updates a specific column (often called a 'deleted' or 'is_deleted' flag) to indicate that the record is logically deleted. The actual data remains in the database.</p>
+</li>
+<li>
+<p><strong>Rollback (Updates)</strong>: This is essentially the reverse process of a soft delete. When you perform a rollback, you're undoing the soft delete by updating the 'deleted' flag back to false, effectively &quot;undeleting&quot; the record. This can be useful when you've marked a record as deleted by mistake and want to restore it.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Initial state: <code>id: 1, name: John, is_deleted: false</code></li>
+<li>After soft delete: <code>id: 1, name: John, is_deleted: true</code></li>
+<li>After rollback (update): <code>id: 1, name: John, is_deleted: false</code></li>
+</ul>
+<h2>Hard Delete</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>A Hard Delete, also known as a Physical Delete or a Rollback (Updates), is a type of data deletion that removes data from a database or storage system in a way that it's not recoverable. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Permanent Deletion</strong>: When you perform a hard delete, the data is permanently removed from the system. It's not moved to a recycle bin or a trash folder, unlike a soft delete.</p>
+</li>
+<li>
+<p><strong>Immediate Removal</strong>: The deletion happens immediately. There's no delay or pending status like in a soft delete or an update with a delay.</p>
+</li>
+<li>
+<p><strong>No Recovery</strong>: Once a hard delete is performed, the data is gone for good. There's no way to recover it unless you have a backup.</p>
+</li>
+</ol>
+<p>Here's a simple example in SQL:</p>
+<ul>
+<li>A <strong>Soft Delete</strong> might look like this: <code>UPDATE table SET is_deleted = 1 WHERE id = 1;</code></li>
+<li>A <strong>Hard Delete</strong> would be: <code>DELETE FROM table WHERE id = 1;</code></li>
+</ul>
+<p>In the hard delete example, the row with <code>id = 1</code> is permanently removed from the table.</p>
+<h2>Rollback (Undo)</h2>
+<p>In the context of databases and version control systems, Rollback (Undo) is a feature that allows you to reverse changes that have been made. Here's a brief explanation in both contexts:</p>
+<ol>
+<li><strong>Databases (specifically, SQL databases):</strong>
+<ul>
+<li><strong>Rollback (Undo) in SQL</strong> is a command that reverts a database to a previous state by undoing the changes made by the most recent transaction. It's useful when an operation has caused data inconsistencies or errors. Here's a simple example:</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-sql">     BEGIN TRANSACTION;
+     UPDATE Customers SET ContactName = 'John Doe' WHERE CustomerID = 1;
+     -- If the above update causes an issue, you can rollback:
+     ROLLBACK;
+</code></pre>
+<pre><code>- After the `ROLLBACK` command, the database will be in the state it was before the `BEGIN TRANSACTION` command was executed.
+</code></pre>
+<ol start="2">
+<li><strong>Version Control Systems (like Git):</strong>
+<ul>
+<li>
+<p><strong>Rollback (Undo) in Git</strong> is a way to revert changes you've made to your project's history. This can be useful if you've made a commit that you want to undo. Here are a couple of ways to do this:</p>
+<pre><code>  - **Reverting a single commit:** You can use the `git revert` command to create a new commit that undoes the changes from an old commit.
+</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+<pre><code>       git revert &lt;commit-hash&gt;
+</code></pre>
+<pre><code>        - **Resetting to a previous commit:** The `git reset` command can be used to move the HEAD (current branch) to a previous commit, effectively undoing all commits after that point.
+</code></pre>
+<pre><code>       git reset --hard &lt;commit-hash&gt;
+</code></pre>
+<h2>Point-in-Time Recovery</h2>
+<p>Point-in-Time Recovery, often referred to as Rollback or Time Machine-like recovery, is a feature that allows you to restore your database or system to a specific point in time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Regular Backups</strong>: You take regular backups of your data. These could be full backups or incremental/differential backups.</p>
+</li>
+<li>
+<p><strong>Log Files</strong>: In addition to backups, you maintain transaction log files. These logs record every transaction that occurs on your database or system, including data changes, updates, and deletions.</p>
+</li>
+<li>
+<p><strong>Recovery Point</strong>: The point in time to which you want to restore your data is called the recovery point. This could be a few minutes, hours, or even days ago, depending on your retention policy and the frequency of your log backups.</p>
+</li>
+<li>
+<p><strong>Rollback</strong>: When you initiate a point-in-time recovery, you restore the most recent full backup, then apply all the log files up to the recovery point. This effectively 'rolls back' any changes that occurred after the recovery point, returning your data to the state it was in at that specific time.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>You take a full backup at 9 AM.</li>
+<li>Throughout the day, you take log backups every hour.</li>
+<li>At 5 PM, you realize you've made a mistake that you want to undo. You initiate a point-in-time recovery to 3 PM.</li>
+<li>The recovery process restores the 9 AM full backup, then applies all the log files up to 3 PM, effectively rolling back any changes that occurred after 3 PM.</li>
+</ul>
+<h2>Conflict Resolution (Undo)</h2>
+<p>Conflict Resolution (Undo) in the context of Rollback (Updates) refers to the process of resolving conflicts that arise when two or more users make changes to the same data or file at the same time, and those changes are then merged. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Conflict Occurrence</strong>: Imagine two users, Alice and Bob, are working on the same document simultaneously. Alice changes a sentence, while Bob also changes the same sentence, but in a different way. When they try to merge their changes, a conflict occurs because the system can't decide which change to keep.</p>
+</li>
+<li>
+<p><strong>Rollback (Undo)</strong>: In this context, rollback or undo refers to reverting a change that caused a conflict. This is often done to resolve the conflict by manually choosing which change to keep and discarding the other.</p>
+</li>
+<li>
+<p><strong>Conflict Resolution (Undo)</strong>: When a conflict occurs, the system typically presents the conflicting changes side by side or marks them in the document. The user (or the system, if automated) then decides which change to keep. The change that is not kept is essentially &quot;undone&quot; or &quot;rolled back&quot;. Here's how it might look:</p>
+<ul>
+<li>Original text: &quot;The cat sat on the mat.&quot;</li>
+<li>Alice's change: &quot;The cat sat on the rug.&quot;</li>
+<li>Bob's change: &quot;The dog sat on the mat.&quot;</li>
+<li>Conflict occurs at &quot;sat on the mat.&quot;</li>
+<li>Resolution: The user chooses to keep Alice's change, so Bob's change is undone or rolled back.</li>
+</ul>
+</li>
+<li>
+<p><strong>Automatic vs Manual Resolution</strong>: Some systems can automatically resolve conflicts based on predefined rules, while others require manual intervention. In manual resolution, the user decides which change to keep and which to undo.</p>
+</li>
+</ol>
+<p>In essence, Conflict Resolution (Undo) in the context of Rollback (Updates) is about managing and resolving conflicts that arise from concurrent changes to the same data or file, often by undoing or rolling back one of the conflicting changes.</p>
+<h2>Merge Conflicts</h2>
+<p>Merge conflicts, also known as merge conflicts or merge collisions, occur when Git is unable to automatically combine changes from two different branches of a project. This happens when the same part of a file has been modified in both branches. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Scenario</strong>: Let's say you've made changes to a file (e.g., <code>README.md</code>) in your feature branch, and at the same time, someone else has made different changes to the same file in the main branch.</p>
+</li>
+<li>
+<p><strong>Merge Attempt</strong>: When you try to merge your feature branch into the main branch, Git encounters the conflicting changes.</p>
+</li>
+<li>
+<p><strong>Conflict Markers</strong>: Git will mark these conflicts in the file with special markers, like this:</p>
+</li>
+</ol>
+<pre><code>   &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+   Your changes here
+   =======
+   Their changes here
+   &gt;&gt;&gt;&gt;&gt;&gt;&gt; branch-name
+</code></pre>
+<ol start="4">
+<li>
+<p><strong>Resolution</strong>: You'll need to manually edit the file to resolve the conflict. Remove the conflict markers and choose which changes to keep. Once you've resolved the conflict, Git will be able to complete the merge.</p>
+</li>
+<li>
+<p><strong>Rollback (Updates)</strong>: If you decide that you don't want to merge your changes after all, you can roll back the merge. This is done using the <code>git reset</code> command with the <code>--hard</code> option, followed by the commit hash of the commit you want to go back to. For example:</p>
+</li>
+</ol>
+<pre><code>   git reset --hard &lt;commit-hash&gt;
+</code></pre>
+<h2>Retry Mechanisms</h2>
+<p>Retry Mechanisms with Rollback (Updates) are strategies used in software development, particularly in distributed systems and databases, to handle failures and ensure data consistency. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Retry Mechanism</strong>: When a task or operation fails due to temporary issues (like network glitches, server overload, etc.), instead of immediately marking it as failed, a retry mechanism attempts the operation again after a certain interval. This helps to prevent unnecessary failures and ensures that the operation succeeds when the issue is resolved.</p>
+</li>
+<li>
+<p><strong>Rollback (Updates)</strong>: In the context of databases, a rollback is an operation that undoes all changes made since a certain point, restoring the database to a consistent state. This is crucial when an operation fails after making partial changes, as it prevents data inconsistencies.</p>
+</li>
+</ol>
+<p>Combining these two concepts, a Retry Mechanism with Rollback (Updates) works as follows:</p>
+<ul>
+<li>An operation is attempted.</li>
+<li>If it fails, the system waits for a certain duration (retry interval) before attempting the operation again.</li>
+<li>If the operation still fails after a specified number of retries, the system performs a rollback to undo any partial changes made by the operation.</li>
+<li>The operation is then marked as failed, and an error is reported.</li>
+</ul>
+<p>This mechanism ensures that even if an operation fails, the system can recover and maintain data consistency. It's widely used in databases, distributed systems, and microservices architectures to handle failures and ensure reliable operations.</p>
+<h2>Idempotency</h2>
+<p>Idempotency in the context of database operations, particularly with regard to updates, refers to an operation where multiple identical requests made to a system have the same effect as making a single request. In other words, making the same request more than once does not change the final state of the system beyond the effect of making it once.</p>
+<p>Here's how it applies to rollbacks:</p>
+<ol>
+<li>
+<p><strong>Initial State</strong>: Let's say you have a database table with a certain data.</p>
+</li>
+<li>
+<p><strong>First Update</strong>: You perform an update operation (like <code>UPDATE table SET column = value WHERE condition</code>). After this operation, the table's state changes to reflect the update.</p>
+</li>
+<li>
+<p><strong>Rollback</strong>: If you then perform a rollback (using <code>ROLLBACK</code>), the database state is returned to what it was before the update. This is the expected behavior.</p>
+</li>
+<li>
+<p><strong>Idempotency</strong>: Now, if you perform another rollback, nothing happens because the database is already in the state it was before the update. This is idempotency in action - making the same request (in this case, a rollback) multiple times has the same effect as making it once.</p>
+</li>
+</ol>
+<p>So, in essence, idempotency for rollbacks means that performing a rollback operation multiple times has no additional effect beyond the first rollback. It's a way to ensure that your database operations behave predictably and consistently.</p>
+
+</body>
+</html>

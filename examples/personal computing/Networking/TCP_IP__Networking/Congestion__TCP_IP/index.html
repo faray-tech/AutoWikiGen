@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Congestion (TCP/IP)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Congestion (TCP/IP)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of networking, particularly with TCP/IP (Transmission Control Protocol/Internet Protocol), congestion refers to a situation where the demand for network resources exceeds their capacity, leading to a buildup of traffic and potential degradation of service. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Causes</strong>: Congestion can occur due to various reasons such as:</p>
+<ul>
+<li><strong>Network Overload</strong>: When too many devices try to send data through a single connection or router at the same time.</li>
+<li><strong>Routing Issues</strong>: Incorrect or inefficient routing can lead to congestion.</li>
+<li><strong>Network Bottlenecks</strong>: A slow link or device can cause congestion upstream.</li>
+</ul>
+</li>
+<li>
+<p><strong>Effects</strong>: Congestion can result in:</p>
+<ul>
+<li><strong>Packet Loss</strong>: When the network is overwhelmed, packets may be dropped.</li>
+<li><strong>Increased Latency</strong>: It takes longer for data to travel through the network due to the increased traffic.</li>
+<li><strong>Reduced Throughput</strong>: The amount of data that can be successfully transmitted per unit time decreases.</li>
+</ul>
+</li>
+<li>
+<p><strong>TCP's Response</strong>: TCP (Transmission Control Protocol) has built-in mechanisms to handle congestion:</p>
+<ul>
+<li><strong>Slow Start</strong>: Initially, TCP sends a small number of segments and gradually increases the sending rate until it reaches a threshold.</li>
+<li><strong>Congestion Avoidance</strong>: If packet loss is detected (which is often used as an indicator of congestion), TCP reduces its sending rate to avoid overwhelming the network.</li>
+<li><strong>Fast Retransmit and Fast Recovery</strong>: If TCP receives duplicate ACKs (which indicate that a packet has been lost), it quickly retransmits the lost packet and reduces its sending rate to avoid further congestion.</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention and Mitigation</strong>: To prevent or mitigate congestion, network administrators can:</p>
+<ul>
+<li><strong>Upgrade Network Hardware</strong>: Increase the capacity of links and devices.</li>
+<li><strong>Optimize Routing</strong>: Ensure efficient routing paths.</li>
+<li><strong>Traffic Shaping/Policing</strong>: Limit the amount of traffic sent to prevent overload.</li>
+<li><strong>Quality of Service (QoS)</strong>: Prioritize critical traffic to ensure it's not affected by congestion.</li>
+</ul>
+</li>
+</ol>
+<h2>TCP Window</h2>
+<p>In TCP/IP networking, the TCP Window, also known as the &quot;Advertised Window&quot; or &quot;Receiver Advertised Window&quot;, is a key concept used to manage and control the rate at which data is sent over a TCP connection. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The TCP Window is a sliding window that specifies the amount of data that the receiver is currently able to accept. It helps to prevent overwhelming the receiver with too much data at once, which could lead to buffer overflows or other issues.</p>
+</li>
+<li>
+<p><strong>Size</strong>: The window size is advertised by the receiver to the sender in the header of each TCP segment it sends. It's measured in bytes and is typically expressed in the form of a power of 2 (e.g., 8KB, 16KB, 32KB, etc.).</p>
+</li>
+<li>
+<p><strong>Usage</strong>: The sender uses the advertised window size to determine how much data it can send without waiting for an acknowledgment (ACK). If the sender has data to send that exceeds the window size, it will wait for an ACK before sending more data.</p>
+</li>
+<li>
+<p><strong>Slide</strong>: As data is acknowledged, the window slides forward, allowing the sender to send new data. This is why it's called a &quot;sliding window&quot;.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Let's say the receiver advertises a window size of 16KB. The sender can send up to 16KB of data without waiting for an ACK. Once the sender receives an ACK, it can send another 16KB, and so on.</p>
+</li>
+</ol>
+<p>In summary, the TCP Window is a crucial mechanism that helps to manage the flow of data in a TCP connection, ensuring efficient and reliable data transfer.</p>
+<h2>Congestion Control (TCP)</h2>
+<p>Congestion Control in the context of TCP/IP (Transmission Control Protocol/Internet Protocol) is a set of mechanisms used by TCP to manage network congestion and ensure fair resource usage among flows. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Window-based Flow Control</strong>: TCP uses a sliding window for flow control, which allows the sender to transmit multiple packets without waiting for an acknowledgment (ACK) for each one. The receiver advertises a window size (receive window,rwnd) indicating how much data it can buffer at a time. The sender also maintains a congestion window (cwnd) to control the amount of data it can send without waiting for an ACK.</p>
+</li>
+<li>
+<p><strong>Slow Start</strong>: Initially, TCP starts with a small cwnd and increases it exponentially until it reaches a threshold (ssthresh). This phase is called Slow Start. The purpose is to probe the network for available bandwidth.</p>
+</li>
+<li>
+<p><strong>Congestion Avoidance</strong>: Once the cwnd reaches ssthresh, TCP enters the Congestion Avoidance phase. Here, the cwnd increases linearly to avoid overwhelming the network with too much data too quickly.</p>
+</li>
+<li>
+<p><strong>Congestion Detection and Control</strong>: TCP uses packet loss as an indicator of network congestion. When a packet is lost, TCP assumes it's due to network congestion (not a routing error or link failure) and takes the following actions:</p>
+<ul>
+<li>
+<p><strong>Fast Retransmit</strong>: If TCP receives duplicate ACKs (indicating a packet loss), it immediately retransmits the missing segment without waiting for the retransmission timer to expire.</p>
+</li>
+<li>
+<p><strong>Fast Recovery</strong>: After a fast retransmit, TCP enters the Fast Recovery phase. It reduces the cwnd by half (sets it to ssthresh) and enters the Congestion Avoidance phase.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Timeouts and Retransmission</strong>: If TCP doesn't receive any ACKs for a certain period (defined by the retransmission timer), it assumes a packet loss and retransmits the missing segment. The timer is then reset, and the process continues.</p>
+</li>
+</ol>
+<p>These mechanisms help TCP adapt to changing network conditions, prevent network congestion, and ensure fair resource usage among different TCP flows.</p>
+<h2>Slow Start</h2>
+<p>Slow Start is a congestion control algorithm used in TCP (Transmission Control Protocol) to gradually increase the sending rate of data to prevent overwhelming the receiver or the network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Window</strong>: When a TCP connection is established, the sender starts by sending a small amount of data, known as the initial window (usually around 10 segments).</p>
+</li>
+<li>
+<p><strong>Congestion Window (cwnd) Increase</strong>: After each successful transmission, the sender increases its congestion window (cwnd) by 1 segment. This allows the sender to probe the network for available bandwidth.</p>
+</li>
+<li>
+<p><strong>Slow Start Phase</strong>: The sender increases its sending rate exponentially during this phase. The cwnd is multiplied by a factor (usually 2) every round-trip time (RTT). This phase is called Slow Start because the sending rate increases slowly at first but accelerates as the cwnd grows.</p>
+</li>
+<li>
+<p><strong>Congestion Avoidance</strong>: Once the cwnd reaches a threshold (ssthresh), the sender enters the congestion avoidance phase. In this phase, the cwnd is increased by 1 segment for each RTT, which is a linear increase.</p>
+</li>
+<li>
+<p><strong>Congestion Detection and Recovery</strong>: If the sender detects packet loss (which is often used as an indication of network congestion), it reduces its sending rate. It sets the cwnd to 1 and the ssthresh to half of the current cwnd. The process then starts over with the Slow Start phase.</p>
+</li>
+</ol>
+<p>This algorithm helps TCP to adapt to changing network conditions and prevents network congestion by not sending too much data too quickly.</p>
+<h2>Congestion Avoidance</h2>
+<p>In TCP/IP networking, Congestion Avoidance is a mechanism used to prevent network congestion, which can lead to packet loss and reduced performance. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Congestion</strong>: This occurs when the demand for network resources (like bandwidth) exceeds the available supply. It can happen at any point in the network, but it's most common at the bottleneck links.</p>
+</li>
+<li>
+<p><strong>Congestion Control</strong>: This is a broader term that includes mechanisms to detect congestion and respond to it. Congestion Avoidance is a part of this, focusing on preventing congestion rather than reacting to it.</p>
+</li>
+<li>
+<p><strong>TCP's Congestion Avoidance</strong>: TCP (Transmission Control Protocol) uses a technique called &quot;Slow Start&quot; for congestion avoidance. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Initial Slow Start</strong>: When a TCP connection starts, it begins by sending a small number of segments (packets) and then increases the number of segments it sends exponentially until it reaches a threshold.</p>
+</li>
+<li>
+<p><strong>Congestion Window (cwnd)</strong>: This is the maximum number of segments that TCP can send at any given time. During Slow Start, cwnd increases rapidly.</p>
+</li>
+<li>
+<p><strong>Acknowledgments (ACKs)</strong>: When TCP receives ACKs for its sent segments, it increases cwnd. If it doesn't receive ACKs, it assumes there's congestion and reduces cwnd.</p>
+</li>
+<li>
+<p><strong>Threshold (ssthresh)</strong>: When cwnd reaches a certain threshold (ssthresh), TCP switches from Slow Start to a linear increase in cwnd, called &quot;Congestion Avoidance&quot;. This is where TCP starts to avoid congestion by increasing its sending rate more slowly.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>So, in essence, TCP's Congestion Avoidance is a way to gradually increase the sending rate to find the network's capacity without overwhelming it and causing congestion.</p>
+<h2>Retransmission (TCP)</h2>
+<p>Retransmission in the context of TCP/IP (Transmission Control Protocol/Internet Protocol) is a mechanism used to ensure reliable data transfer over an unreliable network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Reliability</strong>: TCP is designed to provide reliable, ordered, and error-checked delivery of data. It achieves this by using a combination of sequence numbers, acknowledgments, and retransmission.</p>
+</li>
+<li>
+<p><strong>Sequence Numbers</strong>: Each byte of data sent using TCP is assigned a sequence number. This helps the receiver to reassemble the data in the correct order, even if it arrives out of order due to network conditions.</p>
+</li>
+<li>
+<p><strong>Acknowledgments</strong>: The receiver sends acknowledgments (ACKs) back to the sender to confirm that data has been received. The ACK contains the next sequence number the receiver expects to receive.</p>
+</li>
+<li>
+<p><strong>Retransmission</strong>: If the sender doesn't receive an ACK for a certain amount of time (defined by a timer called the Retransmission Timeout), or if it receives a duplicate ACK (which indicates that some data was not received), it assumes that the data was lost and retransmits it. This is the core of the retransmission mechanism in TCP.</p>
+</li>
+<li>
+<p><strong>Congestion Control</strong>: TCP also uses retransmission to handle network congestion. When the sender detects congestion (e.g., by receiving duplicate ACKs or a timeout), it reduces its sending rate to prevent overwhelming the network.</p>
+</li>
+<li>
+<p><strong>Fast Retransmit</strong>: To improve performance, TCP also has a mechanism called Fast Retransmit. If the sender receives three duplicate ACKs, it assumes that one packet is lost and retransmits it immediately, without waiting for a timeout.</p>
+</li>
+</ol>
+<p>In summary, retransmission in TCP is a crucial mechanism that ensures data integrity and reliability in the face of network losses and congestion. It's one of the key reasons why TCP is used for transferring files, browsing the web, and other applications that require reliable data transfer.</p>
+<h2>Timeout (Congestion - TCP/IP)</h2>
+<p>In the context of TCP/IP networking, a Timeout (Congestion) is a mechanism used to handle network congestion. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Congestion</strong>: In network terms, congestion refers to a situation where the demand for network resources (like bandwidth) exceeds the available supply. This can happen due to various reasons such as high traffic, router overload, or link failures.</p>
+</li>
+<li>
+<p><strong>TCP's Response to Congestion</strong>: TCP (Transmission Control Protocol) is a reliable, connection-oriented transport protocol that uses a mechanism called &quot;congestion control&quot; to handle congestion. This involves adjusting the rate at which data is sent to prevent network congestion and packet loss.</p>
+</li>
+<li>
+<p><strong>Timeout (Congestion) in TCP</strong>: A key part of TCP's congestion control mechanism is the use of timeouts. When a TCP sender doesn't receive an acknowledgment (ACK) for its sent data within a certain time frame (the Retransmission Timeout, RTO), it assumes that the data has been lost due to congestion and takes the following actions:</p>
+<ul>
+<li><strong>Retransmits</strong> the lost data.</li>
+<li><strong>Reduces</strong> its sending rate to alleviate congestion. This is done by decreasing the Congestion Window (cwnd), which is the amount of data TCP can send before waiting for an ACK.</li>
+</ul>
+</li>
+<li>
+<p><strong>RTO Calculation</strong>: The RTO is calculated using the estimated round-trip time (RTT) and a variance (usually 4 times the RTT). If an ACK is received before the RTO expires, the RTO is updated with a new estimate of the RTT.</p>
+</li>
+</ol>
+<p>So, in essence, a Timeout (Congestion) in TCP/IP is a way for TCP to detect and respond to network congestion, helping to maintain network stability and prevent packet loss.</p>
+<h2>ACK</h2>
+<p>ACK in TCP/IP networking stands for Acknowledgment. It's a control segment used in the Transmission Control Protocol (TCP) to acknowledge the successful receipt of data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of an ACK is to confirm that a segment of data has been received without errors. It helps to ensure reliable data transfer in TCP.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: An ACK segment includes a sequence number (which indicates the next byte of data that the sender should send) and an acknowledgment number (which indicates the next byte the receiver expects to receive).</p>
+</li>
+<li>
+<p><strong>Usage</strong>: When a receiver gets a data segment, it sends an ACK back to the sender with the next sequence number it expects. This tells the sender that the data up to that sequence number has been received and is error-free.</p>
+</li>
+<li>
+<p><strong>Example</strong>: If a sender sends a data segment with a sequence number of 1000, the receiver will send an ACK with an acknowledgment number of 1001, indicating that it has received all data up to sequence number 1000 and is ready for more data starting from sequence number 1001.</p>
+</li>
+</ol>
+<p>In essence, ACKs play a crucial role in TCP's flow control and reliability mechanisms, helping to ensure that data is sent and received in the correct order and without errors.</p>
+<h2>SYN</h2>
+<p>SYN stands for Synchronize Sequence Numbers in the context of TCP/IP (Transmission Control Protocol/Internet Protocol) networking. It's the first packet sent by a client to initiate a TCP connection with a server. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The SYN packet is used to establish a connection with the server. It includes a randomly chosen Initial Sequence Number (ISN) which helps in synchronizing the sequence numbers between the client and the server.</p>
+</li>
+<li>
+<p><strong>Format</strong>: A SYN packet includes the following fields:</p>
+<ul>
+<li>Source Port: The port number on the client's side.</li>
+<li>Destination Port: The port number on the server's side (usually 80 for HTTP or 443 for HTTPS).</li>
+<li>Sequence Number: The ISN chosen by the client.</li>
+<li>Acknowledgment Number: Set to 0 since this is the first packet.</li>
+<li>Data: No data is sent in the SYN packet, hence the data offset is 0.</li>
+<li>Flags: The SYN flag is set to 1, indicating that this is a SYN packet.</li>
+</ul>
+</li>
+<li>
+<p><strong>Process</strong>: After sending the SYN packet, the client waits for a response from the server. The server responds with a SYN-ACK packet, acknowledging the receipt of the SYN packet and sending its own ISN. The client then sends an ACK packet to confirm receipt of the SYN-ACK, and the three-way handshake is complete, establishing the TCP connection.</p>
+</li>
+</ol>
+<p>In summary, SYN is the first step in establishing a TCP connection, serving to synchronize sequence numbers between the client and the server.</p>
+<h2>FIN</h2>
+<p>FIN, short for Finish, is one of the control flags used in TCP (Transmission Control Protocol) which is a part of the TCP/IP (Transmission Control Protocol/Internet Protocol) suite used for communication over the internet. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The FIN flag is used to indicate that the sender will not send any more data. It's used in the final TCP segment sent by the sender to the receiver, signaling the end of the data transmission.</p>
+</li>
+<li>
+<p><strong>Usage</strong>: When an application on a host wants to close the connection, it sends a FIN segment to the other host. This segment has the FIN flag set to 1. The receiver acknowledges receipt of the FIN with an ACK segment, and then can also send a FIN segment if it has no more data to send.</p>
+</li>
+<li>
+<p><strong>State Changes</strong>: In the TCP state diagram, the use of the FIN flag causes a state change from ESTABLISHED to CLOSE_WAIT (for the receiver) and from ESTABLISHED to FIN_WAIT_2 (for the sender).</p>
+</li>
+</ol>
+<p>Here's a simple representation of the process:</p>
+<ul>
+<li>Sender: ESTABLISHED → FIN_WAIT_1 → FIN_WAIT_2 → TIME_WAIT → CLOSED</li>
+<li>Receiver: ESTABLISHED → CLOSE_WAIT → LAST_ACK → CLOSED</li>
+</ul>
+<p>In simple terms, FIN is like a polite way of saying &quot;I'm done sending data, but I'll wait for your response to confirm you've received my message.&quot;</p>
+<h2>TCP/IP Header</h2>
+<p>The TCP/IP (Transmission Control Protocol/Internet Protocol) header is a part of the TCP/IP suite, which is the set of communication protocols used to connect devices on the internet. Here's a brief explanation of the TCP and IP headers:</p>
+<ol>
+<li>
+<p><strong>IP (Internet Protocol) Header:</strong></p>
+<ul>
+<li><strong>Version (4 bits):</strong> Indicates the version of IP being used (IPv4 or IPv6).</li>
+<li><strong>Internet Header Length (IHL) (4 bits):</strong> Specifies the length of the header in 32-bit words.</li>
+<li><strong>Differentiated Services Code Point (DSCP) (6 bits):</strong> Used for traffic classification and marking.</li>
+<li><strong>Explicit Congestion Notification (ECN) (2 bits):</strong> Allows end-to-end notification of network congestion without dropping packets.</li>
+<li><strong>Total Length (16 bits):</strong> The total length of the IP packet, including the header and data.</li>
+<li><strong>Identification (16 bits):</strong> Used to help reassemble fragmented IP packets.</li>
+<li><strong>Flags (3 bits):</strong> Control flags for fragmentation.</li>
+<li><strong>Fragment Offset (13 bits):</strong> Indicates the position of this fragment in the original data.</li>
+<li><strong>Time To Live (TTL) (8 bits):</strong> Prevents packets from looping endlessly in the network.</li>
+<li><strong>Protocol (8 bits):</strong> Specifies the upper-layer protocol (TCP, UDP, ICMP, etc.).</li>
+<li><strong>Header Checksum (16 bits):</strong> Used for error-checking the header.</li>
+<li><strong>Source IP Address (32 bits):</strong> The sender's IP address.</li>
+<li><strong>Destination IP Address (32 bits):</strong> The receiver's IP address.</li>
+</ul>
+</li>
+<li>
+<p><strong>TCP (Transmission Control Protocol) Header:</strong></p>
+<ul>
+<li><strong>Source Port (16 bits):</strong> The sender's port number.</li>
+<li><strong>Destination Port (16 bits):</strong> The receiver's port number.</li>
+<li><strong>Sequence Number (32 bits):</strong> Used to track the order of bytes and to handle lost packets.</li>
+<li><strong>Acknowledgment Number (32 bits):</strong> Used to confirm the receipt of data.</li>
+<li><strong>Data Offset (4 bits):</strong> Indicates the size of the TCP header in 32-bit words.</li>
+<li><strong>Reserved (6 bits):</strong> Reserved for future use.</li>
+<li><strong>Flags (6 bits):</strong> Control flags for various TCP operations (URG, ACK, PSH, RST, SYN, FIN).</li>
+<li><strong>Window (16 bits):</strong> Advertises the receiver's available buffer size.</li>
+<li><strong>Checksum (16 bits):</strong> Used for error-checking the TCP header and data.</li>
+<li><strong>Urgent Pointer (16 bits):</strong> Used with the URG flag to point to the last urgent byte in the segment.</li>
+</ul>
+</li>
+</ol>
+<p>These headers work together to provide reliable, ordered delivery of data between applications running on different hosts on an IP network.</p>
+
+</body>
+</html>

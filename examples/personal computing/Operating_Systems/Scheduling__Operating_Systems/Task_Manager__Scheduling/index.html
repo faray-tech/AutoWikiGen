@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Task Manager (Scheduling)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Task Manager (Scheduling)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, Task Manager, also known as Process Manager or Job Scheduler, is a system component responsible for managing and scheduling tasks or processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process Management</strong>: The Task Manager keeps track of all the processes (running programs or tasks) in the system. It maintains information about each process, such as its process ID (PID), status (running, waiting, ready), CPU usage, memory allocation, and more.</p>
+</li>
+<li>
+<p><strong>Scheduling</strong>: The primary function of the Task Manager is to decide which process should run at any given moment. It uses a scheduling algorithm to determine the order in which processes are executed. Some common scheduling algorithms include:</p>
+<ul>
+<li>First-Come-First-Served (FCFS)</li>
+<li>Shortest Job Next (SJN)</li>
+<li>Priority Scheduling</li>
+<li>Round Robin (RR)</li>
+<li>Multilevel Queue (MLQ)</li>
+<li>Completely Fair Scheduler (CFS) - used in Linux</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the Task Manager decides to switch from one process to another, it saves the current process's state (CPU registers, program counter, etc.) and loads the next process's state. This is called a context switch.</p>
+</li>
+<li>
+<p><strong>Resource Allocation</strong>: The Task Manager also manages system resources like CPU time, memory, and I/O devices. It allocates these resources to processes as needed, ensuring fair and efficient usage.</p>
+</li>
+<li>
+<p><strong>Process Termination</strong>: When a process finishes or is terminated, the Task Manager cleans up the process's resources and removes it from the process list.</p>
+</li>
+</ol>
+<p>In essence, the Task Manager is crucial for ensuring that processes run smoothly, fairly, and efficiently, and that the system as a whole operates correctly.</p>
+<h2>Processes (Task Manager)</h2>
+<p>In the context of operating systems, processes are dynamic entities that represent a program in execution. They are created by the operating system (OS) when a user runs a program, and they are terminated when the program finishes or is explicitly stopped. Each process has its own memory space, open files, and system resources, allowing it to run independently of other processes.</p>
+<p>The Task Manager in Windows is a user interface that allows users to view and manage processes running on their computer. Here's how it relates to process scheduling in the OS:</p>
+<ol>
+<li>
+<p><strong>Process List</strong>: Task Manager displays a list of all active processes, along with their status (running, paused, etc.), CPU and memory usage, and other relevant information. This helps users understand which processes are consuming the most resources and may be causing performance issues.</p>
+</li>
+<li>
+<p><strong>Process Termination</strong>: Users can end or restart processes through Task Manager. When a process is ended, the OS removes it from the process list and reclaims its allocated resources.</p>
+</li>
+<li>
+<p><strong>Priority and Affinity</strong>: Task Manager allows users to set the priority level of processes (from 'Realtime' to 'Below Normal') and control which CPU cores they run on (process affinity). This can help users optimize resource usage and improve performance for specific tasks.</p>
+</li>
+<li>
+<p><strong>Process Monitoring</strong>: Task Manager provides real-time updates on process activity, helping users identify any unusual behavior or potential security threats.</p>
+</li>
+</ol>
+<p>In the context of OS scheduling, processes are the entities that the scheduler manages. The scheduler's primary goal is to allocate CPU time to processes fairly and efficiently, ensuring that each process gets enough CPU time to make progress while minimizing idle time. Task Manager provides users with a way to observe and influence this scheduling process.</p>
+<h2>Resources</h2>
+<p>In the context of operating systems, resources are the shared, non-durable entities that processes need to accomplish their tasks. These resources are finite and must be managed carefully to ensure fairness and efficiency. Here are some key types of resources and how they're managed through scheduling:</p>
+<ol>
+<li>
+<p><strong>CPU Scheduling</strong>: The CPU is a shared resource, and processes must wait their turn to use it. The operating system manages this using a CPU scheduler, which decides which process to run at any given moment. The scheduler uses algorithms like First-Come-First-Served (FCFS), Shortest Job First (SJF), Priority Scheduling, or Round Robin (RR) to determine the order in which processes are executed.</p>
+</li>
+<li>
+<p><strong>Memory Scheduling</strong>: Main memory is another shared resource. The Memory Manager (or Memory Scheduler) is responsible for allocating and deallocating memory to processes. It uses algorithms like First Fit, Best Fit, or Buddy System for memory allocation. When a process needs more memory, the Memory Manager finds a suitable chunk of free memory and allocates it. When a process finishes, the Memory Manager frees up the allocated memory.</p>
+</li>
+<li>
+<p><strong>I/O Device Scheduling</strong>: I/O devices like printers, keyboards, and mice are also shared resources. The Device Driver manages the scheduling of I/O requests. It uses algorithms like First-Come-First-Served (FCFS), Shortest Job First (SJF), or Priority Scheduling to determine the order in which I/O requests are serviced.</p>
+</li>
+<li>
+<p><strong>File Scheduling</strong>: Files are shared resources managed by the File System. When a process needs to read or write a file, the File System manages the scheduling of these requests. It uses algorithms like FCFS, SJF, or Priority Scheduling, similar to I/O device scheduling.</p>
+</li>
+</ol>
+<p>In all these cases, the goal of scheduling is to maximize throughput (the number of processes that can be completed in a given time), minimize response time (the time from when a process arrives until it begins execution), and ensure fairness (each process gets a fair share of the resource).</p>
+<h2>Performance (Task Manager)</h2>
+<p>In the context of operating systems and scheduling, &quot;Performance&quot; in relation to the Task Manager refers to the efficiency and effectiveness of the scheduler in managing processes and threads. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process/Thread Management</strong>: The Task Manager (or Scheduler) is responsible for managing the execution of processes and threads. It decides which process/thread should run at any given moment and for how long.</p>
+</li>
+<li>
+<p><strong>CPU Scheduling</strong>: The primary goal of the scheduler is to maximize CPU utilization and minimize process/thread waiting time. It does this by deciding which process/thread to run based on various scheduling algorithms like First Come First Serve (FCFS), Shortest Job Next (SJN), Priority Scheduling, Round Robin (RR), etc.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: The scheduler also manages context switching, which is the process of suspending one process/thread and resuming another. This involves saving the state of the current process/thread and loading the state of the next one. Too many context switches can lead to performance degradation, so the scheduler tries to minimize them.</p>
+</li>
+<li>
+<p><strong>Performance Metrics</strong>: The performance of a scheduler can be measured using several metrics:</p>
+<ul>
+<li><strong>CPU Utilization</strong>: The percentage of time that the CPU is busy executing processes.</li>
+<li><strong>Throughput</strong>: The number of processes/threads that can be completed in a given time interval.</li>
+<li><strong>Turnaround Time</strong>: The total time a process/thread takes to complete from submission to completion.</li>
+<li><strong>Waiting Time</strong>: The time a process/thread spends waiting for the CPU to become available.</li>
+<li><strong>Response Time</strong>: The time from when a process/thread is submitted until the first response is produced.</li>
+</ul>
+</li>
+<li>
+<p><strong>Performance Tuning</strong>: To improve performance, operating systems allow for tuning of scheduler parameters. For example, in Linux, the <code>sched_*</code> parameters in <code>/proc/sys/vm/</code> can be adjusted to influence the behavior of the Completely Fair Scheduler (CFS).</p>
+</li>
+</ol>
+<p>In essence, the performance of the Task Manager (scheduler) is crucial for the overall performance of the operating system and the system as a whole.</p>
+<h2>CPU (Task Manager)</h2>
+<p>In the context of operating systems and scheduling, CPU (Central Processing Unit) scheduling, also known as process scheduling, is the mechanism by which the operating system (OS) decides which process or thread to run at any given moment. Here's a brief explanation using the analogy of a Task Manager:</p>
+<ol>
+<li>
+<p><strong>Task Manager as a Scheduler</strong>: Imagine the Task Manager in Windows as a simplified version of the OS scheduler. It keeps track of all the tasks (processes) running on the CPU and decides which one to run at any given time.</p>
+</li>
+<li>
+<p><strong>Process Queue</strong>: The Task Manager maintains a queue of processes waiting to be scheduled. These processes are ready to run but are waiting for their turn on the CPU.</p>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: The Task Manager uses scheduling algorithms to decide which process to run next. Some common scheduling algorithms include:</p>
+<ul>
+<li><strong>First-Come, First-Served (FCFS)</strong>: The simplest algorithm where processes are served in the order they arrive in the ready queue. The first process in the queue is the first one to be scheduled.</li>
+<li><strong>Shortest Job First (SJF)</strong>: The scheduler selects the process with the smallest estimated execution time. This can lead to starvation for long processes.</li>
+<li><strong>Round Robin (RR)</strong>: Each process is given a small unit of CPU time (a time slice or quantum) in a cyclic order. If the process doesn't complete within its time slice, it's preempted and sent to the end of the queue.</li>
+<li><strong>Priority Scheduling</strong>: Each process is assigned a priority, and the scheduler selects the process with the highest priority. Priorities can be based on various factors like process type, memory requirements, etc.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the scheduler decides to run a new process, it performs a context switch. This involves saving the current process's state (CPU registers, program counter, etc.), loading the new process's state, and transferring control to the new process.</p>
+</li>
+<li>
+<p><strong>Preemption</strong>: If a higher priority process arrives while a process is running, the scheduler can preempt (temporarily stop) the current process and start the new one. This can lead to context switch overhead but ensures that high-priority processes are serviced promptly.</p>
+</li>
+</ol>
+<p>In a real OS, the scheduler is much more complex and sophisticated, but the basic principles remain the same: manage a queue of processes, use scheduling algorithms to decide which process to run, and perform context switches as needed.</p>
+<h2>Memory (Task Manager)</h2>
+<p>In the context of operating systems and scheduling, &quot;Memory&quot; in the Task Manager refers to the system's memory management functionality, which is a crucial part of process scheduling. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process Scheduling</strong>: The operating system's scheduler decides which process to run at any given moment. It considers various factors like process priority, CPU burst time, I/O burst time, etc.</p>
+</li>
+<li>
+<p><strong>Memory Management</strong>: When a process is scheduled to run, the scheduler needs to ensure that the process has access to the necessary memory pages. This is where the Memory Manager comes into play. It handles the following tasks:</p>
+<ul>
+<li>
+<p><strong>Allocation and Deallocation</strong>: The Memory Manager allocates memory to processes when they need it (e.g., during process creation or when a process requests more memory) and deallocates memory when it's no longer needed (e.g., when a process terminates or releases memory).</p>
+</li>
+<li>
+<p><strong>Virtual Memory Management</strong>: Modern operating systems use virtual memory, which allows processes to use more memory than is physically available on the machine. The Memory Manager handles the mapping between virtual addresses used by processes and physical addresses in RAM.</p>
+</li>
+<li>
+<p><strong>Page Replacement</strong>: When the system runs out of physical memory, the Memory Manager uses a page replacement algorithm to decide which pages of memory to swap out to secondary storage (like a hard disk or SSD) to make room for new pages.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>So, in the context of scheduling, the Memory Manager works closely with the scheduler to ensure that processes have the memory resources they need to run, and it helps maximize the use of available memory to support efficient process scheduling.</p>
+<h2>Disk (Task Manager)</h2>
+<p>In the context of operating systems and scheduling, a disk (or I/O) is a task that requires input/output operations, such as reading or writing to storage devices like hard disks or SSDs. Here's a brief explanation of how disks are handled in task management:</p>
+<ol>
+<li>
+<p><strong>I/O-bound vs CPU-bound tasks</strong>: Unlike CPU-bound tasks that require heavy processing, I/O-bound tasks spend most of their time waiting for data from or writing data to I/O devices. They are not CPU-intensive but are limited by the speed of the I/O devices.</p>
+</li>
+<li>
+<p><strong>Scheduling strategy</strong>: The operating system uses a scheduling strategy called I/O scheduling to manage I/O requests efficiently. The goal is to minimize the average time a process waits for I/O operations to complete. Some common I/O scheduling algorithms include:</p>
+<ul>
+<li>First Come First Served (FCFS)</li>
+<li>Shortest Seek Time First (SSTF)</li>
+<li>Elevator Algorithm (SCAN, C-SCAN, LOOK, C-LOOK)</li>
+<li>Completely Fair Scheduler (CFS) for I/O in Linux</li>
+</ul>
+</li>
+<li>
+<p><strong>Non-preemptive vs Preemptive I/O</strong>: In non-preemptive I/O, a process must wait for its I/O operation to complete before the CPU is released. In preemptive I/O, the CPU can be released while the I/O operation is in progress, allowing other processes to run. The operating system uses techniques like asynchronous I/O and interrupts to achieve preemptive I/O.</p>
+</li>
+<li>
+<p><strong>Task Manager view</strong>: In task managers like Windows Task Manager, disk tasks are typically represented as 'Disk I/O' or 'Disk Activity' and are usually displayed as a percentage of time the disk is busy performing I/O operations. High disk activity can indicate intensive I/O-bound tasks or potential performance issues.</p>
+</li>
+</ol>
+<p>In summary, disks (I/O tasks) in the context of scheduling in operating systems refer to tasks that require input/output operations, and their management involves efficient I/O scheduling strategies to minimize wait times and maximize system throughput.</p>
+<h2>Network</h2>
+<p>In the context of operating systems, network scheduling refers to the process of managing and allocating resources among multiple network tasks or processes to ensure efficient and fair usage of the network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of network scheduling is to maximize throughput (amount of data sent), minimize delay (time taken to send data), and ensure fairness among different network tasks or processes.</p>
+</li>
+<li>
+<p><strong>Types of Network Scheduling</strong>:</p>
+<ul>
+<li><strong>First-Come-First-Served (FCFS)</strong>: The simplest scheduling algorithm, where tasks are served in the order they arrive. It's easy to implement but can lead to long waiting times for later tasks.</li>
+<li><strong>Round Robin (RR)</strong>: Each task is given a fixed time slice (or quantum) during which it can execute. If the task doesn't complete within its time slice, it's preempted and moved to the end of the queue. This ensures fairness but can lead to high context switch overhead.</li>
+<li><strong>Priority Scheduling</strong>: Each task is assigned a priority, and the scheduler always selects the task with the highest priority. This can lead to starvation of lower-priority tasks.</li>
+<li><strong>Shortest Job First (SJF)</strong>: The scheduler selects the task with the smallest estimated execution time. This can minimize average waiting time but can also lead to starvation of longer tasks.</li>
+<li><strong>Highest Response Ratio Next (HRRN)</strong>: The scheduler selects the task with the highest ratio of waiting time to execution time. This balances fairness and efficiency.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the scheduler switches from one task to another, it saves the current task's state (context) and loads the next task's state. This can incur overhead, so efficient scheduling can help minimize context switches.</p>
+</li>
+<li>
+<p><strong>Preemption</strong>: Some scheduling algorithms allow tasks to be preempted (interrupted) if a higher-priority task arrives. This can improve system responsiveness but can also lead to context switch overhead.</p>
+</li>
+</ol>
+<h2>End Tasks</h2>
+<p>In the context of operating systems and scheduling, &quot;End Tasks&quot; refers to the process of terminating or stopping a task or process that is no longer needed or has completed its execution. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Termination</strong>: When an operating system decides to end a task, it sends a termination signal to the process. This signal tells the process to stop its execution. The process can either ignore the signal (if it's set up to do so), handle it (perform some cleanup and then exit), or be forcefully killed.</p>
+</li>
+<li>
+<p><strong>Resource Release</strong>: Once a task is ended, the operating system reclaims all the resources (like CPU time, memory, files, etc.) that were allocated to that task. This makes these resources available for other tasks to use.</p>
+</li>
+<li>
+<p><strong>Scheduling Decision</strong>: The decision to end a task is often based on the operating system's scheduling policy. For example, in a preemptive multitasking system, the OS might end a task to give CPU time to a higher-priority task. Or, in a time-sharing system, the OS might end a task that has been running for too long to give other tasks a chance to run.</p>
+</li>
+<li>
+<p><strong>Graceful Shutdown</strong>: Ideally, a task should end gracefully, meaning it should clean up after itself and exit in an orderly manner. This helps prevent data loss or other issues that can arise from a sudden, unexpected termination.</p>
+</li>
+</ol>
+<h2>Start Tasks</h2>
+<p>Start Tasks, also known as background tasks or daemons, are processes in operating systems that run in the background, independent of user interaction. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Start tasks are designed to perform specific functions continuously or at predefined intervals. They are often used for system maintenance, monitoring, or to provide services to other applications or users.</p>
+</li>
+<li>
+<p><strong>Automatic Start</strong>: These tasks are usually set to start automatically when the system boots up. They run in the background, even when no user is logged in. This ensures that essential system services are always available.</p>
+</li>
+<li>
+<p><strong>Examples</strong>: Some common examples of start tasks include:</p>
+<ul>
+<li><strong>System Loggers</strong>: These tasks monitor system activities and log them for future reference or debugging.</li>
+<li><strong>Network Services</strong>: Tasks that manage network connections and services, like DHCP or DNS.</li>
+<li><strong>Security Services</strong>: Tasks that monitor system security, like firewalls or antivirus software.</li>
+<li><strong>System Monitoring Tools</strong>: Tasks that monitor system resources like CPU, memory, or disk usage.</li>
+</ul>
+</li>
+<li>
+<p><strong>Management</strong>: Operating systems provide tools to manage start tasks. For instance, in Linux, you can use systemd, systemctl, or init scripts to manage these tasks. In Windows, you can use the Task Manager or Services snap-in.</p>
+</li>
+<li>
+<p><strong>Impact on System Resources</strong>: Since start tasks run in the background, they can consume system resources even when the system appears idle. Therefore, it's important to manage them effectively to optimize system performance.</p>
+</li>
+</ol>
+<h2>Manage Services</h2>
+<p>Manage Services in the context of Operating Systems refers to the process of controlling and managing various background processes or services that run continuously to provide essential system functionalities. These services are often started automatically when the system boots up and continue to run until the system is shut down. Here's a brief explanation of how this is handled:</p>
+<ol>
+<li>
+<p><strong>Service Manager</strong>: The operating system has a service manager (like <code>systemd</code> in Linux, <code>Service Control Manager</code> in Windows, or <code>launchd</code> in macOS) that is responsible for managing these services. It ensures that services are started, stopped, and restarted as needed.</p>
+</li>
+<li>
+<p><strong>Service Configuration</strong>: Each service has a configuration file that specifies its behavior. This includes the command to run to start the service, any dependencies it has on other services, and how it should be restarted if it fails.</p>
+</li>
+<li>
+<p><strong>Service States</strong>: Services can be in one of several states:</p>
+<ul>
+<li><strong>Started</strong>: The service is running and providing its functionality.</li>
+<li><strong>Stopped</strong>: The service is not running.</li>
+<li><strong>Starting</strong>: The service is in the process of starting up.</li>
+<li><strong>Stopping</strong>: The service is in the process of shutting down.</li>
+<li><strong>Restarting</strong>: The service is being stopped and then started again.</li>
+<li><strong>Reloading</strong>: The service is being signaled to reload its configuration (without stopping).</li>
+</ul>
+</li>
+<li>
+<p><strong>Service Commands</strong>: Users or administrators can interact with services using commands like:</p>
+<ul>
+<li><code>start</code> or <code>enable</code>: Starts a service and ensures it starts on boot.</li>
+<li><code>stop</code> or <code>disable</code>: Stops a service and ensures it doesn't start on boot.</li>
+<li><code>restart</code>: Stops and then starts a service.</li>
+<li><code>reload</code>: Signals a service to reload its configuration.</li>
+<li><code>status</code>: Shows the current state of a service.</li>
+</ul>
+</li>
+<li>
+<p><strong>Service Dependencies</strong>: Services often depend on each other. For example, a web server might depend on a database service. The service manager ensures that dependent services are started in the correct order.</p>
+</li>
+<li>
+<p><strong>Service Monitoring</strong>: The service manager also monitors services to ensure they're running as expected. If a service fails, the manager can be configured to restart it automatically.</p>
+</li>
+</ol>
+
+</body>
+</html>

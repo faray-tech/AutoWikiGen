@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tensor Cores</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Tensor Cores</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Tensor Cores are specialized hardware units designed by Nvidia to accelerate matrix-matrix multiplications, which are fundamental operations in deep learning. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Tensor Cores are specifically designed to speed up the training and inference of neural networks. They aim to improve the performance of deep learning workloads by providing significant acceleration for the key operations involved.</p>
+</li>
+<li>
+<p><strong>Design</strong>: Tensor Cores are built using a new type of processor called a Tensor Core processor. Each Tensor Core processor contains a grid of Tensor Cores, with each Tensor Core capable of performing multiple operations in parallel.</p>
+</li>
+<li>
+<p><strong>Operation</strong>: Tensor Cores perform mixed-precision training, which combines the stability of float32 with the speed and memory efficiency of lower-precision data types like int8 and float16. This allows for faster training and higher throughput.</p>
+</li>
+<li>
+<p><strong>Impact</strong>: With Tensor Cores, Nvidia claims that deep learning workloads can run up to 40x faster than with traditional CPUs, and 6x faster than with Nvidia's previous generation of GPUs.</p>
+</li>
+<li>
+<p><strong>Availability</strong>: Tensor Cores are available in Nvidia's Volta and Turing architectures, found in GPUs like the Tesla V100, RTX 2080 Ti, and RTX 30 series.</p>
+</li>
+</ol>
+<p>In essence, Tensor Cores are a hardware innovation that significantly speeds up deep learning tasks, making them a crucial component in modern AI hardware.</p>
+<h2>CUDA Cores (Tensor Cores)</h2>
+<p>CUDA Cores and Tensor Cores are specialized processing units found in modern Nvidia GPUs, designed to accelerate specific types of computations. Here's a brief explanation of each:</p>
+<ol>
+<li><strong>CUDA Cores</strong>: These are the basic processing units in Nvidia GPUs that perform general-purpose computing tasks. CUDA (Compute Unified Device Architecture) is a parallel computing platform and API developed by Nvidia for GPUs. CUDA Cores are responsible for executing threads in parallel, enabling GPUs to perform many calculations simultaneously, which is particularly useful for tasks like matrix and vector operations, image and video processing, and scientific computing.</li>
+</ol>
+<p>Key points about CUDA Cores:</p>
+<pre><code>- They perform integer and floating-point operations.
+- They support various data types, including half-precision (FP16) and single-precision (FP32) floating-point numbers.
+- They are used for general-purpose computing on GPUs (GPGPU).
+</code></pre>
+<ol start="2">
+<li><strong>Tensor Cores</strong>: Introduced in the Volta architecture (Nvidia Tesla V100) and further improved in Turing (Nvidia Turing-based GPUs like RTX 2080 Ti) and Ampere (Nvidia A100, RTX 30 series) architectures, Tensor Cores are specialized hardware units designed to accelerate matrix-matrix multiplications, which are fundamental operations in deep learning and other machine learning tasks.</li>
+</ol>
+<p>Key points about Tensor Cores:</p>
+<pre><code>- They perform mixed-precision training, supporting a mix of different data types (like FP16, TF32, and FP64) in a single operation, enabling faster and more efficient training of neural networks.
+- They significantly improve performance and reduce power consumption for deep learning workloads compared to using only CUDA Cores.
+- They are optimized for operations like matrix-matrix multiplication (GEMM), which is a key operation in neural network training and inference.
+</code></pre>
+<p>In summary, while CUDA Cores are the general-purpose processing units in GPUs, Tensor Cores are specialized hardware units designed to accelerate specific operations crucial for deep learning tasks. Both play essential roles in enabling GPUs to perform complex computations efficiently.</p>
+<h2>Tensor Tensor Cores</h2>
+<p>Tensor Cores are specialized hardware units found in Nvidia's Volta and Turing architecture GPUs, designed to accelerate matrix-matrix multiplications, which are fundamental operations in deep learning. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Matrix-Matrix Multiplication (GEMM)</strong>: In deep learning, neural networks perform many matrix-matrix multiplications. This operation is computationally intensive and can be a significant bottleneck in training and inference.</p>
+</li>
+<li>
+<p><strong>Tensor Cores</strong>: Tensor Cores are designed to perform these GEMM operations more efficiently than traditional CUDA cores. They use a technique called &quot;tensor cores&quot; because they operate on tensors (multi-dimensional arrays), not just matrices.</p>
+</li>
+<li>
+<p><strong>Precision</strong>: Tensor Cores support mixed precision training, which means they can operate on a mix of different data types (like FP16, FP32, TF32, and INT8) in a single operation. This allows for faster training and reduced memory usage.</p>
+</li>
+<li>
+<p><strong>Performance</strong>: Tensor Cores can perform GEMM operations up to 8x faster than traditional CUDA cores. This significantly speeds up deep learning workloads, making GPUs with Tensor Cores highly sought after for tasks like training large neural networks.</p>
+</li>
+</ol>
+<p>Here's a simple comparison:</p>
+<ul>
+<li>Traditional CUDA cores: 1 FMA (Fused Multiply-Add) per cycle</li>
+<li>Tensor Cores: 64 FMA per cycle (for FP16 operations)</li>
+</ul>
+<p>So, Tensor Cores can perform 64 times more FMA operations per cycle than traditional CUDA cores, leading to much faster deep learning performance.</p>
+
+</body>
+</html>

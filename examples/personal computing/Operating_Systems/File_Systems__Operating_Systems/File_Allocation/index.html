@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>File Allocation</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>File Allocation</h1>
+<p><a href="../index.html">Back</a></p>
+<p>File Allocation in operating systems refers to the way files are stored and managed on a storage device, such as a hard disk or SSD. Here are two common file allocation methods:</p>
+<ol>
+<li><strong>Contiguous Allocation</strong>: In this method, each file occupies a contiguous address space on disk. This means that all the blocks of a file are located next to each other. This method is simple to implement, but it has a significant drawback. As files are created, deleted, and modified, the disk becomes fragmented, leading to inefficient use of space.</li>
+</ol>
+<p>Example: Imagine a bookshelf where each book (file) takes up a continuous space, and you can't have gaps between books.</p>
+<ol start="2">
+<li><strong>Linked Allocation</strong>: To overcome the fragmentation issue, the linked allocation method was introduced. In this method, each file is a linked list of disk blocks. The blocks may be scattered anywhere on the disk, and each block contains a pointer to the next block in the file. This method reduces fragmentation, but it requires more complex file management and can be slower due to the need to follow pointers.</li>
+</ol>
+<p>Example: Think of a library where books (files) are scattered around, and each book has a note (pointer) on it that tells you where the next book in the series is located.</p>
+<p>There are also other methods like Indexed Allocation and Multilevel Indexed Allocation that combine aspects of these two methods to provide a balance between simplicity and efficiency. These methods are designed to improve file allocation and management in operating systems.</p>
+<h2>File Allocation Table (File Allocation)</h2>
+<p>The File Allocation Table (FAT) is a fundamental component of many file systems, particularly in the context of operating systems. It's a data structure used by the file system to keep track of where all the files are stored on a disk. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary purpose of the FAT is to map logical clusters (the way the operating system sees the disk) to physical clusters (the actual location of data on the disk). This is necessary because disks are divided into clusters, and files are stored across these clusters. The FAT helps the operating system find the next cluster in a file.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: The FAT is a simple array of integers, where each integer represents a cluster. The value of each integer indicates the next cluster in the file. If the value is 0, it means the cluster is not in use. If it's a special value (like -1 or 0xFFFFFFFF), it indicates the end of the file.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are several types of FAT, including FAT12, FAT16, FAT32, and FAT64, which differ in the size of the integers they use (12, 16, 32, or 64 bits respectively). The larger the integer size, the larger the disk size and file size that can be supported.</p>
+</li>
+<li>
+<p><strong>Location</strong>: The FAT is typically located near the beginning of the disk, along with other important system information like the Master Boot Record (MBR) and the partition boot sector.</p>
+</li>
+</ol>
+<p>Here's a simple illustration:</p>
+<pre><code>FAT:
+[0, 2, 3, 0, 4, 0, 0, 0, ...]
+
+Disk:
+[File1, File2, File3, File4, ...]
+</code></pre>
+<p>In this example, the FAT tells us that the first file starts at cluster 0, goes to cluster 2, then to cluster 3, and so on. The 0s in the FAT indicate unused clusters.</p>
+<h2>Disk Scheduling (File Allocation)</h2>
+<p>Disk Scheduling, also known as File Allocation, is a process in file systems that determines how data is stored on and retrieved from a disk. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of disk scheduling is to minimize disk head movement, as moving the disk head consumes time and energy. This is because the time taken to access data is primarily dependent on the distance the disk head has to travel, known as the seek time.</p>
+</li>
+<li>
+<p><strong>First-Come-First-Served (FCFS)</strong>: The simplest disk scheduling algorithm is FCFS. In this method, the disk head services requests in the order they arrive. However, this can lead to a high number of seeks and poor performance.</p>
+</li>
+<li>
+<p><strong>Shortest Seek Time First (SSTF)</strong>: In this algorithm, the disk head moves to the request that requires the least amount of seek time. While this reduces the total seek time, it can lead to starvation for requests that are far away from the current head position.</p>
+</li>
+<li>
+<p><strong>Elevator Algorithm (SCAN)</strong>: This algorithm simulates the movement of an elevator in a building. It services requests in one direction (up or down) until it reaches the end, then reverses direction. This reduces the average seek time and prevents starvation. There are variations of this algorithm, like C-SCAN and LOOK, which aim to further optimize performance.</p>
+</li>
+<li>
+<p><strong>Circular-SCAN (C-SCAN)</strong>: This is a variation of the SCAN algorithm. Once the disk head reaches the end of the disk, it goes back to the beginning without servicing requests on the way back. This reduces the average seek time as the head doesn't have to travel the entire length of the disk to service requests.</p>
+</li>
+<li>
+<p><strong>LOOK</strong>: This algorithm is similar to SCAN, but the disk head only moves to the middle of the disk, servicing requests on the way. It doesn't travel to the end of the disk if there are no more requests in that direction.</p>
+</li>
+</ol>
+<p>Each of these algorithms has its own trade-offs in terms of seek time, response time, and fairness. The choice of algorithm depends on the specific requirements and constraints of the file system and the disk hardware.</p>
+<h2>Caching (File Allocation)</h2>
+<p>Caching in the context of file systems in operating systems is a technique used to improve performance by temporarily storing frequently accessed data in a faster storage medium, such as RAM, to reduce the need for accessing slower storage devices like hard disks or SSDs. Here's a brief explanation of caching in file allocation:</p>
+<ol>
+<li>
+<p><strong>File Allocation</strong>: When a file is created or modified, the operating system allocates space on the disk for it. This allocation can be done in different ways, such as contiguous allocation, linked allocation, or indexed allocation. However, regardless of the allocation method, the file's data is ultimately stored on the disk.</p>
+</li>
+<li>
+<p><strong>Caching</strong>: When a process needs to read or write data from/to a file, the operating system first checks if the data is already in the cache (RAM). If it is (a cache hit), the data is immediately available, and the process can continue without waiting for the slower disk access. If the data is not in the cache (a cache miss), the operating system reads the data from the disk, stores it in the cache, and then provides it to the process.</p>
+</li>
+<li>
+<p><strong>Cache Replacement</strong>: Since RAM is limited, when the cache is full, and new data needs to be stored, the operating system must decide which data to remove from the cache. This is done using cache replacement algorithms, such as Least Recently Used (LRU), First-In-First-Out (FIFO), or Second Chance.</p>
+</li>
+<li>
+<p><strong>Write Caching</strong>: In addition to reading data from the cache, write caching is also used to improve performance. When a process writes data to a file, the operating system first stores the data in the cache (write cache) and marks it as &quot;dirty&quot;. The data is then written to the disk in the background, allowing the process to continue without waiting for the slow disk write operation.</p>
+</li>
+<li>
+<p><strong>Buffering</strong>: Caching is often combined with buffering, where data is read or written in larger blocks (buffers) to further improve performance by reducing the number of disk accesses.</p>
+</li>
+</ol>
+<p>In summary, caching in file allocation helps to reduce the number of disk accesses, which are much slower than RAM accesses, thereby improving the overall performance of file operations in an operating system.</p>
+<h2>Directories (File Allocation)</h2>
+<p>In the context of file systems in operating systems, a directory, also known as a folder, is a special type of file that contains information about other files and directories. It's like a container that holds and organizes files and other directories in a hierarchical structure.</p>
+<p>Here's a brief explanation of directories in the context of file allocation:</p>
+<ol>
+<li>
+<p><strong>Hierarchical Structure</strong>: Directories are organized in a tree-like structure, with a single root directory at the top. Each directory can contain files and other directories, creating a hierarchical structure that allows users to organize and navigate through their data.</p>
+</li>
+<li>
+<p><strong>File Allocation</strong>: Each file and directory has an entry in its parent directory. This entry contains metadata about the file or directory, such as its name, size, creation date, and permissions. In terms of file allocation, each file has a unique identifier (like an inode number in Unix-based systems) that points to its location on disk. Directories maintain a table of these identifiers and their corresponding metadata.</p>
+</li>
+<li>
+<p><strong>Pathnames</strong>: To locate a file or directory, users specify a pathname, which is a unique name that describes the file's location in the directory hierarchy. For example, in the pathname &quot;/home/user/documents/file.txt&quot;, &quot;/home/user/documents&quot; is the directory, and &quot;file.txt&quot; is the file within that directory.</p>
+</li>
+<li>
+<p><strong>Operations</strong>: Users can perform various operations on directories, such as creating, deleting, renaming, and moving directories. They can also list the contents of a directory, change their current directory (using commands like <code>cd</code> in Unix-based systems), and create symbolic links between directories.</p>
+</li>
+</ol>
+<p>In summary, directories play a crucial role in file systems by providing a structured way to organize, locate, and manage files and other directories on a storage device. They help users keep their data organized and make it easier to work with files in an operating system.</p>
+<p><a href="../../../Software/File_Management/Metadata__File_Management/index.html">Metadata (File Management)</a></p>
+<p><a href="../Inodes__File_Systems_-_Operating_Systems/index.html">Inodes (File Systems - Operating Systems)</a></p>
+<p><a href="../FAT/index.html">FAT</a></p>
+<h2>NTFS (File Allocation)</h2>
+<p>NTFS, or New Technology File System, is a file system developed by Microsoft for use with Windows operating systems. It's the primary file system used in modern Windows versions, including Windows 10 and 11. Here's a brief explanation of NTFS in the context of file systems:</p>
+<ol>
+<li>
+<p><strong>File Allocation</strong>: NTFS uses a system of data structures called Master File Table (MFT) and File Record Segments (FRS) for file allocation. Each file and directory has an entry in the MFT, which contains metadata about the file, such as its name, size, creation date, and access permissions. The FRSs are used to store the actual content of the file.</p>
+</li>
+<li>
+<p><strong>Journaling</strong>: NTFS is a journaling file system, which means it keeps a record of changes to be made to the file system before they are committed. This helps to prevent data loss in case of sudden power failures or system crashes.</p>
+</li>
+<li>
+<p><strong>Security</strong>: NTFS provides robust security features, including file and folder permissions, encryption, and auditing. It allows for fine-grained access control, ensuring that only authorized users and processes can access or modify files.</p>
+</li>
+<li>
+<p><strong>Compression and Encryption</strong>: NTFS supports file and folder compression, which can help save disk space. It also supports file and folder encryption using the Encrypting File System (EFS) feature, which helps protect sensitive data.</p>
+</li>
+<li>
+<p><strong>Hard Linking</strong>: NTFS supports hard links, which allow multiple names for a single file. This can be useful for creating shortcuts or aliases to files.</p>
+</li>
+<li>
+<p><strong>Large File Support</strong>: NTFS can handle files up to 16 exabytes in size, making it suitable for use on large storage devices.</p>
+</li>
+</ol>
+<p>In the context of file systems, NTFS is known for its reliability, security, and scalability, making it a popular choice for Windows-based systems. However, it's important to note that NTFS is proprietary to Microsoft, and it may not be fully compatible with other operating systems.</p>
+<p><a href="../Ext4/index.html">Ext4</a></p>
+
+</body>
+</html>

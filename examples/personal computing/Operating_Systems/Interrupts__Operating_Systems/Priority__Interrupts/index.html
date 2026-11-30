@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Priority (Interrupts)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Priority (Interrupts)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, priority in interrupts refers to a mechanism that determines the order in which interrupt requests (IRQs) are serviced. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: Interrupts are signals sent by hardware or software to the processor, indicating that an event has occurred and the processor should pause its current task to handle the event.</p>
+</li>
+<li>
+<p><strong>Priority Levels</strong>: Each interrupt has a priority level, usually ranging from 0 (highest) to 15 (lowest) in modern systems. These levels are defined in the system's interrupt controller (like the Programmable Interrupt Controller - PIC or the Advanced Programmable Interrupt Controller - APIC).</p>
+</li>
+<li>
+<p><strong>Interrupt Priority</strong>: When multiple interrupts occur simultaneously, the interrupt controller uses the priority levels to determine which interrupt to service first. The interrupt with the highest priority level (lowest number) is serviced first.</p>
+</li>
+<li>
+<p><strong>Priority Resolution</strong>: If two or more interrupts have the same priority level, the controller typically uses a round-robin or first-come-first-served approach to determine which one to service first.</p>
+</li>
+<li>
+<p><strong>Priority Inversion</strong>: A potential issue with interrupt priority is priority inversion. This occurs when a high-priority task is blocked by a low-priority task, leading to decreased system performance. To mitigate this, some operating systems use priority inheritance or priority ceiling protocols.</p>
+</li>
+</ol>
+<p>In summary, interrupt priority in operating systems helps manage and prioritize interrupt requests, ensuring that critical tasks are handled promptly and efficiently.</p>
+<h2>Interrupts (Priority - Interrupts)</h2>
+<p>In the context of operating systems, interrupts are signals sent by hardware or software to the processor, indicating an event that needs immediate attention. Here's a brief explanation, focusing on priority-based interrupts:</p>
+<ol>
+<li>
+<p><strong>Interrupts in General</strong>: When an interrupt occurs, the processor temporarily stops its current task, saves its state, and starts servicing the interrupt. Once the interrupt is handled, the processor returns to its previous task.</p>
+</li>
+<li>
+<p><strong>Priority-Based Interrupts</strong>: In a system with multiple devices or processes that can generate interrupts, it's crucial to manage their priorities to ensure that critical events are handled promptly. Here's how priority-based interrupts work:</p>
+<ul>
+<li>
+<p>Each interrupt source (like a keyboard, mouse, network card, etc.) is assigned a unique interrupt request (IRQ) line and a priority level.</p>
+</li>
+<li>
+<p>When multiple interrupts occur simultaneously, the processor services them based on their priority levels. Higher priority interrupts are handled before lower priority ones.</p>
+</li>
+<li>
+<p>If an interrupt with a higher priority arrives while another is being serviced, the current interrupt is temporarily suspended (or &quot;nested&quot;), and the higher priority interrupt is handled immediately. Once complete, the processor returns to servicing the previously suspended interrupt.</p>
+</li>
+<li>
+<p>Some operating systems also support a concept of &quot;critical sections&quot; where interrupts are temporarily disabled to prevent preemption by higher priority interrupts, ensuring data consistency and preventing potential deadlocks.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>A keyboard (high priority, IRQ1) and a mouse (lower priority, IRQ2) generate interrupts simultaneously.</li>
+<li>The processor first services the keyboard interrupt (IRQ1) because it has a higher priority.</li>
+<li>Once the keyboard interrupt is handled, the processor moves on to service the mouse interrupt (IRQ2).</li>
+</ul>
+<h2>ISRs (Priority - Interrupts)</h2>
+<p>In the context of operating systems, Interrupt Service Routines (ISRs) are functions that are called in response to an interrupt signal. Interrupts are signals sent by hardware or software to the processor, indicating that an event has occurred and needs immediate attention. Here's a brief explanation of ISRs with a focus on priority:</p>
+<ol>
+<li>
+<p><strong>Interrupts and ISRs</strong>: When an interrupt occurs, the CPU temporarily stops its current task, saves its state, and jumps to the corresponding ISR. The ISR is responsible for handling the interrupt, performing necessary actions, and then returning control back to the CPU, which resumes its previous task.</p>
+</li>
+<li>
+<p><strong>Priority of Interrupts</strong>: Not all interrupts are created equal. Some interrupts, like those from hardware timers or keyboards, are more urgent and need to be handled immediately. Others, like those from network interfaces, can wait a bit longer. To manage this, each interrupt has a priority level.</p>
+</li>
+<li>
+<p><strong>Priority Levels</strong>: In most systems, there are several priority levels for interrupts. For example, in x86 architecture, there are 256 levels of interrupt priority. Higher priority levels are served first, and lower priority levels are served only when there are no higher priority interrupts pending.</p>
+</li>
+<li>
+<p><strong>ISRs and Priority</strong>: When an interrupt occurs, the current ISR (if any) is paused, and the ISR for the new interrupt is called. If the new interrupt has a higher priority, the current ISR is put on hold until the higher priority ISR is finished. If the new interrupt has a lower priority, it is queued and waits for its turn.</p>
+</li>
+<li>
+<p><strong>Nested ISRs</strong>: It's possible for an ISR to be interrupted by another ISR with a higher priority. This is called nested interrupt servicing. The original ISR is paused, and the new ISR is called. Once the new ISR is finished, the original ISR resumes where it left off.</p>
+</li>
+<li>
+<p><strong>ISR Design</strong>: ISRs are designed to be short and fast, as they can interrupt other processes at any time. They should handle the interrupt quickly and then return control to the CPU as soon as possible.</p>
+</li>
+</ol>
+<p>In summary, ISRs are the functions that handle interrupts, and the priority of these interrupts determines the order in which they are serviced. This priority system ensures that critical and time-sensitive tasks are handled promptly, while less urgent tasks can wait their turn.</p>
+<h2>IRQs (Priority - Interrupts)</h2>
+<p>In the context of operating systems, IRQs (Interrupt Requests) are signals sent by hardware devices to the processor to notify it of an event that requires attention. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority</strong>: IRQs have a priority level, which determines the order in which they are serviced. Higher priority IRQs are handled before lower priority ones. This is crucial because some events, like a keyboard press, are more urgent than others, like a hard disk idle event.</p>
+</li>
+<li>
+<p><strong>Interrupts</strong>: IRQs are a type of interrupt. Interrupts are asynchronous signals that can occur at any time, interrupting the current process to handle an event. They allow the system to respond to external events and internal exceptions.</p>
+</li>
+<li>
+<p><strong>Handling IRQs</strong>: When an IRQ is triggered, the processor temporarily stops the current process, saves its state, and starts servicing the interrupt. It first identifies the IRQ source using the IRQ number, then jumps to the corresponding Interrupt Service Routine (ISR) to handle the event. After the ISR finishes, the processor resumes the previous process.</p>
+</li>
+<li>
+<p><strong>IRQ Numbers</strong>: Each IRQ has a unique number, which is used to identify it. The number of IRQs and their assignments can vary depending on the hardware architecture. For example, in the x86 architecture, there are 16 IRQs (IRQ0 to IRQ15), while in the PCI architecture, there can be up to 256 IRQs.</p>
+</li>
+<li>
+<p><strong>IRQ Sharing</strong>: Some IRQs can be shared by multiple devices. In such cases, the device driver software needs to determine which device triggered the IRQ.</p>
+</li>
+</ol>
+<p>In summary, IRQs are a way for hardware devices to communicate with the processor, allowing the system to respond to events in a timely and prioritized manner.</p>
+<h2>Priority Levels (Priority - Interrupts)</h2>
+<p>In the context of operating systems, Priority Levels for Interrupts, often referred to as Interrupt Priority Levels, are a mechanism used to manage and handle multiple interrupt requests (IRQs) efficiently. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: Interrupts are signals sent by hardware or software to the processor, indicating that an event has occurred which needs immediate attention. The processor temporarily stops its current task to service the interrupt, ensuring that critical events are handled promptly.</p>
+</li>
+<li>
+<p><strong>Priority Levels</strong>: To manage multiple interrupts effectively, each interrupt is assigned a priority level. These levels are hierarchical, with higher numbers indicating higher priority. For example, a system might have priority levels ranging from 0 (lowest) to 7 (highest).</p>
+</li>
+<li>
+<p><strong>Interrupt Priority Levels in Action</strong>:</p>
+<ul>
+<li>When an interrupt occurs, the current state of the processor is saved, and the interrupt service routine (ISR) for the highest priority pending interrupt is executed.</li>
+<li>If an interrupt with a higher priority occurs while another is being serviced, the lower priority interrupt is temporarily suspended (or &quot;masked&quot;) until the higher priority one is handled.</li>
+<li>Once the ISR for the highest priority interrupt is complete, the system checks if there are any pending interrupts with a higher priority. If not, it resumes servicing the previously suspended interrupt, if any.</li>
+<li>This process ensures that critical, high-priority interrupts are handled promptly, while lower priority interrupts wait their turn.</li>
+</ul>
+</li>
+<li>
+<p><strong>Interrupt Nesting</strong>: It's important to note that interrupts can be nested. This means that an interrupt can occur while another is being serviced. In such cases, the system keeps track of the nesting level and ensures that each interrupt is serviced in order of priority.</p>
+</li>
+</ol>
+<p>By using Priority Levels for Interrupts, operating systems can ensure that critical tasks are handled promptly, while less urgent tasks wait their turn, thereby maintaining system efficiency and responsiveness.</p>
+<p><a href="../Nesting/index.html">Nesting</a></p>
+<h2>Preemption (ISR)</h2>
+<p>Preemption in the context of Interrupts and Operating Systems refers to the process of temporarily suspending the current process (or task) that the CPU is executing, and transferring control to an Interrupt Service Routine (ISR). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Interrupt</strong>: An interrupt is a signal to the processor emitted by a hardware or software event indicating an event that needs immediate attention. For example, a keyboard press, a timer tick, or a network packet arrival.</p>
+</li>
+<li>
+<p><strong>Interrupt Service Routine (ISR)</strong>: This is a special function that the operating system (OS) or firmware calls in response to an interrupt. It's designed to handle the event that caused the interrupt and then return control to the previous process.</p>
+</li>
+<li>
+<p><strong>Preemption</strong>: When an interrupt occurs, the CPU temporarily stops executing the current process (the one that was running when the interrupt happened) and starts executing the ISR. This is the preemption part - the current process is &quot;preempted&quot; or temporarily suspended.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown of the process:</p>
+<ul>
+<li>The CPU is executing a process (Process A).</li>
+<li>An interrupt occurs, indicating an event that needs immediate attention.</li>
+<li>The CPU saves the current state of Process A (this is important so that Process A can resume where it left off later).</li>
+<li>The CPU jumps to the ISR to handle the interrupt.</li>
+<li>The ISR handles the event (e.g., reads data from a device, updates a timer, etc.).</li>
+<li>Once the ISR is done, it returns control to the OS.</li>
+<li>The OS restores the state of Process A and resumes its execution.</li>
+</ul>
+<p>This process ensures that the system can respond to important events in a timely manner, even when other processes are running. It's a key part of how operating systems manage multiple processes and devices.</p>
+<h2>Latency (Priority - Interrupts)</h2>
+<p>In the context of operating systems and interrupts, latency refers to the time delay experienced by a system when it's waiting for an event to occur. In the case of interrupts, which are signals sent to a processor to temporarily stop its current process and handle a different task, latency is the time taken from when an interrupt is generated until the processor starts servicing it.</p>
+<p>Priority-based interrupt handling is a mechanism used to manage multiple interrupts with varying importance. Here's how it works in relation to latency:</p>
+<ol>
+<li>
+<p><strong>Interrupt Priority Levels</strong>: The system has a hierarchy of interrupt priority levels. Higher priority levels are served first, reducing the latency for critical tasks.</p>
+</li>
+<li>
+<p><strong>Interrupt Latency</strong>: For a high-priority interrupt, the latency is lower because the system will drop whatever it's doing to service the interrupt as soon as possible. For lower-priority interrupts, the latency can be higher as they have to wait for their turn.</p>
+</li>
+<li>
+<p><strong>Interrupt Acknowledgment</strong>: Once an interrupt is serviced, the system sends an acknowledgment to the device that generated the interrupt. This also contributes to the total interrupt latency.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When an interrupt occurs, the system needs to save the current process's state (context) and load the new process's state. This context switching also adds to the interrupt latency.</p>
+</li>
+</ol>
+<p>In summary, priority-based interrupts help manage the latency by ensuring that critical tasks are serviced quickly, while less urgent tasks can wait. However, even with this mechanism, some latency is inevitable due to the nature of interrupt handling and context switching.</p>
+<p><a href="../Context_Switching__Interrupts/index.html">Context Switching (Interrupts)</a></p>
+<h2>Real-Time Systems (Priority - Interrupts)</h2>
+<p>Real-Time Systems with Priority-Based Interrupts in the context of Operating Systems refer to systems that must guarantee a response within a specific time constraint, often used in critical applications like avionics, automotive, and medical devices. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: In operating systems, an interrupt is a signal to the processor emitted by a hardware or software event. It temporarily stops the current process, saves its state, and transfers control to an Interrupt Service Routine (ISR) to handle the event.</p>
+</li>
+<li>
+<p><strong>Real-Time Systems</strong>: These systems have strict timing requirements. They are categorized into:</p>
+<ul>
+<li><strong>Hard Real-Time</strong>: Missing a deadline is catastrophic (e.g., aircraft control systems).</li>
+<li><strong>Soft Real-Time</strong>: Missing a deadline is noticeable but not catastrophic (e.g., streaming audio or video).</li>
+</ul>
+</li>
+<li>
+<p><strong>Priority-Based Interrupts</strong>: To manage multiple interrupts and meet real-time constraints, a priority scheme is used. Each interrupt has a priority level, and the OS serves interrupts in order of priority:</p>
+<ul>
+<li><strong>Highest Priority</strong>: Critical tasks that must complete quickly (e.g., sensor data processing).</li>
+<li><strong>Lower Priority</strong>: Less critical tasks (e.g., user interface updates).</li>
+</ul>
+</li>
+</ol>
+<p>Here's how it works:</p>
+<ul>
+<li>An interrupt occurs, and the OS checks its priority.</li>
+<li>If the priority is higher than the current process, the OS saves the current process's state and starts the ISR for the interrupt.</li>
+<li>The ISR executes and, if necessary, preempts lower-priority tasks or processes to ensure the high-priority task completes within its deadline.</li>
+<li>Once the ISR finishes, the OS restores the previous process's state and resumes its execution.</li>
+</ul>
+<p>This priority-based approach helps real-time systems manage multiple interrupts and meet their strict timing requirements. However, it's crucial to design the system carefully to avoid priority inversion and other scheduling issues that could lead to missed deadlines.</p>
+
+</body>
+</html>

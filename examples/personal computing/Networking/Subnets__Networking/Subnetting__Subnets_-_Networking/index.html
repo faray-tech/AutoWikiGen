@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Subnetting (Subnets - Networking)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Subnetting (Subnets - Networking)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Subnetting, also known as subnetting or network segmentation, is a process in networking where a larger network is divided into smaller, more manageable subnetworks, or subnets. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goals of subnetting are:</p>
+<ul>
+<li><strong>Efficiency</strong>: To reduce the size of routing tables and improve routing efficiency.</li>
+<li><strong>Security</strong>: To isolate network segments and control traffic flow.</li>
+<li><strong>Management</strong>: To simplify network management and troubleshooting.</li>
+</ul>
+</li>
+<li>
+<p><strong>IP Addressing</strong>: Subnetting is done at the IP address level. An IP address consists of two parts: the network address and the host address. For example, in the IP address 192.168.1.100, 192.168.1 is the network address, and 100 is the host address.</p>
+</li>
+<li>
+<p><strong>Subnet Mask</strong>: To create subnets, we borrow bits from the host portion of the IP address to create a new subnet mask. This mask determines the size of the subnet and the number of hosts it can contain. For instance, if we borrow 1 bit from the host portion of a /24 network (255.255.255.0), we get a /25 network (255.255.255.128), which can contain 126 hosts.</p>
+</li>
+<li>
+<p><strong>Subnet Ranges</strong>: Each subnet has a range of IP addresses. For example, a /25 subnet of 192.168.1.0 would have the following range:</p>
+<ul>
+<li>Network Address: 192.168.1.0</li>
+<li>First Usable IP: 192.168.1.1</li>
+<li>Last Usable IP: 192.168.1.126</li>
+<li>Broadcast Address: 192.168.1.127</li>
+</ul>
+</li>
+<li>
+<p><strong>Subnet Calculation</strong>: The number of subnets and hosts per subnet can be calculated using the following formulas:</p>
+<ul>
+<li>Number of Subnets = 2^(borrowed bits) - 2</li>
+<li>Number of Hosts per Subnet = 2^(host bits) - 2</li>
+</ul>
+</li>
+</ol>
+<p>For example, in a /25 network:</p>
+<ul>
+<li>Number of Subnets = 2^1 - 2 = 2 - 2 = 0 (only one subnet)</li>
+<li>Number of Hosts per Subnet = 2^7 - 2 = 128 - 2 = 126</li>
+</ul>
+<h2>IP Addresses (Subnetting)</h2>
+<p>IP Addresses and subnetting are fundamental concepts in networking. Let's break them down:</p>
+<ol>
+<li>
+<p><strong>IP Addresses</strong>: An IP (Internet Protocol) address is a unique numerical identifier assigned to each device connected to a computer network. It's used to identify and locate devices on a network. There are two versions of IP addresses in use today: IPv4 and IPv6.</p>
+<ul>
+<li>
+<p><strong>IPv4</strong>: This is the older version, using 32 bits, and is written as four decimal numbers separated by periods (e.g., 192.168.1.1). However, due to the exhaustion of available addresses, IPv4 is being phased out.</p>
+</li>
+<li>
+<p><strong>IPv6</strong>: This is the newer version, using 128 bits, and is written as eight groups of four hexadecimal digits separated by colons (e.g., 2001:0db8:85a3:0000:0000:8a2e:0370:7334). IPv6 has a much larger address space, making it more suitable for the increasing number of devices connected to the internet.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Subnets (Subnetworks)</strong>: A subnet is a range of IP addresses used to divide a larger IP network into smaller subnetworks. This is done to increase the efficiency of routing and to make network management easier.</p>
+<ul>
+<li><strong>Subnetting</strong>: This is the process of dividing a larger IP network into smaller subnets. It involves borrowing bits from the host portion of an IP address to create additional network addresses. The number of bits borrowed determines the number of subnets and the number of hosts per subnet.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example of subnetting with IPv4:</p>
+<pre><code>- Let's say we have the network 192.168.0.0 with a subnet mask of 255.255.255.0 (or /24 in CIDR notation). This network can accommodate 254 hosts (from 192.168.0.1 to 192.168.0.254).
+
+- If we want to create four subnets, we borrow 2 bits from the host portion. This gives us four possible subnet IDs (00, 01, 10, 11) and 62 hosts per subnet.
+
+- The new subnet mask would be 255.255.255.192 (or /26 in CIDR notation), and the four subnets would be:
+        - 192.168.0.0/26 (00)
+        - 192.168.0.64/26 (01)
+        - 192.168.0.128/26 (10)
+        - 192.168.0.192/26 (11)
+</code></pre>
+<h2>Subnet Masks</h2>
+<p>In networking, a subnet mask is a number that defines a range of IP addresses that can be used within a specific network. It's a 32-bit number that works in conjunction with an IP address to identify which part of the address is the network portion and which part is the host portion.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li><strong>IP Address</strong>: This is a unique identifier for a device on a network, like 192.168.1.1.</li>
+<li><strong>Subnet Mask</strong>: This is a number that helps divide the IP address into network and host portions. For example, the subnet mask 255.255.255.0 (or /24 in CIDR notation) means that the first 24 bits of the IP address are used for the network, and the last 8 bits are used for the host.</li>
+</ol>
+<p>Here's how it works with the IP address 192.168.1.1 and subnet mask 255.255.255.0:</p>
+<ul>
+<li>Network: 192.168.1.0 (First 24 bits of the IP address)</li>
+<li>Host: 1 (Last 8 bits of the IP address)</li>
+</ul>
+<p>So, all IP addresses from 192.168.1.1 to 192.168.1.254 belong to the same network. This is useful for routing traffic within a network and for managing IP addresses efficiently.</p>
+<h2>CIDR (Subnetting)</h2>
+<p>CIDR, which stands for Classless Inter-Domain Routing, is a method used in Internet Protocol (IP) addressing to create subnets. It's a way of dividing a larger IP network into smaller subnetworks, or subnets, for better routing efficiency and network management.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Addressing</strong>: An IP address is a unique identifier for devices connected to the internet. It's a 32-bit number, typically written as four decimal numbers separated by periods (e.g., 192.168.1.1).</p>
+</li>
+<li>
+<p><strong>Subnetting</strong>: Before CIDR, IP addresses were divided into classes (A, B, C, etc.), which had fixed subnet sizes. CIDR introduced a more flexible method. It allows any IP address to be divided into subnets of any size, as long as the total number of subnets and the number of hosts in each subnet are both powers of 2.</p>
+</li>
+<li>
+<p><strong>CIDR Notation</strong>: CIDR notation is a compact representation of an IP address and its associated routing prefix. It's written as an IP address followed by a slash and the number of bits in the network prefix (e.g., 192.168.1.0/24). The number after the slash indicates the size of the subnet.</p>
+<ul>
+<li>In the example 192.168.1.0/24, the first 24 bits are used for the network address, and the remaining 8 bits are used for host addresses within that network.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of CIDR</strong>: CIDR allows for more efficient use of IP addresses and reduces the size of routing tables. It also simplifies network management by allowing subnets to be created in a more flexible manner.</p>
+</li>
+</ol>
+<p>In essence, CIDR is a way to create subnets that provides more flexibility and efficiency in IP address management and routing.</p>
+<h2>Subnets (Subnetting)</h2>
+<p>In networking, a subnet, short for &quot;subnetwork,&quot; is a range of IP addresses used within a larger network. Subnetting is the process of dividing a single IP network into smaller subnetworks, or subnets.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Address Range</strong>: An IP address is a unique identifier for devices connected to the internet. It consists of four numbers separated by periods (e.g., 192.168.1.1). These numbers are divided into two parts: the network address and the host address.</p>
+</li>
+<li>
+<p><strong>Subnet Mask</strong>: To divide a network into subnets, we use a subnet mask. A subnet mask is a number that tells us how many bits in the IP address are used for the network portion and how many are used for the host portion. For example, a subnet mask of 255.255.255.0 (or /24 in CIDR notation) means that the first 24 bits are used for the network, and the last 8 bits are used for the hosts.</p>
+</li>
+<li>
+<p><strong>Subnet Calculation</strong>: To calculate the number of subnets and hosts per subnet, we use the formula 2^(number of bits borrowed from the host portion) for subnets, and 2^(number of bits left for the host portion) - 2 for hosts. For instance, if we borrow 2 bits from the host portion of a /24 network, we get a /26 network. This gives us 2^(26-24) = 4 subnets, and 2^(24-26) - 2 = 62 hosts per subnet.</p>
+</li>
+<li>
+<p><strong>Purpose of Subnetting</strong>: Subnetting serves several purposes, including:</p>
+<ul>
+<li><strong>Efficient IP Address Use</strong>: It allows for more efficient use of IP addresses by allocating only as many addresses as needed to a particular network segment.</li>
+<li><strong>Traffic Control</strong>: It helps control network traffic by containing broadcast traffic within smaller subnets.</li>
+<li><strong>Security</strong>: It provides an additional layer of security by isolating different parts of a network from each other.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, subnetting is a way to divide a larger network into smaller, more manageable parts, improving IP address efficiency, traffic control, and security.</p>
+<h2>Network Bits</h2>
+<p>In networking, a subnet, short for &quot;subnetwork,&quot; is a range of IP addresses used to divide a network into smaller, more manageable parts. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Addresses</strong>: An IP address is a unique identifier for devices connected to the internet. It's a numerical label assigned to each device, like a phone number for computers. For example, 192.168.1.1 is an IP address.</p>
+</li>
+<li>
+<p><strong>Subnets</strong>: A subnet is a portion of an IP address range that's divided using a subnet mask. For instance, if you have the IP range 192.168.1.1 to 192.168.1.255, you can divide this into smaller subnets. Each subnet can then be used to create a separate network segment.</p>
+</li>
+<li>
+<p><strong>Subnet Mask</strong>: A subnet mask is a number that defines the size of the network and the size of the host portion of the IP address. It's usually written in dotted-decimal notation, like an IP address. For example, 255.255.255.0 is a common subnet mask.</p>
+</li>
+<li>
+<p><strong>Subnet Calculation</strong>: To calculate the number of subnets and hosts in a subnet, you can use the formula 2^(number of bits in the subnet mask) - 2. For example, with a /24 subnet (which uses the first 24 bits for the network and the last 8 for hosts), you'd have 2^8 - 2 = 254 hosts per subnet.</p>
+</li>
+<li>
+<p><strong>Purpose of Subnets</strong>: Subnets are used to:</p>
+<ul>
+<li><strong>Organize networks</strong>: They help in managing and organizing large networks by dividing them into smaller, more manageable parts.</li>
+<li><strong>Improve routing efficiency</strong>: Subnets can reduce the size of routing tables by allowing routers to know the destination of a packet based on the subnet it's in.</li>
+<li><strong>Control broadcast traffic</strong>: Broadcast traffic is limited to the subnet, reducing network congestion.</li>
+</ul>
+</li>
+</ol>
+<h2>Broadcast Address (Subnet Mask)</h2>
+<p>In networking, a Broadcast Address is a special IP address within a subnet that allows data to be sent to all devices on that subnet. It's used when a device needs to communicate with every other device on the same network segment.</p>
+<p>In the context of Subnets, a Broadcast Address is determined by the Subnet Mask. The Subnet Mask is a 32-bit number that defines the size of the network and the range of valid IP addresses within that network. It's used to divide a network into smaller subnets.</p>
+<p>To calculate the Broadcast Address, you perform a bitwise NOT operation on the Subnet Mask and then perform a bitwise OR operation with the Network Address (the first IP address in the subnet range). Here's a simple breakdown:</p>
+<ol>
+<li>Calculate the Network Address by performing a bitwise AND operation between the IP address and the Subnet Mask.</li>
+<li>Calculate the Broadcast Address by performing a bitwise NOT operation on the Subnet Mask, and then performing a bitwise OR operation with the Network Address.</li>
+</ol>
+<p>For example, if you have a Subnet Mask of 255.255.255.0 (or /24 in CIDR notation), and your Network Address is 192.168.1.0, the Broadcast Address would be 192.168.1.255.</p>
+<p>Here's how you calculate it:</p>
+<ul>
+<li>Network Address: 192.168.1.0</li>
+<li>Subnet Mask: 255.255.255.0</li>
+<li>Broadcast Address: 192.168.1.255</li>
+</ul>
+<p>This means that any data sent to the IP address 192.168.1.255 will be received by all devices on the 192.168.1.0/24 subnet.</p>
+<h2>Usable IP Range (Subnetting)</h2>
+<p>In networking, an IP address is a unique identifier for devices connected to a network. An IP address consists of four numbers separated by periods, such as 192.168.1.1. The first part of the IP address, known as the network address or subnet, identifies the network that the device is connected to.</p>
+<p>Usable IP Range, also known as Subnetting, is the process of dividing a single IP network into smaller subnetworks, or subnets. This is done by borrowing bits from the host portion of the IP address to create additional network addresses.</p>
+<p>For example, consider an IP address with a default subnet mask of 255.255.255.0 (or /24 in CIDR notation). This means that the first 24 bits are used for the network address, and the remaining 8 bits are used for the host address. If we want to create two subnets, we can borrow one bit from the host portion to create two new network addresses. This would give us a subnet mask of 255.255.255.128 (or /23 in CIDR notation).</p>
+<p>The usable IP range for each subnet would then be:</p>
+<ul>
+<li>Subnet 1: 192.168.1.1 - 192.168.1.126 (126 usable IP addresses)</li>
+<li>Subnet 2: 192.168.1.129 - 192.168.1.254 (126 usable IP addresses)</li>
+</ul>
+<p>The first and last IP addresses in each subnet are not usable. The first address is the network address, and the last address is the broadcast address. This is why we have 126 usable IP addresses in each subnet, not 128.</p>
+<p>Subnetting allows for more efficient use of IP addresses and better network organization. It is a crucial concept in network design and management.</p>
+<h2>Network Size</h2>
+<p>In networking, a subnet, short for &quot;subnetwork,&quot; is a range of IP addresses used to divide a network into smaller, more manageable parts. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Address Range</strong>: An IP address is a unique identifier for devices on a network. For example, an IPv4 address is a 32-bit number that looks like this: 192.168.1.1. A subnet is a range of these IP addresses.</p>
+</li>
+<li>
+<p><strong>Subnet Mask</strong>: To define a subnet, you use a subnet mask, which is a 32-bit number that divides the IP address into two parts: the network portion and the host portion. For instance, a subnet mask of 255.255.255.0 (or /24 in CIDR notation) means the first 24 bits are for the network, and the last 8 bits are for the hosts.</p>
+</li>
+<li>
+<p><strong>Network Size</strong>: The size of a subnet, or the number of hosts it can accommodate, depends on the subnet mask used. Here's a simple breakdown:</p>
+<ul>
+<li>/24 (255.255.255.0) subnet can have 254 usable host addresses.</li>
+<li>/16 (255.255.0.0) subnet can have 65,534 usable host addresses.</li>
+<li>/8 (255.0.0.0) subnet can have 16,777,214 usable host addresses.</li>
+</ul>
+</li>
+<li>
+<p><strong>Purpose</strong>: Subnets are used to organize networks, improve routing efficiency, and enhance security. They allow network administrators to control traffic flow and isolate parts of the network from each other.</p>
+</li>
+</ol>
+<p>In summary, the size of a subnet determines how many devices can be uniquely identified and connected within that specific network segment.</p>
+<h2>Subnet Calculation (Subnetting)</h2>
+<p>Subnetting, also known as Subnet Calculation, is a process in networking where a single IP network is divided into smaller subnetworks, or subnets. This is done by borrowing bits from the host portion of the IP address to create additional network addresses. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Address Structure</strong>: An IP address consists of two parts - the network portion and the host portion. For example, in an IPv4 address like 192.168.1.0/24, the first 24 bits represent the network, and the remaining 8 bits represent the host.</p>
+</li>
+<li>
+<p><strong>Subnet Mask</strong>: The subnet mask is used to define the size of the network and host portions. In the above example, the subnet mask is 255.255.255.0, which means the first 24 bits are for the network, and the last 8 bits are for the hosts.</p>
+</li>
+<li>
+<p><strong>Subnetting</strong>: When we subnet, we borrow bits from the host portion to create more network addresses. For instance, if we want to create two subnets from the network 192.168.1.0/24, we can borrow 1 bit from the host portion. This means we'll have 23 bits for the network and 9 bits for the hosts. The new subnet mask would be 255.255.255.224 (/27 in CIDR notation).</p>
+</li>
+<li>
+<p><strong>Subnet Calculation</strong>: To calculate the subnets, we divide the host range by 2 for each bit we borrow. In our example, we borrowed 1 bit, so we divide the 256 hosts (2^8) by 2, resulting in 128 hosts per subnet. The two subnets would be:</p>
+<ul>
+<li>192.168.1.0/27 (Network address: 192.168.1.0, Broadcast address: 192.168.1.127, Host range: 192.168.1.1 - 192.168.1.126)</li>
+<li>192.168.1.128/27 (Network address: 192.168.1.128, Broadcast address: 192.168.1.255, Host range: 192.168.1.129 - 192.168.1.254)</li>
+</ul>
+</li>
+</ol>
+<p>Subnetting allows for more efficient use of IP addresses and better network organization and control. It's a fundamental concept in networking and is used extensively in network design and administration.</p>
+<h2>IP Routing (Subnetting)</h2>
+<p>IP Routing, also known as Inter-Process Communication (IPC), is a method used in networking to direct data packets between devices on different networks. It's a fundamental process that enables communication between devices connected to different networks.</p>
+<p>In the context of subnets, IP routing becomes crucial. A subnet, or subnetwork, is a logically or physically defined part of an IP network. It's a way to divide a large network into smaller, more manageable parts. Here's how IP routing works with subnets:</p>
+<ol>
+<li>
+<p><strong>Subnetting</strong>: When you create a subnet, you're essentially dividing a single IP address range into smaller ranges. This is done by borrowing bits from the host portion of the IP address to create a new subnet mask. For example, if you have a /24 network (255.255.255.0 subnet mask), you can create four /26 subnets by borrowing two bits from the host portion. This gives you four times as many usable IP addresses in each subnet.</p>
+</li>
+<li>
+<p><strong>Routing Tables</strong>: Routers use routing tables to determine where to send data packets. Each entry in the routing table contains a destination IP address range (network) and the next hop router to send packets to. When a router receives a packet, it looks at the destination IP address, compares it to the ranges in its routing table, and forwards the packet to the appropriate next hop.</p>
+</li>
+<li>
+<p><strong>Subnet Routing</strong>: When routing between subnets, the router uses the subnet mask to determine which part of the IP address is the network portion and which is the host portion. It then uses this information to match the destination IP address to the correct entry in its routing table. For example, if you have two subnets, 192.168.1.0/24 and 192.168.2.0/24, the router will forward packets to the appropriate next hop based on whether the destination IP address falls within the 192.168.1.0/24 or 192.168.2.0/24 range.</p>
+</li>
+</ol>
+<p>In summary, IP routing in the context of subnets involves dividing a large network into smaller, more manageable parts (subnetting), and then using routing tables to determine how to forward data packets between these subnets. This process enables efficient and effective communication between devices on different subnets within a network.</p>
+
+</body>
+</html>

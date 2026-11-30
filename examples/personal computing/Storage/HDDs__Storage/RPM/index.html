@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>RPM</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>RPM</h1>
+<p><a href="../index.html">Back</a></p>
+<p>RPM, or Revolutions Per Minute, in the context of storage, typically refers to the rotational speed of a hard disk drive (HDD). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Rotation Speed</strong>: Hard disk drives have platters (discs) that store data. These platters spin at a certain speed, measured in RPM.</p>
+</li>
+<li>
+<p><strong>Common RPM Speeds</strong>: Most modern HDDs have rotational speeds of 5400 RPM or 7200 RPM. Some enterprise-grade drives can go up to 15,000 RPM.</p>
+</li>
+<li>
+<p><strong>Impact on Performance</strong>: The RPM speed can affect the performance of the drive. Generally, a higher RPM means faster data access and better performance. However, it also means more noise and heat, and potentially shorter drive lifespan due to increased wear and tear.</p>
+</li>
+<li>
+<p><strong>Solid State Drives (SSDs)</strong>: Unlike HDDs, SSDs don't have moving parts, so they don't have an RPM. They use flash memory to store data, which provides much faster access times compared to HDDs.</p>
+</li>
+</ol>
+<h2>Snapshots (RPM)</h2>
+<p>In the context of Hard Disk Drives (HDDs), Snapshots in Redundant Array of Independent Disks (RPM) technology refer to a feature that allows you to capture the state of an HDD at a specific point in time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Point-in-Time Copy</strong>: Snapshots create a point-in-time copy of the data on the HDD. This means that at the moment the snapshot is taken, all the data on the disk is preserved exactly as it was at that moment.</p>
+</li>
+<li>
+<p><strong>Space Efficiency</strong>: Snapshots in RPM technology are space-efficient. They only store the changes that occur after the snapshot is taken, not the entire data set. This is achieved through a process called &quot;copy-on-write,&quot; where new data is written to a new location, and the old data is marked as invalid but not immediately removed.</p>
+</li>
+<li>
+<p><strong>Recovery Point Objective (RPO)</strong>: Snapshots help achieve a low RPO, which is the maximum acceptable amount of data loss in case of an unplanned interruption. If a snapshot is taken every hour, for example, the most data you could lose in case of an interruption would be the data created in the last hour.</p>
+</li>
+<li>
+<p><strong>Rollback</strong>: If a problem occurs, you can &quot;roll back&quot; to a previous snapshot, effectively restoring the HDD to a known good state. This can be useful in case of accidental deletions, software bugs, or other data corruption issues.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Snapshots are commonly used in backup and disaster recovery strategies, as they allow for frequent, consistent data protection. They're also used in virtualization and cloud storage to provide quick recovery points and enable features like instant cloning of virtual machines.</p>
+</li>
+</ol>
+<p><a href="../../RAID__Storage/index.html">RAID (Storage)</a></p>
+<h2>LUN (Storage - File Management)</h2>
+<p>In the context of storage and file management, a Logical Unit Number (LUN) is a unique identifier used to access logical units on a storage device. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Logical Unit</strong>: A logical unit is a unit of storage that can be addressed by the host system. It could be a single disk, a portion of a disk, or a collection of disks (like a RAID group).</p>
+</li>
+<li>
+<p><strong>Logical Unit Number (LUN)</strong>: A LUN is a unique identifier assigned to each logical unit. It's used by the host system to address and manage these logical units. Each LUN is mapped to a specific physical storage location on the storage device.</p>
+</li>
+</ol>
+<p>In file management, LUNs are important because they allow you to:</p>
+<ul>
+<li>
+<p><strong>Organize Data</strong>: You can create multiple LUNs to separate different types of data or applications. For example, you might have one LUN for your operating system, another for user data, and another for backups.</p>
+</li>
+<li>
+<p><strong>Manage Storage</strong>: LUNs allow you to manage storage resources more effectively. You can expand, shrink, or migrate LUNs as needed without affecting other LUNs.</p>
+</li>
+<li>
+<p><strong>Implement Redundancy</strong>: LUNs can be used to create RAID groups, providing data redundancy and improving data integrity.</p>
+</li>
+<li>
+<p><strong>Access Control</strong>: LUNs can be mapped to specific hosts or host groups, providing a level of access control to the storage resources.</p>
+</li>
+</ul>
+<p>In essence, LUNs provide a way to logically organize and manage physical storage resources in a way that's convenient and efficient for the host system.</p>
+<h2>iSCSI (Tracks)</h2>
+<p>iSCSI (Internet Small Computer System Interface) is a protocol used for connecting computer storage devices over an IP network. In the context of Hard Disk Drives (HDDs), iSCSI allows you to create a storage area network (SAN) where multiple computers can access the same HDD storage resources.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>iSCSI Target</strong>: This is the HDD or storage array that you want to share. It's connected to an iSCSI target adapter, which converts the HDD's data into iSCSI protocol format.</p>
+</li>
+<li>
+<p><strong>iSCSI Initiator</strong>: This is the computer or server that wants to access the shared storage. It has an iSCSI initiator adapter that sends iSCSI commands to the target.</p>
+</li>
+<li>
+<p><strong>iSCSI Protocol</strong>: This is the language used by the initiator and target to communicate. It's similar to SCSI commands used in direct-attached storage, but sent over IP networks instead of a direct connection.</p>
+</li>
+<li>
+<p><strong>iSCSI LUNs (Logical Unit Numbers)</strong>: These are virtual storage devices that can be created on the iSCSI target. Each LUN appears as a separate HDD to the initiator, allowing you to create a virtual storage pool or provide isolated storage to different initiators.</p>
+</li>
+</ol>
+<p>So, in essence, iSCSI allows you to treat HDDs as network resources, providing flexibility, scalability, and shared storage capabilities in a way that's similar to how NAS (Network-Attached Storage) works, but with the performance and direct control of a SAN.</p>
+<h2>Fibre Channel (RPM)</h2>
+<p>Fibre Channel (FC) is a high-speed, flexible, and reliable data transfer protocol primarily used in storage area networks (SANs) for connecting computer storage devices, such as hard disk drives (HDDs), to servers. In the context of HDDs, Fibre Channel is often used in the form of Fibre Channel Peripheral (FCP) or N_Port ID Virtualization (NPIV) protocols, which allow multiple HDDs to be connected to a single Fibre Channel port on a server, increasing storage capacity and efficiency.</p>
+<p>Here's a brief explanation of Fibre Channel in relation to HDDs:</p>
+<ol>
+<li>
+<p><strong>High Speed</strong>: Fibre Channel operates at high speeds, ranging from 1 Gbps to 32 Gbps, ensuring fast data transfer rates between HDDs and servers. This is crucial for applications that require high I/O performance, such as databases and virtual machine storage.</p>
+</li>
+<li>
+<p><strong>Reliability</strong>: Fibre Channel uses a point-to-point topology, which means each HDD is connected directly to the server, providing a dedicated path for data transfer. This reduces the risk of data loss and improves reliability compared to shared storage solutions like iSCSI or NAS.</p>
+</li>
+<li>
+<p><strong>Scalability</strong>: Fibre Channel allows for easy scalability by enabling the addition of more HDDs or storage enclosures to the SAN. This is achieved through features like Fabric Shortest Path First (FSPF) routing and zoning, which help manage and simplify the growing storage network.</p>
+</li>
+<li>
+<p><strong>Flexibility</strong>: Fibre Channel supports various storage protocols, including SCSI, allowing it to work with a wide range of HDDs and other storage devices. It also supports features like LUN masking and zoning, providing flexibility in managing storage resources.</p>
+</li>
+<li>
+<p><strong>Cost</strong>: While Fibre Channel offers high performance and reliability, it can be more expensive than other storage protocols like iSCSI due to the need for specialized hardware and switches. However, the investment can be justified in environments where high-speed, low-latency, and high-availability storage is required.</p>
+</li>
+</ol>
+<p>In summary, Fibre Channel is a robust and high-speed data transfer protocol used in storage area networks to connect hard disk drives to servers, providing a reliable and scalable storage solution for demanding applications.</p>
+<h2>SAN (Storage - File Management)</h2>
+<p>Sure, I'd be happy to explain Storage Area Network (SAN) in the context of file management.</p>
+<p>A Storage Area Network (SAN) is a dedicated network that provides access to consolidated, block-level data storage. It's a high-speed network that connects storage devices such as disk arrays, tape libraries, and servers. Here's how it relates to file management:</p>
+<ol>
+<li>
+<p><strong>Block-Level Access</strong>: Unlike a traditional file server or NAS (Network-Attached Storage) that provides file-level access, a SAN provides block-level access. This means it presents storage as raw, unformatted blocks rather than as files. This can lead to better performance and more efficient use of storage resources.</p>
+</li>
+<li>
+<p><strong>Shared Storage</strong>: SAN allows multiple servers to access the same storage devices simultaneously. This is particularly useful in environments where multiple servers need to access the same data, such as in a clustered server environment or a virtualized server environment.</p>
+</li>
+<li>
+<p><strong>High Performance and Availability</strong>: SANs typically use Fibre Channel or iSCSI protocols, which are designed for high-speed, low-latency data transfer. This makes them ideal for applications that require high performance and low latency, such as databases and virtual machine storage. Additionally, SANs often include redundant components to ensure high availability.</p>
+</li>
+<li>
+<p><strong>Centralized Management</strong>: SANs allow for centralized management of storage resources. This can make it easier to manage storage, ensure data consistency, and simplify backup and recovery processes.</p>
+</li>
+</ol>
+<p>In terms of file management, a SAN is often used in conjunction with a file server or NAS. The SAN provides the high-speed, shared storage, while the file server or NAS provides the file-level access and management. This combination can provide the best of both worlds: high performance and efficient use of storage resources, along with the convenience and familiarity of file-level access.</p>
+<p>Here's a simple analogy: Imagine a library (SAN) with many books (storage). You can't read the books directly from the library (block-level access), but you can use a librarian (file server/NAS) to access and read the books (files) for you.</p>
+<h2>NAS (Data Backup - Storage - Hardware)</h2>
+<p>NAS, or Network-Attached Storage, is a dedicated storage device that connects to a network, providing centralized data storage and sharing capabilities. In the context of storage hardware, NAS devices are typically used for:</p>
+<ol>
+<li>
+<p><strong>Data Backup</strong>: NAS devices allow users to back up data from multiple computers on the network to a single, centralized location. This is particularly useful for protecting important files and ensuring data redundancy. Many NAS systems support automated backup schedules and can also serve as a backup destination for cloud storage services.</p>
+</li>
+<li>
+<p><strong>Data Storage</strong>: NAS devices provide a large amount of storage space, often expandable through additional drives, for storing and sharing files across the network. They are commonly used in homes, small to medium-sized businesses, and even in enterprise environments for storing and serving files to users.</p>
+</li>
+<li>
+<p><strong>Hardware</strong>: NAS devices are hardware appliances that contain one or more hard drives and a network interface. They run a lightweight operating system designed for file storage and sharing. Some NAS devices also offer additional features like media streaming, virtualization, and even limited virtual machine support. Popular NAS manufacturers include Synology, QNAP, Western Digital (WD), and Netgear.</p>
+</li>
+</ol>
+<p>In terms of hardware, NAS devices can be further categorized into:</p>
+<ul>
+<li><strong>Single-bay NAS</strong>: These have one drive bay and are typically used for smaller amounts of data or as a backup destination.</li>
+<li><strong>Multi-bay NAS</strong>: These have multiple drive bays, allowing for larger storage capacities and data redundancy through RAID configurations.</li>
+<li><strong>Expansion NAS</strong>: These devices can be expanded with additional drive enclosures to increase capacity.</li>
+</ul>
+<p>NAS devices connect to the network via Ethernet (and sometimes Wi-Fi) and can be accessed using file sharing protocols like SMB/CIFS (Windows), NFS (Linux/Mac), or AFP (Mac). They also typically have a web-based interface for management and configuration.</p>
+<h2>Deduplication (RPM)</h2>
+<p>Deduplication in the context of Hard Disk Drives (HDDs) is a data storage technique used to optimize space by identifying and eliminating redundant data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Identifying Duplicates</strong>: Deduplication works by comparing data at a block level. It divides the data into fixed-size chunks or blocks and compares them. If it finds identical blocks, it identifies them as duplicates.</p>
+</li>
+<li>
+<p><strong>Eliminating Duplicates</strong>: Once duplicates are identified, the system keeps only one unique instance of the data and replaces the other duplicates with a reference to the unique instance. This process is called deduplication.</p>
+</li>
+<li>
+<p><strong>Reducing Storage Space</strong>: By eliminating redundant data, deduplication can significantly reduce the amount of storage space required. This is particularly useful in environments where data is frequently duplicated, such as backup systems or virtual machine storage.</p>
+</li>
+<li>
+<p><strong>RPM (Ratio of Deduplicated Data)</strong>: RPM is a metric used to measure the effectiveness of deduplication. It's calculated as the ratio of deduplicated data to the total data processed. For example, an RPM of 5:1 means that for every 5 bytes of data processed, 1 byte of unique data is stored.</p>
+</li>
+</ol>
+<p>Here's a simple example: If you have three identical files (each 100 bytes), without deduplication, you'd use 300 bytes of storage. With deduplication, you'd only need 100 bytes (one unique instance of the data) plus a small amount of metadata to reference the duplicates, resulting in significant space savings.</p>
+<h2>Thin Provisioning (RPM)</h2>
+<p>Thin Provisioning, also known as Real-time Provisioning Management (RPM), is a storage management technique used in the context of Hard Disk Drives (HDDs) and other storage devices. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Traditional Provisioning</strong>: In traditional storage provisioning, when you create a volume or LUN (Logical Unit Number) on an HDD, you allocate a fixed amount of storage space from the physical disk. This means that if you allocate 1TB, even if you only use 100GB, the 1TB space is reserved and can't be used for anything else.</p>
+</li>
+<li>
+<p><strong>Thin Provisioning (RPM)</strong>: Thin Provisioning, or RPM, works differently. When you create a volume or LUN, you only allocate the actual space that you use. For example, if you create a 1TB volume but only use 100GB, only 100GB of physical space is used on the HDD. The rest of the 900GB is available for other volumes or can be reclaimed by the system.</p>
+</li>
+</ol>
+<p>Here are some key points about Thin Provisioning:</p>
+<ul>
+<li><strong>Efficient Use of Space</strong>: It allows for more efficient use of storage space as you only use what you need.</li>
+<li><strong>Overcommitment</strong>: It enables you to overcommit storage, meaning you can create volumes that are larger than the available physical space, as long as you don't use more than the physical space allows.</li>
+<li><strong>Automatic Expansion</strong>: Many systems with thin provisioning can automatically expand the physical space allocated to a volume as it fills up, up to the limit of the physical disk.</li>
+<li><strong>Potential Risks</strong>: While it has many benefits, thin provisioning also comes with risks. If you overcommit too much, you could run out of physical space, leading to performance issues or even data loss. Therefore, it's important to monitor usage and plan accordingly.</li>
+</ul>
+<p>In summary, Thin Provisioning (RPM) is a storage management technique that allows for more efficient use of space by only allocating what you use, and it can automatically expand as needed. However, it also comes with potential risks that need to be managed.</p>
+
+</body>
+</html>

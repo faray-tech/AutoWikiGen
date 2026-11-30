@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Git</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Git</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Git is a distributed version control system that helps manage changes to source code during software development. It's like a backup system for your project, but with some powerful features that make it much more than just a backup tool. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Version Control</strong>: Git keeps track of changes in your project by creating a series of snapshots, called commits. Each commit represents a specific state of your project at a particular point in time.</p>
+</li>
+<li>
+<p><strong>Distributed</strong>: Unlike some version control systems, Git doesn't rely on a central server to store all the versions of a project. Instead, every clone of a Git repository contains the full history of the project, making it highly fault-tolerant and efficient.</p>
+</li>
+<li>
+<p><strong>Branching and Merging</strong>: Git allows you to create separate branches for different features or experiments. You can switch between branches, work on them independently, and then merge changes back into the main branch when you're ready.</p>
+</li>
+<li>
+<p><strong>Staging Area</strong>: Before committing changes, Git allows you to select which changes you want to include in the next commit. This is done in the staging area, which helps you organize your commits and keep your commit history clean.</p>
+</li>
+<li>
+<p><strong>Undoing Changes</strong>: Git provides several ways to undo changes. You can revert commits, discard changes, or reset your project to a previous state.</p>
+</li>
+<li>
+<p><strong>Collaboration</strong>: Git makes it easy to collaborate with others. You can push your changes to a remote repository, pull changes from others, and resolve conflicts that arise from parallel changes.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: While Git isn't a traditional backup tool, it serves as a robust backup system for your project. It keeps a full history of all changes, allowing you to easily recover previous versions or discard unwanted changes.</p>
+</li>
+</ol>
+<p>In essence, Git is a powerful tool that helps manage changes to your project, making it easier to collaborate, experiment, and recover from mistakes. It's widely used in the software development community and is often integrated into other tools and platforms.</p>
+<h2>Branching (Git)</h2>
+<p>In the context of version control, particularly with Git, branching is a powerful feature that allows you to create separate lines of development. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Main Branches</strong>: Every Git project has a main branch, often called <code>master</code> (or <code>main</code> in some projects), which represents the official release version of your project.</p>
+</li>
+<li>
+<p><strong>Feature Branches</strong>: When you want to work on a new feature or fix a bug, you create a new branch from <code>master</code>. This branch is called a feature branch. It allows you to make changes without affecting the main line of development.</p>
+</li>
+<li>
+<p><strong>Branching and Switching</strong>: You can switch between branches using the <code>git checkout</code> or <code>git switch</code> command. This allows you to work on different features or fix bugs in isolation.</p>
+</li>
+<li>
+<p><strong>Merging</strong>: Once you've finished working on a feature branch, you can merge it back into <code>master</code> (or another branch). This combines the changes from your feature branch into the main line of development.</p>
+</li>
+<li>
+<p><strong>Branching for Backup</strong>: While branching is primarily used for managing different lines of development, it can also serve as a form of backup. Each branch is a snapshot of your project at a specific point in time, so if you need to revert to a previous state, you can simply switch to an older branch.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>You're working on <code>master</code> and make a commit.</li>
+<li>You create a new branch called <code>feature-new</code> and switch to it.</li>
+<li>You make some changes, commit them, and switch back to <code>master</code>.</li>
+<li>You merge <code>feature-new</code> into <code>master</code>, combining your changes into the main line of development.</li>
+</ul>
+<p>This way, you can keep your main branch stable while working on new features or fixes.</p>
+<h2>Stashing</h2>
+<p>Stashing in version control, specifically Git, is a way to save changes you've made locally that aren't ready to commit yet, but you need to switch to a different branch or clean up your working directory. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Why use Stash?</strong></p>
+<ul>
+<li>You want to switch to a different branch but don't want to commit your current changes.</li>
+<li>You want to clean up your working directory to see the differences introduced by a new commit.</li>
+<li>You want to save changes temporarily while you fix some other issue.</li>
+</ul>
+</li>
+<li>
+<p><strong>How to Stash:</strong></p>
+<ul>
+<li>To stash your changes, use the command <code>git stash save &quot;message&quot;</code>. The &quot;message&quot; is optional but helpful to describe what you're stashing.</li>
+<li>This command saves your changes (both staged and unstaged) and applies a patch to the current branch.</li>
+<li>Your working directory is now clean, and you can switch branches or perform other operations.</li>
+</ul>
+</li>
+<li>
+<p><strong>How to Apply a Stash:</strong></p>
+<ul>
+<li>To apply a stash, use <code>git stash apply</code>. This applies the most recently stashed changes to your working directory.</li>
+<li>To apply a specific stash, use <code>git stash apply stash@{n}</code>, where <code>n</code> is the stash number (e.g., <code>stash@{1}</code> for the most recent stash).</li>
+<li>After applying a stash, you can choose to drop it using <code>git stash drop</code> or keep it around for later use.</li>
+</ul>
+</li>
+<li>
+<p><strong>How to List and Delete Stashes:</strong></p>
+<ul>
+<li>To list all stashes, use <code>git stash list</code>. This shows a list of stashes with their corresponding numbers and messages.</li>
+<li>To delete a specific stash, use <code>git stash drop stash@{n}</code>.</li>
+<li>To delete all stashes, use <code>git stash clear</code>.</li>
+</ul>
+</li>
+</ol>
+<h2>Tagging</h2>
+<p>Tagging in version control, specifically in Git, is a way to mark a specific point in your project's history for easy reference. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Tags are used to mark specific points in your project's history, like releases or important commits. They serve as bookmarks that you can easily return to.</p>
+</li>
+<li>
+<p><strong>Types</strong>: Git supports two types of tags:</p>
+<ul>
+<li><strong>Lightweight Tags</strong>: These are simply a reference to a specific commit. They don't contain any additional information.</li>
+<li><strong>Annotated Tags</strong>: These are more useful as they contain a message, the tagger's name and email, and the date when the tag was created. They also allow you to add a GPG signature.</li>
+</ul>
+</li>
+<li>
+<p><strong>Creation</strong>: To create a tag, you use the <code>git tag</code> command followed by the tag name. For example, to create a lightweight tag for the current commit, you would use <code>git tag v1.0.0</code>. To create an annotated tag, you would use <code>git tag -a v1.0.0 -m &quot;Release version 1.0.0&quot;</code>.</p>
+</li>
+<li>
+<p><strong>Listing and Checking Out</strong>: You can list all tags with <code>git tag</code>. To checkout a specific tag, use <code>git checkout tags/v1.0.0</code>. This will place you in a detached HEAD state, meaning you're not on any branch. To create a new branch from a tag, you can use <code>git checkout -b new-branch v1.0.0</code>.</p>
+</li>
+<li>
+<p><strong>Pushing and Pulling</strong>: To push a tag to a remote repository, use <code>git push origin v1.0.0</code>. To pull tags from a remote repository, use <code>git fetch --all --tags</code> or <code>git fetch --tags</code> if you've already fetched all the data.</p>
+</li>
+</ol>
+<p>In summary, tagging is a way to mark specific points in your project's history, making it easier to reference and manage different versions or releases of your project.</p>
+<h2>Remotes</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>Remotes in the context of version control systems like Git are essentially remote repositories where you can store your project's code. They allow you to:</p>
+<ol>
+<li>
+<p><strong>Backup Your Code</strong>: The most basic function of a remote is to serve as a backup for your local code. If something happens to your local machine, your code is still safe on the remote.</p>
+</li>
+<li>
+<p><strong>Collaboration</strong>: Remotes facilitate collaboration among developers. You can push your changes to a remote, and others can pull those changes into their local repositories. This allows teams to work together on the same project without overwriting each other's changes.</p>
+</li>
+<li>
+<p><strong>Access Control</strong>: Remotes often come with access control features. You can set permissions to allow certain users to read, write, or manage the repository.</p>
+</li>
+</ol>
+<p>Here's a simple example of how you might interact with a remote using Git:</p>
+<ul>
+<li>
+<p>To add a remote to your local repository, you would use the command <code>git remote add origin &lt;remote_url&gt;</code>. The <code>origin</code> is a common name given to the first remote, and <code>&lt;remote_url&gt;</code> is the URL of the remote repository.</p>
+</li>
+<li>
+<p>To push your local changes to the remote, you would use <code>git push origin main</code> (or <code>master</code>, depending on your default branch name).</p>
+</li>
+<li>
+<p>To pull changes from the remote into your local repository, you would use <code>git pull origin main</code>.</p>
+</li>
+</ul>
+<p>Some popular platforms for hosting remote repositories include GitHub, GitLab, and Bitbucket. They provide web-based interfaces for managing and accessing your repositories, along with additional features like issue tracking, project management tools, and more.</p>
+<h2>Cloning</h2>
+<p>Cloning in the context of version control, often used in software development, is a process that creates a copy of an existing repository. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Repository</strong>: This is like a project's folder that contains all its files and their history. It's stored on a remote server, often called a remote repository.</p>
+</li>
+<li>
+<p><strong>Cloning</strong>: When you clone a repository, you're making a copy of it on your local machine. This copy includes the entire history of the project, not just the current state of the files. This is useful for several reasons:</p>
+<ul>
+<li>
+<p><strong>Backup</strong>: Cloning serves as a backup of the project. If something goes wrong with the remote repository, you can always push your local copy back to the remote.</p>
+</li>
+<li>
+<p><strong>Offline Work</strong>: You can work on the project even when you're offline. Any changes you make are stored locally until you reconnect and push them to the remote.</p>
+</li>
+<li>
+<p><strong>Branching and Merging</strong>: Cloning allows you to create branches, which are separate lines of development. You can work on new features or bug fixes in isolation, then merge your changes back into the main branch when you're ready.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple command to clone a repository using Git, a popular version control system:</p>
+<pre><code class="language-bash">git clone &lt;remote_repository_url&gt;
+</code></pre>
+<p>For example, if the remote repository is at <code>https://github.com/user/repo.git</code>, you would run:</p>
+<pre><code class="language-bash">git clone https://github.com/user/repo.git
+</code></pre>
+<p>This will create a new folder named <code>repo</code> containing a clone of the remote repository.</p>
+<h2>Pulling</h2>
+<p>Pulling in version control, specifically in Git, is a way to fetch changes from a remote repository and merge them into your local working directory. Here's a brief explanation:</p>
+<ol>
+<li><strong>Fetch</strong>: The first part of the process is <code>git fetch</code>. This command downloads changes from the remote repository to your local repository, but it doesn't integrate those changes into your local working directory or any of your local branches.</li>
+</ol>
+<pre><code>   git fetch origin
+</code></pre>
+<ol start="2">
+<li>
+<p><strong>Merge or Rebase</strong>: After fetching, you can choose to either merge or rebase the changes into your local branch.</p>
+<ul>
+<li><strong>Merge</strong>: This creates a new merge commit in your local branch's history. It's simple and safe, but it can lead to a complex commit history if done frequently.</li>
+</ul>
+</li>
+</ol>
+<pre><code>     git merge origin/master
+</code></pre>
+<pre><code>- **Rebase**: This moves or combines a sequence of commits to a new base commit. It results in a linear history, but it can be more complex to understand and use.
+</code></pre>
+<pre><code>     git rebase origin/master
+</code></pre>
+<ol start="3">
+<li><strong>Pull</strong>: The <code>git pull</code> command is a shortcut that combines <code>git fetch</code> and either <code>git merge</code> or <code>git rebase</code>. It's a convenient way to get changes from the remote repository and apply them to your local branch.</li>
+</ol>
+<pre><code>   git pull origin master
+</code></pre>
+<p>In essence, pulling is a way to update your local repository with changes from the remote repository, keeping your local branch in sync with the remote one.</p>
+<h2>Pushing</h2>
+<p>Pushing in version control, specifically in Git, is the process of uploading your local changes to a remote repository. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Local Changes</strong>: After making changes to your local files, you first stage those changes using the <code>git add</code> command. This marks the changes as ready to be committed.</p>
+</li>
+<li>
+<p><strong>Commit</strong>: You then create a commit with a meaningful commit message using <code>git commit</code>. This snapshot of your changes is now saved in your local repository's history.</p>
+</li>
+<li>
+<p><strong>Push</strong>: Finally, you push your local commits to a remote repository using <code>git push</code>. This command sends your local commits to the remote repository, updating it with your changes.</p>
+</li>
+</ol>
+<p>Here's the basic command sequence:</p>
+<pre><code class="language-bash">git add .  # Stages all changes in the current directory
+git commit -m &quot;Your commit message&quot;  # Commits the staged changes
+git push origin main  # Pushes the commit to the remote 'main' branch
+</code></pre>
+<p>In other version control systems like SVN, the process might be slightly different, but the core idea of pushing changes from your local repository to a remote one remains the same. This ensures that your work is backed up and can be accessed or collaborated on by others.</p>
+<h2>Fetching</h2>
+<p>Fetching in the context of version control systems like Git is a process used to retrieve changes from a remote repository. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Fetching is used to update your local repository with changes that have been made on the remote repository since your last pull or fetch. It's like getting the latest updates from the central hub of information.</p>
+</li>
+<li>
+<p><strong>Command</strong>: The command to fetch changes is <code>git fetch</code>. When you run this command, Git connects to the remote repository and downloads any new commits, branches, or tags that have been pushed since your last fetch.</p>
+</li>
+<li>
+<p><strong>Impact on Local Repository</strong>: Fetching doesn't merge any changes into your local branches. It just brings in the new data. This means your local working tree and staging area remain untouched.</p>
+</li>
+<li>
+<p><strong>Next Steps</strong>: After fetching, you can use the <code>git merge</code> or <code>git rebase</code> commands to integrate the new changes into your local branch. Alternatively, you can simply checkout a new branch based on the fetched data.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<pre><code class="language-bash"># Fetch changes from the remote repository
+git fetch origin
+
+# Now, you can merge the changes into your local branch
+git merge origin/master
+</code></pre>
+<p>Or, if you want to create a new local branch based on the fetched data:</p>
+<pre><code class="language-bash">git checkout -b new-branch origin/new-branch
+</code></pre>
+<h2>Commit History</h2>
+<p>Commit History in version control systems like Git is a record of changes made to a project over time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Commit</strong>: A commit is like a snapshot of your project at a specific point in time. It includes changes made to files, the author of the commit, a commit message describing the changes, and a unique commit hash (like a fingerprint) for identification.</p>
+</li>
+<li>
+<p><strong>Commit History</strong>: This is a list of all the commits made to a project, arranged in chronological order from oldest to newest. Each commit in the history is a node in a Directed Acyclic Graph (DAG), where each node represents a commit, and arrows represent parent-child relationships between commits.</p>
+</li>
+<li>
+<p><strong>Version Control (Backup)</strong>: Commit history serves as a backup and versioning system. Here's how:</p>
+<ul>
+<li>
+<p><strong>Backup</strong>: Every time you commit, Git saves a snapshot of your project's state. If you ever need to go back to a previous state, you can checkout an older commit, and your project will be restored to that state.</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: Commit history allows you to track changes over time. You can see who made what changes, when, and why (based on commit messages). This is particularly useful for collaborative projects, as it helps understand the evolution of the codebase.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Branching and Merging</strong>: In Git, you can create branches to work on new features or bug fixes independently of the main codebase (usually called 'main' or 'master'). When you're done, you can merge your branch back into the main branch, and all your commits will be part of the main branch's commit history.</p>
+</li>
+</ol>
+<p>Here's a simple example of what commit history looks like:</p>
+<pre><code>commit hash (e.g., abc123)
+Author: Your Name &lt;your.email@example.com&gt;
+Date:   Mon Feb 14 14:30:00 2023 -0500
+
+    Commit message describing the changes
+
+diff --git a/file.txt b/file.txt
+index e69de29..663f173 100644
+--- a/file.txt
++++ b/file.txt
+@@ -0,0 +1 @@
++Hello, World!
+</code></pre>
+<p>In this example, the commit hash is <code>abc123</code>, the author is &quot;Your Name&quot;, the commit message is &quot;Commit message describing the changes&quot;, and the change made was adding the line &quot;Hello, World!&quot; to <code>file.txt</code>.</p>
+
+</body>
+</html>

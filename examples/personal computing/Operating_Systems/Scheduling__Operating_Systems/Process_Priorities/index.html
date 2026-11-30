@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Process Priorities</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Process Priorities</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In operating systems, process priorities are a way to determine which processes should be executed first when multiple processes are ready to run. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Nice Value (Unix/Linux)</strong>: In Unix and Linux, every process has a nice value, which is a user-visible priority. A lower nice value means higher priority. The default nice value is 0, and the range is -20 to 19. Users can adjust the nice value to control the priority of their processes.</p>
+<ul>
+<li><code>nice -n 19 command</code> will run the command with the lowest priority.</li>
+<li><code>renice -n -5 -p &lt;PID&gt;</code> will increase the priority of the process with ID &lt;PID&gt;.</li>
+</ul>
+</li>
+<li>
+<p><strong>Priority Class (Windows)</strong>: In Windows, processes are assigned to one of five priority classes: Realtime, High, Above Normal, Normal, Below Normal, and Low. Each class has a range of priority levels. The system scheduler uses these priorities to determine which process to run next.</p>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: The operating system's scheduler uses process priorities along with other factors (like CPU usage, I/O wait, etc.) to decide which process to run. Some common scheduling algorithms are:</p>
+<ul>
+<li><strong>First-Come, First-Served (FCFS)</strong>: The simplest algorithm, where processes are executed in the order they arrive in the ready queue.</li>
+<li><strong>Shortest Job First (SJF)</strong>: The scheduler selects the process with the smallest estimated execution time.</li>
+<li><strong>Priority Scheduling</strong>: The scheduler maintains a priority list of processes and selects the highest priority process to run. If multiple processes have the same priority, it uses other factors to decide.</li>
+</ul>
+</li>
+<li>
+<p><strong>Real-Time Systems</strong>: In real-time systems, processes have deadlines, and missing a deadline can lead to system failure. These systems use priority-based scheduling algorithms like Rate Monotonic Scheduling (RMS) or Earliest Deadline First (EDF) to ensure that critical processes are executed on time.</p>
+</li>
+</ol>
+<h2>Scheduling Algorithms (Priority - Processes)</h2>
+<p>In the context of operating systems, scheduling algorithms are used to determine which process should run at any given moment. When dealing with priority-based scheduling, each process is assigned a priority level, and the scheduler gives preference to processes with higher priorities. Here are a few common priority-based scheduling algorithms:</p>
+<ol>
+<li>
+<p><strong>First Come First Serve (FCFS) with Priority</strong>:</p>
+<ul>
+<li>Each process is assigned a priority level.</li>
+<li>The scheduler selects the process with the highest priority from the ready queue.</li>
+<li>If multiple processes have the same highest priority, the one that arrived first is chosen (FCFS within the priority level).</li>
+</ul>
+</li>
+<li>
+<p><strong>Shortest Job Next (SJN) with Priority</strong>:</p>
+<ul>
+<li>Similar to FCFS with Priority, but instead of choosing the process that arrived first among processes with the same highest priority, it selects the one with the smallest estimated execution time.</li>
+<li>This algorithm can lead to starvation for long processes with high priorities.</li>
+</ul>
+</li>
+<li>
+<p><strong>Highest Response Ratio Next (HRRN) with Priority</strong>:</p>
+<ul>
+<li>HRRN is a combination of priority and turnaround time.</li>
+<li>The response ratio is calculated as (waiting time + execution time) / execution time.</li>
+<li>The scheduler selects the process with the highest response ratio.</li>
+<li>This algorithm reduces the chance of starvation compared to SJN.</li>
+</ul>
+</li>
+<li>
+<p><strong>Multilevel Queue (MLQ) with Priority</strong>:</p>
+<ul>
+<li>Processes are divided into multiple queues based on their priority levels.</li>
+<li>The scheduler services the queues in a round-robin fashion, giving higher priority to queues with higher priority levels.</li>
+<li>Within each queue, processes are served in a FCFS manner.</li>
+</ul>
+</li>
+<li>
+<p><strong>Multilevel Feedback Queue (MLFQ) with Priority</strong>:</p>
+<ul>
+<li>MLFQ is an extension of MLQ, allowing processes to move between queues based on their behavior.</li>
+<li>Each queue has a base priority, and processes are given a dynamic priority based on their usage.</li>
+<li>If a process uses more than its fair share of CPU time, its priority is decreased, and it's moved to a lower priority queue.</li>
+<li>This algorithm helps prevent a single process from monopolizing the CPU.</li>
+</ul>
+</li>
+</ol>
+<h2>Priority Levels (Process Priorities)</h2>
+<p>In operating systems, priority levels or process priorities are a mechanism used by the scheduler to determine the order in which processes are executed. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority Levels</strong>: These are a set of numerical values assigned to processes by the operating system, with higher values indicating higher priority. The exact number of priority levels varies depending on the operating system. For example, Linux has 139 priority levels, while Windows has 32 priority classes.</p>
+</li>
+<li>
+<p><strong>Process Priorities</strong>: Each process in the system is assigned a priority level. This can be static (fixed throughout the process's lifetime) or dynamic (can change based on certain conditions). Dynamic priority scheduling can be further categorized into preemptive (a higher priority process can interrupt a lower priority one) and non-preemptive (a process runs to completion before a higher priority one starts).</p>
+</li>
+<li>
+<p><strong>Scheduling</strong>: The scheduler uses these priority levels to decide which process to run at any given moment. It typically follows these steps:</p>
+<ul>
+<li>It maintains a queue (or multiple queues) of processes waiting to run, organized by priority level.</li>
+<li>When the CPU becomes available, the scheduler selects the highest priority process from the queue(s).</li>
+<li>If there are multiple processes at the same priority level, the scheduler may use additional criteria (like process ID, arrival time, etc.) to decide which one to run.</li>
+</ul>
+</li>
+<li>
+<p><strong>Advantages and Disadvantages</strong>: Priority scheduling can lead to efficient use of CPU time, as high-priority processes (like real-time processes) can be served quickly. However, it can also lead to starvation of low-priority processes if they are constantly preempted by higher priority ones. To mitigate this, some systems use aging, where a process's priority increases over time if it hasn't been scheduled.</p>
+</li>
+</ol>
+<p>In summary, priority levels in operating systems are a way to organize processes based on their importance or time-sensitivity, allowing the scheduler to make informed decisions about which process to run at any given moment.</p>
+<h2>Real-Time Processes</h2>
+<p>Real-Time Processes in the context of operating systems refer to processes that have strict timing constraints. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Deadline-Driven</strong>: Real-time processes have a deadline by which they must complete. If a process misses its deadline, it's considered a failure, even if the process eventually completes.</p>
+</li>
+<li>
+<p><strong>Priority-Based Scheduling</strong>: Real-time systems often use priority-based scheduling algorithms. The priority is usually based on the deadline (earlier deadlines have higher priority) or the importance of the task (critical tasks have higher priority).</p>
+</li>
+<li>
+<p><strong>Types of Real-Time Systems</strong>:</p>
+<ul>
+<li><strong>Hard Real-Time Systems</strong>: These have strict timing constraints and missing a deadline can lead to catastrophic results (e.g., aircraft control systems).</li>
+<li><strong>Soft Real-Time Systems</strong>: These have timing constraints, but missing a deadline doesn't lead to catastrophic results (e.g., multimedia applications).</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: Some common scheduling algorithms for real-time systems include:</p>
+<ul>
+<li><strong>Rate Monotonic Scheduling (RMS)</strong>: Assigns priorities based on the period of the task (shorter periods have higher priority).</li>
+<li><strong>Earliest Deadline First (EDF)</strong>: Assigns priorities based on the earliest absolute deadline.</li>
+<li><strong>Least Laxity First (LLF)</strong>: Assigns priorities based on the difference between the current time and the task's deadline.</li>
+</ul>
+</li>
+<li>
+<p><strong>Resource Sharing</strong>: Real-time systems often need to share resources (like CPU, memory) efficiently to meet deadlines. This can be complex, as sharing resources can introduce unpredictability.</p>
+</li>
+</ol>
+<p>In summary, real-time processes are a critical aspect of operating systems, especially in safety-critical and high-performance applications, where meeting deadlines is crucial.</p>
+<h2>Preemptive/Non-Preemptive</h2>
+<p>Sure, I'd be happy to explain preemptive and non-preemptive scheduling in the context of operating systems.</p>
+<ol>
+<li>
+<p><strong>Non-Preemptive Scheduling (also known as Cooperative Scheduling):</strong></p>
+<ul>
+<li>In non-preemptive scheduling, once a process is allocated the CPU, it holds it until it voluntarily releases it or completes its execution.</li>
+<li>The operating system does not interrupt a process once it has started running. This means that even if a higher priority process arrives, the current process will continue to run until it's finished.</li>
+<li>Examples of non-preemptive scheduling algorithms include First Come First Serve (FCFS) and Round Robin with a quantum of infinity.</li>
+<li>Non-preemptive scheduling is simple to implement but can lead to poor performance, especially in real-time systems, as high priority processes may have to wait a long time.</li>
+</ul>
+</li>
+<li>
+<p><strong>Preemptive Scheduling:</strong></p>
+<ul>
+<li>In preemptive scheduling, the operating system can interrupt a process that is currently running and allocate the CPU to another process, even if the first process has not finished its execution.</li>
+<li>The process that is interrupted is said to be preempted, and it will resume execution later, possibly after other processes have run.</li>
+<li>Preemptive scheduling is more complex to implement than non-preemptive scheduling, but it can lead to better performance, especially in real-time systems, as high priority processes can preempt lower priority processes.</li>
+<li>Examples of preemptive scheduling algorithms include Priority Scheduling, Shortest Remaining Time (SRT), and Multilevel Queue.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple comparison:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Non-Preemptive Scheduling</th>
+<th>Preemptive Scheduling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU Control</strong></td>
+<td>Process holds the CPU until it releases it or completes.</td>
+<td>Operating system can interrupt a process and allocate the CPU to another process.</td>
+</tr>
+<tr>
+<td><strong>Priority</strong></td>
+<td>Lower priority processes may have to wait a long time.</td>
+<td>High priority processes can preempt lower priority processes.</td>
+</tr>
+<tr>
+<td><strong>Implementation</strong></td>
+<td>Simple</td>
+<td>More complex</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Can lead to poor performance in real-time systems.</td>
+<td>Can lead to better performance, especially in real-time systems.</td>
+</tr>
+</tbody>
+</table>
+<h2>CPU Burst Time</h2>
+<p>CPU Burst Time in the context of process scheduling in operating systems refers to the amount of time a process spends executing on the CPU before it either finishes or blocks (e.g., waiting for I/O). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: CPU Burst Time is the duration for which a process uses the CPU before it either completes or gets suspended due to an event like waiting for I/O, waiting for a semaphore, or waiting for a page to be loaded from secondary storage.</p>
+</li>
+<li>
+<p><strong>Importance</strong>: CPU Burst Time is crucial for scheduling algorithms. It helps the scheduler decide which process to run next. For instance, in the Shortest Job Next (SJN) scheduling algorithm, the scheduler selects the process with the smallest CPU Burst Time.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Consider a process with a CPU Burst Time of 10 milliseconds. This means that the process will use the CPU for 10 milliseconds before it either completes or gets suspended. If it gets suspended, the scheduler will decide when to give it the CPU again based on the scheduling algorithm used.</p>
+</li>
+<li>
+<p><strong>Relationship with other terms</strong>: CPU Burst Time is related to other terms like Turnaround Time (the total time a process spends in the system) and Waiting Time (the time a process spends waiting for the CPU). For example, Turnaround Time = CPU Burst Time + Waiting Time.</p>
+</li>
+</ol>
+<h2>I/O Bursts</h2>
+<p>In the context of operating systems and process scheduling, I/O Bursts refer to the periods of time during which a process performs input/output operations, such as reading from or writing to devices like keyboards, mice, displays, or files on disk. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>CPU Bursts and I/O Bursts</strong>: A process's execution can be divided into two types of bursts:</p>
+<ul>
+<li><strong>CPU Bursts</strong>: These are the periods when a process is actively using the CPU for computation.</li>
+<li><strong>I/O Bursts</strong>: These are the periods when a process is waiting for some I/O operation to complete, such as reading data from disk or waiting for user input.</li>
+</ul>
+</li>
+<li>
+<p><strong>Preemptive Scheduling</strong>: In preemptive scheduling algorithms like Round Robin (RR) or Shortest Remaining Time (SRT), processes can be interrupted during their CPU bursts if another process with a higher priority or shorter CPU burst time arrives. However, when a process is in an I/O burst, it cannot be preempted because the process is waiting for an external event (like data to be ready from disk) and cannot be interrupted.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When a process switches from a CPU burst to an I/O burst, the operating system saves the process's context (CPU registers, program counter, etc.) and loads the next process's context. This is called a context switch. When the I/O operation is complete, the process's context is loaded back into the CPU, and the process resumes its CPU burst.</p>
+</li>
+<li>
+<p><strong>I/O Bursts in Scheduling Algorithms</strong>: Some scheduling algorithms, like the Completely Fair Scheduler (CFS) in Linux, consider I/O bursts when deciding which process to run next. They try to give processes that are waiting for I/O a chance to run, as they won't make progress until their I/O operation completes.</p>
+</li>
+</ol>
+<p>In summary, I/O Bursts are periods during which a process is waiting for an I/O operation to complete, and they play a significant role in process scheduling, as they can affect the decision of which process to run next and when to perform context switches.</p>
+<p><a href="../../Processes__Operating_Systems/Context_Switching__Processes/index.html">Context Switching (Processes)</a></p>
+<h2>Fairness (Process Priorities)</h2>
+<p>In the context of operating systems and scheduling, fairness in process priorities refers to the principle that each process should receive a fair share of the CPU time, ensuring that no process is starved or unfairly favored. Here are a few ways fairness is implemented in process scheduling:</p>
+<ol>
+<li>
+<p><strong>First-Come, First-Served (FCFS)</strong>: In this simple scheduling algorithm, processes are executed in the order they arrive in the ready queue. While this is fair in the sense that each process gets its turn, it can lead to long waiting times for shorter processes behind longer ones, a problem known as convoying or starvation.</p>
+</li>
+<li>
+<p><strong>Round Robin (RR)</strong>: RR is a fairer algorithm that gives each process a small slice of CPU time, or a time quantum, in a cyclic order. If a process doesn't complete within its time slice, it's preempted and sent to the end of the queue. This ensures that each process gets a fair share of CPU time and prevents longer processes from blocking shorter ones.</p>
+</li>
+<li>
+<p><strong>Priority Scheduling</strong>: In this approach, each process is assigned a priority, and the scheduler always selects the process with the highest priority. Fairness can be maintained by adjusting priorities based on factors like process age (older processes get higher priority), process size (smaller processes get higher priority), or a combination of these.</p>
+</li>
+<li>
+<p><strong>Shortest Job First (SJF)</strong>: SJF selects the process with the smallest estimated execution time. While this can lead to high throughput and low average waiting times, it can also be unfair, as shorter processes may keep preempting longer ones, leading to starvation.</p>
+</li>
+<li>
+<p><strong>Completely Fair Scheduler (CFS)</strong>: Used in Linux, CFS aims to provide a fair share of CPU time to each process based on its nice value (a measure of priority) and the amount of CPU time it has used. CFS ensures that each process gets a fair share of CPU time, preventing any process from monopolizing the CPU.</p>
+</li>
+</ol>
+<p>In all these scheduling algorithms, fairness is a key consideration to ensure that each process gets a reasonable share of the CPU time and to prevent any process from being unfairly favored or starved.</p>
+<h2>Starvation (Process Priorities)</h2>
+<p>In the context of operating systems and process scheduling, starvation refers to a situation where a process is unable to gain regular access to shared resources or processing time, even though it is ready to do so. This can happen due to the scheduling algorithm's design or due to the behavior of higher-priority processes.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority-based Scheduling</strong>: In priority-based scheduling algorithms, processes are assigned priorities, and the scheduler always selects the process with the highest priority. If a high-priority process keeps arriving, it can prevent lower-priority processes from executing, leading to starvation.</p>
+</li>
+<li>
+<p><strong>Resource Starvation</strong>: This occurs when a process is unable to proceed because it cannot acquire the resources it needs, even though it has been waiting for a long time. Other processes keep acquiring and releasing resources, preventing the waiting process from getting its required resources.</p>
+</li>
+<li>
+<p><strong>Prevention</strong>: To prevent starvation, operating systems use techniques like aging (increasing the priority of a process over time), or using fair scheduling algorithms that ensure each process gets a fair share of the CPU or resources.</p>
+</li>
+</ol>
+<p>For example, the Round Robin (RR) algorithm prevents starvation by giving each process a small unit of CPU time in a cyclic order. If a process doesn't complete within its time slice, it's preempted and placed at the end of the queue. This ensures that all processes get a fair share of the CPU.</p>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hashing (Passwords)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Hashing (Passwords)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Hashing in the context of security, particularly for passwords, is a one-way function that takes an input (like a password) and produces a fixed-length output (hash value). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>One-way function</strong>: A hash function is designed to be a one-way function, meaning it's easy to compute the hash value but practically infeasible to generate the original input from the hash value. This is crucial for password security.</p>
+</li>
+<li>
+<p><strong>Fixed-length output</strong>: Regardless of the size of the input, the hash function always produces a fixed-length output. This makes storage and comparison efficient.</p>
+</li>
+<li>
+<p><strong>Deterministic</strong>: Given the same input, a hash function will always produce the same output. This property is essential for password verification.</p>
+</li>
+</ol>
+<p>Here's how hashing is used for passwords:</p>
+<ul>
+<li>
+<p>When a user creates an account, the password they enter is not stored as plaintext. Instead, it's hashed using a strong hash function like bcrypt, scrypt, or Argon2.</p>
+</li>
+<li>
+<p>The resulting hash value is stored. This is the only thing stored on the server.</p>
+</li>
+<li>
+<p>When the user logs in, the entered password is hashed again using the same hash function.</p>
+</li>
+<li>
+<p>The newly generated hash is then compared to the stored hash. If they match, the password is correct.</p>
+</li>
+</ul>
+<p>The beauty of hashing lies in its ability to protect passwords even if the database is compromised. An attacker can't simply reverse the hash function to get the original passwords. Instead, they would need to perform a brute-force attack, trying to find an input that produces the same hash. This is computationally expensive and time-consuming, especially with strong hash functions and proper salt usage (adding random data to the input before hashing to further protect against pre-computed rainbow table attacks).</p>
+<h2>Salt (Hashing - Passwords)</h2>
+<p>Salt is a technique used in password security to protect against certain types of attacks, particularly dictionary attacks and rainbow table attacks. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Plaintext Passwords</strong>: In a simple scenario, passwords are stored as plaintext, which is insecure. An attacker can easily obtain these passwords if they gain access to the database.</p>
+</li>
+<li>
+<p><strong>Hashing</strong>: To improve security, passwords are hashed. A hash function takes an input (the password) and produces a fixed-size output (the hash). Even a slight change in the input results in a significantly different output. So, even if an attacker gets the hashed passwords, they can't easily reverse the process to find the original passwords.</p>
+</li>
+<li>
+<p><strong>Problem with Simple Hashing</strong>: While hashing is a step forward, it's not enough. If many users use common passwords, an attacker can create a &quot;rainbow table&quot; - a precomputed table of hashes for common passwords. If the attacker gets the hashed passwords, they can look up the original passwords in the rainbow table.</p>
+</li>
+<li>
+<p><strong>Salt to the Rescue</strong>: This is where salting comes in. A salt is a random value that is added to the password before hashing. Even if two users have the same password, their salts will be different, resulting in different hashes. This makes rainbow table attacks much less effective, as an attacker would need to create a new rainbow table for each salt.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>User A's password: &quot;password&quot;</li>
+<li>User B's password: &quot;password&quot;</li>
+<li>Salt for User A: &quot;abc&quot;</li>
+<li>Salt for User B: &quot;def&quot;</li>
+</ul>
+<p>After salting and hashing:</p>
+<ul>
+<li>User A's hash: hash(&quot;password&quot; + &quot;abc&quot;)</li>
+<li>User B's hash: hash(&quot;password&quot; + &quot;def&quot;)</li>
+</ul>
+<p>Even though User A and User B have the same password, their hashes are different due to the added salts. This makes it much harder for an attacker to use precomputed rainbow tables to find the original passwords.</p>
+<h2>Hash Functions</h2>
+<p>Hash functions, in the context of password security, are one-way mathematical functions that take an input (or 'message') of any size and produce a fixed-size output called a hash value. Here's a brief explanation of how they're used for passwords:</p>
+<ol>
+<li>
+<p><strong>One-way function</strong>: A hash function is one-way because it's practically infeasible to generate the original input (password) from the hash value. This means even if someone gains access to the hashed passwords, they can't easily retrieve the original passwords.</p>
+</li>
+<li>
+<p><strong>Deterministic</strong>: For a given input, a hash function will always produce the same output. This makes it useful for password storage, as you can compare hashed passwords without needing to store the original passwords.</p>
+</li>
+<li>
+<p><strong>Collision-resistant</strong>: While it's theoretically possible for two different inputs to produce the same hash value (a collision), good hash functions make this extremely unlikely. This is important because it makes brute-force attacks more difficult.</p>
+</li>
+</ol>
+<p>Here's how hash functions are used for password security:</p>
+<ul>
+<li>When a user creates an account, the password is not stored as plaintext. Instead, it's passed through a hash function, and the resulting hash value is stored.</li>
+<li>When the user logs in, the entered password is also hashed and compared to the stored hash value. If they match, the user is authenticated.</li>
+</ul>
+<p>Some popular hash functions used for password security include:</p>
+<ul>
+<li>MD5 (Message Digest algorithm 5)</li>
+<li>SHA-256 (Secure Hash Algorithm 256-bit version)</li>
+<li>bcrypt, scrypt, and Argon2 (key derivation functions designed for password hashing)</li>
+</ul>
+<p>To further enhance security, it's recommended to:</p>
+<ul>
+<li>Use salt: Add a random value (salt) to the password before hashing to protect against rainbow table attacks.</li>
+<li>Iterate: Perform multiple hash iterations (key derivation) to make brute-force attacks more time-consuming.</li>
+<li>Keep up-to-date: Regularly update the hash function and parameters to adapt to new security threats.</li>
+</ul>
+<h2>Rainbow Tables (Salting - Encryption - Security)</h2>
+<p>Rainbow tables are precomputed tables used to speed up the process of cracking password hashes. Here's a brief explanation of how they relate to encryption and security:</p>
+<ol>
+<li>
+<p><strong>Encryption and Hashing</strong>: When you encrypt data, you're transforming it into an unreadable format. Hashing is a specific type of encryption where the output (hash) is always the same length, and it's practically impossible to reverse the process to get the original data back. This is why hashing is often used for storing passwords securely.</p>
+</li>
+<li>
+<p><strong>Salt</strong>: A salt is a random value that's added to the password before hashing. It's used to protect against precomputed rainbow table attacks. Even if two users have the same password, their hashes will be different because each hash is computed with a different salt. This makes rainbow table attacks much less effective.</p>
+</li>
+<li>
+<p><strong>Rainbow Tables</strong>: Rainbow tables are precomputed hash tables that store the hash of every possible password of a certain length. They're used to quickly find the plaintext password that corresponds to a given hash. Here's how they work:</p>
+<ul>
+<li>
+<p><strong>Reduction</strong>: Start with a hash, and repeatedly apply a reduction function (which is the reverse of the expansion function used in the hash algorithm) to get a new hash. This is done until you reach a point where the hash doesn't change anymore. This is your starting point for the next step.</p>
+</li>
+<li>
+<p><strong>Expansion</strong>: Start with the hash from the reduction step, and repeatedly apply an expansion function (which is the reverse of the reduction function) to get a new hash. This is done until you reach a point where the hash doesn't change anymore. This is your starting point for the next reduction step.</p>
+</li>
+<li>
+<p><strong>Iteration</strong>: Repeat the reduction and expansion steps until you find a hash that matches the one you're looking for. The password that corresponds to this hash is the one you're trying to crack.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Security</strong>: Rainbow tables pose a significant security risk because they allow attackers to quickly crack hashed passwords, even if the hashes are salted. However, using a strong, unique salt for each password can mitigate this risk. Additionally, using a slow, memory-hard hash function like scrypt or Argon2 can make rainbow table attacks impractical, as they require a significant amount of computational resources and time to create.</p>
+</li>
+</ol>
+<p>In summary, rainbow tables are a tool used to crack hashed passwords, and using a strong salt and slow hash function can help protect against these types of attacks.</p>
+<h2>Brute Force (Symmetric - Encryption - Security)</h2>
+<p>Brute Force in the context of encryption and security refers to a trial-and-error method used to crack or decrypt encrypted data by systematically testing all possible combinations of a key or password. Here's a brief explanation in the context of symmetric encryption:</p>
+<ol>
+<li>
+<p><strong>Symmetric Encryption</strong>: In symmetric encryption, the same secret key is used for both encryption and decryption. The most common symmetric encryption algorithms are Advanced Encryption Standard (AES) and Data Encryption Standard (DES).</p>
+</li>
+<li>
+<p><strong>Brute Force Attack</strong>: An attacker who doesn't know the secret key can still try to decrypt the ciphertext by guessing all possible keys. Here's how it works:</p>
+<ul>
+<li>The attacker has the encrypted data (ciphertext) and tries to decrypt it using a potential key.</li>
+<li>If the decryption results in meaningful data, the attacker has found the correct key. If not, they try the next potential key.</li>
+<li>This process continues until the correct key is found or all possible keys have been exhausted.</li>
+</ul>
+</li>
+<li>
+<p><strong>Security Implications</strong>: Brute force attacks pose a significant threat to symmetric encryption schemes. Here's why:</p>
+<ul>
+<li>
+<p><strong>Key Size Matters</strong>: The security of symmetric encryption relies heavily on the key size. A larger key size makes brute force attacks more time-consuming and thus less practical. For example, AES-256 has a key size of 256 bits, making brute force attacks practically infeasible with current computing power.</p>
+</li>
+<li>
+<p><strong>Key Strength</strong>: Even with a large key size, weak keys can still be vulnerable to brute force attacks. For instance, keys derived from weak passwords or using predictable patterns can be cracked quickly.</p>
+</li>
+<li>
+<p><strong>Computing Power</strong>: As computing power increases, so does the threat of brute force attacks. Quantum computers, when they become practical, could potentially break many of today's symmetric encryption schemes.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Defenses</strong>: To protect against brute force attacks, several countermeasures can be employed:</p>
+<ul>
+<li>
+<p><strong>Key Derivation Functions (KDFs)</strong>: KDFs like PBKDF2 or bcrypt are used to derive keys from passwords. They add a significant amount of computational overhead, making brute force attacks much slower.</p>
+</li>
+<li>
+<p><strong>Rate Limiting</strong>: Limiting the number of failed login attempts can prevent brute force attacks by locking out attackers after a certain number of attempts.</p>
+</li>
+<li>
+<p><strong>Salting</strong>: Adding a random value (salt) to passwords before hashing can prevent precomputed rainbow table attacks, which are a form of brute force attack.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2>Dictionary Attacks (Passwords - User Accounts)</h2>
+<p>A Dictionary Attack is a type of cyber attack where an attacker uses a predefined list of words, or a dictionary, to crack passwords. Here's how it works in the context of user accounts in software:</p>
+<ol>
+<li>
+<p><strong>Password List (Dictionary)</strong>: The attacker has a list of common words, phrases, or combinations that are often used as passwords. This list can be found online or created based on common patterns.</p>
+</li>
+<li>
+<p><strong>Attack Process</strong>: The attacker uses software or scripts to automatically try each word from the list as a password for a target user account. This is typically done against a login form or an account recovery feature.</p>
+</li>
+<li>
+<p><strong>Successful Login</strong>: If the password matches one in the list, the attacker gains access to the user account.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Attacker has a list of common passwords: ['password', '123456', 'qwerty', 'admin', ...]</li>
+<li>Attacker tries 'password' as the password for 'user1@example.com'</li>
+<li>If 'password' is the actual password, the attacker successfully logs in as 'user1@example.com'</li>
+</ul>
+<p>To protect against Dictionary Attacks, users should use strong, unique passwords and enable multi-factor authentication. Software developers can implement account lockout policies, captchas, and password policies to prevent or mitigate these attacks.</p>
+<h2>Key Derivation (Hashing - Passwords)</h2>
+<p>Key Derivation is a process used in password security to protect passwords by transforming them into a fixed-length string of characters, known as a hash, using a one-way mathematical function. Here's a brief explanation in the context of passwords:</p>
+<ol>
+<li>
+<p><strong>One-Way Function</strong>: A hash function takes an input (like a password) and produces a fixed-length output (hash). It's called one-way because it's practically infeasible to generate the original input from the output.</p>
+</li>
+<li>
+<p><strong>Salt</strong>: To further enhance security, a unique random value called a salt is added to the password before hashing. This helps protect against pre-computed rainbow table attacks, where hackers store pre-computed hashes for common passwords.</p>
+</li>
+<li>
+<p><strong>Key Derivation Function (KDF)</strong>: A KDF is a special type of hash function that takes an input password, a salt, and an iteration count as inputs. It performs the hash operation multiple times (as defined by the iteration count) to make brute-force attacks more computationally expensive. Popular KDFs include bcrypt, scrypt, and Argon2.</p>
+</li>
+<li>
+<p><strong>Password Storage</strong>: Instead of storing plaintext passwords, websites and applications store the hashed and salted passwords. When a user logs in, the entered password is hashed and salted in the same way, then compared to the stored hash. If they match, the password is correct.</p>
+</li>
+</ol>
+<p>Here's a simple example using bcrypt in Python:</p>
+<pre><code class="language-python">import bcrypt
+
+password = b&quot;user_password&quot;
+salt = bcrypt.gensalt()
+hashed_password = bcrypt.hashpw(password, salt)
+
+# To check a password:
+entered_password = b&quot;user_password&quot;
+if bcrypt.checkpw(entered_password, hashed_password):
+    print(&quot;It Matches!&quot;)
+else:
+    print(&quot;It Doesn't Match.&quot;)
+</code></pre>
+<p>In this way, even if the hashed passwords are compromised, an attacker can't easily reverse the hashing process to obtain the original passwords.</p>
+<h2>PBKDF2 (Hashing - Passwords)</h2>
+<p>PBKDF2, or Password-Based Key Derivation Function 2, is a key derivation function that's widely used in password security. Here's a brief explanation of how it works in the context of passwords:</p>
+<ol>
+<li>
+<p><strong>Input</strong>: PBKDF2 takes two main inputs - a password (or passphrase) and a salt.</p>
+</li>
+<li>
+<p><strong>Salt</strong>: A salt is a random value that's used as an additional input to the key derivation function. It's used to defend against pre-computed rainbow table attacks, where an attacker has a precomputed table of hashes and their corresponding passwords. By using a unique salt for each password, even if two users choose the same password, their hashed passwords will be different, making rainbow table attacks ineffective.</p>
+</li>
+<li>
+<p><strong>Iterations</strong>: PBKDF2 also takes a number of iterations as an input. These iterations are designed to be slow, typically involving many hashing operations. The purpose is to make brute-force attacks more time-consuming. The more iterations, the more secure the derived key, but also the slower the key derivation process.</p>
+</li>
+<li>
+<p><strong>Output</strong>: PBKDF2 outputs a derived key of a specified length. This key can then be used for encryption, decryption, or other cryptographic operations.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown of the process:</p>
+<ul>
+<li>The password and salt are combined and fed into a hash function (like SHA-256).</li>
+<li>The result is then fed back into the hash function a specified number of times (the iterations).</li>
+<li>The final output is the derived key.</li>
+</ul>
+<p>PBKDF2 is used in many password storage systems, including bcrypt and scrypt, which are designed to be slow and memory-intensive to further protect against brute-force attacks. It's important to note that while PBKDF2 is considered secure, it's crucial to use a sufficient number of iterations and a strong salt to ensure the derived keys are secure.</p>
+<h2>bcrypt (Hashing - Passwords)</h2>
+<p>bcrypt is a password-hashing function designed to protect passwords in storage. Here's a brief explanation of how it works in the context of password security:</p>
+<ol>
+<li>
+<p><strong>Salting</strong>: Before hashing, bcrypt adds a random value called a &quot;salt&quot; to the password. This salt is unique for each password and is stored alongside the hash. The purpose of salting is to prevent pre-computed rainbow table attacks, where attackers use precomputed hashes to quickly crack passwords.</p>
+</li>
+<li>
+<p><strong>Blowfish Cipher</strong>: bcrypt uses the Blowfish cipher for hashing. It performs many rounds of hashing (26 by default, but this can be increased for more security), making it slow and resource-intensive, which helps to mitigate brute-force attacks.</p>
+</li>
+<li>
+<p><strong>Work Factor</strong>: bcrypt includes a work factor, which determines the amount of time it takes to hash a password. This work factor can be adjusted to make brute-force attacks even more time-consuming. For example, a work factor of 2^10 (1024) will take about 2 seconds on a modern CPU, while 2^16 (65536) will take about 100 seconds.</p>
+</li>
+<li>
+<p><strong>Storing the Hash</strong>: The output of the bcrypt hash function is a 60-character string that includes the salt and the actual hash. It looks something like this: <code>$2a$10$Hk7C9.Dw6q6q7.FK8S1c7e.OU3J3456789abcdefghijklmnopqrstuvwxyz</code></p>
+</li>
+</ol>
+<p>When a user logs in, the entered password goes through the same hashing process with the same salt. If the resulting hash matches the stored hash, the password is correct.</p>
+<p>Here's a simple example using Python's <code>bcrypt</code> library:</p>
+<pre><code class="language-python">import bcrypt
+
+password = b&quot;user_password&quot;
+salt = bcrypt.gensalt()
+hashed_password = bcrypt.hashpw(password, salt)
+
+# Store 'hashed_password' in your database
+
+# Later, when checking the password:
+entered_password = b&quot;user_password&quot;
+if bcrypt.checkpw(entered_password, hashed_password):
+    print(&quot;It Matches!&quot;)
+else:
+    print(&quot;It Doesn't Match.&quot;)
+</code></pre>
+<h2>scrypt</h2>
+<p>Scrypt is a password-based key derivation function, which means it's a way to generate a secret key from a password. It's often used in cryptocurrencies like Bitcoin and Litecoin for proof-of-work (PoW) mining. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Input</strong>: Scrypt takes a password (or passphrase) and a salt as inputs. The salt is a random value that's used to protect against pre-computed rainbow table attacks.</p>
+</li>
+<li>
+<p><strong>Pseudorandom Function (PRF)</strong>: Scrypt uses a PRF, which is a function that takes a key and inputs to produce outputs that are indistinguishable from random numbers. In scrypt, the PRF is based on the block cipher Blowfish.</p>
+</li>
+<li>
+<p><strong>Memory-hard</strong>: Scrypt is designed to be memory-hard, meaning it requires a large amount of memory to compute. This is to make it more difficult and expensive to perform brute-force attacks using specialized hardware (like ASICs).</p>
+</li>
+<li>
+<p><strong>Output</strong>: The output of scrypt is a key, which can be used for encryption or other cryptographic purposes.</p>
+</li>
+</ol>
+<p>Here's a simplified version of the scrypt algorithm:</p>
+<ul>
+<li>Start with the password and salt.</li>
+<li>Run the password through a series of hashing and mixing operations (using the PRF) to generate a key.</li>
+<li>Use this key to generate a large amount of memory, which is then filled with random data.</li>
+<li>Use the memory to generate a final output key.</li>
+</ul>
+<p>Scrypt's memory-hard nature makes it more resistant to attacks that rely on parallel processing, but it also makes it more resource-intensive to use.</p>
+<h2>Argon2</h2>
+<p>Argon2 is a password hashing algorithm designed to protect passwords in computer systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Argon2 is used to securely store passwords. It takes a password and a salt (a random value used to protect against pre-computed rainbow table attacks) as inputs and produces a fixed-length output, known as a hash. The hash is then stored, and when a user logs in, the entered password is hashed again and compared to the stored hash.</p>
+</li>
+<li>
+<p><strong>Protection Against Attacks</strong>: Argon2 is designed to be resistant to several types of attacks:</p>
+<ul>
+<li><strong>Brute Force Attacks</strong>: Argon2 is slow and requires a lot of memory, making brute force attacks impractical.</li>
+<li><strong>Pre-computed Rainbow Table Attacks</strong>: Argon2 uses a salt to protect against these attacks. Even if an attacker has a pre-computed rainbow table, they can't use it to quickly look up a password hash.</li>
+<li><strong>Side-Channel Attacks</strong>: Argon2 includes features to mitigate side-channel attacks, like timing attacks and cache-timing attacks.</li>
+</ul>
+</li>
+<li>
+<p><strong>Variants</strong>: Argon2 has two main variants:</p>
+<ul>
+<li><strong>Argon2i</strong>: This version is designed to be secure against side-channel attacks. It initializes the memory randomly before processing the password.</li>
+<li><strong>Argon2d</strong>: This version is designed to be secure against GPU-based attacks. It uses a different memory access pattern to make it harder for GPUs to accelerate the attack.</li>
+</ul>
+</li>
+<li>
+<p><strong>Parameters</strong>: Argon2 has several parameters that can be adjusted to increase the security level at the cost of increased processing time. These include the number of iterations (t), the amount of memory (m), and the parallelism (p).</p>
+</li>
+</ol>
+<p>In summary, Argon2 is a password hashing algorithm designed to protect passwords by making it computationally expensive and impractical for attackers to crack them.</p>
+
+</body>
+</html>

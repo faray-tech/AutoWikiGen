@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Garbage Collection (Memory Management)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Garbage Collection (Memory Management)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Garbage Collection (GC) in the context of operating systems is a form of memory management used to reclaim memory occupied by objects that are no longer in use. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Automatic Memory Management</strong>: Garbage Collection is an automatic process that doesn't require manual intervention from the programmer. It's used in languages like Java, C#, and JavaScript to manage memory.</p>
+</li>
+<li>
+<p><strong>Identifying Unused Objects</strong>: The GC identifies objects that are no longer being used by the program. An object is considered unused if it's not reachable from any live thread or root object. This is often referred to as the &quot;garbage&quot; that needs to be collected.</p>
+</li>
+<li>
+<p><strong>Reclaiming Memory</strong>: Once the GC identifies the unused objects, it reclaims the memory they were occupying. This means it frees up that memory so it can be used by other objects.</p>
+</li>
+<li>
+<p><strong>Types of GC</strong>: There are several types of GC algorithms, including:</p>
+<ul>
+<li><strong>Mark and Sweep</strong>: This is the most common GC algorithm. It first marks all live objects, then sweeps through the memory to find and reclaim unmarked (garbage) objects.</li>
+<li><strong>Copying Collector</strong>: This algorithm divides memory into two spaces: one for new objects (from, or 'nursery'), and one for old objects. When the nursery is full, the GC moves live objects to the old space and reclaims the nursery.</li>
+<li><strong>Generational GC</strong>: This is a combination of the above two. It divides objects into different generations based on their age, using a copying collector for young objects and a mark and sweep collector for old objects.</li>
+</ul>
+</li>
+<li>
+<p><strong>Performance Impact</strong>: While GC helps prevent memory leaks and other issues, it can also impact performance. The process of identifying and reclaiming unused objects can pause or slow down the execution of the program. This is often referred to as &quot;GC pause time&quot; or &quot;GC overhead&quot;.</p>
+</li>
+</ol>
+<p>In the context of operating systems, GC is a crucial part of memory management, helping to ensure that memory is used efficiently and preventing memory leaks. However, the specifics of how GC is implemented can vary depending on the operating system and the programming language being used.</p>
+<h2>Heap Allocation</h2>
+<p>Heap allocation is a type of dynamic memory management used in operating systems to manage memory for processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Dynamic Allocation</strong>: Unlike stack (which is used for function calls and local variables, and has a fixed growth and shrinkage), heap is used for dynamic memory allocation. It allows programs to request and release memory during runtime.</p>
+</li>
+<li>
+<p><strong>Fragmentation</strong>: Heap is managed in a way that allows for non-contiguous memory allocation. This can lead to fragmentation over time, where small gaps of free memory exist between used blocks. This is why heap management can be more complex than stack management.</p>
+</li>
+<li>
+<p><strong>Allocation and Deallocation</strong>: When a process needs more memory, it requests it from the heap. The operating system finds a suitable block of free memory and allocates it to the process. When the process no longer needs the memory, it deallocates it, returning it to the heap for future use.</p>
+</li>
+<li>
+<p><strong>Garbage Collection</strong>: Some programming languages and environments (like Java and JavaScript) use automatic garbage collection to manage heap memory. This means the system automatically frees up memory that's no longer in use, preventing memory leaks.</p>
+</li>
+<li>
+<p><strong>Heap Overflow and Underflow</strong>: Just like with stack, heap can also have overflow and underflow issues. Overflow occurs when a process tries to allocate more memory than available, while underflow happens when a process tries to access memory that has already been deallocated.</p>
+</li>
+</ol>
+<p>In summary, heap allocation is a crucial part of memory management in operating systems, allowing processes to request and release memory dynamically during runtime.</p>
+<h2>Reference Counting (Garbage Collection - Memory Management)</h2>
+<p>Reference Counting is a simple and commonly used memory management technique in operating systems and programming languages, used to reclaim memory that is no longer in use by the program. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Reference Count</strong>: Each data object (like an integer, string, or a complex data structure) maintains a count of the number of references pointing to it. This count is called the reference count.</p>
+</li>
+<li>
+<p><strong>Incrementing the Count</strong>: Whenever a new reference to an object is created (e.g., when an object is assigned to a variable or passed as an argument to a function), the reference count of that object is incremented.</p>
+</li>
+<li>
+<p><strong>Decrementing the Count</strong>: When a reference to an object is no longer needed (e.g., a variable goes out of scope or is set to <code>null</code> or <code>None</code>), the reference count of that object is decremented.</p>
+</li>
+<li>
+<p><strong>Garbage Collection</strong>: When the reference count of an object reaches zero, it means no part of the program is using that object anymore. At this point, the memory occupied by that object can be freed, and the object is said to have been garbage collected.</p>
+</li>
+</ol>
+<p>Here's a simple example in Python, which uses reference counting:</p>
+<pre><code class="language-python"># Initially, the reference count of 'x' is 1
+x = [1, 2, 3]
+
+# Now, 'y' also references 'x', so the count is 2
+y = x
+
+# 'x' is no longer needed, but 'y' still references 'x', so the count is still 2
+del x
+
+# Now, 'y' is also no longer needed, so the count reaches 0, and the list [1, 2, 3] is garbage collected
+del y
+</code></pre>
+<p>While reference counting is simple and efficient, it has some drawbacks. It can't detect circular references, where two or more objects reference each other but are no longer reachable from the root (e.g., the global scope). For this reason, many systems use other garbage collection techniques like mark-and-sweep or generational collection in addition to reference counting.</p>
+<h2>Mark and Sweep</h2>
+<p>Mark and Sweep is a garbage collection algorithm used in memory management for programming languages like Java and JavaScript. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Marking Phase</strong>: In this phase, the algorithm starts from the roots (variables and data structures that are directly accessible) and marks all the objects that are reachable. This is done by traversing the object graph, following references from the roots. Any object that can be reached from the roots is considered live and is marked.</p>
+</li>
+<li>
+<p><strong>Sweeping Phase</strong>: After all reachable objects have been marked, the algorithm sweeps through the heap, looking for any unmarked objects. These unmarked objects are considered garbage and are eligible for collection. The memory occupied by these objects is reclaimed and can be used for new objects.</p>
+</li>
+</ol>
+<p>Here's a simple example to illustrate:</p>
+<p>Consider the following scenario:</p>
+<ul>
+<li>Object A is reachable from the root.</li>
+<li>Object B is reachable from Object A.</li>
+<li>Object C is not reachable from any root or other objects.</li>
+</ul>
+<p>In the Marking Phase:</p>
+<ul>
+<li>Object A and Object B are marked as reachable.</li>
+</ul>
+<p>In the Sweeping Phase:</p>
+<ul>
+<li>Object C is unmarked and considered garbage, so its memory is reclaimed.</li>
+</ul>
+<p>This algorithm ensures that memory is freed from objects that are no longer in use, preventing memory leaks. However, it can cause a pause in the execution of the program while it's running, which can be a disadvantage in real-time systems.</p>
+<h2>Generational Collection</h2>
+<p>Generational Collection is a memory management technique used in some garbage-collected programming languages and runtime environments, like Java and .NET, to improve the efficiency of garbage collection. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Generations</strong>: The heap space is divided into three generations:</p>
+<ul>
+<li><strong>Young Generation</strong>: For new objects. It's further divided into two parts: Eden and Survivor spaces.</li>
+<li><strong>Old Generation (Tenured)</strong>: For objects that have survived multiple garbage collection cycles in the young generation.</li>
+<li><strong>Permanent Generation</strong>: For objects that are loaded by the classloader, such as class metadata.</li>
+</ul>
+</li>
+<li>
+<p><strong>Collection Process</strong>:</p>
+<ul>
+<li><strong>Minor GC (Young Generation)</strong>: When the Eden space fills up, a Minor GC is triggered. It moves any still-reachable objects from Eden to one of the Survivor spaces, and copies any objects that are still reachable from one Survivor space to the other.</li>
+<li><strong>Major GC (Old Generation)</strong>: If the Survivor spaces fill up, a Major GC is triggered. It moves any still-reachable objects from the Survivor spaces to the Old Generation. If the Old Generation fills up, it triggers a Full GC, which cleans up all generations.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li><strong>Efficiency</strong>: Most objects die young, so most garbage collections are quick Minor GCs.</li>
+<li><strong>Predictability</strong>: By keeping the young generation small, pauses due to garbage collection can be kept short and predictable.</li>
+<li><strong>Reduced Fragmentation</strong>: Moving objects between Survivor spaces helps reduce fragmentation in the Old Generation.</li>
+</ul>
+</li>
+<li>
+<p><strong>Drawbacks</strong>:</p>
+<ul>
+<li><strong>Complexity</strong>: The algorithm is more complex than simple mark-and-sweep or copying collectors.</li>
+<li><strong>Space Overhead</strong>: The additional Survivor spaces require more memory.</li>
+</ul>
+</li>
+</ol>
+<h2>Stop-the-World</h2>
+<p>Stop-the-World is a term used in the context of memory management in operating systems, particularly in the context of virtual memory systems. It refers to a situation where the operating system temporarily halts all processes (or &quot;stops the world&quot;) to perform a memory management task, such as paging or swapping. This is necessary because these operations require exclusive access to memory, and if multiple processes were allowed to continue running, they could interfere with each other's memory accesses, leading to data corruption or other errors. However, stopping all processes can cause a significant performance impact, as it can lead to increased latency and reduced throughput. Therefore, modern operating systems try to minimize the use of Stop-the-World operations and use more efficient memory management techniques whenever possible.</p>
+<h2>Fragmentation (Garbage Collection - Memory Management)</h2>
+<p>Fragmentation in the context of memory management in operating systems, particularly in relation to garbage collection, refers to the division of memory into small, non-contiguous blocks that are no longer useful or needed. This occurs when memory is allocated and deallocated over time, leading to a situation where there are many small gaps or holes between used memory blocks. Fragmentation can be categorized into two types:</p>
+<ol>
+<li>
+<p><strong>External Fragmentation</strong>: This occurs when there are small, unused memory blocks scattered throughout the memory space. These blocks are too small to satisfy the memory requirements of new processes, leading to wastage of memory. External fragmentation is a common issue in systems using First Fit or Best Fit memory allocation strategies.</p>
+</li>
+<li>
+<p><strong>Internal Fragmentation</strong>: This happens when a process requests a specific amount of memory, but the operating system allocates a larger block to accommodate future growth. The difference between the allocated and required memory is considered internal fragmentation.</p>
+</li>
+</ol>
+<p>In the context of garbage collection, fragmentation can lead to inefficiencies and reduced performance. Garbage collectors aim to reclaim memory occupied by objects that are no longer in use. However, if the memory is highly fragmented, the garbage collector may struggle to find large enough contiguous blocks of memory to allocate to new objects. This can result in increased garbage collection times, reduced throughput, and even out-of-memory errors.</p>
+<p>To mitigate fragmentation, various techniques are employed, such as:</p>
+<ul>
+<li><strong>Compaction</strong>: This involves moving all used memory blocks to one end of the memory space, freeing up a large contiguous block of memory.</li>
+<li><strong>Coalescing</strong>: This technique combines adjacent free memory blocks to create larger free blocks.</li>
+<li><strong>Allocation Strategies</strong>: Using efficient memory allocation strategies, like Next Fit or Buddy System, can help reduce fragmentation.</li>
+</ul>
+<p>In modern operating systems and virtual machines, advanced memory management techniques and garbage collection algorithms are used to minimize fragmentation and maximize memory utilization.</p>
+<h2>Leaks (Garbage Collection - Memory Management)</h2>
+<p>In the context of memory management in operating systems, a &quot;leak&quot; refers to a type of memory management issue where a program allocates memory from the system but fails to release it when it's no longer needed. This can happen due to programming errors or bugs, where the code forgets to deallocate or free the memory it has allocated.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Allocation</strong>: When a program needs memory, it requests it from the operating system. The OS keeps track of these allocations.</p>
+</li>
+<li>
+<p><strong>Usage</strong>: The program uses the allocated memory for its operations.</p>
+</li>
+<li>
+<p><strong>Deallocation</strong>: When the program no longer needs the memory, it should return it to the OS so it can be reused. This is typically done using functions like <code>free()</code> in C, or <code>delete</code> in C++.</p>
+</li>
+<li>
+<p><strong>Leak</strong>: If the program fails to deallocate memory, it &quot;leaks&quot; that memory. The OS still considers it in use, so it can't be allocated to other processes, leading to a decrease in available memory over time.</p>
+</li>
+</ol>
+<p>Leaks can cause several problems:</p>
+<ul>
+<li><strong>Memory Wastage</strong>: The leaked memory can't be used by other processes, leading to wastage of system resources.</li>
+<li><strong>Performance Degradation</strong>: Over time, as more memory leaks occur, the system may run out of available memory, leading to reduced performance or even crashes.</li>
+<li><strong>Security Risks</strong>: In some cases, memory leaks can lead to security vulnerabilities, as sensitive data may remain in memory longer than intended.</li>
+</ul>
+<p>Garbage Collection (GC), a form of automatic memory management used in some programming languages like Java and Python, helps mitigate leaks by automatically reclaiming memory that's no longer in use. However, even in languages with GC, developers should still be mindful of memory usage to avoid excessive memory consumption and potential performance issues.</p>
+<h2>Memory Pools (Garbage Collection - Memory Management)</h2>
+<p>Memory pools, in the context of memory management in operating systems, are contiguous blocks of memory allocated by the system for a specific purpose. They are used to manage memory more efficiently, especially in real-time or embedded systems where predictable performance is crucial. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Allocation and Deallocation</strong>: In a memory pool, memory blocks are allocated and deallocated as needed. When a process requests memory, the operating system allocates a block from the pool. When the process is done with the memory, it's returned to the pool, ready to be reused.</p>
+</li>
+<li>
+<p><strong>Fixed Size</strong>: Memory pools typically contain blocks of the same size. This simplifies management as the system doesn't need to keep track of different block sizes. It also allows for efficient use of memory, as small blocks can be reused quickly.</p>
+</li>
+<li>
+<p><strong>Garbage Collection</strong>: While memory pools are not the same as garbage collection in programming languages, they share a similar goal: to manage and reclaim memory efficiently. In a memory pool, when a block is deallocated, it's returned to the pool and can be reused, much like how a garbage collector in a programming language reclaims memory from objects that are no longer in use.</p>
+</li>
+<li>
+<p><strong>Efficiency</strong>: Memory pools can improve system performance by reducing the overhead of dynamic memory allocation and deallocation. They also help prevent external fragmentation, where memory becomes divided into many small, noncontiguous blocks.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Memory pools are often used in real-time systems, embedded systems, and in situations where predictable performance is important. They can also be used to manage cache memory efficiently.</p>
+</li>
+</ol>
+<p>Here's a simple illustration:</p>
+<pre><code>Memory Pool:
+|-------|-------|-------|-------|
+| Block1| Block2| Block3| Block4|
+|-------|-------|-------|-------|
+
+Process requests memory -&gt; Allocate Block2
+|-------|-------|-------|-------|
+| Block1| (Process)| Block3| Block4|
+|-------|-------|-------|-------|
+
+Process returns memory -&gt; Deallocate Block2
+|-------|-------|-------|-------|
+| Block1|       | Block3| Block4|
+|-------|-------|-------|-------|
+</code></pre>
+<p>In this way, memory pools help manage memory more efficiently, improving system performance and reducing waste.</p>
+<h2>Compaction</h2>
+<p>Compaction in memory management, specifically in the context of operating systems, is a process used in virtual memory systems to reclaim wasted space and improve memory utilization. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Fragmentation</strong>: Over time, as processes allocate and deallocate memory, the free memory becomes fragmented into small, non-contiguous blocks. This makes it difficult to satisfy large memory requests.</p>
+</li>
+<li>
+<p><strong>Compaction's Goal</strong>: The goal of compaction is to consolidate these small, scattered free blocks into a single, large, contiguous block. This is achieved by moving all the occupied memory blocks to one end of the memory, freeing up a large contiguous block at the other end.</p>
+</li>
+<li>
+<p><strong>Process</strong>: Here's a simplified process of compaction:</p>
+<ul>
+<li>First, the operating system identifies the free blocks and the occupied blocks.</li>
+<li>Then, it moves all the occupied blocks to one end of the memory. This can be done using a simple algorithm like first-fit or best-fit.</li>
+<li>Finally, the large contiguous free block at the other end can now be used to satisfy large memory requests.</li>
+</ul>
+</li>
+<li>
+<p><strong>Trade-offs</strong>: While compaction helps in better memory utilization, it also has its trade-offs. It can cause significant CPU overhead due to the time taken to move the occupied blocks. Also, it can lead to increased TLB (Translation Lookaside Buffer) misses if not managed properly.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Compaction is typically used in virtual memory systems and in memory management for virtual machines and containers.</p>
+</li>
+</ol>
+
+</body>
+</html>

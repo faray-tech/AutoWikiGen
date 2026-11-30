@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Performance (RAID)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Performance (RAID)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of storage, RAID (Redundant Array of Independent Disks) is a data storage technology that combines multiple physical disk storage devices into a single logical unit to provide increased data reliability, performance, or capacity. Here's a brief explanation of the most common RAID levels:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>: This is a data striping method without any redundancy. Data is divided into blocks and spread across multiple disks. It provides improved performance but no data protection. If one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored Volume)</strong>: This involves maintaining an exact copy of the data on two disks. It provides data redundancy and can improve read performance, but write performance may be slightly reduced due to the need to write data to two disks. If one disk fails, the other continues to function.</p>
+</li>
+<li>
+<p><strong>RAID 5 (Block Interleaved Parity)</strong>: This uses block-level striping with distributed parity. It provides data redundancy and can improve read performance. Write performance may be slightly reduced due to the need to calculate and write parity information. It requires at least three disks, and if one disk fails, data can be reconstructed from the remaining disks.</p>
+</li>
+<li>
+<p><strong>RAID 6 (Block Interleaved Double Parity)</strong>: Similar to RAID 5, but it uses two parity blocks instead of one. This provides an extra layer of redundancy and allows for two disk failures without data loss. It requires at least four disks.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0, Hybrid)</strong>: This combines mirroring (RAID 1) and striping (RAID 0). It provides data redundancy and improved performance for both read and write operations. It requires at least four disks.</p>
+</li>
+</ol>
+<p>Each RAID level has its own trade-offs in terms of capacity, performance, and data protection, and the choice of RAID level depends on the specific needs of the user or system.</p>
+<p><a href="../RAID_Levels__RAID/index.html">RAID Levels (RAID)</a></p>
+<h2>Striping (RAID Levels)</h2>
+<p>Striping, also known as RAID 0, is a data storage technique used in RAID (Redundant Array of Independent Disks) systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Levels</strong>: RAID is a data storage technology that combines multiple physical disks into a single logical unit to provide data redundancy, improve performance, or both. There are several RAID levels, each with its own characteristics, such as RAID 0, 1, 5, 6, and 10.</p>
+</li>
+<li>
+<p><strong>RAID 0 (Striping)</strong>: In a RAID 0 setup, data is divided into blocks and written across multiple disks in a round-robin fashion. This means that the first block of data goes to the first disk, the second block to the second disk, and so on. If there are more blocks than disks, the process repeats.</p>
+<ul>
+<li>
+<p><strong>Benefits</strong>:<br />
+- <strong>Improved Performance</strong>: Striping can significantly improve read and write speeds because data can be accessed from multiple disks simultaneously.<br />
+- <strong>No Data Redundancy</strong>: Since data is spread across multiple disks, there's no data redundancy. If one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Imagine you have two disks (Disk A and Disk B). If you write the string &quot;HELLO&quot; to a RAID 0 array, the data would be striped as follows: &quot;HE&quot; on Disk A and &quot;LLO&quot; on Disk B.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, Striping (RAID 0) is a RAID level that improves performance by writing data across multiple disks, but it doesn't provide any data redundancy, making it a risky choice for critical data.</p>
+<h2>Mirroring (RAID Levels)</h2>
+<p>Mirroring in the context of RAID (Redundant Array of Independent Disks) is a data redundancy technique used to protect against data loss. It's also known as RAID 1. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Level</strong>: RAID 1 is one of several RAID levels, each with its own way of combining multiple disks into a single logical unit for data storage.</p>
+</li>
+<li>
+<p><strong>Data Duplication</strong>: In RAID 1, data is written identically to two disks. This means that every bit of data written to the array is written to both disks simultaneously. If one disk fails, the other continues to function, ensuring data availability.</p>
+</li>
+<li>
+<p><strong>Performance</strong>: RAID 1 provides good read performance because the controller can read data from either disk. Write performance is also good because both disks must be written simultaneously. However, this can lead to slightly lower write performance compared to other RAID levels.</p>
+</li>
+<li>
+<p><strong>Capacity</strong>: The total capacity of a RAID 1 array is equal to the capacity of a single disk. For example, if you use two 1TB disks, your array will have a total capacity of 1TB.</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: If one disk fails, you can replace it, and the array will continue to function normally once the new disk is initialized. No data recovery process is needed.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: RAID 1 is often used in systems where data integrity and availability are critical, such as servers running mission-critical applications or systems that require high uptime.</p>
+</li>
+</ol>
+<p>Here's a simple representation:</p>
+<ul>
+<li>Data written to Disk 1: ABCD</li>
+<li>Data written to Disk 2: ABCD</li>
+</ul>
+<p>If Disk 1 fails, the system can continue using Disk 2, ensuring no data loss.</p>
+<h2>Parity (RAID Levels)</h2>
+<p>Parity in the context of RAID (Redundant Array of Independent Disks) is a technique used to provide data redundancy and improve data reliability. It's used in RAID levels like RAID 5, RAID 6, and RAID 60. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID 5</strong>: This level uses block-level striping with distributed parity. Data is striped across multiple disks, and parity information is distributed evenly among the disks. If one disk fails, the parity information can be used to reconstruct the data. However, this requires reading the remaining data and parity blocks, which can impact performance. RAID 5 requires at least three disks.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, RAID 6 also uses block-level striping with distributed parity. However, it uses two parity blocks instead of one, providing an extra level of redundancy. This means that if two disks fail, the data can still be reconstructed. RAID 6 requires at least four disks.</p>
+</li>
+<li>
+<p><strong>RAID 60 (or RAID 6+0)</strong>: This is a combination of RAID 6 and RAID 0 (striping). It provides both data redundancy (like RAID 6) and improved performance (like RAID 0). RAID 60 requires at least eight disks (four for RAID 6 and an additional four for RAID 0).</p>
+</li>
+</ol>
+<p>In all these parity-based RAID levels, the parity information is calculated using a mathematical function (like XOR) and stored on a different disk. This allows the array to recover data in case of a single or double disk failure, depending on the specific RAID level. However, writing data to these arrays can be slower than other RAID levels because the parity information needs to be recalculated and written to disk.</p>
+<h2>Capacity (RAID Levels)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), capacity refers to the total storage space provided by the array. The capacity of a RAID setup depends on the RAID level used, the number of disks, and the size of each disk. Here's a brief explanation of capacity for some common RAID levels:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>: Provides no redundancy, but offers improved performance. The capacity is the sum of the capacities of all disks in the array. For example, if you have two 1TB disks, the total capacity will be 2TB.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Disk Mirroring)</strong>: Provides redundancy by mirroring data across two disks. The capacity is the same as that of a single disk. For instance, with two 1TB disks, you'll have 1TB of usable space.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: Offers both redundancy and performance improvement. It requires at least three disks, and the capacity is calculated as (n-1) * disk size, where n is the number of disks. For example, with three 1TB disks, the usable capacity will be 2TB (2 * 1TB).</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two disks for parity, providing better redundancy. The capacity is also calculated as (n-2) * disk size. With four 1TB disks, the usable capacity will be 2TB (2 * 1TB).</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: Combines disk mirroring and striping, providing both redundancy and performance improvement. The capacity is the same as that of a single disk, multiplied by the number of disks. With four 1TB disks, you'll have 2TB of usable space (1TB * 2).</p>
+</li>
+<li>
+<p><strong>RAID 50 (or RAID 5+0)</strong>: Combines RAID 5 and RAID 0, offering both redundancy and improved performance. The capacity is calculated as (n-1) * disk size * number of stripes. With six 1TB disks (three stripes of two disks each), the usable capacity will be 3TB (3 * 1TB).</p>
+</li>
+</ol>
+<h2>Reliability (Performance - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), reliability refers to the system's ability to maintain data integrity and accessibility even in the event of component failure. Here's a brief explanation of how different RAID levels contribute to reliability:</p>
+<ol>
+<li>
+<p><strong>RAID 1 (Mirroring)</strong>: This is the simplest form of RAID and provides high reliability. It mirrors data across two disks, so if one disk fails, the other continues to function normally. This ensures that data is always accessible, and no data loss occurs due to a single disk failure.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: This level provides both data striping (like RAID 0) and distributed parity for error checking and correction. It requires at least three disks. If one disk fails, the parity information can be used to rebuild the data on a replacement disk. This makes RAID 5 reliable against a single disk failure, but it's important to note that during the rebuild process, the array is temporarily at risk if another disk fails.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two parity blocks instead of one, providing an extra layer of redundancy. This allows for two disk failures without data loss, making it more reliable than RAID 5.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: This is a combination of RAID 1 and RAID 0. It mirrors data across two disks (like RAID 1) and then stripes the mirrored data across additional disks (like RAID 0). This provides high reliability and high performance, but it requires a minimum of four disks.</p>
+</li>
+<li>
+<p><strong>RAID 50 (or RAID 5+0)</strong>: This is a combination of RAID 5 and RAID 0. It stripes data across multiple disks with distributed parity (like RAID 5) and then combines these striped sets into a single array (like RAID 0). This provides high reliability and high performance, but it requires a minimum of six disks.</p>
+</li>
+</ol>
+<p>In all these cases, reliability is achieved through redundancy, either by mirroring data (RAID 1, 10) or by using parity information to reconstruct data (RAID 5, 6, 50). However, it's crucial to remember that while these systems can protect against single or double disk failures, they don't protect against other types of failures, like controller or cable failures, or against simultaneous multiple disk failures. Regular backups are still essential for comprehensive data protection.</p>
+<h2>Write Hole</h2>
+<p>Write Hole, also known as a &quot;RAID Hole&quot; or &quot;Data Hole,&quot; is a term used in the context of RAID (Redundant Array of Independent Disks) storage systems to describe a situation where data is lost or inaccessible due to a specific type of hardware or software failure. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Levels</strong>: RAID systems use different levels (like RAID 0, 1, 5, 6, etc.) to provide data redundancy, improve performance, or both. Each level has its own way of storing and protecting data.</p>
+</li>
+<li>
+<p><strong>Write Hole Occurrence</strong>: A write hole occurs when a RAID controller writes data to the disk array but fails to update the parity information (in RAID 5 and 6) or fails to write the data to all disks (in RAID 1 and 10). This can happen due to hardware failures like a disk controller crash, power loss, or software bugs.</p>
+</li>
+<li>
+<p><strong>Impact</strong>: As a result of a write hole, data becomes inaccessible or lost. This is because the data on the disks doesn't match the parity information, or the data is only present on one disk (in the case of RAID 1 or 10). This can lead to data corruption or loss, even if the RAID array is still online.</p>
+</li>
+<li>
+<p><strong>Prevention and Recovery</strong>: To prevent write holes, it's crucial to use high-quality, reliable hardware and keep your RAID controller's firmware up to date. In case of a write hole, data recovery can be complex and may require specialized tools or data recovery services. Regular backups are the best way to protect against data loss in such scenarios.</p>
+</li>
+</ol>
+<h2>Read Hole</h2>
+<p>RAID (Redundant Array of Independent Disks) is a data storage technology that combines multiple physical disks into a single logical unit to provide increased data reliability, performance, or both. Here's a brief explanation of the most common RAID levels:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>: Data is striped across multiple disks, providing improved performance but no redundancy. If one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored Volume)</strong>: Data is mirrored on two disks, providing redundancy but no performance improvement for write operations. If one disk fails, the other continues to function.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: Data is striped across multiple disks, and parity information is distributed among the disks. This provides both performance improvement and data redundancy. However, it requires at least three disks and can only withstand a single disk failure.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two parity blocks instead of one, providing an extra level of redundancy. It can withstand up to two disk failures.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: Combines mirroring (RAID 1) and striping (RAID 0). It provides both performance improvement and data redundancy, and requires at least four disks.</p>
+</li>
+<li>
+<p><strong>RAID 50 (or RAID 5+0)</strong>: Combines RAID 5 and RAID 0, providing both performance improvement and data redundancy. It requires at least five disks.</p>
+</li>
+</ol>
+<p>Each RAID level has its own trade-offs in terms of capacity, performance, and redundancy. The choice of RAID level depends on the specific needs and constraints of the application or system being used.</p>
+<h2>Hot Spare (Spindle)</h2>
+<p>In the context of Hard Disk Drives (HDDs), a Hot Spare is a spare disk drive that is kept in an idle state within a disk array or RAID (Redundant Array of Independent Disks) system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a Hot Spare is to provide immediate redundancy in case of a disk failure. In a RAID system, if one drive fails, the Hot Spare can automatically take its place, minimizing downtime and data loss.</p>
+</li>
+<li>
+<p><strong>Idle State</strong>: Unlike other spare drives that are kept offline, a Hot Spare is always powered on and connected to the system, but it's not actively used for data storage until needed. This readiness allows for quick replacement in case of a failure.</p>
+</li>
+<li>
+<p><strong>Automatic Replacement</strong>: When a drive fails in a RAID system with a Hot Spare, the system automatically reassigns the Hot Spare to take over the role of the failed drive. This process is often transparent to the user and happens without any manual intervention.</p>
+</li>
+<li>
+<p><strong>Single Disk Redundancy</strong>: Hot Spare is typically used in RAID levels that provide single disk redundancy, such as RAID 1, RAID 5, and RAID 6. In these configurations, if one drive fails, the data can be reconstructed from the remaining drives, and the Hot Spare can be used to replace the failed drive.</p>
+</li>
+<li>
+<p><strong>Cost and Reliability</strong>: While Hot Spare drives increase the initial cost of the storage system, they enhance reliability and data protection by providing a quick and automated way to recover from disk failures.</p>
+</li>
+</ol>
+
+</body>
+</html>

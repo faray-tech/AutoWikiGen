@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Shadow Copy (Rollback)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Shadow Copy (Rollback)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Shadow Copy, also known as Volume Snapshot Service (VSS), is a feature in Windows that creates a point-in-time snapshot of data, allowing for easy recovery or &quot;rollback&quot; in case of data loss or corruption. Here's how it works in the context of updates:</p>
+<ol>
+<li>
+<p><strong>Before Update</strong>: When you're about to install an update, Windows creates a shadow copy of the files and folders that will be affected by the update. This is done using the VSS service, which works with applications to create consistent snapshots of data.</p>
+</li>
+<li>
+<p><strong>Update Installation</strong>: The update is installed, potentially modifying or replacing the original files.</p>
+</li>
+<li>
+<p><strong>Rollback Option</strong>: If the update causes issues or you're not satisfied with the changes, you can use the System Restore feature to roll back to the previous state. This is where the shadow copy comes into play. System Restore replaces the updated files with the versions from the shadow copy, effectively reversing the changes made by the update.</p>
+</li>
+<li>
+<p><strong>Automatic Deletion</strong>: Once the update is successful and you don't need to roll back, the shadow copy is automatically deleted to free up disk space. However, you can configure Windows to keep shadow copies for a longer period or manually delete them yourself.</p>
+</li>
+</ol>
+<p>So, in essence, Shadow Copy is a safety net that allows you to easily revert changes made by updates if needed, ensuring your data remains protected and accessible.</p>
+<h2>Versioning (Commit)</h2>
+<p>In the context of version control systems like Git, versioning or committing is a crucial process that helps manage changes to your project's files over time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Snapshots of Your Project</strong>: When you commit, you're essentially taking a snapshot of your project at that specific moment. This snapshot includes all the files you've modified since the last commit, along with a commit message that describes the changes you've made.</p>
+</li>
+<li>
+<p><strong>Unique Identifier (Commit Hash)</strong>: Each commit has a unique identifier, a long string of characters known as a commit hash. This hash is used to reference that specific version of your project.</p>
+</li>
+<li>
+<p><strong>Track Changes</strong>: Committing allows you to track changes over time. You can see what was changed, when it was changed, and who made the change. This is particularly useful when working in a team or when you need to revert to a previous state of your project.</p>
+</li>
+<li>
+<p><strong>Undoing Changes</strong>: If you realize you've made a mistake, you can easily revert to a previous commit, undoing all changes made since that point.</p>
+</li>
+<li>
+<p><strong>Branching and Merging</strong>: Committing also plays a key role in branching and merging. You can create a new branch to work on a new feature or fix a bug, then merge your changes back into the main branch when you're done.</p>
+</li>
+</ol>
+<p>Here's a simple example of how to commit changes using Git:</p>
+<pre><code class="language-bash"># Stage changes (add files to be committed)
+git add .
+
+# Commit changes with a meaningful message
+git commit -m &quot;Your commit message here&quot;
+</code></pre>
+<p>In summary, committing is a way to save the state of your project at a specific point in time, allowing you to track changes, undo mistakes, and collaborate with others effectively.</p>
+<h2>Rollback Points (Shadow Copy - Rollback)</h2>
+<p>Rollback Points, also known as Shadow Copies or System Protection, is a feature in Windows that allows you to restore your system or files to a previous state. Here's a brief explanation in the context of rollbacks for updates:</p>
+<ol>
+<li>
+<p><strong>What are Rollback Points?</strong><br />
+Rollback Points are snapshots of your system's state, including files and registry, taken at specific times. These snapshots are stored separately from your current system state, allowing you to revert to them if needed.</p>
+</li>
+<li>
+<p><strong>How do they relate to updates?</strong><br />
+When you install a significant update, Windows automatically creates a Rollback Point before the update is applied. This is to safeguard your system in case the update causes issues or doesn't work as expected.</p>
+</li>
+<li>
+<p><strong>What happens during a rollback?</strong><br />
+If you encounter problems after an update and decide to roll back, Windows will revert your system to the state it was in when the Rollback Point was created. This includes:</p>
+<ul>
+<li>Replacing the updated files with the previous versions.</li>
+<li>Reverting the registry to its previous state.</li>
+<li>Removing the problematic update.</li>
+</ul>
+</li>
+<li>
+<p><strong>How to use Rollback Points?</strong></p>
+<ul>
+<li>In Windows 10/11, you can access the System Protection settings by right-clicking on the 'This PC' icon, selecting 'Properties' &gt; 'Advanced system settings' &gt; 'System Protection'.</li>
+<li>Here, you can see the protection settings for your drives and create new Rollback Points if needed.</li>
+<li>To roll back to a previous state, you can use the 'System Restore' tool, which is also accessible through the System Protection settings.</li>
+</ul>
+</li>
+<li>
+<p><strong>Limitations of Rollback Points:</strong></p>
+<ul>
+<li>Rollback Points only protect your system from the time they were created. If you've made changes or installed updates since the Rollback Point was created, those changes will be lost during a rollback.</li>
+<li>Rollback Points are not infinite. Windows automatically deletes older Rollback Points to free up disk space. You can control this by adjusting the 'System Protection' settings.</li>
+</ul>
+</li>
+</ol>
+<h2>Storage Space (Shadow Copy - Rollback)</h2>
+<p>Storage Space with Shadow Copy, often referred to as Volume Shadow Copy Service (VSS) in the context of rollback or system restore, is a feature in Windows that allows you to create point-in-time snapshots of your data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shadow Copy</strong>: This is a copy of your data that's stored in a separate location, usually on the same drive. It's called a &quot;shadow&quot; because it's hidden from normal view and use, but it's there in the background.</p>
+</li>
+<li>
+<p><strong>Rollback/Restore</strong>: When you create a shadow copy, you're essentially creating a restore point. If something goes wrong with your system or data (like a software update causing issues), you can &quot;roll back&quot; to this previous state. This means you can revert your system or data to the state it was in when the shadow copy was created.</p>
+</li>
+<li>
+<p><strong>Storage Space</strong>: This is a feature in Windows that allows you to pool storage from multiple physical disks into virtual disks. When you create a Storage Space, you can also enable the Shadow Copy feature for it. This means that whenever a new snapshot is created, it's stored within the Storage Space, saving space and making the rollback process more efficient.</p>
+</li>
+</ol>
+<p>So, in the context of rollback or system restore, Storage Space with Shadow Copy allows you to create and manage snapshots of your data, providing a way to quickly revert to a previous state if needed, especially useful when dealing with updates that might cause system instability or data loss.</p>
+<h2>Update Frequency (Shadow Copy - Rollback)</h2>
+<p>In the context of rollback updates, &quot;Update Frequency&quot; with regard to Shadow Copy refers to how often the system creates a snapshot (or shadow copy) of the current state of the system, data, or application. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shadow Copy</strong>: This is a point-in-time copy of a file or volume. It's used to restore files or data to a previous state, often for backup or recovery purposes.</p>
+</li>
+<li>
+<p><strong>Update Frequency</strong>: This determines how frequently these shadow copies are created. For example, if the update frequency is set to &quot;daily&quot;, a new shadow copy will be created every 24 hours. Here's why this is important in the context of rollback updates:</p>
+<ul>
+<li>
+<p><strong>Rollback Point</strong>: Each shadow copy serves as a potential rollback point. If an update causes issues, you can revert to the state of the system at the time of the last shadow copy.</p>
+</li>
+<li>
+<p><strong>Frequency vs. Data Loss</strong>: The update frequency is a trade-off between the risk of data loss and the storage space required for the shadow copies. A higher frequency means more protection against data loss, but it also means more storage space is used.</p>
+</li>
+<li>
+<p><strong>Real-time vs. Scheduled</strong>: Some systems offer real-time shadow copying, creating a new copy every time a change is made. Others create shadow copies at scheduled intervals, like every hour or every day.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In essence, the update frequency of shadow copies determines how often you can roll back to a previous state, and thus how much data you might lose in case of an update gone wrong.</p>
+<h2>System Restore (Shadow Copy - Rollback)</h2>
+<p>System Restore, also known as System Protection or Shadow Copy, is a feature in Windows operating systems that allows you to restore your system to a previous state in case of software failures or unwanted changes. Here's how it works in the context of rolling back updates:</p>
+<ol>
+<li>
+<p><strong>Creation of Restore Points</strong>: Windows automatically creates restore points before installing major updates or making significant system changes. These restore points are essentially snapshots of your system's state, including registry settings, system files, and installed software.</p>
+</li>
+<li>
+<p><strong>Restore Point Name</strong>: Each restore point is given a descriptive name, such as &quot;Windows Update&quot; or &quot;Windows Update - 2021-03-01,&quot; to help you identify the event that triggered its creation.</p>
+</li>
+<li>
+<p><strong>Rolling Back Updates</strong>: If you encounter issues after installing an update, you can use System Restore to roll back your system to a previous state where the update wasn't installed. Here's how:</p>
+<ul>
+<li>Open the Start menu, type &quot;System Restore,&quot; and select &quot;Create a system restore point&quot; or &quot;System Protection&quot; from the results.</li>
+<li>In the System Properties window, click on &quot;System Restore&quot; and then &quot;Next.&quot;</li>
+<li>Choose the restore point you want to revert to (usually the one just before the update was installed) and click &quot;Next.&quot;</li>
+<li>Confirm the restore point and click &quot;Finish.&quot;</li>
+</ul>
+</li>
+<li>
+<p><strong>System Restore Process</strong>: The system will reboot and restore the state of your system to the selected restore point, undoing any changes made since that point, including the problematic update.</p>
+</li>
+<li>
+<p><strong>Limitations</strong>: Keep in mind that System Restore only affects system files and settings, not personal files like documents or photos. Also, it won't remove any software installed after the restore point was created.</p>
+</li>
+</ol>
+<p>In essence, System Restore provides a safety net for your system, allowing you to easily revert to a previous state if needed, making it an invaluable tool for troubleshooting issues caused by updates.</p>
+<h2>Previous Versions (Shadow Copy - Rollback)</h2>
+<p>Previous Versions, also known as Shadow Copies or System Protection, is a feature in Windows that allows you to restore previous versions of files or directories. This is particularly useful when you've made changes to a file or folder and want to revert to a previous state, or if you've accidentally deleted something and want to get it back. Here's how it works in the context of rollbacks (updates):</p>
+<ol>
+<li>
+<p><strong>Shadow Copies</strong>: When you enable System Protection, Windows creates a snapshot of your files and folders at regular intervals or when significant changes occur, like installing a new application or updating Windows. These snapshots are called shadow copies.</p>
+</li>
+<li>
+<p><strong>Rollback (Updates)</strong>: If you encounter issues after an update or installation, you can use Previous Versions to roll back your system to a previous state. Here's how:</p>
+<ul>
+<li>Right-click on the affected file or folder.</li>
+<li>Select 'Properties'.</li>
+<li>Go to the 'Previous Versions' tab.</li>
+<li>Choose the version you want to restore from the list of available shadow copies.</li>
+<li>Click 'Restore' to revert the file or folder to the selected previous version.</li>
+</ul>
+</li>
+</ol>
+<p>This feature helps you undo unwanted changes made by updates or installations, ensuring you can always revert to a known good state if needed.</p>
+<h2>Volume Shadow Copy Service (Shadow Copy - Rollback)</h2>
+<p>The Volume Shadow Copy Service (VSS) is a component of the Microsoft Windows operating system that allows you to create point-in-time data backups, known as shadow copies, of files and directories. In the context of rollback for updates, here's how it works:</p>
+<ol>
+<li>
+<p><strong>Before an update</strong>: VSS creates a shadow copy of the system state, including files and registry settings, before applying an update or making significant changes. This is often done automatically by Windows Update or other update tools that use VSS.</p>
+</li>
+<li>
+<p><strong>Update application</strong>: The update or change is then applied to the live system.</p>
+</li>
+<li>
+<p><strong>Rollback (if needed)</strong>: If the update causes issues or doesn't work as expected, you can use the System Protection feature in Windows to roll back to the previous state. Here's how:</p>
+<ul>
+<li>Open System Properties (right-click on 'This PC' &gt; Properties &gt; System Protection).</li>
+<li>Click on 'System Restore' and follow the prompts.</li>
+<li>Choose the restore point created before the update (it should be labeled with the date and time of the update).</li>
+<li>Click 'Next' and then 'Finish' to start the rollback process.</li>
+</ul>
+</li>
+</ol>
+<p>The system will revert to the state it was in when the shadow copy was created, undoing the changes made by the update. This helps to quickly resolve issues caused by problematic updates without the need to manually reinstall or reconfigure the system.</p>
+
+</body>
+</html>

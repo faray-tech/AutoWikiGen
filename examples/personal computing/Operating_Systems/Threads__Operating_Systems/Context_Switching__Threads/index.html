@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Context Switching (Threads)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Context Switching (Threads)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Context switching in the context of operating systems, particularly when discussing threads, refers to the process of saving the state of a running thread so that it can be paused and another thread can run, then restoring the original thread's state so it can continue where it left off. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread State</strong>: When a thread is running, the CPU is executing its instructions, and it has an associated state, including the program counter (PC), CPU registers, and memory management information.</p>
+</li>
+<li>
+<p><strong>Context Switch</strong>: When the operating system (OS) needs to pause the current thread (e.g., due to a timer interrupt, I/O request, or higher-priority thread arriving), it performs a context switch. The OS saves the current thread's state (context) to its process control block (PCB) in memory. This is often done by the hardware automatically when an interrupt occurs.</p>
+</li>
+<li>
+<p><strong>New Thread</strong>: The OS then loads the context of the next thread to run from its PCB into the CPU. This includes setting the program counter to the correct instruction, loading the CPU registers with the appropriate values, and updating the memory management information.</p>
+</li>
+<li>
+<p><strong>Context Switch Overhead</strong>: While context switching allows for multitasking and efficient use of CPU time, it's not free. There's a performance overhead associated with saving and restoring context, as well as the time spent deciding which thread to run next (scheduling).</p>
+</li>
+<li>
+<p><strong>Preemptive vs Cooperative Context Switching</strong>:</p>
+<ul>
+<li>Preemptive: The OS can pause a thread at any time, even in the middle of executing a CPU-bound instruction (e.g., due to an interrupt or higher-priority thread).</li>
+<li>Cooperative: Threads voluntarily yield control to the OS, which then decides whether to switch to another thread or let the current one continue.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, context switching is a crucial mechanism that enables multithreading and multitasking in operating systems, allowing multiple threads to share a single CPU and giving the illusion that they're running concurrently.</p>
+<h2>Process (Context Switching - Threads)</h2>
+<p>In the context of operating systems, a process is an instance of a program in execution. When we're talking about threads within a process, context switching refers to the mechanism by which the operating system (OS) temporarily halts one thread to resume another, giving the appearance that they are running concurrently.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread</strong>: A thread is a lightweight process within another process. It's a unit of execution within a process. A single process can have multiple threads, each performing a different task.</p>
+</li>
+<li>
+<p><strong>Context</strong>: The context of a thread includes its program counter, CPU registers, stack, and other relevant information that the OS needs to manage and switch between threads.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the OS switches from one thread to another, it saves the context of the current thread (i.e., its state) and loads the context of the next thread. This makes it appear as if the threads are running simultaneously, even though they are actually sharing a single CPU core.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown of the context switching process:</p>
+<ul>
+<li>The OS is running Thread A.</li>
+<li>An event occurs (like a timer interrupt or a thread yielding), and the OS decides to switch to Thread B.</li>
+<li>The OS saves the context of Thread A (storing its state).</li>
+<li>The OS loads the context of Thread B (retrieving its state).</li>
+<li>The OS starts running Thread B.</li>
+</ul>
+<p>This process repeats rapidly, giving the illusion that Thread A and Thread B are running at the same time. However, in reality, only one thread is executing at a time on a single CPU core.</p>
+<h2>Thread (Context Switching - Threads)</h2>
+<p>In the context of operating systems, a thread is a lightweight process within another process. Here's a brief explanation of threads, focusing on context switching:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: A thread is a unit of execution within a process. It has its own stack, local variables, and program counter, but it shares the same memory space (heap and global variables) with other threads in the same process.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When a thread is executing, the CPU is said to be in that thread's context. Context switching is the process of saving the current thread's context (CPU registers, program counter, etc.) and loading the context of another thread, so that the other thread can start or resume execution. This is done by the operating system's scheduler.</p>
+</li>
+<li>
+<p><strong>Why Context Switching Matters</strong>: Context switching is important for several reasons:</p>
+<ul>
+<li><strong>Multitasking</strong>: It allows multiple threads (and processes) to share a single CPU, giving the illusion that they are running concurrently.</li>
+<li><strong>Responsiveness</strong>: In user interfaces, context switching allows the system to respond to user inputs even when a thread is busy performing a long operation.</li>
+<li><strong>Resource Sharing</strong>: Threads within the same process can share resources, reducing overhead compared to processes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching Overhead</strong>: While context switching allows for multitasking, it's not free. Each context switch involves saving and restoring the context, which takes time and CPU cycles. Too many context switches can lead to performance degradation.</p>
+</li>
+</ol>
+<p>Here's a simple example of context switching:</p>
+<ul>
+<li>Thread A is running and makes a system call (e.g., waiting for I/O).</li>
+<li>The OS saves Thread A's context and puts it in a waiting queue.</li>
+<li>The OS selects another runnable thread, say Thread B, and loads its context.</li>
+<li>Thread B starts running.</li>
+<li>When Thread A's I/O operation completes, the OS puts it back in the runnable state and schedules it to run again, loading its context and saving Thread B's context.</li>
+</ul>
+<p>This cycle repeats, allowing multiple threads to share a single CPU.</p>
+<h2>CPU (Context Switching - Threads)</h2>
+<p>In the context of operating systems and threads, CPU context switching refers to the process of saving the current thread's state (context) and loading the next thread's state so that the CPU can switch from executing one thread to another. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread Context</strong>: When a thread is running, the CPU keeps track of its state, including the program counter (PC), CPU registers, and other relevant information. This is the thread's context.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the operating system (OS) needs to switch from one thread to another, it performs a context switch. This involves the following steps:</p>
+<ul>
+<li>
+<p><strong>Save the current thread's context</strong>: The OS saves the current thread's context to its process control block (PCB) in memory. This includes the thread's CPU registers, program counter, stack pointer, and other relevant information.</p>
+</li>
+<li>
+<p><strong>Switch to the next thread's context</strong>: The OS loads the next thread's context from its PCB into the CPU. This includes setting the CPU registers, program counter, and other relevant information for the new thread.</p>
+</li>
+<li>
+<p><strong>Update the thread scheduler</strong>: The OS updates its thread scheduler to reflect that the current thread is no longer running and the new thread is now running.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Reasons for Context Switching</strong>: Context switching can occur for various reasons, such as:</p>
+<ul>
+<li><strong>Preemption</strong>: The OS's thread scheduler decides to preempt the current thread to give another thread a chance to run.</li>
+<li><strong>I/O Interrupts</strong>: A thread makes an I/O request and is blocked waiting for the I/O operation to complete. The OS switches to another thread while the I/O operation is in progress.</li>
+<li><strong>Time Slice Expiration</strong>: The current thread has used up its time slice (quantum) allocated by the OS, so the OS switches to another thread.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching Overhead</strong>: While context switching allows multiple threads to share a single CPU, it also incurs overhead. Each context switch requires saving and restoring the thread's context, which can take several clock cycles. Additionally, the OS's thread scheduler and other management tasks also consume CPU time. Therefore, while context switching is essential for multithreading, it's important to keep the number of context switches to a minimum to improve performance.</p>
+</li>
+</ol>
+<h2>Scheduler (Context Switching - Threads)</h2>
+<p>In the context of operating systems and threads, a scheduler is a crucial component responsible for managing and allocating processing time to multiple threads within a process or across multiple processes. Here's a brief explanation of how it works, focusing on context switching:</p>
+<ol>
+<li>
+<p><strong>Thread Creation</strong>: When a process creates multiple threads, the scheduler keeps track of all these threads, adding them to a ready queue.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: The scheduler's primary task is to decide which thread to run at any given moment. It does this by performing a process called context switching. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Save Context</strong>: Before switching to a new thread, the scheduler saves the current thread's context. The context includes the thread's CPU registers, program counter, stack pointer, and other relevant information. This is stored in the thread's kernel stack or thread control block (TCB).</p>
+</li>
+<li>
+<p><strong>Switch</strong>: The scheduler then selects a new thread from the ready queue, based on a scheduling policy (like round-robin, priority-based, etc.). It loads the new thread's context onto the CPU, making it the current thread.</p>
+</li>
+<li>
+<p><strong>Restore Context</strong>: Once the new thread starts running, it restores its context, picking up where it left off.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Preemptive vs Cooperative Scheduling</strong>: Context switching can be preemptive or cooperative.</p>
+<ul>
+<li>
+<p><strong>Preemptive</strong>: The scheduler can interrupt a thread's execution at any time, even in the middle of a CPU burst, to switch to another thread. This is common in real-time systems and when using time-sharing schedulers.</p>
+</li>
+<li>
+<p><strong>Cooperative</strong>: The scheduler only switches threads when the current thread explicitly yields control (e.g., by calling a yield function or waiting for I/O). This is typical in user-level thread libraries.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching Overhead</strong>: While context switching allows multiple threads to share a single CPU, it's not free. Each switch involves saving and restoring context, which takes time and CPU cycles. Too many context switches can degrade performance, so schedulers try to minimize unnecessary switches.</p>
+</li>
+</ol>
+<p>In summary, the scheduler's role in managing threads involves context switching, which allows multiple threads to share a single CPU and gives the illusion of concurrent execution. The efficiency of context switching and the scheduling policy used can significantly impact the overall performance of a system.</p>
+<h2>Context (Context Switching - Threads)</h2>
+<p>In the context of operating systems and threads, context switching refers to the process of suspending the execution of a thread and saving its state, so that another thread can be executed. This process involves saving the current thread's CPU registers, program counter, and other relevant information to its context (or thread control block), and then loading the context of the next thread to be executed.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread Context</strong>: The context of a thread includes all the information needed to manage and execute the thread. It includes the thread's CPU registers, program counter, stack pointer, and other relevant data structures.</p>
+</li>
+<li>
+<p><strong>Context Switching Process</strong>:</p>
+<ul>
+<li><strong>Save Context</strong>: When a thread is suspended, the operating system saves its context. This involves copying the thread's CPU registers and other relevant information to its thread control block (TCB) in memory.</li>
+<li><strong>Restore Context</strong>: When a thread is resumed, the operating system restores its context. This involves copying the thread's context from its TCB back to the CPU registers.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching Overhead</strong>: While context switching allows multiple threads to share a single CPU, it also incurs overhead. Each context switch requires time to save and restore the thread context, and this can lead to performance degradation if context switches occur too frequently.</p>
+</li>
+<li>
+<p><strong>Preemptive vs Cooperative Context Switching</strong>:</p>
+<ul>
+<li><strong>Preemptive</strong>: The operating system decides when to switch threads, often based on a timer or when a thread is waiting for an event (like I/O).</li>
+<li><strong>Cooperative</strong>: The threads themselves decide when to yield control to another thread. This is less common and can lead to problems if a thread doesn't yield often enough.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, context switching is a crucial mechanism that allows multiple threads to share a single CPU, enabling concurrent execution of multiple tasks in an operating system.</p>
+<h2>Save</h2>
+<p>In operating systems, a &quot;Save&quot; operation in the context of threads refers to preserving the current state of a thread so that it can be resumed later from the same point. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread Suspension</strong>: A thread can be suspended or paused in its execution. This could be due to various reasons like waiting for I/O, sleeping, or being preempted by the scheduler.</p>
+</li>
+<li>
+<p><strong>Save State</strong>: When a thread is suspended, the operating system needs to save its state. This includes:</p>
+<ul>
+<li><strong>Program Counter (PC)</strong>: The address of the next instruction to be executed.</li>
+<li><strong>Processor Registers</strong>: The contents of the CPU registers (like CPU, SP, etc.) that the thread was using.</li>
+<li><strong>Memory Context</strong>: The thread's memory space, including its stack and heap.</li>
+<li><strong>Thread-Specific Data</strong>: Other thread-specific information like thread ID, priority, etc.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switch</strong>: The saved state is then stored in the thread's control block, and the system switches to another thread or process. This is known as a context switch.</p>
+</li>
+<li>
+<p><strong>Resume</strong>: When the thread is ready to run again, the system retrieves its saved state from the control block and restores it. This includes loading the program counter, processor registers, and memory context. The thread then resumes execution from where it left off.</p>
+</li>
+</ol>
+<p>So, in essence, &quot;Save&quot; in this context refers to the process of preserving a thread's state so that it can be resumed later, allowing for efficient multitasking and concurrency in operating systems.</p>
+<h2>Restore (Context Switching - Threads)</h2>
+<p>In the context of operating systems and threads, Restore is a part of the context switching process that occurs when the CPU needs to switch from one thread to another. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Context Switching</strong>: This is a process where the CPU stops executing one thread and starts executing another. It involves saving the current thread's state (context) and loading the next thread's state.</p>
+</li>
+<li>
+<p><strong>Restore</strong>: This is the second phase of context switching. After the CPU has saved the current thread's context (called the Save phase), it then restores the context of the next thread to be executed. This involves loading the next thread's program counter (PC), processor status register (PSR), and other relevant registers with the values they had when the thread was last executing.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li><strong>Save Phase</strong>: The CPU saves the current thread's context (i.e., its registers and PC) to the thread's kernel stack.</li>
+<li><strong>Restore Phase</strong>: The CPU loads the next thread's context from its kernel stack into the CPU registers and sets the PC to the next instruction to be executed.</li>
+</ul>
+<p>This process allows multiple threads to share a single CPU, giving the illusion that they are executing concurrently. It's managed by the operating system's scheduler.</p>
+<h2>Overhead (Context Switching - Threads)</h2>
+<p>In the context of operating systems and threads, overhead refers to the resources and time spent on activities that are not directly productive in terms of the task at hand. One significant source of overhead is context switching, which is the process of suspending one thread and resuming another.</p>
+<p>When a thread is suspended, the operating system must save its current state, including its program counter, CPU registers, and memory management information. This saved state is called a context. When a new thread is scheduled, the operating system must load the new thread's context, which involves restoring its state on the CPU.</p>
+<p>The overhead of context switching comes from several sources:</p>
+<ol>
+<li>
+<p><strong>CPU Time</strong>: The time taken to save and restore the context of a thread is CPU time that could have been spent on productive work.</p>
+</li>
+<li>
+<p><strong>Cache Thrashing</strong>: Modern CPUs use caches to store frequently accessed data. When a context switch occurs, the cache contents may be invalidated, leading to a decrease in performance as the CPU has to refetch data from memory.</p>
+</li>
+<li>
+<p><strong>TLB (Translation Lookaside Buffer) Misses</strong>: The TLB is a cache that stores virtual-to-physical address translations. A context switch can cause TLB misses, leading to additional overhead.</p>
+</li>
+<li>
+<p><strong>Scheduling Overhead</strong>: The operating system's scheduler also consumes resources when deciding which thread to run next.</p>
+</li>
+</ol>
+<p>In the context of threads, these overheads can be significant, especially in systems with many threads or when threads are short-lived. Minimizing context switch overhead is a key goal of operating system design and optimization. Techniques like using lightweight processes (LWPs) or user-level threads can help reduce this overhead.</p>
+<h2>Concurrency (Synchronization - Threads)</h2>
+<p>In the context of operating systems and threads, concurrency and synchronization are crucial concepts that allow multiple threads to execute simultaneously while sharing resources and data. Here's a brief explanation:</p>
+<ol>
+<li><strong>Concurrency</strong>: This is a property of systems in which several processes or threads can start, interact with each other, and proceed independently. In the context of threads, concurrency refers to the ability of multiple threads to run at the same time within a single process. This is achieved by time-sharing, where the operating system rapidly switches between threads, giving the illusion that they are running simultaneously.</li>
+</ol>
+<p>Key aspects of concurrency include:</p>
+<pre><code>- **Thread creation**: A process can create multiple threads to perform different tasks concurrently.
+- **Resource sharing**: Threads within the same process share resources like memory, which can lead to data inconsistency if not managed properly.
+- **Non-deterministic behavior**: Due to the unpredictable nature of thread scheduling, the order in which threads execute can vary, leading to non-deterministic behavior.
+</code></pre>
+<ol start="2">
+<li><strong>Synchronization</strong>: Since threads share resources and run concurrently, it's crucial to ensure that they access and modify shared data in a controlled manner to avoid inconsistencies and errors. This is where synchronization comes into play. Synchronization mechanisms allow threads to coordinate their actions and ensure data consistency.</li>
+</ol>
+<p>Common synchronization techniques include:</p>
+<pre><code>- **Mutual exclusion**: Ensuring that only one thread can access a shared resource at a time. This is typically achieved using locks or mutexes.
+- **Condition variables**: Allowing threads to wait for a specific condition to be met before proceeding. This is useful for implementing producer-consumer patterns and other similar scenarios.
+- **Semaphores**: Providing a more general synchronization mechanism that can control access to multiple instances of a resource.
+- **Monitors**: High-level synchronization constructs that combine mutual exclusion and condition variables to provide a safe and convenient way to synchronize threads.
+</code></pre>
+<p>In summary, concurrency enables multiple threads to run simultaneously within a process, while synchronization ensures that these threads access and modify shared data in a controlled and consistent manner, preventing race conditions and other concurrency-related issues.</p>
+<h2>Preemption (Context Switching - Threads)</h2>
+<p>Preemption in the context of threads and operating systems refers to the process by which the operating system temporarily suspends the execution of a thread and transfers control to another thread. This is also known as context switching.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread Suspension</strong>: The OS preempts the currently running thread, saving its state (including CPU registers, program counter, etc.) in its process control block (PCB). This is done to allow other threads to run.</p>
+</li>
+<li>
+<p><strong>Scheduling</strong>: The OS selects another thread from the ready queue to run. This is based on the scheduling policy used by the OS (e.g., round-robin, priority-based, etc.).</p>
+</li>
+<li>
+<p><strong>Thread Resume</strong>: When the preempted thread's turn comes again, the OS restores its state from the PCB and resumes its execution. This is known as a context switch.</p>
+</li>
+</ol>
+<p>Preemption is crucial for multithreading as it allows multiple threads to share a single CPU, giving the illusion that they are running concurrently. It also helps in preventing a single thread from monopolizing the CPU, which could lead to poor performance or responsiveness in other threads or processes.</p>
+<p>However, context switching is not free. It involves saving and restoring the state of the threads, which can be time-consuming and may lead to performance overhead. Therefore, the OS tries to minimize the number of context switches by using techniques like thread pinning or using lightweight processes (LWPs) in case of many threads.</p>
+
+</body>
+</html>

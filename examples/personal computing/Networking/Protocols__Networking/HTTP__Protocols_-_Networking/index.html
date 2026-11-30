@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HTTP (Protocols - Networking)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>HTTP (Protocols - Networking)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>HTTP, or Hypertext Transfer Protocol, is a fundamental protocol used for transmitting data on the web. It's the foundation of data communication on the World Wide Web. Here's a brief explanation in the context of networking:</p>
+<ol>
+<li>
+<p><strong>Request-Response Model</strong>: HTTP follows a client-server architecture. The client (like your web browser) sends a request to the server (like a web server), and the server responds with the requested data.</p>
+</li>
+<li>
+<p><strong>Methods</strong>: HTTP uses various methods (or verbs) to perform different actions. The most common ones are:</p>
+<ul>
+<li>GET: Retrieves information from the server.</li>
+<li>POST: Sends data to the server to create or update a resource.</li>
+<li>PUT: Replaces an existing resource completely.</li>
+<li>DELETE: Removes a specified resource.</li>
+</ul>
+</li>
+<li>
+<p><strong>Status Codes</strong>: Servers respond with status codes to indicate the result of the request. For example:</p>
+<ul>
+<li>200 OK: The request was successful.</li>
+<li>404 Not Found: The requested resource could not be found.</li>
+<li>500 Internal Server Error: An unexpected error occurred on the server.</li>
+</ul>
+</li>
+<li>
+<p><strong>Headers and Body</strong>: HTTP messages consist of headers and a body. Headers contain metadata associated with the request or response, like content type, length, and other attributes. The body contains the actual data being transmitted.</p>
+</li>
+<li>
+<p><strong>Port Number</strong>: HTTP operates on port 80 by default. For secure communication (HTTPS), it uses port 443.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Here's a simple example of an HTTP request and response:</p>
+</li>
+</ol>
+<p><strong>Request (Client to Server)</strong>:</p>
+<pre><code>   GET / HTTP/1.1
+   Host: example.com
+   Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+   Accept-Language: en-US,en;q=0.5
+   Accept-Encoding: gzip, deflate
+   Connection: close
+   Upgrade-Insecure-Requests: 1
+</code></pre>
+<p><strong>Response (Server to Client)</strong>:</p>
+<pre><code>   HTTP/1.1 200 OK
+   Date: Mon, 10 Jan 2022 09:00:00 GMT
+   Server: Apache/2.4.51 (Unix)
+   Content-Length: 1377
+   Content-Type: text/html; charset=UTF-8
+
+   &lt;html&gt;
+   &lt;head&gt;...&lt;/head&gt;
+   &lt;body&gt;...&lt;/body&gt;
+   &lt;/html&gt;
+</code></pre>
+<h2>HTTP Methods (HTTP)</h2>
+<p>HTTP (Hypertext Transfer Protocol) is an application layer protocol used for transmitting hypertext requests over the internet. It defines a set of methods or request methods that clients (like web browsers) can use to interact with servers. Here are the most common HTTP methods:</p>
+<ol>
+<li><strong>GET</strong>: Used to request data from a server. It's safe (idempotent) and can be cached. For example, when you enter a URL in your browser's address bar and press Enter, you're sending a GET request to the server.</li>
+</ol>
+<p>Example: <code>GET https://www.example.com/users</code></p>
+<ol start="2">
+<li><strong>POST</strong>: Used to send data to a server to create a new resource. It's not safe (not idempotent) and cannot be cached. For instance, when you submit a form on a website, you're typically sending a POST request.</li>
+</ol>
+<p>Example: <code>POST https://www.example.com/users</code> with body:</p>
+<pre><code>   {
+     &quot;name&quot;: &quot;John Doe&quot;,
+     &quot;email&quot;: &quot;john@example.com&quot;
+   }
+</code></pre>
+<ol start="3">
+<li><strong>PUT</strong>: Used to update a resource completely. It's safe (idempotent) and can be cached. PUT requests require the entire resource to be sent in the request body.</li>
+</ol>
+<p>Example: <code>PUT https://www.example.com/users/123</code> with body:</p>
+<pre><code>   {
+     &quot;name&quot;: &quot;Jane Doe&quot;,
+     &quot;email&quot;: &quot;jane@example.com&quot;
+   }
+</code></pre>
+<ol start="4">
+<li><strong>PATCH</strong>: Used to update a resource partially. It's not safe (not idempotent) and cannot be cached. PATCH requests only need to send the fields that need to be updated.</li>
+</ol>
+<p>Example: <code>PATCH https://www.example.com/users/123</code> with body:</p>
+<pre><code>   {
+     &quot;name&quot;: &quot;Jane Doe&quot;
+   }
+</code></pre>
+<ol start="5">
+<li><strong>DELETE</strong>: Used to delete a specified resource from the server. It's not safe (not idempotent) and cannot be cached.</li>
+</ol>
+<p>Example: <code>DELETE https://www.example.com/users/123</code></p>
+<ol start="6">
+<li><strong>HEAD</strong>: Similar to GET, but the server does not return a message-body in the response. Used for checking headers, meta-information, or for testing hypertext links.</li>
+</ol>
+<p>Example: <code>HEAD https://www.example.com/users</code></p>
+<ol start="7">
+<li><strong>OPTIONS</strong>: Used to describe the communication options for the target resource, like the available methods.</li>
+</ol>
+<p>Example: <code>OPTIONS https://www.example.com/users</code></p>
+<p>Each of these methods has a specific use case and is designed to perform a particular action on the server. They are essential for enabling communication between clients and servers in a web environment.</p>
+<h2>Status Codes (HTTP)</h2>
+<p>In the context of networking protocols, HTTP (Hypertext Transfer Protocol) status codes are issued by a server in response to a client's request made to the server. They indicate the result of the HTTP request sent by the client to the server. Here are some brief explanations of common HTTP status codes:</p>
+<ol>
+<li>
+<p><strong>Informational (100-199)</strong></p>
+<ul>
+<li>100 Continue: The server has received the request headers and continues to wait for the request body.</li>
+<li>101 Switching Protocols: The server is switching protocols, such as upgrading from HTTP/1.1 to HTTP/2.</li>
+</ul>
+</li>
+<li>
+<p><strong>Success (200-299)</strong></p>
+<ul>
+<li>200 OK: The request was successful, and the server returned the expected response.</li>
+<li>201 Created: The request was successful, and a new resource was created as a result.</li>
+<li>204 No Content: The request was successful, but there is no content to send in the response.</li>
+</ul>
+</li>
+<li>
+<p><strong>Redirection (300-399)</strong></p>
+<ul>
+<li>301 Moved Permanently: The requested resource has permanently moved to a new location.</li>
+<li>302 Found: The requested resource is temporarily located elsewhere.</li>
+<li>304 Not Modified: The client's cached copy is still valid.</li>
+</ul>
+</li>
+<li>
+<p><strong>Client Error (400-499)</strong></p>
+<ul>
+<li>400 Bad Request: The request was malformed or missing required fields.</li>
+<li>401 Unauthorized: The request requires user authentication.</li>
+<li>404 Not Found: The requested resource could not be found on the server.</li>
+</ul>
+</li>
+<li>
+<p><strong>Server Error (500-599)</strong></p>
+<ul>
+<li>500 Internal Server Error: An unexpected error occurred on the server.</li>
+<li>503 Service Unavailable: The server is currently unable to handle the request due to temporary overloading or maintenance.</li>
+</ul>
+</li>
+</ol>
+<p>Understanding HTTP status codes is crucial for both clients and servers to communicate effectively and handle various scenarios that may arise during data exchange over the network.</p>
+<h2>Headers (HTTP)</h2>
+<p>In the context of networking protocols, particularly the Hypertext Transfer Protocol (HTTP), headers play a crucial role in facilitating communication between clients (like web browsers) and servers. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: HTTP headers are metadata sent along with the actual content (body) of an HTTP request or response. They provide additional information about the client, the server, and the data being transmitted.</p>
+</li>
+<li>
+<p><strong>Format</strong>: Headers consist of a case-insensitive name followed by a colon (:), then by its value. Multiple headers are separated by blank lines.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are several types of headers, including:</p>
+<ul>
+<li>
+<p><strong>General Headers</strong>: These provide general information about the request or response, such as <code>User-Agent</code> (identifies the client software), <code>Accept</code> (specifies the media types the client can understand), and <code>Connection</code> (indicates whether the network connection should be closed after the current transaction).</p>
+</li>
+<li>
+<p><strong>Request Headers</strong>: These are sent from the client to the server. Examples include <code>Authorization</code> (for authentication), <code>Content-Type</code> (specifies the media type of the body), and <code>Content-Length</code> (indicates the size of the body).</p>
+</li>
+<li>
+<p><strong>Response Headers</strong>: These are sent from the server to the client. Examples include <code>Server</code> (identifies the server software), <code>Content-Type</code> (specifies the media type of the response body), and <code>Content-Length</code> (indicates the size of the response body).</p>
+</li>
+<li>
+<p><strong>Entity Headers</strong>: These provide information about the body of the request or response. They include headers like <code>Content-Type</code> and <code>Content-Length</code>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Here's an example of what an HTTP request with headers might look like:</p>
+</li>
+</ol>
+<pre><code>GET /example.html HTTP/1.1
+Host: www.example.com
+User-Agent: Mozilla/5.0 (compatible; masscan/1.0; https://github.com/robertdavidgraham/masscan)
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Accept-Language: en-US,en;q=0.5
+Accept-Encoding: gzip, deflate
+Connection: close
+Upgrade-Insecure-Requests: 1
+</code></pre>
+<p>And here's an example of an HTTP response with headers:</p>
+<pre><code>HTTP/1.1 200 OK
+Date: Mon, 10 Jan 2022 09:00:00 GMT
+Server: Apache/2.4.51 (Unix)
+Content-Length: 1377
+Content-Type: text/html; charset=UTF-8
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+...
+&lt;/head&gt;
+&lt;body&gt;
+...
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2>Cookies (HTTP)</h2>
+<p>Cookies in the context of networking protocols, specifically HTTP (Hypertext Transfer Protocol), are small text files used to store or track information about a user's interaction with a website. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Cookies are primarily used to maintain stateful information on the client-side (user's browser) for a stateless protocol like HTTP. They help websites remember user preferences, login status, items in a shopping cart, or other data that needs to persist across different requests.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: A cookie consists of three main parts:</p>
+<ul>
+<li><strong>Name</strong>: A unique identifier for the cookie.</li>
+<li><strong>Value</strong>: The actual data stored in the cookie.</li>
+<li><strong>Attributes</strong>: Additional information like expiration date, domain, path, secure flag, etc.</li>
+</ul>
+</li>
+<li>
+<p><strong>Lifetime</strong>: Cookies can be either session cookies or persistent cookies. Session cookies are temporary and are deleted when the user closes their browser. Persistent cookies have an expiration date and remain on the user's device until they expire or are manually deleted.</p>
+</li>
+<li>
+<p><strong>Exchange</strong>: Cookies are exchanged between the client (user's browser) and the server (website) through HTTP headers.</p>
+<ul>
+<li>The server sends a <code>Set-Cookie</code> header with the cookie data when it wants to create or update a cookie.</li>
+<li>The client (browser) stores the cookie and sends it back to the server using a <code>Cookie</code> header in subsequent requests to the same domain.</li>
+</ul>
+</li>
+<li>
+<p><strong>SameSite Attribute</strong>: To prevent cross-site request forgery (CSRF) attacks, the <code>SameSite</code> attribute was introduced. It controls when cookies are sent with requests. The possible values are <code>Strict</code>, <code>Lax</code>, and <code>None</code>.</p>
+</li>
+<li>
+<p><strong>Security and Privacy</strong>: Cookies can be used to track user behavior across different websites, which raises privacy concerns. To address this, many browsers have implemented cookie controls, and regulations like GDPR require user consent for non-essential cookies.</p>
+</li>
+</ol>
+<h2>Caching (HTTP)</h2>
+<p>Caching in the context of HTTP and networking protocols is a technique used to improve performance and reduce latency by storing frequently accessed data temporarily. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>What is Caching?</strong><br />
+Caching is a process where a client (like a web browser) or a server stores frequently accessed data in a temporary storage area, known as a cache. This cached data can be used to serve future requests for the same data, without having to retrieve it from the original source again.</p>
+</li>
+<li>
+<p><strong>HTTP Caching:</strong><br />
+In the context of HTTP, caching is used to store responses from web servers (like images, HTML pages, CSS, JavaScript, etc.). Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Client-side Caching (Browser Caching):</strong> When you visit a website, your browser stores some of the website's resources (like images, CSS, JavaScript) in your browser's cache. The next time you visit the same website, your browser first checks if the cached resources are still valid (using HTTP headers like <code>Expires</code> and <code>Cache-Control</code>). If they are, the browser uses the cached resources instead of downloading them again, speeding up the loading process.</p>
+</li>
+<li>
+<p><strong>Server-side Caching (Proxy Caching):</strong> Intermediary servers like proxies, CDNs (Content Delivery Networks), or gateways can also cache responses. For example, a CDN might cache a popular image from a website and serve it to all users from its local cache, reducing the load on the original server and improving delivery speed.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>HTTP Caching Headers:</strong><br />
+HTTP uses several headers to control caching behavior. Some of the most common ones are:</p>
+<ul>
+<li><code>Expires</code>: Tells the client the date/time after which the response is considered stale.</li>
+<li><code>Cache-Control</code>: Provides directives (like <code>public</code>, <code>private</code>, <code>no-cache</code>, etc.) to control how the response is cached.</li>
+<li><code>ETag</code> and <code>If-None-Match</code>: These headers allow the client to check if the cached copy is still valid by comparing the ETag value with the one in the <code>If-None-Match</code> header.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, caching in HTTP helps to reduce bandwidth usage, improve response times, and decrease the load on origin servers by storing and reusing previously fetched resources.</p>
+<h2>Content Types</h2>
+<p>Content Types, also known as MIME types or Internet media types, are a way to identify file formats on the internet. They are part of the HTTP protocol used for communication between web servers and clients (like web browsers). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>MIME (Multipurpose Internet Mail Extensions)</strong>: MIME is a standard that extends the format of email to support text in character sets other than ASCII, non-text attachments, message bodies in non-ASCII character sets, and header information in non-ASCII character sets.</p>
+</li>
+<li>
+<p><strong>MIME Types (or Content Types)</strong>: These are two-part identifiers for file formats. The first part is the major type, and the second part is the sub-type. For example, in &quot;image/jpeg&quot;, &quot;image&quot; is the major type and &quot;jpeg&quot; is the sub-type.</p>
+<ul>
+<li><strong>Text</strong>: Plain text files (text/plain), HTML documents (text/html), XML documents (text/xml), etc.</li>
+<li><strong>Image</strong>: JPEG images (image/jpeg), PNG images (image/png), GIF images (image/gif), etc.</li>
+<li><strong>Audio</strong>: MP3 audio files (audio/mpeg), WAV audio files (audio/wav), etc.</li>
+<li><strong>Video</strong>: MP4 video files (video/mp4), WebM video files (video/webm), etc.</li>
+<li><strong>Application</strong>: PDF documents (application/pdf), JavaScript files (application/javascript), etc.</li>
+</ul>
+</li>
+<li>
+<p><strong>Networking</strong>: In networking, content types are used in HTTP headers to indicate the format of the data being sent. For example, when a web server sends an HTML page to a browser, the server includes the content type &quot;text/html&quot; in the response header. This tells the browser how to interpret the data.</p>
+</li>
+</ol>
+<p>Here's an example of what a content type looks like in an HTTP header:</p>
+<pre><code>Content-Type: text/html; charset=UTF-8
+</code></pre>
+<p>In this case, the server is telling the client that the data is HTML text encoded in UTF-8.</p>
+<h2>Secure Sockets Layer (HTTP)</h2>
+<p>Secure Sockets Layer (SSL) is a protocol used for secure communication over a computer network. It's often used in web browsers to establish an encrypted connection between the client and the server, ensuring that data passed between them remains private and integral. Here's a brief explanation in the context of networking protocols:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: SSL was developed by Netscape to provide a secure, encrypted connection between a web application (client) and a web server. It's now succeeded by Transport Layer Security (TLS), but the term SSL is still commonly used.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: SSL operates at the transport layer (Layer 4) of the OSI model, between the transport layer protocol (like TCP) and the application layer (like HTTP). Here's a simplified breakdown of how it works:</p>
+<ul>
+<li>
+<p><strong>Handshake</strong>: The client and server establish a secure connection by exchanging digital certificates (containing public keys) and negotiating a shared secret key.</p>
+</li>
+<li>
+<p><strong>Encryption</strong>: Data is encrypted using the shared secret key before being sent over the network. This ensures that even if someone intercepts the data, they won't be able to read it without the secret key.</p>
+</li>
+<li>
+<p><strong>Integrity</strong>: SSL also provides data integrity by using a hashing algorithm. This ensures that the data hasn't been tampered with during transmission.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>SSL/TLS in HTTP</strong>: When SSL is used with HTTP, the protocol is often referred to as HTTPS (Hypertext Transfer Protocol Secure). This is indicated by the use of the 'https' prefix in the URL instead of 'http'. For example, 'https://www.example.com'.</p>
+</li>
+<li>
+<p><strong>Port number</strong>: SSL/TLS uses port 443 by default, while standard HTTP uses port 80.</p>
+</li>
+<li>
+<p><strong>SSL/TLS certificates</strong>: To use SSL/TLS, a server needs an SSL/TLS certificate, which is issued by a Certificate Authority (CA). This certificate contains the server's public key and other information, and is signed by the CA to verify the server's identity.</p>
+</li>
+</ol>
+<p>In summary, SSL (and its successor, TLS) is a crucial protocol in networking, providing secure, encrypted communication between clients and servers, particularly for web browsing.</p>
+<h2>Hypertext Transfer Protocol Secure (HTTPS)</h2>
+<p>Hypertext Transfer Protocol Secure (HTTPS) is a protocol used for secure communication over a computer network, most notably the World Wide Web. It's the secure version of the Hypertext Transfer Protocol (HTTP), which is the foundation of data communication on the web. Here's a brief explanation of HTTPS in the context of networking protocols:</p>
+<ol>
+<li>
+<p><strong>Encryption</strong>: HTTPS uses an encryption protocol called Transport Layer Security (TLS), or its predecessor, Secure Sockets Layer (SSL), to establish an encrypted connection between a client (like a web browser) and a server (like a website). This ensures that the data exchanged between the two is kept private and secure.</p>
+</li>
+<li>
+<p><strong>Authentication</strong>: HTTPS also provides authentication, which means it verifies the identity of the server. This is done using digital certificates issued by trusted third-party organizations called Certificate Authorities (CAs). When a browser connects to a website via HTTPS, it checks the server's certificate to ensure it's communicating with the correct server and not an imposter.</p>
+</li>
+<li>
+<p><strong>Integrity</strong>: HTTPS ensures that the data sent from the server to the client is not tampered with during transmission. Any changes to the data will be detected by the client, ensuring the integrity of the data.</p>
+</li>
+<li>
+<p><strong>Port Number</strong>: Unlike HTTP, which uses port 80 by default, HTTPS uses port 456 by default. This is another way to distinguish between the two protocols.</p>
+</li>
+</ol>
+<p>In essence, HTTPS is a protocol that provides a secure channel for transmitting data over the web. It's widely used to protect sensitive information, such as login credentials, personal data, and financial transactions, from eavesdropping, tampering, and message forgery.</p>
+<p>Here's a simple breakdown of how it works:</p>
+<ul>
+<li>The client (browser) sends a request to the server to establish a secure connection.</li>
+<li>The server sends its digital certificate to the client.</li>
+<li>The client verifies the certificate with the Certificate Authority (CA).</li>
+<li>If the certificate is valid, the client sends a message to the server encrypted with a public key from the certificate.</li>
+<li>The server decrypts the message using its private key and sends back an encrypted response.</li>
+<li>The client decrypts the response using the public key from the certificate, and the secure communication continues.</li>
+</ul>
+<h2>REST (HTTP)</h2>
+<p>REST, or Representational State Transfer, is an architectural style for building web services that uses standard HTTP methods to manipulate resources. In the context of networking protocols, REST is not a protocol itself, but rather a set of rules and guidelines for building web services that use HTTP as the application layer protocol. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>HTTP Methods</strong>: REST uses standard HTTP methods to perform CRUD (Create, Read, Update, Delete) operations on resources. These methods include:</p>
+<ul>
+<li>GET: Retrieves a representation of a resource.</li>
+<li>POST: Creates a new resource.</li>
+<li>PUT: Updates a resource completely.</li>
+<li>PATCH: Updates a resource partially.</li>
+<li>DELETE: Removes a resource.</li>
+</ul>
+</li>
+<li>
+<p><strong>Resources</strong>: In REST, everything is a resource, identified by a URI (Uniform Resource Identifier). A resource can be anything, like a user, a blog post, or a comment.</p>
+</li>
+<li>
+<p><strong>Representations</strong>: A representation is a format in which the resource is sent (e.g., JSON, XML, HTML). The client can specify the preferred format using the <code>Accept</code> header.</p>
+</li>
+<li>
+<p><strong>Stateless</strong>: Each request from a client to a server must contain all the information needed to understand the request. The server should not store any context about the client between requests.</p>
+</li>
+<li>
+<p><strong>Cacheable</strong>: To improve performance, responses should be cacheable where possible.</p>
+</li>
+<li>
+<p><strong>Client-Server Architecture</strong>: The client and server can evolve independently. The client should not be concerned with data storage, and the server should not be concerned with the user interface.</p>
+</li>
+<li>
+<p><strong>Layered System</strong>: The architecture can be composed of layers that can be independently deployed. This allows for better scalability and flexibility.</p>
+</li>
+</ol>
+<p>In summary, REST is a way of building web services that uses HTTP methods to manipulate resources, following a set of architectural constraints. It leverages the existing HTTP protocol to provide a simple, flexible, and extensible way of building networked applications.</p>
+<h2>API (HTTP)</h2>
+<p>An API (Application Programming Interface) in the context of networking protocols, specifically HTTP (Hypertext Transfer Protocol), is a set of rules and protocols that allows different software applications to communicate and interact with each other. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>HTTP as a Protocol</strong>: HTTP is an application-layer protocol used for transmitting hypertext requests on the World Wide Web. It operates on top of the TCP/IP protocol suite. When you type a URL in your web browser and hit enter, your browser sends an HTTP request to the server, which then responds with an HTTP response.</p>
+</li>
+<li>
+<p><strong>APIs and HTTP</strong>: APIs use HTTP to define how data is exchanged between different software systems. Here's how it works in the context of HTTP:</p>
+<ul>
+<li>
+<p><strong>Endpoints</strong>: APIs expose specific URLs (endpoints) that clients can send HTTP requests to. For example, a REST API might have endpoints like <code>/users</code>, <code>/posts</code>, or <code>/comments</code>.</p>
+</li>
+<li>
+<p><strong>Methods</strong>: APIs use different HTTP methods (also known as verbs) to perform different actions. The most common methods are:<br />
+- <code>GET</code>: Retrieves information from the server.<br />
+- <code>POST</code>: Sends data to the server to create a new resource.<br />
+- <code>PUT</code> and <code>PATCH</code>: Updates an existing resource.<br />
+- <code>DELETE</code>: Removes a specified resource.</p>
+</li>
+<li>
+<p><strong>Headers and Body</strong>: HTTP requests and responses consist of headers (metadata associated with the request or response) and a body (the actual data being sent). APIs use these to transmit data between the client and the server.</p>
+</li>
+<li>
+<p><strong>Status Codes</strong>: APIs use HTTP status codes to indicate the result of the request. For example, <code>200 OK</code> indicates a successful request, while <code>404 Not Found</code> indicates that the requested resource could not be found.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, APIs use HTTP to define how data is exchanged between different software applications, allowing them to communicate and interact with each other in a standardized way.</p>
+<h2>WebSocket</h2>
+<p>WebSocket is a protocol that provides full-duplex communication channels over a single, long-lived TCP connection. It was standardized by the IETF as RFC 6455 in 2011, and the WebSocket API is being standardized by the W3C. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Bi-directional Communication</strong>: Unlike HTTP, which is request-response based and primarily used for client-server communication, WebSocket allows both the client and the server to initiate data transfer. This makes it ideal for real-time applications like chat, live updates, and multiplayer games.</p>
+</li>
+<li>
+<p><strong>Persistent Connection</strong>: Once a WebSocket connection is established, it remains open until explicitly closed by either the client or the server. This allows for immediate communication without the need to re-establish a connection for each message.</p>
+</li>
+<li>
+<p><strong>Lightweight</strong>: WebSocket uses a simple handshake process to upgrade an HTTP connection to a WebSocket connection. After the handshake, the data is sent as raw text or binary data, reducing the overhead compared to HTTP.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: WebSocket is used in various real-time web applications, such as:</p>
+<ul>
+<li>Real-time chat and messaging apps (e.g., Facebook Messenger, WhatsApp Web)</li>
+<li>Live updates (e.g., stock tickers, sports scores)</li>
+<li>Multiplayer online games</li>
+<li>Real-time analytics and monitoring tools</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example of how to use WebSocket in JavaScript:</p>
+<pre><code class="language-javascript">// Connect to a WebSocket server
+const socket = new WebSocket('wss://example.com/websocket');
+
+// Listen for messages from the server
+socket.onmessage = (event) =&gt; {
+  console.log('Received message:', event.data);
+};
+
+// Send a message to the server
+socket.send('Hello, server!');
+</code></pre>
+
+</body>
+</html>

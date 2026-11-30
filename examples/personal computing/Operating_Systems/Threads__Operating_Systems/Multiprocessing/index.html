@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Multiprocessing</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Multiprocessing</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Multiprocessing in the context of operating systems refers to the ability of a system to support multiple processing units or cores, allowing it to execute multiple processes or threads concurrently. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process</strong>: A process is an instance of a program in execution. It has its own memory space and resources.</p>
+</li>
+<li>
+<p><strong>Thread</strong>: A thread is a lightweight process within another process. It's a unit of execution within a process. A single process can have multiple threads running concurrently.</p>
+</li>
+<li>
+<p><strong>Multiprocessing</strong>: This is a feature that allows an operating system to support multiple processors or cores. Each processor can run a process or a thread independently. The operating system manages these processes and threads, allocating CPU time and other resources as needed.</p>
+</li>
+</ol>
+<p>Here's how it works:</p>
+<ul>
+<li>The operating system maintains a process control block (PCB) for each process, storing information like process ID, program counter, CPU registers, memory allocation, etc.</li>
+<li>When a process needs to run, the OS loads its PCB into the CPU's control registers, and the process begins executing.</li>
+<li>The OS uses a scheduling algorithm to decide which process or thread to run at any given time. This could be based on priority, time slice (round-robin), or other factors.</li>
+<li>When a process needs to wait for an event (like I/O), the OS can switch to another process or thread, allowing multiple processes to appear to run concurrently.</li>
+<li>In a multiprocessing system, each processor can run a different process or thread simultaneously, further increasing concurrency.</li>
+</ul>
+<p>Multiprocessing improves system throughput and response time, making it ideal for tasks that can be parallelized or for systems with high CPU demand. Examples include servers, high-performance computing, and real-time systems.</p>
+<p><a href="../../Processes__Operating_Systems/Context_Switching__Processes/index.html">Context Switching (Processes)</a></p>
+<p><a href="../Synchronization__Threads/index.html">Synchronization (Threads)</a></p>
+<h2>Deadlocks (Concurrency)</h2>
+<p>Deadlocks in the context of threads and operating systems are a situation where two or more threads are blocked forever, waiting for each other to release resources. This happens when each thread holds some resource and is waiting for another resource held by another thread. Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Causes</strong>: Deadlocks occur due to four necessary conditions, known as Coffman conditions:</p>
+<ul>
+<li><strong>Mutual Exclusion</strong>: Only one thread can use a resource at a time.</li>
+<li><strong>Hold and Wait</strong>: A thread holding at least one resource is waiting to acquire additional resources held by other threads.</li>
+<li><strong>No Preemption</strong>: Resources can be released only voluntarily by the thread holding them after completion of its task.</li>
+<li><strong>Circular Wait</strong>: A set of threads are waiting for each other to release resources, and the resource allocation graph forms a cycle.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Consider two threads, T1 and T2, and two resources, R1 and R2.</p>
+<ul>
+<li>T1 holds R1 and is waiting for R2.</li>
+<li>T2 holds R2 and is waiting for R1.</li>
+<li>Here, both threads are blocked, waiting for the other to release a resource, leading to a deadlock.</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention and Avoidance</strong>: To handle deadlocks, strategies like resource ordering, timeouts, and deadlock detection algorithms can be used. However, prevention is often preferred, which involves ensuring that at least one of the Coffman conditions does not hold.</p>
+</li>
+<li>
+<p><strong>Detection and Recovery</strong>: If a deadlock is detected, one approach is to abort one or more processes to break the deadlock. However, this can lead to wastage of resources and time. Another approach is to use a deadlock detection algorithm to identify and recover from deadlocks without aborting processes.</p>
+</li>
+</ol>
+<h2>Race Conditions (Multithreading)</h2>
+<p>Race conditions in the context of multithreading and operating systems refer to a type of concurrency issue where multiple threads access and manipulate shared data simultaneously, leading to unexpected results or bugs. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Data</strong>: In multithreading, threads often share data to improve efficiency. For instance, multiple threads might be working on different parts of an array, or they might be updating a common counter.</p>
+</li>
+<li>
+<p><strong>Non-deterministic Order</strong>: The order in which threads execute is non-deterministic, meaning it's not predictable. This is because the operating system's scheduler decides when to switch between threads, and it doesn't follow a specific order.</p>
+</li>
+<li>
+<p><strong>Critical Section</strong>: A race condition occurs when two or more threads try to access and modify the same shared data at the same time, and at least one of them is writing to it. This critical section of code is where the race condition can occur.</p>
+</li>
+<li>
+<p><strong>Unexpected Results</strong>: Due to the non-deterministic order of execution, the final state of the shared data can be unpredictable. For example, consider two threads incrementing a shared counter. If both threads read the counter's value (1), then increment it, they might both write the value 2 back to the counter. The expected final value should be 3, but due to the race condition, the final value is 2.</p>
+</li>
+<li>
+<p><strong>Solutions</strong>: To prevent race conditions, synchronization mechanisms are used. These include locks, semaphores, and monitors. By using these, threads can ensure that only one thread can access the critical section at a time, preventing race conditions.</p>
+</li>
+</ol>
+<p>Here's a simple example of a race condition:</p>
+<pre><code class="language-python">counter = 0
+
+def increment_counter():
+    global counter
+    counter += 1
+
+threads = [threading.Thread(target=increment_counter) for _ in range(1000)]
+for thread in threads:
+    thread.start()
+for thread in threads:
+    thread.join()
+
+print(counter)  # Expected: 1000, but might be less due to race condition
+</code></pre>
+<p>In this example, multiple threads are trying to increment the same counter simultaneously, leading to a race condition. The final value of <code>counter</code> might be less than 1000 due to threads missing each other's updates.</p>
+<h2>Pipes</h2>
+<p>In the context of operating systems, Pipes, also known as FIFOs (First-In-First-Out), are a simple form of inter-process communication (IPC) mechanism. They allow processes to communicate with each other by reading and writing data through a shared file in the file system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Unidirectional</strong>: Pipes are unidirectional, meaning data can only flow in one direction. A pipe has two ends: one for writing (writing process) and one for reading (reading process).</p>
+</li>
+<li>
+<p><strong>Created on-the-fly</strong>: Pipes are created as needed by the operating system and are typically deleted when they're no longer in use.</p>
+</li>
+<li>
+<p><strong>No data persistence</strong>: Data written into a pipe might be lost if the reading process doesn't read it before the writing process closes the pipe.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: Pipes provide a simple form of synchronization between processes. The writing process will block if the pipe is full, and the reading process will block if the pipe is empty.</p>
+</li>
+</ol>
+<p>Here's a simple example of how pipes can be used in Unix/Linux using the <code>pipe()</code> system call and <code>fork()</code>:</p>
+<pre><code class="language-c">#include &lt;unistd.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdio.h&gt;
+
+int main() {
+    int fd[2];
+    pid_t p;
+
+    if (pipe(fd) == -1) {
+        fprintf(stderr, &quot;Pipe failed\n&quot;);
+        return EXIT_FAILURE;
+    }
+
+    p = fork();
+    if (p &lt; 0) {
+        fprintf(stderr, &quot;Fork failed\n&quot;);
+        return EXIT_FAILURE;
+    } else if (p &gt; 0) { // Parent process
+        close(fd[0]); // Close the read end of the pipe
+        write(fd[1], &quot;Hello, child!\n&quot;, 13);
+    } else { // Child process
+        close(fd[1]); // Close the write end of the pipe
+        char buf[1024];
+        read(fd[0], buf, 1024);
+        printf(&quot;Received: %s&quot;, buf);
+    }
+
+    return 0;
+}
+</code></pre>
+<p>In this example, the parent process writes a message to the pipe, and the child process reads it.</p>
+<h2>Queues</h2>
+<p>In the context of operating systems and threads, a queue is a data structure that follows the First-In-First-Out (FIFO) principle. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>First-In-First-Out (FIFO)</strong>: This means that the first element added to the queue will be the first one to be removed. It's like a real-world queue, where the first person to arrive is the first one to be served.</p>
+</li>
+<li>
+<p><strong>Thread Communication</strong>: Queues are often used in multithreading for inter-thread communication. One thread can add data to the queue (enqueue), and another thread can remove data from the queue (dequeue). This allows threads to synchronize their actions and share data without directly accessing each other's memory.</p>
+</li>
+<li>
+<p><strong>Operations</strong>: The main operations on a queue are:</p>
+<ul>
+<li><strong>Enqueue</strong>: Adding an element to the rear of the queue.</li>
+<li><strong>Dequeue</strong>: Removing an element from the front of the queue.</li>
+<li><strong>Peek/Front</strong>: Accessing the front element without removing it.</li>
+<li><strong>IsEmpty</strong>: Checking if the queue is empty.</li>
+</ul>
+</li>
+<li>
+<p><strong>Blocking and Non-Blocking Queues</strong>: In some cases, a thread trying to dequeue from an empty queue might block (pause its execution) until an element is available. Conversely, a thread trying to enqueue to a full queue might block until space is available. Non-blocking queues, on the other hand, return an error or wait for a specified time when these conditions occur.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Queues are used in various scenarios, such as:</p>
+<ul>
+<li>Producer-Consumer pattern: One thread produces data and adds it to the queue, while another thread consumes data from the queue.</li>
+<li>Task scheduling: The operating system uses queues to manage ready, waiting, and running threads.</li>
+<li>Buffering: Queues can be used to buffer data between two processes or threads with different speeds.</li>
+</ul>
+</li>
+</ol>
+<p><a href="../index.html">Threads (Operating Systems)</a></p>
+<h2>Processes (Multiprocessing)</h2>
+<p>In the context of operating systems, processes and threads are both fundamental concepts in multiprogramming and multiprocessing, but they serve different purposes and have distinct characteristics:</p>
+<ol>
+<li><strong>Process</strong>: A process is an instance of a program in execution. It's a dynamic entity that has its own memory space, open files, and system resources. A process is created when a program is invoked and it terminates when it finishes its execution. Each process has its own process ID (PID) for identification.</li>
+</ol>
+<p>Key aspects of a process:</p>
+<pre><code>- Independent execution
+- Has its own memory space
+- Has its own system resources
+- Identified by a unique PID
+</code></pre>
+<ol start="2">
+<li><strong>Thread</strong>: A thread is a lightweight process within another process. It's a unit of execution within a process. Multiple threads can exist within a single process, sharing the same memory space and system resources. Threads are created and managed by the process they belong to.</li>
+</ol>
+<p>Key aspects of a thread:</p>
+<pre><code>- Dependent execution (within a process)
+- Shares memory space and resources with other threads in the same process
+- Identified by a unique thread ID (TID)
+- Created and managed by the parent process
+</code></pre>
+<p>Here's a simple comparison:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Process</th>
+<th>Thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memory</strong></td>
+<td>Independent</td>
+<td>Shared within the process</td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>Independent</td>
+<td>Shared within the process</td>
+</tr>
+<tr>
+<td><strong>Execution</strong></td>
+<td>Independent</td>
+<td>Dependent (within a process)</td>
+</tr>
+<tr>
+<td><strong>Identification</strong></td>
+<td>PID</td>
+<td>TID</td>
+</tr>
+</tbody>
+</table>
+<p>In multiprocessing, multiple processes can run concurrently, each with its own resources and memory space. In contrast, multithreading allows multiple threads to run concurrently within a single process, sharing resources and memory space. Both are crucial for achieving concurrency and parallelism in modern operating systems.</p>
+<h2>Shared Memory (Multiprocessing)</h2>
+<p>Shared Memory in the context of multiprocessing and threads in operating systems refers to a segment of memory that can be accessed and modified by multiple processes or threads simultaneously. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Memory vs Private Memory</strong>: In multiprocessing and multithreading, each process or thread typically has its own private memory space. Shared memory, on the other hand, is a region of memory that is accessible to multiple processes or threads, allowing them to exchange data and communicate with each other.</p>
+</li>
+<li>
+<p><strong>Communication</strong>: Shared memory is often used for inter-process or inter-thread communication. Instead of using complex mechanisms like pipes, sockets, or message queues, processes or threads can simply read and write to the shared memory to exchange data.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: While shared memory provides a simple and efficient way for processes or threads to communicate, it also introduces challenges. Since multiple entities can access and modify the shared data simultaneously, synchronization mechanisms (like locks, semaphores, or monitors) are necessary to prevent data corruption and ensure data consistency.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Shared memory is commonly used in scenarios where multiple processes or threads need to share data, such as in parallel processing, real-time systems, and game development. It can also be used to implement data structures that are shared among multiple processes or threads, like shared queues or caches.</p>
+</li>
+<li>
+<p><strong>Implementation</strong>: In operating systems, shared memory is typically implemented using system calls like <code>shmget()</code>, <code>shmat()</code>, and <code>shmdt()</code> in POSIX-compliant systems, or <code>CreateFileMapping()</code> and <code>MapViewOfFile()</code> in Windows. These system calls allow processes to create, attach, and detach shared memory segments.</p>
+</li>
+</ol>
+<p>Here's a simple example of how shared memory can be used in C using POSIX shared memory functions:</p>
+<pre><code class="language-c">#include &lt;sys/shm.h&gt;
+#include &lt;sys/types.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define SHM_SIZE 1024
+
+int main() {
+    int shmid;
+    void *shmaddr;
+
+    shmid = shmget(KEY, SHM_SIZE, IPC_CREAT | 0644);
+    if (shmid == -1) {
+        perror(&quot;shmget&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    shmaddr = shmat(shmid, NULL, 0);
+    if (shmaddr == (void *) -1) {
+        perror(&quot;shmat&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    // Use shared memory here...
+
+    shmdt(shmaddr);
+
+    shmctl(shmid, IPC_RMID, NULL);
+
+    return 0;
+}
+</code></pre>
+<p>In this example, a shared memory segment of size <code>SHM_SIZE</code> is created, attached to the process's address space, used, detached, and finally removed.</p>
+<h2>Mutual Exclusion</h2>
+<p>Mutual Exclusion in the context of threads in operating systems is a concept used to control access to shared resources, such as files or printers, to prevent conflicts and ensure data consistency. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Resource</strong>: Imagine a scenario where multiple threads (lightweight processes within a process) are running concurrently and they all need to access a shared resource, like a file or a counter.</p>
+</li>
+<li>
+<p><strong>Race Condition</strong>: Without any control, threads can interfere with each other's execution, leading to unpredictable results. This is known as a race condition. For example, two threads might be incrementing a counter simultaneously, but instead of the counter increasing by 2, it might remain the same due to the overlapping execution.</p>
+</li>
+<li>
+<p><strong>Mutual Exclusion</strong>: To prevent such issues, we use mutual exclusion. The idea is to ensure that only one thread can access the shared resource at a time. Here's how it works:</p>
+<ul>
+<li>A thread that wants to access the shared resource first checks if it's available (not being used by another thread).</li>
+<li>If it's available, the thread enters a critical section, where it performs the operations on the shared resource.</li>
+<li>Once the thread is done, it leaves the critical section, making the shared resource available for other threads.</li>
+</ul>
+</li>
+<li>
+<p><strong>Monitor and Semaphores</strong>: In practice, mutual exclusion is often implemented using monitors (high-level synchronization primitives) or semaphores (low-level synchronization primitives). These tools help manage access to the shared resource, ensuring that only one thread can enter the critical section at a time.</p>
+</li>
+</ol>
+<p>By using mutual exclusion, we can prevent race conditions and ensure that shared resources are used correctly and safely by multiple threads.</p>
+
+</body>
+</html>

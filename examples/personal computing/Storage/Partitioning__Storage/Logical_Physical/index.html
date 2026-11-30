@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Logical/Physical</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Logical/Physical</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Sure, I'd be happy to explain the difference between Logical and Physical in the context of storage systems.</p>
+<ol>
+<li>
+<p><strong>Logical Storage</strong>:</p>
+<ul>
+<li>Logical storage refers to how data is organized and accessed from a user's perspective or at the application level.</li>
+<li>It's about the way data is structured, formatted, and presented to the user or application.</li>
+<li>Logical storage is defined by the file system, which is a software component that manages how data is stored and retrieved.</li>
+<li>It's independent of the physical storage devices. For example, a file might exist logically in a certain directory, but physically, it could be spread across multiple sectors on a disk.</li>
+</ul>
+</li>
+<li>
+<p><strong>Physical Storage</strong>:</p>
+<ul>
+<li>Physical storage, on the other hand, refers to the actual hardware where data is stored.</li>
+<li>It's about the tangible devices like hard disks, SSDs, or even cloud storage servers.</li>
+<li>Physical storage is defined by its capacity, speed, and other hardware-specific characteristics.</li>
+<li>Data is stored physically on these devices in sectors or blocks, which are the smallest units of storage that can be addressed.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, logical storage is about how data is seen and used by the user or application, while physical storage is about where data is actually stored and how the storage hardware works. They are two different views of the same data, with the logical view being more user-centric and the physical view being more hardware-centric.</p>
+<h2>Schema (Logical/Physical)</h2>
+<p>In the context of database partitioning and storage, Schema refers to the overall design of the database, including its tables, fields, relationships, constraints, and other database objects. Here's a brief explanation of Schema in relation to partitioning:</p>
+<ol>
+<li>
+<p><strong>Logical Schema</strong>: This is a conceptual view of the database that describes what data is stored and how it's related. In the context of partitioning, the logical schema defines:</p>
+<ul>
+<li><strong>Partitioning Key</strong>: The column(s) used to determine how data is distributed across partitions. For example, if you're partitioning a table by date, the date column would be the partitioning key.</li>
+<li><strong>Partitioning Method</strong>: The strategy used to distribute data across partitions. Common methods include range, list, hash, and composite partitioning.</li>
+<li><strong>Partitioning Scheme</strong>: The overall plan for how data is distributed. For instance, you might have a range scheme where data is divided into monthly partitions.</li>
+</ul>
+</li>
+<li>
+<p><strong>Physical Schema</strong>: This is the actual implementation of the database on disk. In the context of partitioning, the physical schema describes how the data is physically stored. It includes:</p>
+<ul>
+<li><strong>Partitioned Tables</strong>: The tables that have been divided into smaller, more manageable parts called partitions.</li>
+<li><strong>Partitioned Data</strong>: The actual data stored in each partition. Each partition is a separate table that contains a subset of the data from the original table.</li>
+<li><strong>Partitioning Storage</strong>: The physical location and structure of each partition. This could be on different disks, in different files, or even in different databases.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, the logical schema defines how data should be partitioned, while the physical schema implements this design and describes how the data is actually stored. Partitioning helps improve performance, manageability, and availability of large databases by breaking them down into smaller, more manageable pieces.</p>
+<h2>Tables (Logical/Physical)</h2>
+<p>In the context of database partitioning (storage), tables can be logically or physically partitioned to improve performance, manageability, and availability. Here's a brief explanation of both:</p>
+<ol>
+<li>
+<p><strong>Logical Partitioning:</strong></p>
+<ul>
+<li><strong>Definition:</strong> Logical partitioning is a method where the database management system (DBMS) divides a table into smaller, more manageable parts, but these parts are still treated as a single table from the application perspective.</li>
+<li><strong>Key Features:</strong><br />
+- The DBMS handles the partitioning transparently to the application.<br />
+- Data is distributed across multiple tables or files based on a defined rule (like range, list, or hash).<br />
+- Queries can be optimized by the DBMS to scan only the relevant partitions.</li>
+<li><strong>Example:</strong> A large <code>Sales</code> table can be logically partitioned by <code>SaleDate</code>, allowing queries to scan only the relevant partition(s) for a specific date range.</li>
+</ul>
+</li>
+<li>
+<p><strong>Physical Partitioning:</strong></p>
+<ul>
+<li><strong>Definition:</strong> Physical partitioning involves dividing a table into multiple, independent tables, each stored in its own file or set of files.</li>
+<li><strong>Key Features:</strong><br />
+- Each partition is a separate table with its own schema and statistics.<br />
+- Data is distributed across these tables based on a defined rule.<br />
+- Queries can be optimized by the DBMS to scan only the relevant partitions.<br />
+- Each partition can be managed (backup, restore, index maintenance) independently.</li>
+<li><strong>Example:</strong> The same <code>Sales</code> table can be physically partitioned by <code>SaleDate</code>, allowing each partition to be backed up and restored independently.</li>
+</ul>
+</li>
+</ol>
+<p>In both cases, partitioning helps in:</p>
+<ul>
+<li><strong>Improving Query Performance:</strong> By reducing the amount of data that needs to be scanned.</li>
+<li><strong>Easier Data Management:</strong> By allowing independent management of partitions.</li>
+<li><strong>Enhancing Availability:</strong> By enabling parallel processing and allowing for independent partition recovery.</li>
+</ul>
+<h2>Indexes (Logical/Physical)</h2>
+<p>In the context of storage and database management, indexes play a crucial role in improving the speed of data retrieval operations. Here's a brief explanation of indexes, particularly logical and physical indexes, in relation to partitioning:</p>
+<ol>
+<li>
+<p><strong>Indexes</strong>: An index in a database is a data structure that improves the speed of data retrieval operations on a database table, similar to an index in a book. It allows the database management system (DBMS) to quickly locate the data without having to perform a full scan of every row in a table.</p>
+</li>
+<li>
+<p><strong>Logical Indexes</strong>: Logical indexes are indexes that are not physically stored in the table. Instead, they are stored separately and maintained by the DBMS. They are created using the <code>CREATE INDEX</code> statement and are typically used to enforce uniqueness or sort the data in a specific order. Logical indexes are useful when:</p>
+<ul>
+<li>The table is large and frequently queried.</li>
+<li>The queries often use the indexed columns in the WHERE clause.</li>
+<li>The indexed columns are frequently updated.</li>
+</ul>
+</li>
+</ol>
+<p>Example: <code>CREATE INDEX idx_name ON table_name (column_name);</code></p>
+<ol start="3">
+<li><strong>Physical Indexes</strong>: Physical indexes, on the other hand, are indexes that are physically stored within the table. They are created using the <code>CREATE TABLE</code> statement with the <code>CLUSTERED</code> or <code>NONCLUSTERED</code> keyword in SQL Server, or the <code>CREATE TABLE</code> statement with the <code>CREATE INDEX</code> clause in MySQL. Physical indexes are useful when:
+<ul>
+<li>The table is large and frequently queried.</li>
+<li>The queries often use the indexed columns in the WHERE clause.</li>
+<li>The indexed columns are frequently updated.</li>
+</ul>
+</li>
+</ol>
+<p>Example (SQL Server):</p>
+<pre><code class="language-sql">   CREATE TABLE table_name
+   (
+       column1 datatype,
+       column2 datatype,
+       ...
+   )
+   CLUSTERED INDEX idx_name ON (column_name);
+</code></pre>
+<ol start="4">
+<li>
+<p><strong>Partitioning</strong>: Partitioning is a method of dividing a large table into smaller, more manageable parts called partitions. Each partition is an independent object that can be managed separately. Partitioning can be used to improve query performance, simplify data management, and enable parallel processing.</p>
+<ul>
+<li>
+<p><strong>Range Partitioning</strong>: In range partitioning, each partition contains a range of values from a specific column. This is useful when queries often use the partitioned column in the WHERE clause with range conditions.</p>
+</li>
+<li>
+<p><strong>Hash Partitioning</strong>: In hash partitioning, each partition contains a set of rows based on the hash value of a specific column. This is useful when queries often use the partitioned column in the WHERE clause with equality conditions.</p>
+</li>
+<li>
+<p><strong>List Partitioning</strong>: In list partitioning, each partition contains a specific list of values from a specific column. This is useful when queries often use the partitioned column in the WHERE clause with IN or NOT IN conditions.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In the context of partitioning, indexes can be created on the partitioned columns to further improve query performance. The choice between logical and physical indexes depends on the specific requirements of the application, the size of the table, and the types of queries being executed.</p>
+<h2>Partitions (Logical/Physical)</h2>
+<p>In the context of storage partitioning, both logical and physical partitions are used to divide a larger storage space into smaller, more manageable sections. Here's a brief explanation of each:</p>
+<ol>
+<li>
+<p><strong>Physical Partitioning:</strong></p>
+<ul>
+<li><strong>Definition:</strong> Physical partitioning involves dividing a physical storage device (like a hard disk or SSD) into multiple, independent sections called partitions.</li>
+<li><strong>Characteristics:</strong><br />
+- Each partition appears as a separate drive to the operating system.<br />
+- Data on one partition is independent of data on another partition.<br />
+- Partitions can have different file systems and be formatted separately.<br />
+- They can be used to organize data, improve performance, or create separate spaces for different operating systems (in case of multiboot systems).</li>
+<li><strong>Example:</strong> Dividing a 1TB hard disk into three partitions: one for the operating system (500GB), one for user data (300GB), and one for backup (200GB).</li>
+</ul>
+</li>
+<li>
+<p><strong>Logical Partitioning:</strong></p>
+<ul>
+<li><strong>Definition:</strong> Logical partitioning is a method used by some file systems to divide a single partition into smaller, logical units called logical drives or volumes.</li>
+<li><strong>Characteristics:</strong><br />
+- Logical partitions are not independent like physical partitions. They are part of a single, contiguous storage space.<br />
+- They share the same file system and are managed by the same volume manager.<br />
+- They can be resized dynamically, unlike physical partitions which require the entire partition to be resized.<br />
+- They are often used to create multiple volumes within a single partition, allowing for more flexible storage management.</li>
+<li><strong>Example:</strong> Using a volume manager like LVM (Logical Volume Manager) to divide a 1TB partition into three logical volumes: one for the operating system (500GB), one for user data (300GB), and one for backup (200GB).</li>
+</ul>
+</li>
+</ol>
+<h2>Storage Types (File Storage)</h2>
+<p>In the context of cloud storage, file storage is a type of storage service that stores data as files in a hierarchical folder structure, similar to a traditional file system on a local computer. Here are three common types of file storage services in the cloud:</p>
+<ol>
+<li>
+<p><strong>Object Storage</strong>: This is the most scalable and cost-effective type of file storage. Data is stored as objects (files and their metadata) in a flat address space, typically organized in buckets or containers. Each object has a unique identifier, making it easy to retrieve. Examples include Amazon S3, Microsoft Azure Blob Storage, and Google Cloud Storage.</p>
+<ul>
+<li><em>Use cases</em>: Static website hosting, backup and archival, big data processing, and serving media files.</li>
+</ul>
+</li>
+<li>
+<p><strong>File Storage (also known as NFS/SMB Storage)</strong>: This type of storage emulates a traditional file system, providing a shared file storage service that can be accessed via standard file protocols like NFS (Network File System) or SMB (Server Message Block). It's ideal for applications that require shared file storage and are not designed to work with object storage. Examples include Amazon EFS, Microsoft Azure Files, and Google Cloud Filestore.</p>
+<ul>
+<li><em>Use cases</em>: Shared file storage for applications, web servers, and databases.</li>
+</ul>
+</li>
+<li>
+<p><strong>Block Storage</strong>: Although not strictly a file storage type, it's worth mentioning here. Block storage services provide block-level storage that can be attached to virtual machines or bare-metal servers. Data is stored in fixed-size blocks, and the storage service manages the mapping between the blocks and the files on the server. Examples include Amazon EBS, Microsoft Azure Managed Disks, and Google Cloud PD (Persistent Disks).</p>
+<ul>
+<li><em>Use cases</em>: Database storage, virtual machine boot volumes, and other applications that require low-latency, high-performance storage.</li>
+</ul>
+</li>
+</ol>
+<p>Each of these storage types has its own strengths and weaknesses, and the choice between them depends on the specific use case, performance requirements, and cost considerations.</p>
+<h2>RAID (Logical/Physical)</h2>
+<p>RAID, which stands for Redundant Array of Independent Disks, is a data storage technology that combines multiple physical disks into a single logical unit for improved data redundancy, performance, or both. In the context of partitioning, RAID can be categorized into two main types: Logical and Physical.</p>
+<ol>
+<li>
+<p><strong>Logical RAID</strong>: In logical RAID, data is striped across multiple disks, and parity information is distributed among them. This allows for data redundancy and improved performance. The key aspects of logical RAID are:</p>
+<ul>
+<li>
+<p><strong>RAID 0 (Striped)</strong>: Data is striped across multiple disks, improving performance but providing no redundancy. If one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored)</strong>: Data is mirrored on two disks, providing redundancy but no performance improvement for write operations.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: Data is striped across multiple disks, and parity information is distributed among them. This provides data redundancy and improved performance. However, it requires at least three disks and can only withstand a single disk failure.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two parity blocks, allowing for two disk failures without data loss. It requires at least four disks.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: A combination of RAID 1 and RAID 0, providing both data redundancy and improved performance. It requires at least four disks.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Physical RAID</strong>: In physical RAID, each disk has its own controller, and the array is managed by a hardware RAID controller. This provides better performance and scalability but is more expensive than logical RAID. Examples include:</p>
+<ul>
+<li>
+<p><strong>RAID 50 (or RAID 5+0)</strong>: A combination of RAID 5 and RAID 0, providing data redundancy and improved performance. It requires at least six disks.</p>
+</li>
+<li>
+<p><strong>RAID 60 (or RAID 6+0)</strong>: A combination of RAID 6 and RAID 0, providing two disk redundancy and improved performance. It requires at least eight disks.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In both logical and physical RAID, the data is seen as a single logical unit by the operating system, and the RAID level is transparent to the user. The choice between logical and physical RAID depends on factors such as performance requirements, data redundancy needs, and budget.</p>
+<h2>LUNs</h2>
+<p>LUN stands for Logical Unit Number. In the context of storage partitioning, a LUN is a logical unit of storage that is presented to the host operating system as a single, independent storage device. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Logical vs Physical</strong>: LUNs are logical, not physical. This means they don't correspond to a single physical disk, but rather a portion of one or more physical disks.</p>
+</li>
+<li>
+<p><strong>Partitioning</strong>: LUNs are created by partitioning a physical disk into smaller, manageable units. Each LUN can be formatted and used independently, just like a physical disk.</p>
+</li>
+<li>
+<p><strong>Flexibility</strong>: LUNs provide flexibility in storage management. You can create LUNs of different sizes to suit various workloads. For example, you might create a small LUN for the operating system and a larger one for data storage.</p>
+</li>
+<li>
+<p><strong>Redundancy and Performance</strong>: LUNs can be configured to span multiple physical disks, providing redundancy (in case of disk failure) and improved performance (through data striping).</p>
+</li>
+<li>
+<p><strong>Host Access</strong>: Each LUN is assigned a unique LUN number, which the host system uses to identify and access the LUN. This allows the host to treat each LUN as a separate storage device.</p>
+</li>
+</ol>
+<p>In summary, LUNs are a way to divide a physical storage pool into smaller, manageable, and independent storage units, providing flexibility and efficiency in storage management.</p>
+<h2>Volumes</h2>
+<p>Volumes, in the context of storage and partitioning, refer to logical containers that hold data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Partitioning</strong>: This is the process of dividing a physical storage device, like a hard disk, into smaller, more manageable sections called partitions. Each partition is like a separate, independent disk that can be formatted and used separately.</p>
+</li>
+<li>
+<p><strong>Volumes</strong>: Volumes are a layer above partitions. They can span across multiple partitions or even multiple physical disks. Here are a few types of volumes:</p>
+<ul>
+<li>
+<p><strong>Simple Volume</strong>: This is a single volume that spans across a single disk. It's like a single partition, but with more flexibility in size.</p>
+</li>
+<li>
+<p><strong>Spanned Volume</strong>: This is a volume that spans across multiple disks, treating them as a single, larger disk. If one disk fails, the entire volume is lost.</p>
+</li>
+<li>
+<p><strong>Striped Volume (RAID 0)</strong>: This is a volume that stripes data across multiple disks, improving performance. However, it also has no redundancy, so if one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>Mirrored Volume (RAID 1)</strong>: This is a volume that mirrors data across multiple disks, providing redundancy. If one disk fails, the data can be recovered from the other disk(s).</p>
+</li>
+<li>
+<p><strong>RAID 5, 6, 10, etc.</strong>: These are more complex volume types that provide various combinations of performance, redundancy, and capacity.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In essence, volumes provide a way to group and manage storage resources in a flexible and efficient manner. They allow you to treat multiple disks as a single, larger disk, or to create redundant storage systems to protect against disk failures.</p>
+<h2>Snapshots (Logical/Physical)</h2>
+<p>In the context of storage partitioning, snapshots are point-in-time copies of data that allow you to preserve and protect your data in case of accidental modifications, deletions, or hardware failures. There are two main types of snapshots: logical and physical.</p>
+<ol>
+<li>
+<p><strong>Logical Snapshots:</strong></p>
+<ul>
+<li>Also known as copy-on-write (COW) snapshots.</li>
+<li>They maintain a single instance of the data and use pointers to track changes.</li>
+<li>When you create a logical snapshot, it doesn't duplicate the data; instead, it creates a new set of metadata that maps to the original data blocks.</li>
+<li>Any changes made after the snapshot are recorded in a separate area, and the original data remains untouched.</li>
+<li>Logical snapshots are space-efficient as they only use additional space for metadata and changed blocks.</li>
+<li>However, they can be slower to restore as they need to rebuild the data from the original and the changes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Physical Snapshots:</strong></p>
+<ul>
+<li>Also known as full or crash-consistent snapshots.</li>
+<li>They create a complete, independent copy of the data at the time the snapshot is taken.</li>
+<li>Each snapshot is a separate, self-contained entity with its own data blocks.</li>
+<li>Physical snapshots provide faster restore times as they can be directly mounted or accessed.</li>
+<li>However, they are less space-efficient as each snapshot requires its own storage space.</li>
+<li>They also capture the state of the data at the exact moment the snapshot was taken, including any ongoing I/O operations, making them crash-consistent.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of storage partitioning, snapshots are crucial for data protection, disaster recovery, and version control. They allow you to easily revert to a previous state if needed, ensuring data integrity and minimizing data loss. The choice between logical and physical snapshots depends on your specific use case, balancing factors like space efficiency, restore speed, and data consistency.</p>
+<h2>Backups (Logical/Physical)</h2>
+<p>In the context of storage partitioning, backups are crucial for data protection and recovery. Here's a brief explanation of logical and physical backups:</p>
+<ol>
+<li>
+<p><strong>Physical Backups:</strong></p>
+<ul>
+<li><strong>Definition:</strong> A physical backup involves copying the actual physical data files or blocks from the source storage to the backup storage. It's like making a copy of a book (data) by physically writing it out again.</li>
+<li><strong>Partitioning Context:</strong> In partitioned storage, physical backups are taken at the physical level, i.e., they copy the data from each partition (or extent) separately. This ensures that if one partition fails, only the data in that partition is lost, and the rest can be recovered from the backup.</li>
+<li><strong>Advantages:</strong> Physical backups are simple to implement and can be restored quickly. They also allow for point-in-time recovery, meaning you can restore data to a specific point in time.</li>
+<li><strong>Disadvantages:</strong> They can be resource-intensive as they require reading and writing all data. They also take up more storage space as they store redundant data.</li>
+</ul>
+</li>
+<li>
+<p><strong>Logical Backups:</strong></p>
+<ul>
+<li><strong>Definition:</strong> A logical backup involves copying the logical structure of the data, such as the data rows in a database table, rather than the physical files or blocks. It's like making a copy of a book by rewriting the content, not the actual pages.</li>
+<li><strong>Partitioning Context:</strong> In partitioned storage, logical backups are taken at the logical level, i.e., they backup the data based on its logical structure, regardless of its physical location in the partitions. This means a single logical backup can contain data from multiple partitions.</li>
+<li><strong>Advantages:</strong> Logical backups are less resource-intensive as they only need to read and write the data, not the physical files. They also allow for more flexible recovery options, as you can restore data to any point in time that a logical backup was taken.</li>
+<li><strong>Disadvantages:</strong> They can be more complex to implement and restore, as they require understanding the logical structure of the data. They also don't provide point-in-time recovery at the granularity of individual transactions, as physical backups do.</li>
+</ul>
+</li>
+</ol>
+<p>In both cases, the goal of backups in partitioned storage is to ensure that data can be recovered in case of a failure, while also minimizing the impact on other partitions and the overall system.</p>
+
+</body>
+</html>

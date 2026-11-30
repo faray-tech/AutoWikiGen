@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Synchronization (Threads)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Synchronization (Threads)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Synchronization in the context of operating systems and threads is a mechanism that ensures that multiple threads or processes access shared resources in a controlled and predictable manner. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Resources</strong>: In multithreading, multiple threads can access and manipulate shared data, such as global variables or data structures. Without synchronization, threads can interfere with each other's execution, leading to inconsistencies, errors, or unexpected behavior. This is often referred to as a race condition.</p>
+</li>
+<li>
+<p><strong>Critical Section</strong>: A critical section is a piece of code that accesses and manipulates shared data. Only one thread can execute a critical section at a time to prevent data inconsistency.</p>
+</li>
+<li>
+<p><strong>Synchronization Primitives</strong>: Operating systems provide synchronization primitives to control access to critical sections. Some common primitives are:</p>
+<ul>
+<li>
+<p><strong>Mutex (Mutual Exclusion)</strong>: A mutex is a lock that ensures only one thread can access a critical section at a time. Before entering the critical section, a thread must acquire the mutex. After exiting the critical section, the thread releases the mutex, allowing other threads to acquire it.</p>
+</li>
+<li>
+<p><strong>Semaphores</strong>: Semaphores are more general than mutexes and can control access to multiple instances of a resource. They have two operations: <code>P</code> (acquire) and <code>V</code> (release).</p>
+</li>
+<li>
+<p><strong>Monitors</strong>: A monitor is a high-level synchronization primitive that encapsulates a resource and provides a set of operations to access it safely. It combines a mutex and a condition variable (see below).</p>
+</li>
+<li>
+<p><strong>Condition Variables</strong>: Condition variables are used to signal or wait for a specific condition. They are often used in conjunction with mutexes to implement producer-consumer patterns or other complex synchronization scenarios.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Deadlocks and Livelocks</strong>: Improper use of synchronization primitives can lead to deadlocks (two or more threads are blocked forever, waiting for each other to release resources) or livelocks (threads are active but make no progress). Careful design and adherence to synchronization protocols can prevent these issues.</p>
+</li>
+</ol>
+<p>In summary, synchronization in operating systems is crucial for ensuring data consistency and correctness when multiple threads access shared resources. It's a fundamental aspect of concurrent programming and multithreading.</p>
+<h2>Mutex (Concurrency)</h2>
+<p>In the context of threads in operating systems, a Mutex (short for Mutual Exclusion) is a synchronization mechanism used to control access to a shared resource or a critical section of code. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a Mutex is to ensure that only one thread can access the critical section at a time, preventing data races and inconsistencies that can occur when multiple threads access shared data concurrently.</p>
+</li>
+<li>
+<p><strong>Behavior</strong>: A Mutex has two states: locked and unlocked. Initially, it's unlocked. When a thread wants to access the critical section, it first tries to lock the Mutex. If the Mutex is unlocked, the thread locks it and proceeds to the critical section. If the Mutex is already locked by another thread, the thread has to wait (block) until the Mutex is unlocked.</p>
+</li>
+<li>
+<p><strong>Usage</strong>: Here's a simple example in C++ using the <code>std::mutex</code> class:</p>
+</li>
+</ol>
+<pre><code class="language-cpp">std::mutex mtx; // Declare a mutex
+
+void function1() {
+    mtx.lock(); // Lock the mutex
+    // Critical section
+    // Shared resource access
+    mtx.unlock(); // Unlock the mutex
+}
+
+void function2() {
+    mtx.lock(); // Lock the mutex
+    // Critical section
+    // Shared resource access
+    mtx.unlock(); // Unlock the mutex
+}
+</code></pre>
+<ol start="4">
+<li>
+<p><strong>Deadlock prevention</strong>: To prevent deadlocks, it's important to follow certain rules, such as always locking in the same order, or using a lock hierarchy.</p>
+</li>
+<li>
+<p><strong>Alternatives</strong>: Other synchronization primitives like semaphores, monitors, and condition variables can also be used for controlling access to shared resources, but Mutex is the most basic and commonly used one.</p>
+</li>
+</ol>
+<h2>Semaphores (Synchronization - Threads)</h2>
+<p>Semaphores are synchronization primitives used in operating systems to control access to shared resources by multiple threads. They help manage concurrent processes and prevent race conditions, which can lead to unpredictable results or bugs in multithreaded programs. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: A semaphore is an integer variable that can be used to limit the number of instances of a process or thread that can access a resource at a given time. It has two main operations: <code>wait()</code> (or <code>P()</code>) and <code>signal()</code> (or <code>V()</code>).</p>
+</li>
+<li>
+<p><strong>Initialization</strong>: Semaphores are initialized with an integer value, often representing the number of instances that can access the resource simultaneously. For example, if a resource can only be used by one thread at a time, the semaphore would be initialized to 1.</p>
+</li>
+<li>
+<p><strong>wait() / P()</strong>: When a thread wants to access a resource, it calls <code>wait()</code> or <code>P()</code>. If the semaphore's value is greater than zero, the thread can access the resource, and the semaphore's value is decremented. If the value is zero, the thread is blocked (or put to sleep) until the semaphore's value becomes positive.</p>
+</li>
+<li>
+<p><strong>signal() / V()</strong>: When a thread finishes using a resource, it calls <code>signal()</code> or <code>V()</code>. This increments the semaphore's value, allowing another waiting thread to access the resource.</p>
+</li>
+</ol>
+<p>Here's a simple example in C using POSIX semaphores:</p>
+<pre><code class="language-c">#include &lt;semaphore.h&gt;
+#include &lt;pthread.h&gt;
+
+sem_t mutex; // Declare a semaphore
+
+void *routine(void *arg) {
+    sem_wait(&amp;mutex); // Wait for the semaphore
+    // Critical section: access shared resource here
+    sem_post(&amp;mutex); // Release the semaphore
+    return NULL;
+}
+
+int main() {
+    sem_init(&amp;mutex, 0, 1); // Initialize semaphore with value 1
+    pthread_t t1, t2;
+    pthread_create(&amp;t1, NULL, routine, NULL);
+    pthread_create(&amp;t2, NULL, routine, NULL);
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+    sem_destroy(&amp;mutex); // Destroy the semaphore
+    return 0;
+}
+</code></pre>
+<p>In this example, <code>mutex</code> is a semaphore used to ensure that only one thread can access the critical section (the shared resource) at a time.</p>
+<h2>Monitors (Synchronization - Threads)</h2>
+<p>In the context of operating systems and threads, a monitor is a synchronization mechanism used to control access to shared resources and prevent data races. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Resources</strong>: In multithreaded environments, multiple threads can access and manipulate shared data. If not properly synchronized, this can lead to inconsistencies or errors, known as data races.</p>
+</li>
+<li>
+<p><strong>Critical Section</strong>: A critical section is a piece of code that accesses and manipulates shared data. It's crucial that only one thread can execute this section at a time to avoid data races.</p>
+</li>
+<li>
+<p><strong>Monitor</strong>: A monitor is a program structure that encapsulates a shared resource and the operations on it. It ensures that only one thread can access the critical section at a time. Here's how it works:</p>
+<ul>
+<li>A monitor has an associated lock. Initially, the lock is unlocked.</li>
+<li>A thread that wants to access the shared resource first acquires the lock. If the lock is already held by another thread, the thread will wait (block) until the lock is released.</li>
+<li>Once a thread acquires the lock, it can access the shared resource and execute the critical section.</li>
+<li>After the thread finishes using the shared resource, it releases the lock, allowing other waiting threads to acquire it and access the shared resource.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of Monitors</strong>: Monitors provide mutual exclusion, ensuring that only one thread can access the critical section at a time. They also provide a way to wait and signal, allowing threads to wait for a condition to be met before proceeding with the critical section.</p>
+</li>
+</ol>
+<p>In summary, monitors are essential for thread synchronization, helping to prevent data races and ensure data consistency in multithreaded environments. They provide a way to control access to shared resources and manage thread execution flow.</p>
+<h2>Critical Sections (Synchronization - Threads)</h2>
+<p>Critical Sections, in the context of threads and operating systems, are sections of code that access and manipulate shared resources, such as global variables or hardware devices. These sections are considered &quot;critical&quot; because they must be executed atomically, meaning that no two threads can execute a critical section concurrently to avoid inconsistencies or errors due to shared resource interference.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Shared Resources</strong>: Threads often need to access and modify shared resources, like a global counter or a file. If two threads access and modify the same resource simultaneously, it can lead to inconsistencies or errors.</p>
+</li>
+<li>
+<p><strong>Critical Section</strong>: A critical section is a piece of code that accesses and manipulates shared resources. It's &quot;critical&quot; because it must be executed by only one thread at a time to maintain data consistency and integrity.</p>
+</li>
+<li>
+<p><strong>Mutual Exclusion</strong>: To ensure that only one thread can execute the critical section at a time, a mechanism called mutual exclusion is used. This is typically implemented using locks or semaphores.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: Critical sections are a key aspect of thread synchronization. They help ensure that threads access shared resources in a controlled and predictable manner, preventing race conditions and other concurrency-related issues.</p>
+</li>
+</ol>
+<p>Here's a simple example in C using a mutex (mutual exclusion object):</p>
+<pre><code class="language-c">#include &lt;pthread.h&gt;
+
+int counter = 0;
+pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+
+void* increment_counter(void* arg) {
+    pthread_mutex_lock(&amp;lock);
+    counter++;
+    pthread_mutex_unlock(&amp;lock);
+    return NULL;
+}
+
+int main() {
+    pthread_t t1, t2;
+
+    pthread_create(&amp;t1, NULL, increment_counter, NULL);
+    pthread_create(&amp;t2, NULL, increment_counter, NULL);
+
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+
+    printf(&quot;Counter value: %d\n&quot;, counter);  // Expected output: 2
+
+    return 0;
+}
+</code></pre>
+<p>In this example, the <code>increment_counter</code> function is a critical section protected by a mutex. Without the mutex, two threads could increment the counter simultaneously, leading to a final value of 1 instead of the expected 2.</p>
+<h2>Deadlocks (Concurrency)</h2>
+<p>Deadlocks in the context of threads and operating systems are a situation where two or more threads are blocked forever, waiting for each other to release resources. This happens when each thread holds some resource and is waiting for another resource held by another thread. Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Causes</strong>: Deadlocks occur due to four necessary conditions, known as Coffman conditions:</p>
+<ul>
+<li><strong>Mutual Exclusion</strong>: Only one thread can use a resource at a time.</li>
+<li><strong>Hold and Wait</strong>: A thread holding at least one resource is waiting to acquire additional resources held by other threads.</li>
+<li><strong>No Preemption</strong>: Resources can be released only voluntarily by the thread holding them after completion of its task.</li>
+<li><strong>Circular Wait</strong>: A set of threads are waiting for each other to release resources, and the resource allocation graph forms a cycle.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Consider two threads, T1 and T2, and two resources, R1 and R2.</p>
+<ul>
+<li>T1 holds R1 and is waiting for R2.</li>
+<li>T2 holds R2 and is waiting for R1.</li>
+<li>Here, both threads are blocked, waiting for the other to release a resource, leading to a deadlock.</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention and Avoidance</strong>: To handle deadlocks, strategies like resource ordering, timeouts, and deadlock detection algorithms can be used. However, prevention is often preferred, which involves ensuring that at least one of the Coffman conditions does not hold.</p>
+</li>
+<li>
+<p><strong>Detection and Recovery</strong>: If a deadlock is detected, one approach is to abort one or more processes to break the deadlock. However, this can lead to wastage of resources and time. Another approach is to use a deadlock detection algorithm to identify and recover from deadlocks without aborting processes.</p>
+</li>
+</ol>
+<h2>Atomic Operations (Synchronization - Processes)</h2>
+<p>Atomic Operations, also known as atomic actions or synchronization primitives, are crucial in the context of processes in operating systems to ensure data consistency and prevent race conditions. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Atomicity</strong>: An atomic operation is one that appears to the rest of the system as a single, indivisible operation. It either happens completely or not at all. This is crucial in a multiprocess environment where multiple processes may be accessing and modifying shared data concurrently.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: Synchronization is the process of controlling the access of multiple processes to shared resources to avoid inconsistencies and errors. Atomic operations are a key part of synchronization.</p>
+</li>
+<li>
+<p><strong>Atomic Operations in Processes</strong>: In the context of processes, atomic operations are used to ensure that certain critical sections of code are executed without interruption. Here are a few examples:</p>
+<ul>
+<li>
+<p><strong>Test and Set (TAS)</strong>: This is a simple atomic operation where a process tests a shared variable and sets it to a specific value. If another process tries to perform the same operation while the first process is still executing, it will have to wait until the first process is done.</p>
+</li>
+<li>
+<p><strong>Fetch and Add (FAA)</strong>: This operation fetches the current value of a shared variable, adds a given value to it, and stores the result back atomically. This is useful for implementing counters that can be safely incremented by multiple processes simultaneously.</p>
+</li>
+<li>
+<p><strong>Compare and Swap (CAS)</strong>: This operation compares the contents of a memory location with a given value, and if they are the same, it writes a new value to that location. This is often used in lock-free programming to achieve mutual exclusion.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Atomic Operations in Modern Systems</strong>: Modern operating systems and programming languages provide built-in support for atomic operations. For example, in C, you can use the <code>std::atomic</code> template class, and in Java, you can use the <code>AtomicInteger</code> class. On the system level, most modern CPUs provide instructions for performing atomic operations.</p>
+</li>
+</ol>
+<p>In essence, atomic operations are a fundamental tool for ensuring data consistency and preventing race conditions in multiprocess environments. They allow processes to safely share and manipulate data without interfering with each other's operations.</p>
+<h2>Thread Safety (Synchronization - Threads)</h2>
+<p>Thread safety, also known as synchronization in the context of threads, is a property of a computer program that allows multiple threads to execute concurrently without interfering with each other's data or causing unexpected behavior. In other words, it ensures that shared data is accessed and modified in a way that maintains data consistency and prevents race conditions.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Shared Data</strong>: When multiple threads access and manipulate the same data, it's crucial to ensure that one thread doesn't overwrite the data while another is still using it. This is where thread safety comes into play.</p>
+</li>
+<li>
+<p><strong>Critical Section</strong>: A critical section is a piece of code that accesses and manipulates shared data. To ensure thread safety, only one thread can execute the critical section at a time.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: This is the process of controlling access to the critical section. There are several ways to achieve synchronization:</p>
+<ul>
+<li>
+<p><strong>Mutex (Mutual Exclusion)</strong>: A mutex is a synchronization mechanism for enforcing limits on access to a resource in an environment where there are many threads of execution. Only one thread can hold the lock at a time.</p>
+</li>
+<li>
+<p><strong>Semaphores</strong>: Semaphores are used to control access, by multiple processes, to a common resource where only a limited number of operations can be performed at a time.</p>
+</li>
+<li>
+<p><strong>Monitors</strong>: A monitor is a high-level synchronization construct that encapsulates a resource and provides a set of operations for accessing the resource safely.</p>
+</li>
+<li>
+<p><strong>Atomic Operations</strong>: Some operations are designed to be atomic, meaning they are executed as a single, indivisible operation. This ensures that no other thread can interrupt the operation midway.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Deadlocks and Livelocks</strong>: While synchronization is crucial, it can also lead to issues like deadlocks (when two or more threads are blocked forever, waiting for each other to release resources) and livelocks (when two or more threads are active but unable to make further progress).</p>
+</li>
+</ol>
+<p>In summary, thread safety is about managing concurrent access to shared data to prevent inconsistencies and unexpected behavior. It's a key aspect of multithreaded programming and is crucial for writing robust, reliable software.</p>
+<h2>Concurrency (Synchronization - Threads)</h2>
+<p>In the context of operating systems and threads, concurrency and synchronization are crucial concepts that allow multiple threads to execute simultaneously while sharing resources and data. Here's a brief explanation:</p>
+<ol>
+<li><strong>Concurrency</strong>: This is a property of systems in which several processes or threads can start, interact with each other, and proceed independently. In the context of threads, concurrency refers to the ability of multiple threads to run at the same time within a single process. This is achieved by time-sharing, where the operating system rapidly switches between threads, giving the illusion that they are running simultaneously.</li>
+</ol>
+<p>Key aspects of concurrency include:</p>
+<pre><code>- **Thread creation**: A process can create multiple threads to perform different tasks concurrently.
+- **Resource sharing**: Threads within the same process share resources like memory, which can lead to data inconsistency if not managed properly.
+- **Non-deterministic behavior**: Due to the unpredictable nature of thread scheduling, the order in which threads execute can vary, leading to non-deterministic behavior.
+</code></pre>
+<ol start="2">
+<li><strong>Synchronization</strong>: Since threads share resources and run concurrently, it's crucial to ensure that they access and modify shared data in a controlled manner to avoid inconsistencies and errors. This is where synchronization comes into play. Synchronization mechanisms allow threads to coordinate their actions and ensure data consistency.</li>
+</ol>
+<p>Common synchronization techniques include:</p>
+<pre><code>- **Mutual exclusion**: Ensuring that only one thread can access a shared resource at a time. This is typically achieved using locks or mutexes.
+- **Condition variables**: Allowing threads to wait for a specific condition to be met before proceeding. This is useful for implementing producer-consumer patterns and other similar scenarios.
+- **Semaphores**: Providing a more general synchronization mechanism that can control access to multiple instances of a resource.
+- **Monitors**: High-level synchronization constructs that combine mutual exclusion and condition variables to provide a safe and convenient way to synchronize threads.
+</code></pre>
+<p>In summary, concurrency enables multiple threads to run simultaneously within a process, while synchronization ensures that these threads access and modify shared data in a controlled and consistent manner, preventing race conditions and other concurrency-related issues.</p>
+<h2>Parallelism (Synchronization - Threads)</h2>
+<p>In the context of operating systems and threads, parallelism with synchronization refers to the concurrent execution of multiple threads within a single process, where each thread can run independently and simultaneously, but they need to synchronize their access to shared resources to avoid inconsistencies and data corruption. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Parallelism</strong>: This is the ability to perform multiple tasks or operations at the same time. In the context of threads, parallelism means that multiple threads can run concurrently, taking advantage of multiple processors or cores in a system.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: Since threads within the same process share the same memory space, they can access and modify the same data. Without proper synchronization, threads can interfere with each other's execution, leading to unpredictable results. Synchronization ensures that threads access shared resources in a controlled and safe manner.</p>
+</li>
+<li>
+<p><strong>Threads and Synchronization</strong>: To achieve synchronization, operating systems provide various mechanisms:</p>
+<ul>
+<li>
+<p><strong>Mutex (Mutual Exclusion)</strong>: A mutex is a lock that ensures only one thread can access a shared resource at a time. A thread must acquire the mutex before accessing the resource and release it when done.</p>
+</li>
+<li>
+<p><strong>Semaphores</strong>: Semaphores are more general than mutexes and can control access to multiple instances of a resource. They can be used to implement counting semaphores, which allow a limited number of threads to access a resource simultaneously.</p>
+</li>
+<li>
+<p><strong>Condition Variables</strong>: Condition variables are used in conjunction with mutexes to allow threads to wait for a specific condition to be met before proceeding. They help in implementing producer-consumer patterns and other similar scenarios.</p>
+</li>
+<li>
+<p><strong>Monitors</strong>: A monitor is a high-level synchronization construct that encapsulates a shared resource and provides a set of operations to access it safely. It combines a mutex and a condition variable.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>By using these synchronization mechanisms, threads can cooperate and communicate with each other, ensuring that they access shared resources in a safe and predictable manner, even when running in parallel.</p>
+
+</body>
+</html>

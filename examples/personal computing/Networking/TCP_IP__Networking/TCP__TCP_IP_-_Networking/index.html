@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TCP (TCP/IP - Networking)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>TCP (TCP/IP - Networking)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>TCP, or Transmission Control Protocol, is one of the core protocols used in the Internet Protocol Suite, also known as TCP/IP. Here's a brief explanation of TCP in the context of networking:</p>
+<ol>
+<li>
+<p><strong>Connection-oriented</strong>: TCP is a connection-oriented protocol, which means it establishes a connection between two hosts before transmitting data. This ensures that data is sent reliably and in the correct order.</p>
+</li>
+<li>
+<p><strong>Reliable Data Transfer</strong>: TCP provides reliable data transfer by using sequence numbers, acknowledgments, and retransmission. It ensures that data packets are not lost, duplicated, or received out of order.</p>
+</li>
+<li>
+<p><strong>Flow Control</strong>: TCP also implements flow control mechanisms to prevent a fast sender from overwhelming a slow receiver. It does this by using a sliding window mechanism.</p>
+</li>
+<li>
+<p><strong>Congestion Control</strong>: TCP includes algorithms to control the rate at which data is sent to prevent network congestion. This is crucial for maintaining a stable network and preventing packet loss.</p>
+</li>
+<li>
+<p><strong>Three-way Handshake</strong>: To establish a connection, TCP uses a three-way handshake process. Here's a simplified breakdown:</p>
+<ul>
+<li>The client sends a SYN packet to the server.</li>
+<li>The server responds with a SYN/ACK packet.</li>
+<li>The client sends an ACK packet to confirm receipt of the SYN/ACK.</li>
+</ul>
+</li>
+<li>
+<p><strong>Ports</strong>: TCP uses ports to identify different applications on a host. For example, HTTP uses port 80, and HTTPS uses port 443.</p>
+</li>
+<li>
+<p><strong>Used in Many Applications</strong>: TCP is used by many applications, including web browsers (HTTP, HTTPS), email clients (SMTP, IMAP, POP3), and file transfers (FTP).</p>
+</li>
+</ol>
+<p>In the broader context of TCP/IP, TCP is the transport layer protocol that sits on top of the Internet Protocol (IP), which is responsible for routing packets across the internet. Together, they form the foundation of the internet as we know it.</p>
+<h2>TCP Handshake</h2>
+<p>The TCP Handshake is a three-way process that occurs during the establishment of a TCP (Transmission Control Protocol) connection, which is a reliable, connection-oriented protocol used in the Internet protocol suite for transmitting data over a network. Here's a brief explanation of the three steps involved in the TCP Handshake:</p>
+<ol>
+<li>
+<p><strong>SYN (Synchronize Sequence Numbers)</strong>: The client sends a SYN packet to the server. This packet contains a randomly chosen Initial Sequence Number (ISN) and sets the SYN flag in the TCP header. This step is essentially the client saying, &quot;Hello, I'd like to start a conversation. Here's my initial sequence number.&quot;</p>
+</li>
+<li>
+<p><strong>SYN-ACK (Synchronize Acknowledgment)</strong>: Upon receiving the SYN packet, the server responds with a SYN-ACK packet. This packet also contains an ISN, which is a randomly chosen sequence number for the server. It acknowledges the client's ISN by incrementing it by 1 (as per TCP rules), and sets both the SYN and ACK flags in the TCP header. This step is the server saying, &quot;Hello, I'm ready to talk. Here's my initial sequence number, and I've acknowledged yours.&quot;</p>
+</li>
+<li>
+<p><strong>ACK (Acknowledgment)</strong>: The client sends an ACK packet back to the server. This packet acknowledges the server's ISN by incrementing it by 1. This step is the client saying, &quot;I've received your initial sequence number, and I'm ready to send data.&quot;</p>
+</li>
+</ol>
+<p>Once these three steps are completed, a reliable connection is established between the client and the server, and they can begin sending data back and forth. This connection remains open until either the client or the server closes it, which is done by sending a FIN packet.</p>
+<h2>Three-Way Handshake</h2>
+<p>The Three-Way Handshake is a process used in TCP/IP (Transmission Control Protocol/Internet Protocol) networking to establish a reliable connection between two hosts. This process involves three steps:</p>
+<ol>
+<li>
+<p><strong>SYN (Synchronize Sequence Numbers)</strong>: The client sends a SYN packet to the server. This packet contains a randomly chosen Initial Sequence Number (ISN) which is used to synchronize the sequence numbers for the data that will be sent in the future.</p>
+</li>
+<li>
+<p><strong>SYN-ACK (Synchronize Acknowledgment)</strong>: Upon receiving the SYN packet, the server responds with a SYN-ACK packet. This packet also contains an ISN, and it acknowledges the client's ISN by incrementing it by 1. This is the Acknowledgment (ACK) part of the packet.</p>
+</li>
+<li>
+<p><strong>ACK (Acknowledgment)</strong>: The client sends an ACK packet back to the server, acknowledging the receipt of the SYN-ACK packet. This ACK packet contains the ISN from the server's SYN-ACK packet plus one.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li>Client: &quot;Hello, I'd like to start a conversation. Here's my first number: X&quot;</li>
+<li>Server: &quot;Hi, I'd like to join the conversation too. Here's my first number: Y. Also, I've received your number X&quot;</li>
+<li>Client: &quot;Great, I've received your number Y&quot;</li>
+</ul>
+<p>After this three-way handshake, both the client and the server have established a connection and can start sending data reliably. The connection will remain open until one of the parties explicitly closes it.</p>
+<h2>TCP/IP Suite</h2>
+<p>The TCP/IP suite, also known as the Internet Protocol Suite, is a set of communication protocols used to connect devices on the internet. It was developed by the Department of Defense in the United States and is the foundation of the internet as we know it today. Here's a brief explanation of its key components:</p>
+<ol>
+<li>
+<p><strong>Internet Protocol (IP)</strong>: This is the primary protocol used for routing data packets across networks. It's responsible for addressing and delivering data packets to the correct destination. IP is further divided into two versions:</p>
+<ul>
+<li><strong>IPv4</strong>: Uses 32-bit addresses and is the most commonly used version today.</li>
+<li><strong>IPv6</strong>: Uses 128-bit addresses and is designed to address the issue of IPv4 address exhaustion.</li>
+</ul>
+</li>
+<li>
+<p><strong>Transmission Control Protocol (TCP)</strong>: TCP is a connection-oriented protocol, meaning it establishes a reliable connection between two hosts before transmitting data. It's used for transferring large amounts of data and ensures that data is sent and received in the correct order. TCP is used in applications like web browsing (HTTP), email (SMTP), and file transfers (FTP).</p>
+</li>
+<li>
+<p><strong>User Datagram Protocol (UDP)</strong>: Unlike TCP, UDP is a connectionless protocol, meaning it doesn't establish a connection before sending data. It's faster and more efficient than TCP but doesn't guarantee reliability. UDP is used in applications where speed is more important than reliability, such as streaming audio or video.</p>
+</li>
+<li>
+<p><strong>Internet Control Message Protocol (ICMP)</strong>: ICMP is used by network devices to send error messages and operational information. It's used by tools like ping to test the reachability of a host on an IP network.</p>
+</li>
+<li>
+<p><strong>Address Resolution Protocol (ARP)</strong>: ARP is used to map an IP address to a physical address (like a MAC address) on a local network.</p>
+</li>
+<li>
+<p><strong>Domain Name System (DNS)</strong>: DNS translates human-readable domain names (like www.example.com) into IP addresses that computers can understand and connect to.</p>
+</li>
+</ol>
+<p>These protocols work together to enable communication over the internet. When you access a website, for example, your device uses DNS to find the IP address of the server, then uses TCP to establish a connection and send data to retrieve the web page.</p>
+<h2>Ports (TCP)</h2>
+<p>In the context of TCP/IP (Transmission Control Protocol/Internet Protocol), a port is a 16-bit number that identifies a specific process or service on a host. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Ports are used to distinguish between different applications and services running on the same host. They allow multiple applications to use the same IP address and communicate over the same network connection simultaneously.</p>
+</li>
+<li>
+<p><strong>Well-known Ports</strong>: Port numbers between 0 and 1023 are reserved for well-known services. For example:</p>
+<ul>
+<li>Port 21: FTP (File Transfer Protocol)</li>
+<li>Port 25: SMTP (Simple Mail Transfer Protocol)</li>
+<li>Port 80: HTTP (Hypertext Transfer Protocol)</li>
+<li>Port 443: HTTPS (HTTP Secure)</li>
+</ul>
+</li>
+<li>
+<p><strong>Registered Ports</strong>: Port numbers between 1024 and 49151 are registered ports. These are used by services that are not well-known but are still widely used, like MySQL (3306) or SSH (22).</p>
+</li>
+<li>
+<p><strong>Dynamic/Ephemeral Ports</strong>: Port numbers between 49152 and 65535 are dynamic or ephemeral ports. These are used by client-side applications for outbound connections and are typically chosen randomly by the operating system.</p>
+</li>
+<li>
+<p><strong>Port Numbers in TCP/IP</strong>: When a TCP/IP packet is sent, it includes both the source and destination IP addresses, as well as the source and destination port numbers. This allows the packet to be routed to the correct host and the correct application on that host.</p>
+</li>
+</ol>
+<p>In summary, ports in TCP/IP help to multiplex and demultiplex data streams, allowing multiple applications to share a single IP address and communicate over the same network connection.</p>
+<h2>Connection-Oriented</h2>
+<p>Connection-Oriented protocols like TCP (Transmission Control Protocol) in TCP/IP networking provide reliable, ordered delivery of data between applications running on different hosts connected to an IP network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Connection Establishment</strong>: Before sending data, TCP establishes a connection between the sender and receiver. This involves a three-way handshake:</p>
+<ul>
+<li>The sender sends a SYN packet to the receiver.</li>
+<li>The receiver responds with a SYN-ACK packet.</li>
+<li>The sender sends an ACK packet to confirm receipt of the SYN-ACK.</li>
+</ul>
+</li>
+<li>
+<p><strong>Data Transfer</strong>: Once the connection is established, data can be sent in both directions. TCP ensures that data is sent in the correct order and without errors. It does this by:</p>
+<ul>
+<li>Assigning a sequence number to each byte of data sent.</li>
+<li>Requiring acknowledgments (ACKs) for each packet received.</li>
+<li>Retransmitting any packets that are not acknowledged within a certain time frame (timeout).</li>
+</ul>
+</li>
+<li>
+<p><strong>Connection Termination</strong>: When data transfer is complete, the connection is terminated with a four-way handshake:</p>
+<ul>
+<li>The sender sends a FIN packet to the receiver.</li>
+<li>The receiver responds with an ACK.</li>
+<li>The receiver sends a FIN packet to the sender.</li>
+<li>The sender responds with an ACK.</li>
+</ul>
+</li>
+<li>
+<p><strong>Flow Control and Congestion Control</strong>: TCP also implements flow control to prevent the sender from overwhelming the receiver, and congestion control to prevent network congestion by adjusting the rate at which data is sent.</p>
+</li>
+</ol>
+<p>In summary, TCP provides a reliable, ordered, and error-checked delivery of data, making it suitable for applications that require high data integrity, such as file transfers, web browsing, and email.</p>
+<h2>Reliability (TCP)</h2>
+<p>Reliability in the context of TCP/IP (Transmission Control Protocol/Internet Protocol) refers to the ability of the TCP protocol to ensure that data is delivered reliably from the sender to the receiver over an unreliable network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Connection-oriented</strong>: TCP is a connection-oriented protocol, which means it establishes a connection between the sender and receiver before transmitting data. This ensures both parties are ready and willing to communicate.</p>
+</li>
+<li>
+<p><strong>Error checking</strong>: TCP uses a mechanism called checksum to detect errors in the transmitted data. If an error is detected, the receiver sends a request to the sender to retransmit the data.</p>
+</li>
+<li>
+<p><strong>Sequence numbers</strong>: TCP assigns a sequence number to each byte of data sent. This helps the receiver to reassemble the data in the correct order if it arrives out of sequence, and to detect any missing data.</p>
+</li>
+<li>
+<p><strong>Acknowledgments</strong>: The receiver sends acknowledgments (ACKs) back to the sender to confirm that data has been received. If the sender doesn't receive an ACK within a certain time frame, it retransmits the data.</p>
+</li>
+<li>
+<p><strong>Flow control</strong>: TCP also implements flow control to prevent the sender from overwhelming the receiver with too much data at once. This is done using a sliding window mechanism.</p>
+</li>
+<li>
+<p><strong>Congestion control</strong>: TCP uses a mechanism called congestion control to prevent network congestion. It adjusts the rate at which it sends data based on the perceived network conditions.</p>
+</li>
+</ol>
+<p>All these features work together to ensure that data is delivered reliably from the sender to the receiver, making TCP suitable for applications that require high reliability, such as file transfers and web browsing.</p>
+<h2>Flow Control (TCP)</h2>
+<p>Flow Control in the context of TCP/IP (Transmission Control Protocol/Internet Protocol) refers to a mechanism used to prevent a sender from overwhelming a receiver with too much data too quickly. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Congestion Control vs Flow Control</strong>: Before we dive into flow control, it's important to understand that TCP has two types of control mechanisms: flow control and congestion control. Flow control is an end-to-end mechanism between a sender and a receiver, while congestion control is a window-based mechanism that deals with network congestion.</p>
+</li>
+<li>
+<p><strong>Receiver Advertisement</strong>: In flow control, the receiver advertises a window size (also known as a receive window orrwnd) to the sender. This window size indicates the amount of data the receiver can handle at a time without being overwhelmed. The sender will not send more data than this window size to prevent the receiver's buffers from overflowing.</p>
+</li>
+<li>
+<p><strong>Sender Compliance</strong>: The sender maintains a variable called 'window' that is less than or equal to the receiver's advertised window. The sender will only send data up to this 'window' size.</p>
+</li>
+<li>
+<p><strong>Slide Window</strong>: The receiver can slide its window to indicate that it has processed some data and is ready for more. This is done by sending an ACK with an updated window size.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Let's say the receiver advertises a window size of 1000 bytes. The sender will send data in chunks of 1000 bytes or less. Once the receiver processes this data, it sends an ACK with an updated window size, allowing the sender to send more data.</p>
+</li>
+</ol>
+<p>Here's a simple illustration:</p>
+<pre><code>Sender    Receiver
+Send 1000 bytes -&gt; (wait for ACK)
+         &lt;- ACK with updated window size
+Send next 1000 bytes -&gt; (wait for ACK)
+         &lt;- ACK with updated window size
+...
+</code></pre>
+<p>This way, flow control helps prevent the sender from sending data too quickly for the receiver to handle, which could lead to data loss or buffer overflow.</p>
+<h2>Windowing (TCP)</h2>
+<p>In the context of TCP/IP networking, Windowing is a technique used by the Transmission Control Protocol (TCP) to manage the rate at which data is sent over a network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Congestion Control</strong>: The primary purpose of Windowing in TCP is to prevent network congestion. It does this by adjusting the amount of data (or 'window') that can be sent without waiting for an acknowledgment (ACK) from the receiver.</p>
+</li>
+<li>
+<p><strong>Sender's Window</strong>: The sender maintains a 'window' of data that it can send without waiting for an ACK. This window size is advertised by the receiver in its ACK packets. The sender can adjust this window size based on network conditions to optimize throughput.</p>
+</li>
+<li>
+<p><strong>Receiver's Window</strong>: The receiver also maintains a window, known as the receiver's window or advertised window, which indicates the amount of data it can receive and process at a time. The sender cannot send more data than the receiver's window size.</p>
+</li>
+<li>
+<p><strong>Slide Window</strong>: TCP uses a sliding window protocol, which means the window is a range of sequence numbers, not a fixed block of data. As data is acknowledged, the window slides along the sequence number space.</p>
+</li>
+<li>
+<p><strong>Slow Start, Congestion Avoidance, and Fast Retransmit/Fast Recovery</strong>: TCP uses these algorithms to adjust the window size based on network conditions. Slow Start increases the window size exponentially when the network is believed to be congestion-free. Congestion Avoidance linearly increases the window size when there's a possibility of network congestion. Fast Retransmit and Fast Recovery handle packet loss, which may indicate network congestion, by reducing the window size.</p>
+</li>
+</ol>
+<p>In essence, Windowing in TCP is a way to balance the need for high throughput with the need to prevent network congestion, ensuring efficient and reliable data transfer over the network.</p>
+<h2>Congestion Control (TCP)</h2>
+<p>Congestion Control in the context of TCP/IP (Transmission Control Protocol/Internet Protocol) is a set of mechanisms used by TCP to manage network congestion and ensure fair resource usage among flows. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Window-based Flow Control</strong>: TCP uses a sliding window for flow control, which allows the sender to transmit multiple packets without waiting for an acknowledgment (ACK) for each one. The receiver advertises a window size (receive window,rwnd) indicating how much data it can buffer at a time. The sender also maintains a congestion window (cwnd) to control the amount of data it can send without waiting for an ACK.</p>
+</li>
+<li>
+<p><strong>Slow Start</strong>: Initially, TCP starts with a small cwnd and increases it exponentially until it reaches a threshold (ssthresh). This phase is called Slow Start. The purpose is to probe the network for available bandwidth.</p>
+</li>
+<li>
+<p><strong>Congestion Avoidance</strong>: Once the cwnd reaches ssthresh, TCP enters the Congestion Avoidance phase. Here, the cwnd increases linearly to avoid overwhelming the network with too much data too quickly.</p>
+</li>
+<li>
+<p><strong>Congestion Detection and Control</strong>: TCP uses packet loss as an indicator of network congestion. When a packet is lost, TCP assumes it's due to network congestion (not a routing error or link failure) and takes the following actions:</p>
+<ul>
+<li>
+<p><strong>Fast Retransmit</strong>: If TCP receives duplicate ACKs (indicating a packet loss), it immediately retransmits the missing segment without waiting for the retransmission timer to expire.</p>
+</li>
+<li>
+<p><strong>Fast Recovery</strong>: After a fast retransmit, TCP enters the Fast Recovery phase. It reduces the cwnd by half (sets it to ssthresh) and enters the Congestion Avoidance phase.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Timeouts and Retransmission</strong>: If TCP doesn't receive any ACKs for a certain period (defined by the retransmission timer), it assumes a packet loss and retransmits the missing segment. The timer is then reset, and the process continues.</p>
+</li>
+</ol>
+<p>These mechanisms help TCP adapt to changing network conditions, prevent network congestion, and ensure fair resource usage among different TCP flows.</p>
+<h2>TCP Header</h2>
+<p>The TCP (Transmission Control Protocol) header is a crucial part of the TCP/IP (Transmission Control Protocol/Internet Protocol) suite, which is the foundation of the internet's communication model. Here's a brief explanation of the TCP header:</p>
+<ol>
+<li>
+<p><strong>Source Port (16 bits)</strong>: This field identifies the port number on the source machine that the data is being sent from. It's used to associate the data with a specific application or service on the source machine.</p>
+</li>
+<li>
+<p><strong>Destination Port (16 bits)</strong>: This field identifies the port number on the destination machine where the data is being sent. It's used to associate the data with a specific application or service on the destination machine.</p>
+</li>
+<li>
+<p><strong>Sequence Number (32 bits)</strong>: This field is used to order the data packets and to detect any lost or duplicated packets. It's incremented by the size of the data in each segment.</p>
+</li>
+<li>
+<p><strong>Acknowledgment Number (32 bits)</strong>: This field is used to acknowledge the receipt of data. It contains the next sequence number the sender expects to receive.</p>
+</li>
+<li>
+<p><strong>Data Offset (4 bits)</strong>: This field indicates the size of the TCP header in 32-bit words. It's used to calculate the start of the data in the packet.</p>
+</li>
+<li>
+<p><strong>Reserved (6 bits)</strong>: This field is reserved for future use and must be set to zero.</p>
+</li>
+<li>
+<p><strong>Flags (6 bits)</strong>: This field contains several single-bit flags that control the flow of data and indicate special control functions:</p>
+<ul>
+<li>URG: Urgent pointer field (urgent data)</li>
+<li>ACK: Acknowledgment (acknowledgment of data)</li>
+<li>PSH: Push function (request to send data immediately)</li>
+<li>RST: Reset connection (abort connection)</li>
+<li>SYN: Synchronize sequence numbers (connection establishment)</li>
+<li>FIN: Finish sending data (connection termination)</li>
+</ul>
+</li>
+<li>
+<p><strong>Window (16 bits)</strong>: This field advertises a window's size, which is used to control the rate at which data is sent.</p>
+</li>
+<li>
+<p><strong>Checksum (16 bits)</strong>: This field is used for error-checking of the header and data.</p>
+</li>
+<li>
+<p><strong>Urgent Pointer (16 bits)</strong>: This field is used to point to the last urgent byte in the segment, if the URG flag is set.</p>
+</li>
+</ol>
+<p>These fields work together to ensure reliable, ordered, and error-checked delivery of data between applications running on different hosts connected to the internet.</p>
+<h2>Sequence Numbers</h2>
+<p>In the context of TCP/IP networking, Sequence Numbers are a fundamental concept used to ensure reliable, in-order delivery of data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Sequence Numbers are used to track and manage the flow of data segments in a TCP (Transmission Control Protocol) connection. They help to:</p>
+<ul>
+<li><strong>Reassemble</strong>: The receiver can use sequence numbers to reassemble the data segments in the correct order, as they may arrive out of order due to network conditions.</li>
+<li><strong>Detect Duplicates</strong>: They help the receiver identify and discard duplicate segments, ensuring that only unique data is processed.</li>
+<li><strong>Manage Flow Control</strong>: By tracking the sequence numbers, the receiver can control the rate at which the sender transmits data, preventing overwhelming the receiver's buffer.</li>
+</ul>
+</li>
+<li>
+<p><strong>How they work</strong>: Each TCP segment sent by the sender includes a Sequence Number field. The first byte of data in the segment is considered the starting sequence number. For example, if the first segment contains bytes 1-100, the sequence number would be 1. The next segment would have a sequence number of 101, and so on.</p>
+</li>
+<li>
+<p><strong>Acknowledgments</strong>: The receiver acknowledges receipt of data by sending an ACK segment back to the sender. This ACK segment includes the next sequence number the receiver expects to receive, known as the Acknowledgment Number. This helps the sender understand if any data has been lost and needs to be retransmitted.</p>
+</li>
+</ol>
+<p>In summary, Sequence Numbers are crucial for maintaining the integrity and reliability of data transmission in TCP/IP networks.</p>
+<h2>Acknowledgment Numbers</h2>
+<p>An Acknowledgment Number in TCP/IP (Transmission Control Protocol/Internet Protocol) is a sequence number used to acknowledge the successful receipt of data segments. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Sequence Number</strong>: Each data segment sent over TCP has a sequence number that helps to reassemble the data in the correct order at the receiver's end.</p>
+</li>
+<li>
+<p><strong>Acknowledgment Number</strong>: When the receiver gets a segment, it sends back an Acknowledgment (ACK) segment. The Acknowledgment Number in this ACK segment is set to the value of the next sequence number the receiver is expecting. This tells the sender that it has successfully received all data up to that sequence number.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Sender sends a segment with sequence number 1000.</li>
+<li>Receiver gets the segment, processes the data, and sends an ACK with Acknowledgment Number 1001.</li>
+<li>Sender knows that the data up to sequence number 1000 has been received and can send the next segment with sequence number 1001.</li>
+</ul>
+<p>This mechanism helps to ensure reliable data transfer in TCP/IP networks. It allows the sender to know which data has been received and which needs to be retransmitted if lost during transmission.</p>
+<h2>Checksums (TCP)</h2>
+<p>In the context of TCP/IP (Transmission Control Protocol/Internet Protocol) networking, a checksum is a simple error-detecting code used to ensure the integrity of data transmitted over a network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a checksum in TCP is to detect accidental changes in data that might occur during transmission. It helps to ensure that the data received is the same as the data sent.</p>
+</li>
+<li>
+<p><strong>Calculation</strong>: For TCP, the checksum is calculated over a pseudo-header and the data being sent. The pseudo-header includes the source and destination IP addresses, protocol number, and the length of the TCP segment. The TCP segment itself includes the source and destination ports, sequence and acknowledgment numbers, data offset, reserved bits, flags, window, checksum, urgent pointer (if applicable), and the actual data.</p>
+</li>
+<li>
+<p><strong>Process</strong>: The sender calculates the checksum by treating the data as a sequence of 16-bit numbers, adding them together, and then taking the ones' complement of the sum. This value is then placed in the checksum field of the TCP header. The receiver performs the same calculation and compares the result with the value in the checksum field. If they match, it indicates that the data was not altered during transmission.</p>
+</li>
+<li>
+<p><strong>Usage</strong>: Checksums are used at various layers of the TCP/IP protocol suite. In TCP, they are used to ensure the integrity of TCP segments. In IP, they are used to ensure the integrity of IP packets. Other protocols like UDP also use checksums for error detection.</p>
+</li>
+<li>
+<p><strong>Limitations</strong>: While checksums can detect a wide range of errors, they are not foolproof. They cannot detect all types of errors, and they cannot correct errors. They can only indicate that an error has occurred.</p>
+</li>
+</ol>
+<h2>TCP States</h2>
+<p>In TCP/IP networking, TCP (Transmission Control Protocol) has several states that a connection goes through to establish, maintain, and terminate communication between two hosts. Here are the main TCP states:</p>
+<ol>
+<li>
+<p><strong>CLOSED</strong>: This is the initial state of a TCP connection. No connection exists at this stage.</p>
+</li>
+<li>
+<p><strong>LISTEN</strong>: In this state, a server is listening for incoming connection requests. It waits for a client to initiate a connection.</p>
+</li>
+<li>
+<p><strong>SYN-SENT</strong>: When a client wants to establish a connection, it sends a SYN packet to the server. The client enters the SYN-SENT state while waiting for a response from the server.</p>
+</li>
+<li>
+<p><strong>SYN-RECEIVED</strong>: After receiving a SYN packet from the client, the server responds with a SYN-ACK packet and enters the SYN-RECEIVED state. It's waiting for the client's ACK to confirm receipt of the SYN-ACK.</p>
+</li>
+<li>
+<p><strong>ESTABLISHED</strong>: Once the client sends an ACK confirming receipt of the SYN-ACK, both client and server enter the ESTABLISHED state. Data transfer can now begin in both directions.</p>
+</li>
+<li>
+<p><strong>FIN-WAIT-1</strong>: When a side (either client or server) wants to close the connection, it sends a FIN packet and enters the FIN-WAIT-1 state. It's waiting for an ACK from the other side confirming receipt of the FIN.</p>
+</li>
+<li>
+<p><strong>FIN-WAIT-2</strong>: After receiving the ACK, the side that sent the FIN enters the FIN-WAIT-2 state. It's waiting for the other side to close its connection.</p>
+</li>
+<li>
+<p><strong>CLOSE-WAIT</strong>: Once the other side sends a FIN, the receiver enters the CLOSE-WAIT state. It's waiting for the application to close the connection.</p>
+</li>
+<li>
+<p><strong>LAST-ACK</strong>: After sending an ACK for the FIN, the receiver enters the LAST-ACK state. It's waiting for the other side to close its connection.</p>
+</li>
+<li>
+<p><strong>CLOSED</strong>: After sending a FIN and receiving an ACK, the sender also enters the CLOSED state, and the connection is fully closed.</p>
+</li>
+</ol>
+<p>These states help ensure reliable data transfer and proper connection management in TCP/IP networking.</p>
+<h2>Active</h2>
+<p>Active TCP/IP (Networking) refers to the process of actively initiating communication over a network using the Transmission Control Protocol/Internet Protocol (TCP/IP) suite. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>TCP/IP Suite</strong>: This is a set of communication protocols used to connect devices on the internet. It includes several protocols, but the two most important ones are:</p>
+<ul>
+<li><strong>Transmission Control Protocol (TCP)</strong>: This is a connection-oriented protocol, meaning it establishes a connection before sending data. It ensures reliable data transfer by using acknowledgements, retries, and flow control.</li>
+<li><strong>Internet Protocol (IP)</strong>: This is a connectionless protocol that's responsible for addressing and routing data packets. It's responsible for delivering data from the source to the destination.</li>
+</ul>
+</li>
+<li>
+<p><strong>Active</strong>: In networking, being 'active' means initiating a communication or connection. For example, when you open a web browser and type in a URL, your device is actively initiating a connection with the server to retrieve the webpage.</p>
+</li>
+<li>
+<p><strong>Active TCP/IP</strong>: So, Active TCP/IP refers to the process of actively initiating a TCP connection with another device on the network. This is typically done by a client (like a web browser) to establish a connection with a server (like a web server).</p>
+</li>
+</ol>
+<p>Here's a simple breakdown of the process:</p>
+<ul>
+<li>The client device sends a SYN packet to the server to initiate a connection.</li>
+<li>The server responds with a SYN/ACK packet to acknowledge receipt of the SYN packet and to send its own SYN packet.</li>
+<li>The client sends an ACK packet to acknowledge receipt of the SYN/ACK packet, completing the three-way handshake and establishing the connection.</li>
+<li>Once the connection is established, data can be sent back and forth between the client and the server.</li>
+</ul>
+<h2>Passive</h2>
+<p>Passive mode in TCP/IP (Transmission Control Protocol/Internet Protocol) networking refers to a mode where a device listens for incoming connections but does not initiate any outgoing connections. Here are some key points about passive mode:</p>
+<ol>
+<li>
+<p><strong>Listening</strong>: In passive mode, a device listens on a specific port for incoming connection requests. This is often used by servers to accept connections from clients.</p>
+</li>
+<li>
+<p><strong>No Outgoing Connections</strong>: Unlike active mode, where a device can initiate connections to other devices, a device in passive mode does not send connection requests to other devices.</p>
+</li>
+<li>
+<p><strong>Port Numbers</strong>: Passive mode is typically associated with well-known port numbers. For example, HTTP (web traffic) uses port 80 or 443 (for HTTPS), and SMTP (email) uses port 25.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Passive mode is commonly used in server-client architectures. For instance, a web server listens passively for HTTP requests from web clients (browsers).</p>
+</li>
+</ol>
+<p>Here's a simple representation:</p>
+<ul>
+<li>Passive Mode (Server): Listens on port 80 (or 443) for incoming HTTP requests.</li>
+<li>Active Mode (Client): Sends HTTP requests to the server's IP address and port 80 (or 443).</li>
+</ul>
+<h2>Established</h2>
+<p>Established in the context of TCP/IP (Transmission Control Protocol/Internet Protocol) networking refers to a state in the TCP connection state diagram. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Established State</strong>: This is the state where a TCP connection is fully established and data can be sent and received. Once a TCP connection is established, it can remain in this state for a long time, allowing for continuous data transfer without the need to re-establish the connection for each exchange.</p>
+</li>
+<li>
+<p><strong>Transition to Established</strong>: A TCP connection transitions to the Established state after the three-way handshake process is completed. This process involves the SYN, SYN-ACK, and ACK packets being exchanged between the client and server.</p>
+</li>
+<li>
+<p><strong>Features of Established State</strong>:</p>
+<ul>
+<li>Bi-directional communication is possible. Both parties can send data at any time.</li>
+<li>The connection can remain in this state for a long duration, allowing for efficient data transfer.</li>
+<li>The connection can be closed by either party using the FIN packet, transitioning the connection to the Close Wait or Last ACK state.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: When you connect to a website, the TCP connection goes through the SYN, SYN-ACK, and ACK process to establish the connection, and then it enters the Established state. Once the connection is established, the browser can send HTTP requests and receive HTTP responses, and the server can send data like HTML, CSS, and JavaScript files to the browser.</p>
+</li>
+</ol>
+<h2>Close Wait</h2>
+<p>In TCP/IP networking, &quot;Close Wait&quot; is a state that a socket (a communication endpoint) enters when it has finished sending data and is waiting for an acknowledgment (ACK) from the remote peer that it has also finished sending data and is ready to close the connection. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Active Close</strong>: When an application decides to close the connection, it sends a <code>FIN</code> packet to the other side. This is called an active close.</p>
+</li>
+<li>
+<p><strong>Passive Close</strong>: The receiver of the <code>FIN</code> packet sends an <code>ACK</code> to acknowledge receipt of the <code>FIN</code>, but it may still have data to send. In this case, the sender enters the <code>Close Wait</code> state.</p>
+</li>
+<li>
+<p><strong>Time Wait</strong>: Once the sender receives the <code>ACK</code> for its <code>FIN</code>, it waits for a certain period (defined by the <code>Time Wait</code> state) to ensure that the receiver has enough time to send its own <code>FIN</code> if needed. After this period, the connection is fully closed.</p>
+</li>
+</ol>
+<p>So, in essence, &quot;Close Wait&quot; is a temporary state in the TCP connection lifecycle where the sender is waiting for the receiver to finish its communication before both sides can close the connection completely.</p>
+<h2>Last ACK</h2>
+<p>Last ACK in TCP/IP (Transmission Control Protocol/Internet Protocol) networking refers to the last Acknowledgement (ACK) packet sent by a receiver to a sender. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>TCP (Transmission Control Protocol)</strong> is a connection-oriented protocol, which means it establishes a reliable connection between a sender and a receiver before transmitting data.</p>
+</li>
+<li>
+<p><strong>ACK packets</strong> are used to acknowledge the receipt of data. When a receiver gets a segment of data, it sends an ACK back to the sender, indicating that the data was received successfully.</p>
+</li>
+<li>
+<p><strong>Last ACK</strong> is the final ACK packet sent by the receiver. It signifies that all data has been received and no more ACKs are expected. This is important for the sender to know that it can close the connection and free up resources.</p>
+</li>
+</ol>
+<p>Here's a simple sequence:</p>
+<ul>
+<li>Sender sends data segments (e.g., 1, 2, 3, 4, 5)</li>
+<li>Receiver receives each segment and sends back ACKs (e.g., ACK1, ACK2, ACK3, ACK4, ACK5)</li>
+<li>The last ACK (ACK5) indicates that all data has been received, and the sender can close the connection.</li>
+</ul>
+<h2>Timeout (TCP)</h2>
+<p>In the context of TCP/IP networking, a Timeout is a mechanism used to detect and recover from network issues or failures. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a Timeout in TCP (Transmission Control Protocol) is to ensure reliable data transfer. It helps to detect lost or delayed segments (packets) and to recover from network failures.</p>
+</li>
+<li>
+<p><strong>Retransmission Timeout (RTO)</strong>: This is the most common type of timeout in TCP. When a sender doesn't receive an acknowledgment (ACK) for a segment within a certain time period (RTO), it retransmits the segment. The RTO is typically calculated using the estimated round-trip time (RTT) and a variance (usually 1-2 times the RTT).</p>
+</li>
+<li>
+<p><strong>Persist Timeout</strong>: This is used when the sender has no data to send, but it still wants to keep the connection alive. If the sender doesn't receive an ACK within the persist timeout, it sends a small segment (a &quot;keep-alive&quot; probe) to check if the connection is still active.</p>
+</li>
+<li>
+<p><strong>Fin-Wait Timeout</strong>: This is used when a sender has finished sending data and is waiting for a final ACK from the receiver. If the ACK doesn't arrive within the fin-wait timeout, the sender retransmits the FIN segment.</p>
+</li>
+<li>
+<p><strong>Keep-Alive Timeout</strong>: This is used to detect and close idle connections. If no data is sent or received within the keep-alive timeout, the connection is closed.</p>
+</li>
+</ol>
+<p>In all these cases, the timeout value is typically adjusted based on the observed RTT and variance to adapt to changing network conditions.</p>
+<h2>Retransmission (TCP)</h2>
+<p>Retransmission in the context of TCP/IP (Transmission Control Protocol/Internet Protocol) is a mechanism used to ensure reliable data transfer over an unreliable network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Reliability</strong>: TCP is designed to provide reliable, ordered, and error-checked delivery of data. It achieves this by using a combination of sequence numbers, acknowledgments, and retransmission.</p>
+</li>
+<li>
+<p><strong>Sequence Numbers</strong>: Each byte of data sent using TCP is assigned a sequence number. This helps the receiver to reassemble the data in the correct order, even if it arrives out of order due to network conditions.</p>
+</li>
+<li>
+<p><strong>Acknowledgments</strong>: The receiver sends acknowledgments (ACKs) back to the sender to confirm that data has been received. The ACK contains the next sequence number the receiver expects to receive.</p>
+</li>
+<li>
+<p><strong>Retransmission</strong>: If the sender doesn't receive an ACK for a certain amount of time (defined by a timer called the Retransmission Timeout), or if it receives a duplicate ACK (which indicates that some data was not received), it assumes that the data was lost and retransmits it. This is the core of the retransmission mechanism in TCP.</p>
+</li>
+<li>
+<p><strong>Congestion Control</strong>: TCP also uses retransmission to handle network congestion. When the sender detects congestion (e.g., by receiving duplicate ACKs or a timeout), it reduces its sending rate to prevent overwhelming the network.</p>
+</li>
+<li>
+<p><strong>Fast Retransmit</strong>: To improve performance, TCP also has a mechanism called Fast Retransmit. If the sender receives three duplicate ACKs, it assumes that one packet is lost and retransmits it immediately, without waiting for a timeout.</p>
+</li>
+</ol>
+<p>In summary, retransmission in TCP is a crucial mechanism that ensures data integrity and reliability in the face of network losses and congestion. It's one of the key reasons why TCP is used for transferring files, browsing the web, and other applications that require reliable data transfer.</p>
+<h2>Slow Start</h2>
+<p>Slow Start is a congestion control algorithm used in TCP (Transmission Control Protocol) to gradually increase the sending rate of data to prevent overwhelming the receiver or the network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Window</strong>: When a TCP connection is established, the sender starts by sending a small amount of data, known as the initial window (usually around 10 segments).</p>
+</li>
+<li>
+<p><strong>Congestion Window (cwnd) Increase</strong>: After each successful transmission, the sender increases its congestion window (cwnd) by 1 segment. This allows the sender to probe the network for available bandwidth.</p>
+</li>
+<li>
+<p><strong>Slow Start Phase</strong>: The sender increases its sending rate exponentially during this phase. The cwnd is multiplied by a factor (usually 2) every round-trip time (RTT). This phase is called Slow Start because the sending rate increases slowly at first but accelerates as the cwnd grows.</p>
+</li>
+<li>
+<p><strong>Congestion Avoidance</strong>: Once the cwnd reaches a threshold (ssthresh), the sender enters the congestion avoidance phase. In this phase, the cwnd is increased by 1 segment for each RTT, which is a linear increase.</p>
+</li>
+<li>
+<p><strong>Congestion Detection and Recovery</strong>: If the sender detects packet loss (which is often used as an indication of network congestion), it reduces its sending rate. It sets the cwnd to 1 and the ssthresh to half of the current cwnd. The process then starts over with the Slow Start phase.</p>
+</li>
+</ol>
+<p>This algorithm helps TCP to adapt to changing network conditions and prevents network congestion by not sending too much data too quickly.</p>
+<h2>Congestion Avoidance</h2>
+<p>In TCP/IP networking, Congestion Avoidance is a mechanism used to prevent network congestion, which can lead to packet loss and reduced performance. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Congestion</strong>: This occurs when the demand for network resources (like bandwidth) exceeds the available supply. It can happen at any point in the network, but it's most common at the bottleneck links.</p>
+</li>
+<li>
+<p><strong>Congestion Control</strong>: This is a broader term that includes mechanisms to detect congestion and respond to it. Congestion Avoidance is a part of this, focusing on preventing congestion rather than reacting to it.</p>
+</li>
+<li>
+<p><strong>TCP's Congestion Avoidance</strong>: TCP (Transmission Control Protocol) uses a technique called &quot;Slow Start&quot; for congestion avoidance. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Initial Slow Start</strong>: When a TCP connection starts, it begins by sending a small number of segments (packets) and then increases the number of segments it sends exponentially until it reaches a threshold.</p>
+</li>
+<li>
+<p><strong>Congestion Window (cwnd)</strong>: This is the maximum number of segments that TCP can send at any given time. During Slow Start, cwnd increases rapidly.</p>
+</li>
+<li>
+<p><strong>Acknowledgments (ACKs)</strong>: When TCP receives ACKs for its sent segments, it increases cwnd. If it doesn't receive ACKs, it assumes there's congestion and reduces cwnd.</p>
+</li>
+<li>
+<p><strong>Threshold (ssthresh)</strong>: When cwnd reaches a certain threshold (ssthresh), TCP switches from Slow Start to a linear increase in cwnd, called &quot;Congestion Avoidance&quot;. This is where TCP starts to avoid congestion by increasing its sending rate more slowly.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>So, in essence, TCP's Congestion Avoidance is a way to gradually increase the sending rate to find the network's capacity without overwhelming it and causing congestion.</p>
+<h2>Fast Retransmit</h2>
+<p>Fast Retransmit is a mechanism used in the Transmission Control Protocol (TCP) to detect and recover from packet loss. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Packet Loss</strong>: In networks, packets can get lost due to various reasons like congestion, transmission errors, or routing issues.</p>
+</li>
+<li>
+<p><strong>Retransmission Timeout</strong>: When a sender doesn't receive an acknowledgment (ACK) for a packet within a certain time (Retransmission Timeout), it retransmits the packet. This is the basic form of packet loss recovery in TCP.</p>
+</li>
+<li>
+<p><strong>Fast Retransmit</strong>: Instead of waiting for the Retransmission Timeout, TCP can also retransmit a packet immediately when it receives a certain number (usually 3) of duplicate ACKs for the same packet. These duplicate ACKs indicate that the receiver has not received one or more packets, and the sender should retransmit them.</p>
+</li>
+</ol>
+<p>Here's a simple sequence:</p>
+<ul>
+<li>Sender sends packets 1, 2, 3, 4, 5...</li>
+<li>Receiver gets packets 1, 2, 3, but not 4.</li>
+<li>Receiver sends ACKs for packet 3 (duplicate ACKs).</li>
+<li>Sender receives 3 duplicate ACKs for packet 3 and assumes packet 4 is lost.</li>
+<li>Sender immediately retransmits packet 4 (Fast Retransmit).</li>
+<li>Once packet 4 is received, the receiver sends an ACK for it, and the sender continues sending new packets.</li>
+</ul>
+<p>This way, TCP can recover from packet loss more quickly and efficiently, improving the overall performance of the connection.</p>
+<h2>Fast Recovery</h2>
+<p>Fast Recovery, also known as Fast Retransmit and Fast Recovery, is a mechanism used in TCP (Transmission Control Protocol) to quickly recover from packet loss. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Fast Retransmit</strong>: When a sender's retransmission timer expires, it retransmits the unacknowledged segment immediately, without waiting for the timer to expire. This is triggered when the sender receives a certain number of duplicate acknowledgements (usually 3), indicating that a packet has been lost.</p>
+</li>
+<li>
+<p><strong>Fast Recovery</strong>: After a fast retransmit, the sender enters a state called Fast Recovery. In this state, the sender continues to send new segments but reduces its congestion window (cwnd) by half to avoid overwhelming the network. The sender also sets a new retransmission timer based on the estimated round-trip time (RTT).</p>
+</li>
+</ol>
+<p>The goal of Fast Recovery is to quickly detect and recover from packet loss, and to avoid unnecessary retransmissions and congestion in the network. This mechanism helps to improve the performance and reliability of TCP in networks with varying conditions.</p>
+
+</body>
+</html>

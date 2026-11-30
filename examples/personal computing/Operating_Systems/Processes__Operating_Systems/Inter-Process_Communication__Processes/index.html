@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Inter-Process Communication (Processes)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Inter-Process Communication (Processes)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Inter-Process Communication (IPC) in the context of operating systems refers to the mechanisms that allow processes to communicate with each other and synchronize their actions. Here are a few common IPC mechanisms:</p>
+<ol>
+<li>
+<p><strong>Pipes and FIFOs</strong>: These are simple unidirectional communication channels. Pipes are anonymous and used for communication between related processes (parent-child), while FIFOs (First-In-First-Out) are named and can be used by any process.</p>
+</li>
+<li>
+<p><strong>Shared Memory</strong>: This involves a region of memory that is accessible to multiple processes. It's a fast and efficient way for processes to exchange data, but it requires synchronization to avoid data corruption or inconsistencies.</p>
+</li>
+<li>
+<p><strong>Message Queues</strong>: These are similar to FIFOs but are more advanced. They allow processes to send and receive messages, which can be of varying sizes and types. Messages are placed in a queue and received in the order they were sent.</p>
+</li>
+<li>
+<p><strong>Sockets</strong>: Sockets provide a bidirectional communication channel between processes, often used for network communication. They can be used for both local and remote communication.</p>
+</li>
+<li>
+<p><strong>Semaphores and Mutexes</strong>: These are synchronization primitives used to control access to shared resources. Semaphores are more general, while Mutexes (Mutual Exclusion) are a specific type of semaphore used to prevent multiple processes from accessing a resource simultaneously.</p>
+</li>
+<li>
+<p><strong>Signals</strong>: Signals are software interrupts that can be sent to a process, interrupting its execution and allowing it to handle the event that caused the signal. They are often used for process management and handling asynchronous events.</p>
+</li>
+</ol>
+<p>Each of these IPC mechanisms has its own use cases and trade-offs, and the choice between them depends on the specific requirements of the processes that need to communicate.</p>
+<h2>Shared Memory (Inter-Process Communication)</h2>
+<p>Shared Memory is a form of Inter-Process Communication (IPC) in operating systems where a segment of memory is shared between multiple processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Creation</strong>: A process creates a shared memory segment using a system call, such as <code>shmget()</code> in Unix-like systems or <code>CreateFileMapping()</code> in Windows. This segment is a chunk of memory that's independent of the processes' own memory spaces.</p>
+</li>
+<li>
+<p><strong>Access</strong>: Other processes can attach to this shared memory segment using system calls like <code>shmat()</code> (Unix) or <code>MapViewOfFile()</code> (Windows). Once attached, all processes can read from and write to the shared memory segment.</p>
+</li>
+<li>
+<p><strong>Communication</strong>: Processes can communicate by writing data into the shared memory and signaling other processes that data is available. This can be done using other IPC mechanisms like semaphores or events.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: Since multiple processes can access the shared memory simultaneously, synchronization primitives (like mutexes or semaphores) are often used to prevent data corruption or inconsistencies.</p>
+</li>
+<li>
+<p><strong>Detachment and Deletion</strong>: When a process is done using the shared memory, it detaches from the segment using <code>shmdt()</code> (Unix) or <code>UnmapViewOfFile()</code> (Windows). The creator of the shared memory segment can delete it using <code>shmctl()</code> (Unix) or <code>CloseHandle()</code> (Windows) when all processes have detached.</p>
+</li>
+</ol>
+<p>Here's a simple example in C using POSIX shared memory:</p>
+<pre><code class="language-c">#include &lt;sys/shm.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int shmid;
+    char *shmaddr;
+
+    shmid = shmget(1234, 1024, IPC_CREAT|0644);
+    shmaddr = shmat(shmid, NULL, 0);
+
+    sprintf(shmaddr, &quot;Hello, shared memory!&quot;);
+
+    // Other processes can now read from shmaddr
+
+    shmdt(shmaddr);
+    shmctl(shmid, IPC_RMID, NULL);
+
+    return 0;
+}
+</code></pre>
+<h2>Pipes</h2>
+<p>In the context of operating systems, Pipes, also known as FIFOs (First-In-First-Out), are a simple form of inter-process communication (IPC) mechanism. They allow processes to communicate with each other by reading and writing data through a shared file in the file system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Unidirectional</strong>: Pipes are unidirectional, meaning data can only flow in one direction. A pipe has two ends: one for writing (writing process) and one for reading (reading process).</p>
+</li>
+<li>
+<p><strong>Created on-the-fly</strong>: Pipes are created as needed by the operating system and are typically deleted when they're no longer in use.</p>
+</li>
+<li>
+<p><strong>No data persistence</strong>: Data written into a pipe might be lost if the reading process doesn't read it before the writing process closes the pipe.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: Pipes provide a simple form of synchronization between processes. The writing process will block if the pipe is full, and the reading process will block if the pipe is empty.</p>
+</li>
+</ol>
+<p>Here's a simple example of how pipes can be used in Unix/Linux using the <code>pipe()</code> system call and <code>fork()</code>:</p>
+<pre><code class="language-c">#include &lt;unistd.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdio.h&gt;
+
+int main() {
+    int fd[2];
+    pid_t p;
+
+    if (pipe(fd) == -1) {
+        fprintf(stderr, &quot;Pipe failed\n&quot;);
+        return EXIT_FAILURE;
+    }
+
+    p = fork();
+    if (p &lt; 0) {
+        fprintf(stderr, &quot;Fork failed\n&quot;);
+        return EXIT_FAILURE;
+    } else if (p &gt; 0) { // Parent process
+        close(fd[0]); // Close the read end of the pipe
+        write(fd[1], &quot;Hello, child!\n&quot;, 13);
+    } else { // Child process
+        close(fd[1]); // Close the write end of the pipe
+        char buf[1024];
+        read(fd[0], buf, 1024);
+        printf(&quot;Received: %s&quot;, buf);
+    }
+
+    return 0;
+}
+</code></pre>
+<p>In this example, the parent process writes a message to the pipe, and the child process reads it.</p>
+<h2>FIFOs</h2>
+<p>FIFOs, or First-In-First-Out, are a type of data structure used in operating systems to facilitate inter-process communication (IPC). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Named Pipes</strong>: FIFOs are also known as named pipes. They are similar to regular pipes (used for communication between a parent and child process), but they are named and can be used for communication between unrelated processes.</p>
+</li>
+<li>
+<p><strong>Unidirectional</strong>: FIFOs are unidirectional, meaning data flows in one direction only. If you want bi-directional communication, you'll need two FIFOs.</p>
+</li>
+<li>
+<p><strong>First-In-First-Out</strong>: As the name suggests, the first data to enter the FIFO is the first data to leave. This makes FIFOs a simple and efficient way for processes to exchange data.</p>
+</li>
+<li>
+<p><strong>Creation and Usage</strong>: FIFOs are created using the <code>mkfifo</code> system call, and processes communicate using the standard file I/O system calls like <code>read</code> and <code>write</code>.</p>
+</li>
+</ol>
+<p>Here's a simple example of how processes can use FIFOs:</p>
+<ul>
+<li>Process A writes data to the FIFO: <code>write(fifo_fd, data, size);</code></li>
+<li>Process B reads data from the FIFO: <code>read(fifo_fd, data, size);</code></li>
+</ul>
+<p>FIFOs are useful in scenarios where processes need to exchange data, but they don't have a parent-child relationship, or when you want to avoid the complexity of other IPC mechanisms like sockets or shared memory.</p>
+<h2>Sockets (Inter-Process Communication)</h2>
+<p>In the context of operating systems and processes, sockets are a fundamental concept for inter-process communication (IPC). They provide a way for processes to communicate with each other, even if they're running on different machines. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Socket Basics</strong>: A socket is a logical endpoint of communication at the network layer. It's defined by a combination of an IP address and a port number. When a process wants to communicate over the network, it creates a socket and connects it to another socket.</p>
+</li>
+<li>
+<p><strong>Socket Types</strong>: There are two main types of sockets:</p>
+<ul>
+<li><strong>Server Socket</strong>: This is created by a server process to listen for incoming connections. It's bound to a specific IP address and port number.</li>
+<li><strong>Client Socket</strong>: This is created by a client process to initiate a connection to a server. It connects to a specific IP address and port number.</li>
+</ul>
+</li>
+<li>
+<p><strong>Socket Communication</strong>: Once a connection is established between a client socket and a server socket, they can exchange data using a stream of bytes. This is done using system calls like <code>read()</code>, <code>write()</code>, <code>send()</code>, and <code>recv()</code>.</p>
+</li>
+<li>
+<p><strong>Socket Programming</strong>: Socket programming involves writing code that creates sockets, connects them, sends and receives data, and handles disconnections. It's used in networking applications like web servers, email clients, and chat applications.</p>
+</li>
+</ol>
+<p>Here's a simple example of a server socket in C:</p>
+<pre><code class="language-c">#include &lt;arpa/inet.h&gt;
+#include &lt;netinet/in.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sys/socket.h&gt;
+#include &lt;unistd.h&gt;
+
+int main() {
+    int server_fd, new_socket;
+    struct sockaddr_in address;
+    int addrlen = sizeof(address);
+
+    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) == 0) {
+        perror(&quot;socket failed&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    address.sin_family = AF_INET;
+    address.sin_addr.s_addr = INADDR_ANY;
+    address.sin_port = htons(PORT);
+
+    if (bind(server_fd, (struct sockaddr *)&amp;address, sizeof(address)) &lt; 0) {
+        perror(&quot;bind failed&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    if (listen(server_fd, 3) &lt; 0) {
+        perror(&quot;listen&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    if ((new_socket = accept(server_fd, (struct sockaddr *)&amp;address, (socklen_t*)&amp;addrlen)) &lt; 0) {
+        perror(&quot;accept&quot;);
+        exit(EXIT_FAILURE);
+    }
+
+    // Now you can send and receive data using new_socket
+    // ...
+
+    close(new_socket);
+    return 0;
+}
+</code></pre>
+<p>And here's a simple client socket in C:</p>
+<pre><code class="language-c">#include &lt;arpa/inet.h&gt;
+#include &lt;netinet/in.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sys/socket.h&gt;
+#include &lt;unistd.h&gt;
+
+int main() {
+    int sock = 0;
+    struct sockaddr_in serv_addr;
+
+    if ((sock = socket(AF_INET, SOCK_STREAM, 0)) &lt; 0) {
+        printf(&quot;\n Socket creation error \n&quot;);
+        return -1;
+    }
+
+    serv_addr.sin_family = AF_INET;
+    serv_addr.sin_port = htons(PORT);
+
+    if (inet_pton(AF_INET, &quot;127.0.0.1&quot;, &amp;serv_addr.sin_addr) &lt;= 0) {
+        printf(&quot;\nInvalid address/ Address not supported \n&quot;);
+        return -1;
+    }
+
+    if (connect(sock, (struct sockaddr *)&amp;serv_addr, sizeof(serv_addr)) &lt; 0) {
+        printf(&quot;\nConnection Failed \n&quot;);
+        return -1;
+    }
+
+    // Now you can send and receive data using sock
+    // ...
+
+    close(sock);
+    return 0;
+}
+</code></pre>
+<h2>Message Queues</h2>
+<p>Message Queues in the context of operating systems and processes are a form of inter-process communication (IPC) mechanism used for exchanging messages between processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Producer-Consumer Model</strong>: Message queues follow a producer-consumer model. A process (producer) sends a message to the queue, and another process (consumer) retrieves it. The producer and consumer do not need to run at the same time or even exist at the same time.</p>
+</li>
+<li>
+<p><strong>Asynchronous Communication</strong>: Message queues enable asynchronous communication. The producer doesn't wait for the consumer to process the message, and the consumer doesn't wait for the producer to send a message. This allows for better concurrency and scalability.</p>
+</li>
+<li>
+<p><strong>First-In-First-Out (FIFO)</strong>: Messages are stored in a queue and are processed in the order they are received. This ensures that the first message sent is also the first one to be processed.</p>
+</li>
+<li>
+<p><strong>System-Wide Communication</strong>: Message queues are system-wide, meaning they can be used by any process on the system, not just related processes. This makes them useful for distributed systems.</p>
+</li>
+<li>
+<p><strong>Reliability</strong>: Message queues provide a level of reliability. If a consumer process crashes while processing a message, the message remains in the queue until another consumer process retrieves it.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Message queues are used in various scenarios, such as:</p>
+<ul>
+<li>Load balancing: Multiple consumers can process messages from a single queue, distributing the workload.</li>
+<li>Decoupling: They allow processes to evolve independently, as the producer doesn't need to know about the consumer, and vice versa.</li>
+<li>Buffering: They can act as a buffer between processes with different processing speeds.</li>
+</ul>
+</li>
+</ol>
+<p>Examples of message queues include RabbitMQ, Apache Kafka, and ZeroMQ, among others. In operating systems, system V message queues and POSIX message queues are common implementations.</p>
+<h2>Semaphores (Inter-Process Communication)</h2>
+<p>Semaphores are a synchronization primitive or inter-process communication (IPC) mechanism used in operating systems to control access to shared resources or to synchronize the execution of processes. They are used to manage concurrent processes and prevent race conditions, where multiple processes access and manipulate shared data simultaneously, leading to unpredictable results.</p>
+<p>A semaphore is an integer variable that can be used to limit the number of concurrent processes that can access a shared resource. It has two main operations:</p>
+<ol>
+<li>
+<p><strong>Wait (P)</strong>: This operation decrements the semaphore value by 1. If the value becomes negative, the process is blocked until the semaphore becomes positive again. This operation is used to acquire a resource or enter a critical section.</p>
+</li>
+<li>
+<p><strong>Signal (V)</strong>: This operation increments the semaphore value by 1. If there are processes waiting for the semaphore to become positive, one of them is unblocked and can proceed. This operation is used to release a resource or exit a critical section.</p>
+</li>
+</ol>
+<p>Semaphores can take on two values:</p>
+<ul>
+<li><strong>Binary semaphore</strong>: This is a special case of a semaphore that can only take on the values 0 or 1. It is used to control access to a single resource or critical section.</li>
+<li><strong>Counting semaphore</strong>: This can take on any non-negative integer value and is used to control access to a limited number of identical resources.</li>
+</ul>
+<p>Here's a simple example of how semaphores can be used to control access to a shared resource, like a printer:</p>
+<pre><code class="language-c">semaphore printer = 1; // Initially, the printer is available
+
+// In process 1:
+wait(printer); // Acquire the printer
+// Process 1 uses the printer
+signal(printer); // Release the printer
+
+// In process 2:
+wait(printer); // Acquire the printer
+// Process 2 uses the printer
+signal(printer); // Release the printer
+</code></pre>
+<p>In this example, the <code>wait</code> operation ensures that only one process can use the printer at a time, preventing conflicts and ensuring that the printer's state remains consistent.</p>
+<h2>Mutex (Thread)</h2>
+<p>A Mutex, short for &quot;Mutual Exclusion Object,&quot; is a synchronization mechanism used in multithreaded environments to prevent race conditions and ensure exclusive access to a shared resource. In the context of operating systems and processes, a Mutex is used to manage access to critical sections of code or shared data structures.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Mutual Exclusion</strong>: A Mutex ensures that only one thread can access a critical section of code or shared resource at a time. This prevents multiple threads from modifying the same data simultaneously, which can lead to inconsistencies or errors.</p>
+</li>
+<li>
+<p><strong>Locking and Unlocking</strong>: When a thread wants to access a critical section, it first locks the Mutex. If the Mutex is already locked by another thread, the requesting thread will be blocked until the Mutex is unlocked. Once the thread is done with the critical section, it unlocks the Mutex, allowing other threads waiting for the Mutex to proceed.</p>
+</li>
+<li>
+<p><strong>Processes vs. Threads</strong>: In the context of processes, multiple threads within the same process can share data and resources. A Mutex helps manage access to these shared resources, ensuring that only one thread can access them at a time. Different processes, however, do not share data or resources, so a Mutex is not typically used between processes.</p>
+</li>
+</ol>
+<p>Here's a simple example in C++ using the <code>std::mutex</code> class:</p>
+<pre><code class="language-cpp">std::mutex mtx; // Declare a mutex
+
+void thread_function() {
+    mtx.lock(); // Lock the mutex
+    // Critical section of code
+    mtx.unlock(); // Unlock the mutex
+}
+</code></pre>
+<p>In this example, only one thread can execute the critical section of code at a time, preventing race conditions.</p>
+<h2>Signals (Inter-Process Communication)</h2>
+<p>Signals in the context of processes in operating systems are a form of inter-process communication (IPC) used to send notifications or commands between processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: A signal is a software interrupt generated by an event, such as a hardware interrupt (like a keystroke or a network event) or a software interrupt (like a system call). It's a way for the operating system to notify a process about an event that requires its attention.</p>
+</li>
+<li>
+<p><strong>Purpose</strong>: Signals are used to communicate between processes, allowing one process to send a signal to another. They can be used to request a process to perform an action (like terminate, pause, or resume) or to notify a process about an event (like a hardware interrupt or the arrival of data).</p>
+</li>
+<li>
+<p><strong>Types of Signals</strong>: There are two types of signals:</p>
+<ul>
+<li><strong>Standard Signals</strong>: These are predefined signals like SIGINT (interrupt from keyboard), SIGTERM (software termination), SIGKILL (kill signal), etc.</li>
+<li><strong>Real-time Signals</strong>: These are used for more complex, real-time applications. They have a range of values from 32 to 63.</li>
+</ul>
+</li>
+<li>
+<p><strong>Signal Handling</strong>: Processes can handle signals using signal handlers. A signal handler is a function that is called when a specific signal is received. If a process doesn't handle a signal, the default action is taken, which is often to terminate the process.</p>
+</li>
+<li>
+<p><strong>Signal Sending</strong>: Signals can be sent using the <code>kill</code> system call or the <code>kill</code> command in Unix-based systems. The <code>kill</code> command takes a signal number or name and a process ID as arguments.</p>
+</li>
+</ol>
+<p>Here's a simple example in C:</p>
+<pre><code class="language-c">#include &lt;signal.h&gt;
+#include &lt;stdio.h&gt;
+
+void handle_sigint(int sig) {
+    printf(&quot;Received SIGINT\n&quot;);
+}
+
+int main() {
+    signal(SIGINT, handle_sigint);
+    while(1) {
+        // Do something...
+    }
+    return 0;
+}
+</code></pre>
+<p>In this example, the <code>handle_sigint</code> function will be called whenever the process receives a SIGINT signal (usually triggered by pressing Ctrl+C).</p>
+<h2>RPC</h2>
+<p>RPC stands for Remote Procedure Call, a technique where a computer program causes a procedure to execute on another computer connected via a network, with the remote procedure acting like a local procedure (i.e., as if it were running in the local machine's address space). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Client-Server Model</strong>: RPC follows a client-server model. The client is the program that makes the request, and the server is the program that handles the request.</p>
+</li>
+<li>
+<p><strong>Stubs and Skeletons</strong>: RPC uses stubs on the client-side and skeletons on the server-side. Stubs are small pieces of code that handle the marshalling (packaging) of the parameters and the actual network communication. Skeletons, on the other hand, handle the unmarshalling (unpackaging) of the parameters and the invocation of the actual remote procedure.</p>
+</li>
+<li>
+<p><strong>RPC Semantics</strong>: RPCs can have different semantics, such as:</p>
+<ul>
+<li><strong>At-most-once</strong>: The server executes the procedure at most once.</li>
+<li><strong>At-least-once</strong>: The server executes the procedure at least once.</li>
+<li><strong>Exactly-once</strong>: The server executes the procedure exactly once.</li>
+</ul>
+</li>
+<li>
+<p><strong>RPC Mechanisms</strong>: There are several mechanisms for implementing RPC, including:</p>
+<ul>
+<li>SunRPC/ONC (Open Network Computing)</li>
+<li>DCE/RPC (Distributed Computing Environment)</li>
+<li>JSON-RPC</li>
+<li>Protocol Buffers</li>
+<li>gRPC</li>
+<li>Apache Thrift</li>
+</ul>
+</li>
+<li>
+<p><strong>Use Cases</strong>: RPC is used in various scenarios, such as distributed systems, microservices architectures, and client-server applications. It allows developers to build complex, distributed systems by treating remote procedures as if they were local, making the code easier to write and maintain.</p>
+</li>
+</ol>
+<h2>Remote Procedure Call</h2>
+<p>Remote Procedure Call (RPC) in the context of operating systems and processes is a technique where a computer program causes a procedure to execute on another computer connected via a network, with the remote procedure acting like a local procedure (i.e., as if it were running in the local machine's address space). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Client-Server Model</strong>: RPC follows a client-server model. The client is the program that makes the request, and the server is the program that provides the service.</p>
+</li>
+<li>
+<p><strong>Stubs and Skeletons</strong>: To facilitate RPC, both client and server sides use special pieces of code called stubs and skeletons. Stubs are used on the client side to package the arguments, send them to the server, and handle the returned results. Skeletons are used on the server side to receive the request, unpack the arguments, call the appropriate procedure, and package the results for sending back to the client.</p>
+</li>
+<li>
+<p><strong>RPC Mechanisms</strong>: There are several mechanisms to implement RPC, including:</p>
+<ul>
+<li>SunRPC/ONC (Open Network Computing): Developed by Sun Microsystems, it uses XDR (External Data Representation) for data serialization and portmapper for service discovery.</li>
+<li>DCE/RPC (Distributed Computing Environment): Developed by Microsoft and IBM, it builds on top of SunRPC/ONC and adds features like security and transaction support.</li>
+<li>JSON-RPC: Uses JSON (JavaScript Object Notation) for data serialization and is often used in web applications.</li>
+<li>gRPC: Developed by Google, it uses Protocol Buffers for data serialization and is designed for high-performance and efficient communication.</li>
+</ul>
+</li>
+<li>
+<p><strong>Advantages</strong>: RPC allows developers to write distributed applications as if the components were running on the same machine, making distributed programming easier. It also enables load balancing, fault tolerance, and scalability.</p>
+</li>
+<li>
+<p><strong>Challenges</strong>: RPC introduces complexity in terms of network communication, error handling, and security. It also requires careful design to ensure the client and server agree on the format and meaning of the data being exchanged.</p>
+</li>
+</ol>
+
+</body>
+</html>

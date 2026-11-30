@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Real-Time Scheduling (Scheduling)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Real-Time Scheduling (Scheduling)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Real-Time Scheduling in the context of Operating Systems refers to the process of managing and allocating resources (like CPU time, memory, etc.) to multiple processes or tasks in a way that ensures critical deadlines are met. Here are some key aspects:</p>
+<ol>
+<li>
+<p><strong>Priority-Based</strong>: Real-time systems often use priority-based scheduling. Each task is assigned a priority, and the scheduler always picks the task with the highest priority to run. The priority can be based on factors like deadline, importance, or resource requirements.</p>
+</li>
+<li>
+<p><strong>Deadlines</strong>: Unlike traditional scheduling, real-time scheduling must consider deadlines. If a task doesn't complete before its deadline, it's considered missed, which can lead to system failure or unacceptable performance.</p>
+</li>
+<li>
+<p><strong>Types of Real-Time Systems</strong>:</p>
+<ul>
+<li><strong>Hard Real-Time Systems</strong>: These have strict deadlines, and missing a deadline is catastrophic (e.g., aircraft control systems).</li>
+<li><strong>Soft Real-Time Systems</strong>: These have less strict deadlines, and while missing a deadline is noticeable, it's not catastrophic (e.g., multimedia applications).</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: Some common real-time scheduling algorithms include:</p>
+<ul>
+<li><strong>Rate Monotonic Scheduling (RMS)</strong>: Assigns priorities based on the period of each task.</li>
+<li><strong>Earliest Deadline First (EDF)</strong>: Assigns priorities based on the task with the earliest absolute deadline.</li>
+<li><strong>Least Laxity First (LLF)</strong>: Assigns priorities based on the difference between the absolute deadline and the remaining execution time.</li>
+</ul>
+</li>
+<li>
+<p><strong>Resource Management</strong>: Real-time systems also need to manage resources effectively to meet deadlines. This can involve techniques like resource reservation, resource preemption, and resource sharing.</p>
+</li>
+</ol>
+<p>In essence, real-time scheduling is about ensuring that tasks complete within strict time constraints, making it crucial for systems where timing is critical.</p>
+<h2>Priority (Real-Time Scheduling)</h2>
+<p>In the context of operating systems, priority scheduling is a process scheduling algorithm where each process is assigned a priority, and the scheduler always selects the process with the highest priority to run. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority Assignment</strong>: Priorities can be assigned based on various factors such as process type (e.g., system processes have higher priority than user processes), memory requirements, process state, or even a numerical value assigned by the user or the system.</p>
+</li>
+<li>
+<p><strong>Real-Time Scheduling</strong>: In real-time systems, priority is often assigned based on the deadline of the process. The Earliest Deadline First (EDF) algorithm is a popular real-time scheduling algorithm that always selects the process with the earliest absolute deadline. This is crucial in real-time systems where missing a deadline can lead to system failure.</p>
+</li>
+<li>
+<p><strong>Preemptive vs Non-Preemptive</strong>: Priority scheduling can be preemptive or non-preemptive. In preemptive priority scheduling, if a higher priority process arrives while a lower priority process is running, the lower priority process is preempted (interrupted) and the higher priority process starts immediately. In non-preemptive priority scheduling, a process runs to completion before a higher priority process is allowed to run.</p>
+</li>
+<li>
+<p><strong>Starvation</strong>: A potential issue with priority scheduling is starvation, where a low priority process never gets to run because higher priority processes keep arriving. To prevent this, some systems use aging, where the priority of a process increases over time if it hasn't been scheduled.</p>
+</li>
+<li>
+<p><strong>Fairness</strong>: Priority scheduling can lead to unfairness, as higher priority processes get more CPU time. To address this, some systems use a combination of priority scheduling and round-robin or other fairness-based scheduling algorithms.</p>
+</li>
+</ol>
+<h2>Preemption (Real-Time Scheduling)</h2>
+<p>Preemption in the context of real-time scheduling in operating systems refers to the ability of a higher priority task to interrupt a lower priority task that is currently executing. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority-Based Scheduling</strong>: Real-time systems often use priority-based scheduling algorithms, such as Rate Monotonic Scheduling (RMS) or Earliest Deadline First (EDF). Each task is assigned a priority based on its deadline or period.</p>
+</li>
+<li>
+<p><strong>Preemptive Scheduling</strong>: In preemptive scheduling, if a higher priority task arrives while a lower priority task is executing, the lower priority task is immediately suspended (or preempted) and the higher priority task starts executing. This ensures that critical, high-priority tasks are given CPU time when they need it.</p>
+</li>
+<li>
+<p><strong>Preemption Point</strong>: Preemption occurs at a preemption point, which is a point in the code where it's safe to suspend a task. In some systems, preemption can occur at any time, while in others, it's only allowed at specific points to minimize the overhead of context switching.</p>
+</li>
+<li>
+<p><strong>Preemption Overhead</strong>: While preemption ensures that high-priority tasks get CPU time, it also incurs overhead due to context switching. This includes saving the state of the current task, loading the state of the new task, and flushing the processor pipeline. Minimizing this overhead is crucial in real-time systems.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Task A has a higher priority than Task B.</li>
+<li>Task B is currently executing.</li>
+<li>Task A arrives and is ready to run.</li>
+<li>Since Task A has a higher priority, Task B is preempted, and Task A starts executing.</li>
+</ul>
+<p>In this way, preemption helps ensure that real-time systems meet their deadlines and maintain the correct behavior even when multiple tasks have varying priorities and arrival times.</p>
+<h2>Deadlines (Real-Time Scheduling)</h2>
+<p>In the context of operating systems, deadlines in real-time scheduling refer to the time by which a task must complete its execution to meet certain critical requirements. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Real-Time Systems</strong>: These are systems where the correctness of the system depends not only on the logical result of the computation but also on the time at which the result is produced. Examples include airbag systems, anti-lock braking systems, and autonomous vehicles.</p>
+</li>
+<li>
+<p><strong>Deadlines</strong>: In real-time scheduling, a deadline is the time by which a task must complete its execution. If a task misses its deadline, it is considered a failure, even if the task eventually completes correctly. Deadlines are often denoted as 'D' and are measured in time units (like milliseconds or microseconds).</p>
+</li>
+<li>
+<p><strong>Types of Deadlines</strong>:</p>
+<ul>
+<li><strong>Hard Real-Time Systems</strong>: These have strict deadlines. If a task misses its deadline, it's a system failure. For example, in an anti-lock braking system, if the controller doesn't respond within the deadline, it could lead to loss of control of the vehicle.</li>
+<li><strong>Soft Real-Time Systems</strong>: These have less stringent deadlines. While missing a deadline is not a system failure, it can degrade the quality of service. For example, in a streaming service, if the next chunk of data doesn't arrive on time, it might cause a brief pause in playback, but the system continues to function.</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: Real-time scheduling algorithms aim to ensure that all tasks meet their deadlines. Some common algorithms include:</p>
+<ul>
+<li>Earliest Deadline First (EDF)</li>
+<li>Rate Monotonic Scheduling (RMS)</li>
+<li>Least Laxity First (LLF)</li>
+<li>Priority Inheritance Protocol (PIP)</li>
+</ul>
+</li>
+<li>
+<p><strong>Schedulability Tests</strong>: These are used to determine if a set of tasks with given parameters (like execution time, period, and deadline) can meet their deadlines under a specific scheduling algorithm. If a set of tasks passes the schedulability test, it's guaranteed to meet its deadlines.</p>
+</li>
+</ol>
+<p>In essence, deadlines in real-time scheduling are crucial for ensuring that tasks complete within the time constraints required for the system to function correctly.</p>
+<h2>Periods</h2>
+<p>In the context of operating systems, a period is a scheduling concept used in real-time systems to ensure that tasks meet their deadlines. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Period</strong>: This is the time interval at which a task is scheduled to run. For example, if a task has a period of 10 milliseconds, it will be scheduled to run every 10 milliseconds.</p>
+</li>
+<li>
+<p><strong>Deadline</strong>: Each task has a deadline, which is the latest time by which the task must complete. In a periodic system, the deadline is typically equal to the period.</p>
+</li>
+<li>
+<p><strong>Worst-Case Execution Time (WCET)</strong>: This is the maximum amount of time a task could take to execute. It's used to ensure that a task can complete within its deadline.</p>
+</li>
+<li>
+<p><strong>Scheduling</strong>: The operating system uses the task's period and WCET to schedule the task. It ensures that the task is given enough CPU time to complete within its deadline, and it doesn't preempt other tasks that are also running within their deadlines.</p>
+</li>
+</ol>
+<p>The goal of periodic scheduling is to ensure that all tasks meet their deadlines, making it suitable for real-time systems where predictability and timeliness are crucial, such as in avionics, automotive, and other safety-critical applications.</p>
+<h2>Worst-Case Execution Time</h2>
+<p>In operating systems, the Worst-Case Execution Time (WCET) is a measure of the maximum time a process might take to execute, assuming the worst-case scenario. It's used in real-time systems where it's crucial to guarantee that tasks complete within strict deadlines. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: WCET is the longest time a process can take to execute, considering the worst-case input data and the worst-case behavior of the hardware and other processes.</p>
+</li>
+<li>
+<p><strong>Importance</strong>: WCET is vital in real-time systems, such as those used in avionics, automotive, and medical devices, where missing a deadline could lead to catastrophic consequences.</p>
+</li>
+<li>
+<p><strong>Calculation</strong>: Calculating WCET is complex and often involves static analysis tools that analyze the code and consider various factors like:</p>
+<ul>
+<li>The number of basic blocks (straight-line code sequences with no branches) in the program.</li>
+<li>The control flow graph, which represents the possible paths of execution.</li>
+<li>The worst-case scenario for each basic block, considering factors like cache misses, branch mispredictions, and resource contention.</li>
+</ul>
+</li>
+<li>
+<p><strong>Usage</strong>: WCET is used to set the scheduling parameters in real-time operating systems. For example, it helps determine the task period (the time between two consecutive activations of a task) and the deadline, ensuring that the system remains predictable and meets its timing constraints.</p>
+</li>
+<li>
+<p><strong>Challenges</strong>: Calculating WCET accurately is challenging due to factors like complex control flow, hardware features (like caches and branch predictors), and the need to consider the worst-case behavior of other processes.</p>
+</li>
+</ol>
+<h2>Response Time</h2>
+<p>In the context of operating systems and scheduling, Response Time is the amount of time taken by the operating system to start a process after it arrives in the ready queue. It's the time taken from when a process is ready to run until it actually starts running. Here's a simple breakdown:</p>
+<ol>
+<li><strong>Arrival Time</strong>: This is when a process arrives in the ready queue.</li>
+<li><strong>Response Time</strong>: This is the time taken from the arrival time until the process starts executing.</li>
+<li><strong>Service Time</strong>: This is the time taken by the CPU to execute the process.</li>
+</ol>
+<p>So, if a process arrives at time t1 and starts executing at time t2, the response time (RT) can be calculated as:</p>
+<p>RT = t2 - t1</p>
+<p>Response time is an important metric for interactive systems, as users perceive it as the delay before their request is processed. The goal of scheduling algorithms is often to minimize response time.</p>
+<h2>Schedulability</h2>
+<p>In the context of operating systems, schedulability is a measure of whether a set of processes or tasks can meet their deadlines when scheduled by a specific scheduling algorithm. It's a crucial concept in real-time systems where tasks have strict timing constraints.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Scheduling Algorithm</strong>: This is a strategy used by the operating system to decide which process or task to run at any given time. Examples include First Come First Serve (FCFS), Shortest Job Next (SJN), Priority Scheduling, and many others.</p>
+</li>
+<li>
+<p><strong>Task Characteristics</strong>: Each task has certain characteristics like period (T), deadline (D), and worst-case execution time (W). In real-time systems, tasks are often periodic, meaning they repeat with a fixed period T.</p>
+</li>
+<li>
+<p><strong>Schedulability Test</strong>: This is a test to determine if a set of tasks can meet their deadlines under a specific scheduling algorithm. For example, for a set of independent tasks under Rate Monotonic Scheduling (RMS), a schedulability test would be:</p>
+</li>
+</ol>
+<p>Σ(W_i / T_i) ≤ n * (2^(1/n) - 1)</p>
+<p>where n is the number of tasks, W_i is the worst-case execution time of task i, and T_i is the period of task i.</p>
+<ol start="4">
+<li>
+<p><strong>Schedulable</strong>: If a set of tasks passes the schedulability test for a specific scheduling algorithm, they are said to be schedulable. This means that, under the given scheduling algorithm, the system can guarantee that all tasks will meet their deadlines.</p>
+</li>
+<li>
+<p><strong>Unschedulable</strong>: If a set of tasks fails the schedulability test, they are unschedulable. This means that, under the given scheduling algorithm, the system cannot guarantee that all tasks will meet their deadlines.</p>
+</li>
+</ol>
+<p>In summary, schedulability is about ensuring that a set of tasks can meet their deadlines under a specific scheduling algorithm. It's a key aspect of designing real-time systems where correctness depends on meeting deadlines.</p>
+<h2>Earliest Deadline First</h2>
+<p>Earliest Deadline First (EDF) is a scheduling algorithm used in real-time operating systems to determine the order in which tasks should be executed. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority Assignment</strong>: Each task is assigned a priority based on its absolute deadline. The task with the earliest absolute deadline has the highest priority.</p>
+</li>
+<li>
+<p><strong>Scheduling</strong>: When a processor becomes available, the scheduler selects the task with the earliest absolute deadline among the ready tasks. If multiple tasks have the same earliest deadline, any one of them can be chosen (this is known as the &quot; Earliest Deadline First with Arbitrary Choice&quot; variant).</p>
+</li>
+<li>
+<p><strong>Preemption</strong>: If a higher priority task arrives while a lower priority task is executing, the lower priority task is preempted (interrupted) and the higher priority task starts executing immediately.</p>
+</li>
+<li>
+<p><strong>Feasibility</strong>: EDF is considered optimal for uniprocessor systems if the total CPU demand of all tasks is less than the CPU capacity (i.e., the sum of the periods of all tasks is less than the length of the time interval). This means that if a set of tasks is schedulable by EDF, it is schedulable by any other algorithm.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<p>Suppose we have three tasks A, B, and C with deadlines at times 3, 5, and 7 respectively. If all tasks arrive at time 0, EDF would schedule them as follows:</p>
+<ul>
+<li>At time 0, task A starts executing (it has the earliest deadline).</li>
+<li>At time 3, task A completes just in time for its deadline.</li>
+<li>At time 3, task B starts executing (it now has the earliest deadline).</li>
+<li>At time 5, task B completes just in time for its deadline.</li>
+<li>At time 5, task C starts executing (it now has the earliest deadline).</li>
+<li>At time 7, task C completes just in time for its deadline.</li>
+</ul>
+<h2>Rate Monotonic Scheduling</h2>
+<p>Rate Monotonic Scheduling (RMS) is a preemptive, priority-driven scheduling algorithm designed for real-time systems, where tasks have hard deadlines. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority Assignment</strong>: In RMS, each task is assigned a priority based on its period (the time between two consecutive task instances). The priority is inversely proportional to the task's period. Tasks with shorter periods have higher priorities.</p>
+</li>
+<li>
+<p><strong>Preemptive</strong>: RMS is a preemptive scheduling algorithm, meaning a higher priority task can preempt (interrupt) a lower priority task if it arrives while the lower priority task is executing.</p>
+</li>
+<li>
+<p><strong>No Deadline Misses</strong>: RMS guarantees that if a task's worst-case execution time (WCET) is less than or equal to its period, it will always meet its deadline. This is a key property for real-time systems where missing a deadline can lead to system failure.</p>
+</li>
+<li>
+<p><strong>No Preemption Threshold</strong>: Unlike some other real-time scheduling algorithms, RMS doesn't have a preemption threshold. This means that a higher priority task can preempt a lower priority task at any time, even if the lower priority task has been executing for a long time.</p>
+</li>
+<li>
+<p><strong>Optimal for Independent Tasks</strong>: RMS is optimal for independent tasks, meaning it minimizes the number of preemptions and maximizes throughput. However, it's not optimal for tasks with dependencies or for systems with limited resources.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<p>Suppose we have three tasks A, B, and C with periods 10, 20, and 30 respectively. Since A has the shortest period, it has the highest priority. B has the next highest priority, and C has the lowest priority. If all tasks arrive at time 0, A will execute first, then B, and finally C. If task A arrives again at time 10, it will preempt task B if B is still executing.</p>
+<h2>Priority Inheritance Protocol</h2>
+<p>The Priority Inheritance Protocol (PIP) is a scheduling mechanism used in real-time operating systems to prevent priority inversion and improve system responsiveness. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority Inversion</strong>: This is a situation where a high-priority task is blocked by a low-priority task, leading to system unresponsiveness. This can happen when a high-priority task needs a resource held by a low-priority task, creating a circular wait dependency.</p>
+</li>
+<li>
+<p><strong>Priority Inheritance Protocol (PIP)</strong>: PIP is designed to address priority inversion. Here's how it works:</p>
+<ul>
+<li>
+<p>When a high-priority task (H) arrives and needs a resource held by a low-priority task (L), instead of blocking H, L's priority is temporarily raised to H's level. This is called &quot;inheriting&quot; the high priority.</p>
+</li>
+<li>
+<p>L then releases the resource, and H can proceed. Once H has finished using the resource, L's priority is lowered back to its original level.</p>
+</li>
+<li>
+<p>This way, high-priority tasks are not blocked, and the system remains responsive. Also, L doesn't get preempted by other low-priority tasks while it's serving H, ensuring progress.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of PIP</strong>:</p>
+<ul>
+<li>Prevents priority inversion and improves system responsiveness.</li>
+<li>Ensures progress of all tasks, including low-priority ones.</li>
+<li>Reduces the need for complex scheduling algorithms or priority ceiling protocols.</li>
+</ul>
+</li>
+<li>
+<p><strong>Drawbacks of PIP</strong>:</p>
+<ul>
+<li>Can lead to priority inversion if not implemented carefully (e.g., if a high-priority task inherits from a low-priority task that then inherits from an even higher-priority task).</li>
+<li>May increase scheduling overhead due to frequent priority changes.</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

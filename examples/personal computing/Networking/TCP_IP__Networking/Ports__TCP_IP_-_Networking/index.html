@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ports (TCP/IP - Networking)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Ports (TCP/IP - Networking)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of networking, particularly with TCP/IP (Transmission Control Protocol/Internet Protocol), a port is a 16-bit number that identifies a specific process or service on a host. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Ports allow multiple applications on a single host to use the same IP address and communicate with external hosts. They help to demultiplex incoming traffic, ensuring that data is directed to the correct application on the host.</p>
+</li>
+<li>
+<p><strong>Well-known Ports</strong>: Certain ports are reserved for specific services. For example:</p>
+<ul>
+<li>HTTP (Web traffic) uses port 80 (or 443 for HTTPS, the secure version).</li>
+<li>SSH (Secure Shell) uses port 22.</li>
+<li>FTP (File Transfer Protocol) uses port 21.</li>
+<li>SMTP (Simple Mail Transfer Protocol) uses port 25.</li>
+</ul>
+</li>
+<li>
+<p><strong>Port Ranges</strong>: Ports are divided into three ranges:</p>
+<ul>
+<li><strong>Well-known ports (0-1023)</strong>: Reserved for privileged services.</li>
+<li><strong>Registered ports (1024-49151)</strong>: Assigned by IANA (Internet Assigned Numbers Authority) to specific services.</li>
+<li><strong>Dynamic/Private ports (49152-65535)</strong>: Available for private or temporary purposes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Port Numbers in IP Addresses</strong>: When you see an IP address followed by a colon and a number (e.g., 192.168.1.1:80), the number after the colon is the port number.</p>
+</li>
+</ol>
+<p>In summary, ports are a crucial part of TCP/IP networking, enabling multiple services to run on a single host and facilitating communication between hosts on the internet.</p>
+<h2>TCP (Ports)</h2>
+<p>TCP, or Transmission Control Protocol, is one of the core protocols used in the TCP/IP suite, which is the set of communication protocols used to connect devices on the internet. Here's a brief explanation of TCP and its relation to ports:</p>
+<ol>
+<li>
+<p><strong>TCP</strong>: TCP is a connection-oriented protocol, which means it establishes a reliable connection between two devices before sending data. It ensures that data is sent without errors, in the correct order, and without duplication. TCP is used for transferring files, browsing the web, and other applications that require reliable data transfer.</p>
+</li>
+<li>
+<p><strong>Ports</strong>: In TCP/IP networking, a port is a 16-bit number that identifies a specific process or service on a host. Ports are used to multiplex and demultiplex data streams between different applications on the same host. They allow multiple applications to use the same IP address and communicate over the network simultaneously.</p>
+</li>
+</ol>
+<p>Here's how TCP and ports work together:</p>
+<ul>
+<li>When a client wants to communicate with a server, it first establishes a TCP connection with the server. This involves a three-way handshake (SYN, SYN-ACK, ACK) between the client and server.</li>
+<li>The client specifies the server's IP address and a port number to connect to. The server listens on a specific port for incoming connections. For example, HTTP (web traffic) typically uses port 80 (or 8080 for HTTPS), while SSH uses port 22.</li>
+<li>Once the connection is established, data can be sent back and forth between the client and server. The port number helps the server to determine which application or service should receive the data.</li>
+<li>When the communication is finished, the TCP connection is closed, releasing the port for other uses.</li>
+</ul>
+<p>In summary, TCP is a reliable protocol used for sending data over the internet, and ports are used to manage and direct this data to the correct application or service on a host.</p>
+<h2>UDP (Ports)</h2>
+<p>UDP, or User Datagram Protocol, is a transport layer protocol in the TCP/IP suite used for sending small amounts of data over the network. Here's a brief explanation of UDP in the context of TCP/IP networking:</p>
+<ol>
+<li>
+<p><strong>Connectionless</strong>: Unlike TCP, UDP is a connectionless protocol. It doesn't establish a connection between the sender and receiver before sending data. This makes it faster and more efficient for small, simple data transfers.</p>
+</li>
+<li>
+<p><strong>No Handshaking</strong>: UDP doesn't perform the three-way handshake (SYN, SYN-ACK, ACK) that TCP does to establish a connection. This means there's no guarantee of delivery or error checking, but it also means there's less overhead.</p>
+</li>
+<li>
+<p><strong>Ports</strong>: UDP uses ports to identify different applications or services on a host. Ports are 16-bit numbers ranging from 0 to 65535. Well-known ports (0-1023) are reserved for specific services. For example, DNS uses port 53, and NTP uses port 123. Ports 1024-49151 are registered ports, and ports 49152-65535 are dynamic or private ports.</p>
+</li>
+<li>
+<p><strong>UDP Header</strong>: The UDP header is much simpler than the TCP header. It consists of only four fields: Source Port, Destination Port, Length, and Checksum. The Source Port field identifies the sending port, and the Destination Port field identifies the receiving port.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: UDP is often used for streaming audio or video, playing online games, and querying DNS servers. It's also used in situations where speed is more important than reliability, as it doesn't have the overhead of TCP's reliability features.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown of how UDP works in the context of TCP/IP:</p>
+<ul>
+<li>The application layer passes data to the transport layer, which is UDP in this case.</li>
+<li>UDP adds a header to the data, including source and destination port numbers.</li>
+<li>The network layer (IP) receives the UDP datagram, adds its own header, and sends it to the network.</li>
+<li>The receiving end's network layer removes the IP header and passes the UDP datagram to the transport layer.</li>
+<li>The transport layer removes the UDP header and passes the data to the application layer.</li>
+</ul>
+<h2>IP (Ports)</h2>
+<p>In the context of TCP/IP (Transmission Control Protocol/Internet Protocol) networking, IP (Internet Protocol) and ports are crucial components that enable communication between devices on a network. Here's a brief explanation of each:</p>
+<ol>
+<li><strong>IP (Internet Protocol)</strong>: IP is responsible for addressing and routing data packets between devices on different networks. It's the primary protocol used for sending data over the internet. Each device connected to the internet is assigned a unique IP address, which is a numerical label assigned to each device participating in communication over the internet. In IPv4, an IP address is a 32-bit number, while in IPv6, it's a 128-bit number.</li>
+</ol>
+<p>Example of an IPv4 address: 192.168.1.1<br />
+Example of an IPv6 address: 2001:0db8:85a3:0000:0000:8a2e:0370:7334</p>
+<ol start="2">
+<li><strong>Ports</strong>: Ports are 16-bit numbers ranging from 0 to 65535, used to identify different applications or services running on a single device. They allow multiple applications to use the same IP address simultaneously. When data is sent to a specific IP address and port number, the operating system knows which application to deliver the data to.</li>
+</ol>
+<p>Here's how ports work in the context of TCP/IP:</p>
+<pre><code>- **Well-known ports (0-1023)**: These are reserved for specific services and are used by system processes. For example:
+        - Port 21: FTP (File Transfer Protocol)
+        - Port 25: SMTP (Simple Mail Transfer Protocol)
+        - Port 80: HTTP (Hypertext Transfer Protocol)
+        - Port 443: HTTPS (HTTP Secure)
+
+- **Registered ports (1024-49151)**: These are registered with IANA (Internet Assigned Numbers Authority) and are used by specific services or applications.
+
+- **Dynamic/Private ports (49152-65535)**: These are used by client applications for outbound connections and are dynamically allocated by the operating system.
+</code></pre>
+<p>In summary, IP is responsible for routing data packets between devices on different networks, while ports help differentiate between different applications or services running on the same device. Together, they enable efficient and organized communication over the internet.</p>
+<h2>DNS (Ports)</h2>
+<p>DNS, or Domain Name System, is a fundamental component of the TCP/IP (Transmission Control Protocol/Internet Protocol) suite, which is the set of protocols used for communication over the internet. Here's a brief explanation of DNS in the context of TCP/IP networking:</p>
+<ol>
+<li>
+<p><strong>Domain Names and IP Addresses</strong>: In TCP/IP, every device connected to the internet is assigned a unique IP address (e.g., 192.168.1.1). However, these numbers are difficult for humans to remember and use. DNS translates these numerical IP addresses into human-readable domain names (e.g., www.example.com).</p>
+</li>
+<li>
+<p><strong>DNS Records</strong>: DNS maintains records that map domain names to IP addresses. There are several types of DNS records, including:</p>
+<ul>
+<li><strong>A/AAAA Records</strong>: These map a domain name to an IPv4 (A) or IPv6 (AAAA) address.</li>
+<li><strong>CNAME Records</strong>: These create an alias from one domain name to another.</li>
+<li><strong>MX Records</strong>: These specify the mail server responsible for accepting e-mail messages on behalf of a domain name.</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS Resolution Process</strong>: When a user enters a domain name in their web browser, the following process occurs:</p>
+<ul>
+<li>The browser checks the local DNS cache for the IP address.</li>
+<li>If not found, it checks the operating system's DNS cache.</li>
+<li>If still not found, the browser sends a request to the configured DNS server (usually provided by your ISP).</li>
+<li>The DNS server checks its local cache and, if necessary, queries other DNS servers (root servers, TLD servers, authoritative servers) to resolve the IP address.</li>
+<li>Once the IP address is resolved, it's returned to the user's browser, which then establishes a TCP connection to the server using the IP address.</li>
+</ul>
+</li>
+<li>
+<p><strong>Ports</strong>: In TCP/IP, ports are 16-bit numbers ranging from 0 to 65535. They are used to identify different applications or services running on a single device. When a client connects to a server, it specifies both the IP address and the port number. For example, when you access a website, your browser connects to the server's IP address on port 80 (or 443 for HTTPS). The server listens on this port for incoming connections and sends responses back to the client.</p>
+</li>
+</ol>
+<p>In summary, DNS is a decentralized, hierarchical naming system for computers, services, and other resources connected to the internet. It enables users to access resources using human-readable domain names instead of complex IP addresses, and ports help differentiate between different services running on the same device.</p>
+<h2>Subnets (Ports)</h2>
+<p>In the context of TCP/IP networking, Subnets and Ports are both crucial concepts that help in routing data and managing network services. Here's a brief explanation of each:</p>
+<ol>
+<li>
+<p><strong>Subnets</strong>: In TCP/IP, a subnet is a range of IP addresses used to divide a network into smaller, more manageable parts. It's defined by a subnet mask, which is a number that determines how many bits are used to identify the network and how many are used for host addresses within that network.</p>
+<ul>
+<li><strong>IP Address</strong>: A unique identifier for devices on a network, e.g., 192.168.1.1.</li>
+<li><strong>Subnet Mask</strong>: A number that defines the network portion of an IP address, e.g., 255.255.255.0.</li>
+<li><strong>Subnet</strong>: A range of IP addresses that belong to the same network, e.g., 192.168.1.0/24 (where /24 indicates the subnet mask 255.255.255.0).</li>
+</ul>
+</li>
+</ol>
+<p>Subnets help in routing data efficiently by allowing routers to forward traffic based on the network portion of the destination IP address.</p>
+<ol start="2">
+<li>
+<p><strong>Ports</strong>: In TCP/IP, a port is a 16-bit number that identifies a specific process or service on a host. Ports are used to multiplex and demultiplex data streams at the transport layer. They allow multiple applications on the same host to use the same IP address and communicate with other hosts simultaneously.</p>
+<ul>
+<li><strong>Well-known Ports</strong>: Ports 0-1023 are reserved for well-known services, such as HTTP (80), HTTPS (443), SSH (22), etc.</li>
+<li><strong>Registered Ports</strong>: Ports 1024-49151 are registered ports, used by services that are not well-known but have been registered with IANA.</li>
+<li><strong>Dynamic/Ephemeral Ports</strong>: Ports 49152-65535 are dynamic or ephemeral ports, used by client applications for outbound connections.</li>
+</ul>
+</li>
+</ol>
+<p>Ports help in managing network services by allowing multiple applications to run simultaneously on the same host and enabling incoming connections to be directed to the correct application.</p>
+<p>In summary, while subnets help in routing data within a network, ports help in managing network services and multiplexing data streams on a host. Together, they play a vital role in the functioning of TCP/IP networks.</p>
+<h2>Gateways (Ports)</h2>
+<p>In the context of TCP/IP (Transmission Control Protocol/Internet Protocol) networking, a gateway is a device that connects two networks with different protocols or network addressing schemes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Function</strong>: A gateway acts as an intermediary, translating and routing data packets between networks. It understands both the protocols and addressing schemes of the networks it connects, allowing data to flow between them seamlessly.</p>
+</li>
+<li>
+<p><strong>Types of Gateways</strong>:</p>
+<ul>
+<li><strong>Router</strong>: A router is a type of gateway that connects multiple networks and routes data packets between them based on their destination IP addresses.</li>
+<li><strong>Firewall</strong>: A firewall is a gateway that also provides security by controlling incoming and outgoing network traffic based on predetermined security rules.</li>
+<li><strong>NAT (Network Address Translation) Gateway</strong>: This type of gateway translates IP addresses used within one network to a different IP address known within another network, enabling multiple devices on a private network to share a single public IP address.</li>
+</ul>
+</li>
+<li>
+<p><strong>Default Gateway</strong>: In TCP/IP, the default gateway is the gateway of last resort. It's the gateway used when a router doesn't have a route to a destination network. The default gateway is typically the router that connects a local network to the internet.</p>
+</li>
+<li>
+<p><strong>Ports</strong>: In TCP/IP, a port is a logical communication endpoint. It's a 16-bit number that identifies a specific process or service on a host. Ports are used to multiplex many communication channels over a single IP address. Well-known ports (0-1023) are reserved for specific services, such as:</p>
+<ul>
+<li>HTTP: 80 (HTTP) or 443 (HTTPS)</li>
+<li>SSH: 22</li>
+<li>FTP: 21</li>
+<li>SMTP: 25 (or 587 for secure SMTP)</li>
+</ul>
+</li>
+</ol>
+<p>When you access a service on a host, you specify the IP address and the port number (e.g., <code>http://192.168.1.1:80/</code>). If a port number is not specified, the default port for the service is used.</p>
+<h2>Protocols (Ports)</h2>
+<p>In the context of TCP/IP (Transmission Control Protocol/Internet Protocol), a protocol is a set of rules governing how data is transmitted over a network. In terms of networking, protocols are often associated with ports, which are virtual points where network services listen for incoming connections. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Ports</strong>: Ports are 16-bit numbers ranging from 0 to 65535. They are used to identify different applications or services running on a host. When a client wants to connect to a server, it specifies the server's IP address and the port number associated with the desired service. For example, when you access a web page, your browser connects to the server's IP address on port 80 (or 443 for HTTPS).</p>
+</li>
+<li>
+<p><strong>Well-known Ports</strong>: Some port numbers are reserved for specific services. These are called well-known ports. For instance:</p>
+<ul>
+<li>Port 21: FTP (File Transfer Protocol)</li>
+<li>Port 25: SMTP (Simple Mail Transfer Protocol)</li>
+<li>Port 80: HTTP (Hypertext Transfer Protocol)</li>
+<li>Port 443: HTTPS (HTTP Secure)</li>
+</ul>
+</li>
+<li>
+<p><strong>Protocols and Ports</strong>: Different protocols use different ports. For example, HTTP uses port 80 by default, while HTTPS uses port 443. When data is sent over the network, it includes the destination IP address and port number, allowing the correct service to receive and process the data.</p>
+</li>
+<li>
+<p><strong>TCP and UDP</strong>: TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are both transport protocols used in TCP/IP. TCP is connection-oriented and reliable, making it suitable for transferring large amounts of data, like browsing the web. UDP, on the other hand, is connectionless and faster, making it useful for real-time applications like streaming audio or video.</p>
+</li>
+</ol>
+<p>In summary, protocols in TCP/IP define how data is transmitted, and ports are used to identify the specific services or applications that data is intended for.</p>
+<h2>Sockets (Connectors)</h2>
+<p>In the context of hardware and peripherals, a socket (also known as a connector) is a component that allows you to connect one device to another, enabling the transfer of electrical signals or power. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Sockets facilitate the connection of devices like cables, cards, or modules to a motherboard, expansion card, or other hardware components. They provide a standardized interface for these connections, ensuring compatibility and easy replacement of components.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are various types of sockets, each designed for specific purposes:</p>
+<ul>
+<li><strong>Power Sockets</strong>: These are used to connect power supply units (PSUs) to devices like computers, servers, or other electronic equipment. Examples include the ATX, EPS12V, and C6/C7 power connectors.</li>
+<li><strong>Data Sockets</strong>: These enable the transfer of data between devices. Examples include USB, HDMI, DisplayPort, and various types of network connectors (like RJ45 for Ethernet).</li>
+<li><strong>Expansion Sockets</strong>: These allow you to connect expansion cards (like graphics cards, sound cards, or network cards) to a motherboard. Examples include PCIe, PCI, AGP, and ISA slots.</li>
+<li><strong>CPU Sockets</strong>: These connect the central processing unit (CPU) to the motherboard. Different types of sockets are used for different CPU generations and manufacturers, such as LGA (Land Grid Array) and PGA (Pin Grid Array) sockets.</li>
+</ul>
+</li>
+<li>
+<p><strong>Key Features</strong>: Sockets have several key features:</p>
+<ul>
+<li><strong>Pins/Contacts</strong>: These facilitate the electrical connection between the socket and the device plugged into it.</li>
+<li><strong>Socket Type</strong>: This determines the type of device that can be connected (e.g., LGA or PGA for CPUs).</li>
+<li><strong>Socket Size</strong>: This refers to the number of pins or contacts on the socket, which can vary depending on the type of device being connected.</li>
+<li><strong>Socket Orientation</strong>: This refers to the direction in which the device is inserted into the socket, which can be important for proper alignment and connection.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, sockets play a crucial role in hardware and peripherals by enabling the connection and communication between different devices and components.</p>
+<h2>Firewalls (Ports)</h2>
+<p>Firewalls and ports are crucial concepts in TCP/IP networking, especially when it comes to network security. Here's a brief explanation of each:</p>
+<ol>
+<li>
+<p><strong>Firewalls</strong>: In the context of TCP/IP networking, a firewall is a network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules. It establishes a barrier between a trusted internal network and untrusted external network, such as the Internet. Firewalls can be hardware, software, or both.</p>
+<ul>
+<li>
+<p><strong>Packet Filtering</strong>: This is the most basic type of firewall. It examines the headers of packets and either allows or blocks them based on factors like source/destination IP address, protocol, and port number.</p>
+</li>
+<li>
+<p><strong>Stateful Inspection</strong>: This type of firewall keeps track of active connections and uses this information to determine whether to allow or block traffic. It's more secure than packet filtering as it understands the state of connections.</p>
+</li>
+<li>
+<p><strong>Application-Layer Filtering</strong>: This type of firewall understands application protocols (like HTTP for web traffic) and can make decisions based on application-layer data.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Ports</strong>: In TCP/IP networking, a port is a logical communication endpoint. It's a 16-bit number ranging from 0 to 65535. Ports are used to identify different applications or services running on a host. Here's how they work:</p>
+<ul>
+<li>
+<p><strong>Well-known Ports</strong>: These are ports below 1024 and are reserved by IANA (Internet Assigned Numbers Authority) for specific services. For example, HTTP uses port 80 (or 8080 for HTTPS), SSH uses 22, and SMTP (email) uses 25.</p>
+</li>
+<li>
+<p><strong>Registered Ports</strong>: These are ports from 1024 to 49151 and are registered with IANA for specific services.</p>
+</li>
+<li>
+<p><strong>Dynamic or Private Ports</strong>: These are ports from 49152 to 65535 and are used for dynamic or private purposes. They are typically used by client applications.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Firewalls often use ports to determine which traffic to allow or block. For instance, a firewall might allow incoming traffic on port 80 (HTTP) but block all other incoming traffic. This helps to control access to services running on a host and enhances network security.</p>
+<h2>Port Numbers</h2>
+<p>Port numbers in TCP/IP networking are 16-bit numbers that are used to identify different applications or services on a host (computer). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Port numbers allow multiple applications to run simultaneously on a single host and communicate over the same IP address. They help in routing network traffic to the correct application on the host.</p>
+</li>
+<li>
+<p><strong>Range</strong>: Port numbers range from 0 to 65535. However, some port numbers are reserved for well-known services. These are typically in the range of 0 to 1023.</p>
+</li>
+<li>
+<p><strong>Well-known Ports</strong>: Some examples of well-known ports and their associated services include:</p>
+<ul>
+<li>21: FTP (File Transfer Protocol)</li>
+<li>25: SMTP (Simple Mail Transfer Protocol)</li>
+<li>80: HTTP (Hypertext Transfer Protocol)</li>
+<li>443: HTTPS (HTTP Secure)</li>
+<li>143: IMAP (Internet Message Access Protocol)</li>
+</ul>
+</li>
+<li>
+<p><strong>Registered Ports</strong>: Ports 1024 to 49151 are registered ports. These are dynamically or statically assigned by IANA (Internet Assigned Numbers Authority) to specific services upon request.</p>
+</li>
+<li>
+<p><strong>Dynamic/Ephemeral Ports</strong>: Ports 49152 to 65535 are dynamic or ephemeral ports. These are used by the operating system for outbound connections and are typically chosen randomly by the system.</p>
+</li>
+<li>
+<p><strong>Port Number in TCP/IP Address</strong>: When you see a TCP/IP address followed by a colon and a number (e.g., 192.168.1.1:80), the number after the colon is the port number. In this case, the service running on that IP address and listening on port 80 is HTTP.</p>
+</li>
+</ol>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Multitasking (Scheduling)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Multitasking (Scheduling)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Multitasking, in the context of operating systems, is a feature that allows multiple processes or tasks to run concurrently on a single computer system. The operating system (OS) manages these tasks by dividing the CPU time into small slices, called time quanta, and allocating them to each process in a controlled manner. This is known as process scheduling.</p>
+<p>Here's a brief explanation of how multitasking works:</p>
+<ol>
+<li>
+<p><strong>Process Scheduling</strong>: The OS maintains a queue of processes waiting to run. The scheduler, a component of the OS, selects a process from the queue and allocates the CPU to it for a certain time slice. If the process doesn't complete within its time slice, it's preempted (temporarily stopped) and placed back in the queue.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the scheduler switches from one process to another, it saves the current process's state (CPU registers, program counter, etc.) and loads the next process's state. This is called a context switch. Modern OSes can perform context switches in a few microseconds, making it seem like processes are running simultaneously.</p>
+</li>
+<li>
+<p><strong>Types of Multitasking</strong>:</p>
+<ul>
+<li>
+<p><strong>Cooperative Multitasking</strong>: Each process voluntarily yields control to the OS, allowing other processes to run. However, if a process doesn't yield, it can lock up the system.</p>
+</li>
+<li>
+<p><strong>Preemptive Multitasking</strong>: The OS can interrupt a process at any time and give control to another process. This is the most common type of multitasking in modern OSes.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of Multitasking</strong>:</p>
+<ul>
+<li>
+<p><strong>Resource Sharing</strong>: Multiple processes can share system resources like CPU, memory, and I/O devices.</p>
+</li>
+<li>
+<p><strong>Responsiveness</strong>: It allows the OS to respond quickly to user inputs, giving the illusion of simultaneous processing.</p>
+</li>
+<li>
+<p><strong>Efficiency</strong>: It enables the OS to make efficient use of CPU time, as processes can run while others are waiting for I/O operations.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2>Context Switching (Multitasking)</h2>
+<p>Context switching, also known as process switching, is a fundamental concept in operating systems, particularly in the context of multitasking and scheduling. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Multitasking</strong>: This is a feature that allows a computer to execute multiple processes or tasks simultaneously. However, a computer's CPU can only execute one task at a time. So, to give the illusion of concurrency, the operating system (OS) rapidly switches between tasks.</p>
+</li>
+<li>
+<p><strong>Context</strong>: The context of a process refers to the set of information that the OS needs to manage the process. This includes the program counter, CPU registers, memory management information, and other details that define the state of the process.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the OS switches from one process to another, it saves the current process's context (storing it in the process control block or PCB), and then loads the next process's context. This is what's meant by &quot;context switching&quot;.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown of the process:</p>
+<ul>
+<li>The OS is running Process A.</li>
+<li>A timer interrupt occurs, signaling the OS to switch to another process.</li>
+<li>The OS saves Process A's context (including its CPU state and memory information).</li>
+<li>The OS selects another process, say Process B, from the ready queue.</li>
+<li>The OS loads Process B's context, making it the current process.</li>
+<li>Process B starts running.</li>
+</ul>
+<p>This cycle repeats, giving the appearance that multiple processes are running concurrently. The time spent on each process is determined by the scheduling algorithm used by the OS.</p>
+<h2>Preemptive</h2>
+<p>Preemptive scheduling is a type of scheduling algorithm used in operating systems where the scheduler can interrupt a running process and allocate the CPU to another process, even if the current process has not completed its time slice or quantum. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Preemptive vs Non-Preemptive</strong>: In contrast to non-preemptive scheduling (like First Come First Serve), preemptive scheduling allows the scheduler to interrupt a process that is currently running.</p>
+</li>
+<li>
+<p><strong>Priority Based</strong>: Preemptive scheduling is often priority-based. Each process has a priority, and the scheduler always allocates the CPU to the process with the highest priority. If a new process with a higher priority arrives, the scheduler preempts the current process and starts the new one.</p>
+</li>
+<li>
+<p><strong>Shortest Remaining Time (SRT)</strong>: One common example of a preemptive scheduling algorithm is Shortest Remaining Time (SRT). In SRT, the scheduler always selects the process with the smallest estimated remaining execution time. If a new process arrives and its estimated remaining time is shorter than the current process, the scheduler preempts the current process.</p>
+</li>
+<li>
+<p><strong>Advantages</strong>: Preemptive scheduling can lead to better system throughput and lower average waiting times, as it can quickly switch to processes that need less time to complete.</p>
+</li>
+<li>
+<p><strong>Disadvantages</strong>: Preemptive scheduling can also lead to higher context switch overhead, as the scheduler needs to save the state of the current process and load the state of the new process. It can also cause priority inversion issues if not managed properly.</p>
+</li>
+</ol>
+<p>In summary, preemptive scheduling allows the scheduler to interrupt a running process and allocate the CPU to another process, often based on priority or remaining execution time, to improve system performance.</p>
+<h2>Cooperative</h2>
+<p>Cooperative scheduling in operating systems is a type of scheduling algorithm where processes voluntarily yield control to the scheduler, allowing it to decide which process to run next. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Voluntary Yielding</strong>: In cooperative scheduling, processes explicitly give up control to the scheduler using system calls like <code>yield()</code> or <code>sleep()</code>. This is different from preemptive scheduling where the scheduler can interrupt a process at any time.</p>
+</li>
+<li>
+<p><strong>Scheduler's Role</strong>: The scheduler's job is to decide which process to run next based on certain criteria, such as priority, CPU usage, or I/O wait time. It maintains a ready queue of processes waiting to run.</p>
+</li>
+<li>
+<p><strong>No Preemption</strong>: Once a process is scheduled, it runs until it explicitly yields control or finishes. Other processes cannot be preempted, meaning they can't be interrupted and moved to the ready queue.</p>
+</li>
+<li>
+<p><strong>Advantages</strong>:</p>
+<ul>
+<li><strong>Simplicity</strong>: Cooperative scheduling is simpler to implement as it doesn't require complex preemption mechanisms.</li>
+<li><strong>Reduced Context Switching</strong>: Since processes yield control voluntarily, there are fewer context switches, which can improve performance.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages</strong>:</p>
+<ul>
+<li><strong>Lack of Preemption</strong>: If a process doesn't yield control voluntarily, it can monopolize the CPU, leading to poor performance for other processes.</li>
+<li><strong>No Real-Time Guarantees</strong>: Cooperative scheduling is not suitable for real-time systems as it can't guarantee that a process will run within a certain time frame.</li>
+</ul>
+</li>
+</ol>
+<p>In practice, many modern operating systems use a combination of cooperative and preemptive scheduling to balance simplicity, performance, and predictability.</p>
+<h2>Priority (CPU Scheduling)</h2>
+<p>In the context of operating systems, priority in CPU scheduling refers to a scheduling algorithm that assigns a priority value to each process, and the scheduler gives preference to processes with higher priority values. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority Value</strong>: Each process is assigned a priority value, often represented as an integer. Lower values indicate higher priority.</p>
+</li>
+<li>
+<p><strong>Priority Queue</strong>: Processes are kept in a priority queue, which is a special type of queue where the element with the highest priority is served first. In this case, the element with the lowest priority value is served first.</p>
+</li>
+<li>
+<p><strong>Preemptive vs Non-Preemptive</strong>: Priority scheduling can be preemptive or non-preemptive.</p>
+<ul>
+<li>Preemptive: If a higher priority process arrives while a lower priority process is running, the scheduler will stop (preempt) the lower priority process and start the higher priority one immediately.</li>
+<li>Non-Preemptive: Once a process starts running, it will continue until it finishes or voluntarily gives up the CPU, even if a higher priority process arrives.</li>
+</ul>
+</li>
+<li>
+<p><strong>Problems with Priority Scheduling</strong>: While priority scheduling can lead to high CPU utilization and fast response times for high-priority processes, it can also lead to starvation for low-priority processes if they never get a chance to run. To mitigate this, some systems use aging, where the priority of a process is gradually increased over time if it hasn't been served.</p>
+</li>
+</ol>
+<p>Here's a simple example of how priority scheduling works:</p>
+<ul>
+<li>Process A has priority 1 (highest)</li>
+<li>Process B has priority 2</li>
+<li>Process C has priority 3 (lowest)</li>
+</ul>
+<p>If all processes are ready to run, the scheduler will first run Process A, then B, and finally C, assuming there's no preemption.</p>
+<p><a href="../index.html">Scheduling (Operating Systems)</a></p>
+<h2>Concurrency (Synchronization - Threads)</h2>
+<p>In the context of operating systems and threads, concurrency and synchronization are crucial concepts that allow multiple threads to execute simultaneously while sharing resources and data. Here's a brief explanation:</p>
+<ol>
+<li><strong>Concurrency</strong>: This is a property of systems in which several processes or threads can start, interact with each other, and proceed independently. In the context of threads, concurrency refers to the ability of multiple threads to run at the same time within a single process. This is achieved by time-sharing, where the operating system rapidly switches between threads, giving the illusion that they are running simultaneously.</li>
+</ol>
+<p>Key aspects of concurrency include:</p>
+<pre><code>- **Thread creation**: A process can create multiple threads to perform different tasks concurrently.
+- **Resource sharing**: Threads within the same process share resources like memory, which can lead to data inconsistency if not managed properly.
+- **Non-deterministic behavior**: Due to the unpredictable nature of thread scheduling, the order in which threads execute can vary, leading to non-deterministic behavior.
+</code></pre>
+<ol start="2">
+<li><strong>Synchronization</strong>: Since threads share resources and run concurrently, it's crucial to ensure that they access and modify shared data in a controlled manner to avoid inconsistencies and errors. This is where synchronization comes into play. Synchronization mechanisms allow threads to coordinate their actions and ensure data consistency.</li>
+</ol>
+<p>Common synchronization techniques include:</p>
+<pre><code>- **Mutual exclusion**: Ensuring that only one thread can access a shared resource at a time. This is typically achieved using locks or mutexes.
+- **Condition variables**: Allowing threads to wait for a specific condition to be met before proceeding. This is useful for implementing producer-consumer patterns and other similar scenarios.
+- **Semaphores**: Providing a more general synchronization mechanism that can control access to multiple instances of a resource.
+- **Monitors**: High-level synchronization constructs that combine mutual exclusion and condition variables to provide a safe and convenient way to synchronize threads.
+</code></pre>
+<p>In summary, concurrency enables multiple threads to run simultaneously within a process, while synchronization ensures that these threads access and modify shared data in a controlled and consistent manner, preventing race conditions and other concurrency-related issues.</p>
+<p><a href="../../Threads__Operating_Systems/index.html">Threads (Operating Systems)</a></p>
+<h2>Processes (Multitasking)</h2>
+<p>In the context of operating systems and scheduling, processes refer to instances of a computer program in execution. Multitasking is a feature that allows multiple processes to run concurrently, giving the appearance that they are executing at the same time. Here's a brief explanation of how processes and multitasking relate to scheduling in operating systems:</p>
+<ol>
+<li>
+<p><strong>Processes</strong>: A process is an active entity within the operating system, characterized by a program in execution, its memory space, and system resources allocated to it. Each process has its own memory space, open files, system resources, and process ID (PID). The operating system manages these processes, allocating and managing resources for each.</p>
+</li>
+<li>
+<p><strong>Multitasking</strong>: Multitasking is a feature that enables an operating system to execute multiple processes simultaneously. It's achieved by rapidly switching between processes, giving each a small amount of CPU time (called a time slice or quantum). This creates the illusion that processes are running concurrently, even though the CPU can only execute one process at a time.</p>
+</li>
+<li>
+<p><strong>Scheduling</strong>: The operating system's scheduler is responsible for managing and deciding which processes to run at any given moment. It maintains a queue of processes waiting for the CPU and selects a process from this queue based on a scheduling algorithm. The scheduler's primary goals are to maximize CPU utilization, minimize process response time, and ensure fairness among processes.</p>
+</li>
+</ol>
+<p>Here are some common scheduling algorithms:</p>
+<ul>
+<li>
+<p><strong>First Come, First Served (FCFS)</strong>: The simplest scheduling algorithm, where processes are executed in the order they arrive in the ready queue.</p>
+</li>
+<li>
+<p><strong>Shortest Job Next (SJN) / Shortest Remaining Time First (SRTF)</strong>: These algorithms prioritize processes with the smallest execution time or remaining time. They aim to minimize the average waiting time.</p>
+</li>
+<li>
+<p><strong>Priority Scheduling</strong>: Each process is assigned a priority, and the scheduler selects the process with the highest priority. Priorities can be based on process type, arrival time, or other factors.</p>
+</li>
+<li>
+<p><strong>Round Robin (RR)</strong>: In this algorithm, processes are served in a circular queue, with each process receiving a fixed time slice (quantum) of CPU time. If a process doesn't complete within its time slice, it's preempted and placed at the end of the queue.</p>
+</li>
+<li>
+<p><strong>Multilevel Queue (MLQ) / Multilevel Feedback Queue (MLFQ)</strong>: These algorithms maintain multiple queues for processes with different priorities. In MLFQ, processes can move between queues based on their behavior, providing a balance between fairness and efficiency.</p>
+</li>
+</ul>
+<p>In summary, processes are the units of execution in an operating system, multitasking allows multiple processes to run concurrently, and scheduling algorithms determine which processes to run and when, ensuring efficient and fair resource allocation.</p>
+<h2>CPU Burst (Thread Priority)</h2>
+<p>In the context of operating systems and threads, CPU Burst (also known as CPU burst time) is a concept related to thread priority and scheduling. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>CPU Burst</strong>: This is the amount of time a thread spends using the CPU before it becomes blocked (e.g., waiting for I/O) or it voluntarily yields the CPU. It's a measure of how much work a thread does in a single uninterrupted stretch of CPU time.</p>
+</li>
+<li>
+<p><strong>Thread Priority</strong>: Each thread has a priority level that determines how important it is relative to other threads. The operating system uses this information to decide which thread to run when multiple threads are ready to execute.</p>
+</li>
+<li>
+<p><strong>CPU Burst and Thread Priority</strong>: When the CPU is idle, the operating system scheduler selects the highest priority thread from the ready queue to run. If there are multiple threads with the same priority, the scheduler may use a round-robin approach or other fairness algorithms to decide which one to run next.</p>
+<ul>
+<li>A high-priority thread will get the CPU as soon as it's ready, potentially preempting lower-priority threads that are already running.</li>
+<li>If a high-priority thread has a short CPU burst (i.e., it doesn't use much CPU time before blocking or yielding), it can quickly return the CPU to lower-priority threads, allowing them to make progress.</li>
+<li>Conversely, if a high-priority thread has a long CPU burst, it can monopolize the CPU, potentially starving lower-priority threads.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, CPU burst time is a key factor in thread scheduling and priority. It influences how much CPU time each thread gets and how fairly the CPU is shared among threads with different priorities.</p>
+<h2>I/O Burst (Multitasking)</h2>
+<p>In the context of operating systems and process scheduling, I/O Burst refers to a sudden increase in the number of input/output (I/O) operations that a process requires. This can happen due to various reasons such as reading or writing large amounts of data from/to disk, network communication, or user interaction.</p>
+<p>In a multitasking environment, where multiple processes are running concurrently, an I/O Burst can have significant implications for the scheduler. Here's why:</p>
+<ol>
+<li>
+<p><strong>Context Switching</strong>: When a process encounters an I/O Burst, it needs to wait for the I/O operation to complete. During this time, the scheduler can switch to another process in the ready queue, allowing it to use the CPU. This is known as a context switch, where the current process's state is saved, and the new process's state is loaded into the CPU.</p>
+</li>
+<li>
+<p><strong>CPU Utilization</strong>: I/O Bursts can improve CPU utilization. By allowing other processes to run while one process is waiting for I/O, the scheduler can keep the CPU busy, preventing idle time. This is particularly beneficial in systems with many interactive processes.</p>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: Some scheduling algorithms, like the Shortest Job Next (SJN) or Shortest Remaining Time (SRT) algorithms, can be negatively affected by I/O Bursts. These algorithms aim to minimize the average waiting time by selecting the process with the smallest estimated remaining execution time. However, if a process with a short estimated time suddenly encounters an I/O Burst, it may block, and another process could be chosen instead, leading to suboptimal scheduling decisions.</p>
+</li>
+<li>
+<p><strong>Process Priority</strong>: Some operating systems use I/O Bursts to determine a process's priority. For example, a process that frequently encounters I/O Bursts might be given a lower priority, as it's likely to block often and release the CPU frequently.</p>
+</li>
+</ol>
+<p>In summary, I/O Bursts play a crucial role in multitasking environments, influencing context switching, CPU utilization, scheduling algorithms, and process priority. Understanding and managing I/O Bursts is essential for efficient process scheduling.</p>
+
+</body>
+</html>

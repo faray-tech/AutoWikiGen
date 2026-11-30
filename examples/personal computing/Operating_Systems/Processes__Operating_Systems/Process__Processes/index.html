@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Process (Processes)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Process (Processes)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, a process is an instance of a program in execution. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: A process is an active entity within an operating system, characterized by a program in execution, its current state, and a set of system resources allocated to it. It's essentially a dynamic entity that evolves over time as it executes.</p>
+</li>
+<li>
+<p><strong>Key Attributes</strong>: Each process has several attributes that define its state and behavior. These include:</p>
+<ul>
+<li><strong>Process ID (PID)</strong>: A unique identifier assigned by the operating system.</li>
+<li><strong>Program Counter</strong>: The address of the next instruction to be executed.</li>
+<li><strong>CPU Registers</strong>: Temporary storage areas for data and addresses.</li>
+<li><strong>Memory Limits</strong>: The portion of memory allocated to the process.</li>
+<li><strong>File Descriptors</strong>: Handles to open files.</li>
+<li><strong>Process State</strong>: The current status of the process (New, Running, Waiting, Ready, Terminated).</li>
+</ul>
+</li>
+<li>
+<p><strong>Process Lifecycle</strong>: Processes go through several states during their lifecycle:</p>
+<ul>
+<li><strong>New</strong>: The process is being created but has not yet been allocated memory.</li>
+<li><strong>Ready</strong>: The process is ready to run and is waiting for the CPU.</li>
+<li><strong>Running</strong>: The process is currently executing on the CPU.</li>
+<li><strong>Waiting</strong>: The process is waiting for some event (like I/O completion) to occur.</li>
+<li><strong>Terminated</strong>: The process has finished execution.</li>
+</ul>
+</li>
+<li>
+<p><strong>Processes vs. Threads</strong>: While related, processes and threads are not the same thing. A process is an instance of a program in execution, while a thread is a lightweight process within another process. A process can have multiple threads, each executing a different part of the program concurrently.</p>
+</li>
+</ol>
+<p>In essence, processes are the fundamental units of work in an operating system, allowing multiple tasks to run simultaneously and share system resources.</p>
+<h2>Process ID</h2>
+<p>In the context of operating systems, a Process ID (PID) is a unique identifier assigned to each process when it's created. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Unique Identifier</strong>: Each process running on a system is given a unique PID. This helps the operating system to manage, monitor, and control each process independently.</p>
+</li>
+<li>
+<p><strong>Lifetime</strong>: The PID remains constant throughout the lifetime of the process. Even if a process is suspended and then resumed, its PID remains the same.</p>
+</li>
+<li>
+<p><strong>System-wide</strong>: PIDs are system-wide, meaning that even if a process is forked (creating a new process), the child process will have a different PID from its parent.</p>
+</li>
+<li>
+<p><strong>Used in Commands</strong>: PIDs are often used in commands to manage processes. For example, in Unix-based systems, you can use <code>kill -9 &lt;PID&gt;</code> to forcefully terminate a process, or <code>ps -ef</code> to view a list of processes and their PIDs.</p>
+</li>
+<li>
+<p><strong>Not Predictable</strong>: PIDs are not predictable or sequential. When a process terminates, its PID is not immediately reused. The operating system manages the PID pool to ensure each process has a unique identifier.</p>
+</li>
+</ol>
+<p>Here's a simple example of what you might see using the <code>ps</code> command on a Unix-based system:</p>
+<pre><code>  PID  PPID  C STIME TTY          TIME CMD
+ 1234 1233  0 12:00 pts/0    00:00:00 bash
+ 5678 1234  0 12:01 pts/0    00:00:00 ps
+</code></pre>
+<p>In this example, <code>1234</code> and <code>5678</code> are PIDs, <code>1233</code> is the PPID (Parent Process ID), and <code>ps</code> is the command that was used to list these processes.</p>
+<h2>States (Process)</h2>
+<p>In the context of operating systems, a &quot;state&quot; refers to the condition or status of a process at a particular point in time. A process, on the other hand, is an instance of a program in execution. Here are the key states that a process can transition through:</p>
+<ol>
+<li>
+<p><strong>New</strong>: The process is being created but has not yet been allocated memory or other resources.</p>
+</li>
+<li>
+<p><strong>Ready</strong>: The process is ready to run and is waiting for the CPU to become available. It's in the ready queue, waiting for its turn to be scheduled by the CPU scheduler.</p>
+</li>
+<li>
+<p><strong>Running</strong>: The process is currently executing on the CPU. It's in control of the CPU and can perform operations.</p>
+</li>
+<li>
+<p><strong>Waiting</strong>: The process is blocked, waiting for some event to occur (like I/O operation to complete). It's in the waiting queue.</p>
+</li>
+<li>
+<p><strong>Terminated</strong>: The process has finished execution or has been terminated by the system.</p>
+</li>
+</ol>
+<p>These states help the operating system manage processes efficiently, allowing multiple processes to share the CPU and other resources. The process can transition between these states as it executes, waits for I/O, or finishes its task.</p>
+<p><a href="../../Scheduling__Operating_Systems/index.html">Scheduling (Operating Systems)</a></p>
+<h2>Context Switching (Process)</h2>
+<p>Context switching in the context of processes in operating systems refers to the process by which the operating system (OS) temporarily suspends the execution of a process and saves its state, so that it can resume later. This allows the OS to switch to another process, giving the appearance that multiple processes are running concurrently, even though only one process can be executed at a time on a single processor.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process State</strong>: When a process is running, it's in the &quot;running&quot; state. When it's suspended, its state is saved in the process control block (PCB), and it moves to the &quot;waiting&quot; or &quot;ready&quot; state.</p>
+</li>
+<li>
+<p><strong>Context</strong>: The context of a process includes its CPU registers, program counter, and other relevant information that defines its current state. This is what the OS saves and restores during context switching.</p>
+</li>
+<li>
+<p><strong>Context Switching Process</strong>:</p>
+<ul>
+<li>The OS decides to switch from one process to another. This could be due to an interrupt, a timer, or a process voluntarily giving up the CPU.</li>
+<li>The OS saves the current process's context (CPU registers, program counter, etc.) to its PCB and moves it to the &quot;waiting&quot; or &quot;ready&quot; state.</li>
+<li>The OS selects a new process from the ready queue and loads its context from its PCB into the CPU.</li>
+<li>The new process starts running from where it left off.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cost of Context Switching</strong>: While context switching allows multiple processes to run concurrently, it's not free. It takes time to save and restore the context, and this time is often referred to as the &quot;overhead&quot; of context switching.</p>
+</li>
+</ol>
+<p><a href="../../Threads__Operating_Systems/Synchronization__Threads/index.html">Synchronization (Threads)</a></p>
+<p><a href="../Inter-Process_Communication__Processes/index.html">Inter-Process Communication (Processes)</a></p>
+<p><a href="../../Threads__Operating_Systems/Concurrency__Threads_-_Operating_Systems/index.html">Concurrency (Threads - Operating Systems)</a></p>
+<h2>Deadlocks (Process)</h2>
+<p>In the context of operating systems and processes, a deadlock is a situation where two or more processes are blocked forever, waiting for each other to release resources. This happens when each process holds at least one resource that the other process needs, and neither process can proceed until the other releases its resources. Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Circular Wait</strong>: Deadlocks often involve a circular wait condition, where each process is waiting for a resource held by another process in a circular chain.</p>
+</li>
+<li>
+<p><strong>Four Necessary Conditions for Deadlocks</strong>: According to Coffman conditions, a deadlock occurs if the following four conditions hold:</p>
+<ul>
+<li><strong>Mutual Exclusion</strong>: Only one process can use a resource at a time.</li>
+<li><strong>Hold and Wait</strong>: A process holding at least one resource is waiting to acquire additional resources held by other processes.</li>
+<li><strong>No Preemption</strong>: Resources can be released only voluntarily by the process holding them after completion of its task.</li>
+<li><strong>Circular Wait</strong>: A set of processes are waiting for each other to release resources, and the resource allocation graph forms a cycle.</li>
+</ul>
+</li>
+<li>
+<p><strong>Deadlock Prevention and Avoidance</strong>: To handle deadlocks, operating systems use techniques like deadlock prevention (preventing at least one of the Coffman conditions) and deadlock avoidance (using algorithms to ensure that the system state is always in a safe state, where no deadlock is possible).</p>
+</li>
+<li>
+<p><strong>Deadlock Detection and Recovery</strong>: Some systems use deadlock detection algorithms to periodically check for deadlocks. If a deadlock is detected, the system can take recovery actions, such as aborting one or more processes to break the deadlock.</p>
+</li>
+</ol>
+<p>In essence, deadlocks are a common issue in process synchronization and resource allocation, and various strategies are employed to prevent, avoid, or recover from them.</p>
+<p><a href="../../Threads__Operating_Systems/index.html">Threads (Operating Systems)</a></p>
+
+</body>
+</html>

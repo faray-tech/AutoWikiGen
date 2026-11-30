@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Parity (RAID)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Parity (RAID)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Parity in the context of storage, specifically RAID (Redundant Array of Independent Disks), refers to a type of data redundancy that provides protection against data loss in case of a single disk failure. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Parity Bit</strong>: In parity RAID levels (like RAID 5 and RAID 6), data is written across multiple disks, and for each stripe (row) of data, a parity bit is calculated and stored on a separate disk. This parity bit is essentially the result of an XOR operation on the data in that stripe.</p>
+</li>
+<li>
+<p><strong>Data Recovery</strong>: If one disk fails, the data can be reconstructed using the parity bit and the data from the remaining disks. This is because the XOR operation can be reversed to find the missing data.</p>
+</li>
+<li>
+<p><strong>Performance</strong>: Parity RAID levels offer good data protection but can impact performance because the parity bit needs to be recalculated and written back to the array whenever data is written or modified.</p>
+</li>
+<li>
+<p><strong>RAID Levels</strong>: The most common parity RAID levels are:</p>
+<ul>
+<li><strong>RAID 5</strong>: Uses block-level striping with distributed parity. It requires at least three disks and provides data redundancy.</li>
+<li><strong>RAID 6</strong>: Similar to RAID 5, but it uses two parity blocks instead of one, providing an extra level of redundancy. It requires at least four disks.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example of how parity works:</p>
+<p>Let's say we have a stripe with data '1', '2', '3' on three disks. The parity bit (P) calculated would be '6' (1^2^3 mod 7). If disk 2 fails, we can recover the data '2' by calculating (1^3^P) mod 7, which gives us '2'.</p>
+<h2>RAID Levels (Parity - RAID)</h2>
+<p>RAID (Redundant Array of Independent Disks) is a data storage technology that combines multiple physical disks into a single logical unit to provide increased data reliability, performance, or capacity. Here's a brief explanation of RAID levels, focusing on parity-based RAID:</p>
+<ol>
+<li>
+<p><strong>RAID 4</strong>:</p>
+<ul>
+<li>Uses block-level striping with dedicated parity.</li>
+<li>Parity information is stored on a separate disk.</li>
+<li>Provides data redundancy and can recover data in case of a single disk failure.</li>
+<li>Not suitable for write-heavy workloads due to the parity calculation overhead.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 5</strong>:</p>
+<ul>
+<li>Similar to RAID 4, but distributes parity information across all disks in the array.</li>
+<li>Requires at least 3 disks.</li>
+<li>Offers data redundancy and can tolerate a single disk failure.</li>
+<li>Provides good performance for read operations, but write performance can be impacted by parity calculations.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 6</strong>:</p>
+<ul>
+<li>Similar to RAID 5, but uses two parity blocks instead of one.</li>
+<li>Requires at least 4 disks.</li>
+<li>Offers enhanced data redundancy and can tolerate up to two disk failures.</li>
+<li>Write performance can be impacted by the additional parity calculations.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>:</p>
+<ul>
+<li>Combines disk mirroring (RAID 1) with disk striping (RAID 0).</li>
+<li>Requires at least 4 disks.</li>
+<li>Provides data redundancy and improved performance for both read and write operations.</li>
+<li>Can tolerate a single disk failure in each mirrored pair.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple comparison of parity-based RAID levels:</p>
+<table>
+<thead>
+<tr>
+<th>RAID Level</th>
+<th>Minimum Number of Disks</th>
+<th>Parity Disks</th>
+<th>Data Redundancy</th>
+<th>Maximum Tolerable Failures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAID 4</td>
+<td>4</td>
+<td>1</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RAID 5</td>
+<td>3</td>
+<td>1 (distributed)</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RAID 6</td>
+<td>4</td>
+<td>2 (distributed)</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>RAID 10</td>
+<td>4</td>
+<td>0</td>
+<td>Yes</td>
+<td>1 per mirrored pair</td>
+</tr>
+</tbody>
+</table>
+<h2>Striping (RAID Levels)</h2>
+<p>Striping, also known as RAID 0, is a data storage technique used in RAID (Redundant Array of Independent Disks) systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Levels</strong>: RAID is a data storage technology that combines multiple physical disks into a single logical unit to provide data redundancy, improve performance, or both. There are several RAID levels, each with its own characteristics, such as RAID 0, 1, 5, 6, and 10.</p>
+</li>
+<li>
+<p><strong>RAID 0 (Striping)</strong>: In a RAID 0 setup, data is divided into blocks and written across multiple disks in a round-robin fashion. This means that the first block of data goes to the first disk, the second block to the second disk, and so on. If there are more blocks than disks, the process repeats.</p>
+<ul>
+<li>
+<p><strong>Benefits</strong>:<br />
+- <strong>Improved Performance</strong>: Striping can significantly improve read and write speeds because data can be accessed from multiple disks simultaneously.<br />
+- <strong>No Data Redundancy</strong>: Since data is spread across multiple disks, there's no data redundancy. If one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Imagine you have two disks (Disk A and Disk B). If you write the string &quot;HELLO&quot; to a RAID 0 array, the data would be striped as follows: &quot;HE&quot; on Disk A and &quot;LLO&quot; on Disk B.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, Striping (RAID 0) is a RAID level that improves performance by writing data across multiple disks, but it doesn't provide any data redundancy, making it a risky choice for critical data.</p>
+<h2>Mirroring (RAID Levels)</h2>
+<p>Mirroring in the context of RAID (Redundant Array of Independent Disks) is a data redundancy technique used to protect against data loss. It's also known as RAID 1. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Level</strong>: RAID 1 is one of several RAID levels, each with its own way of combining multiple disks into a single logical unit for data storage.</p>
+</li>
+<li>
+<p><strong>Data Duplication</strong>: In RAID 1, data is written identically to two disks. This means that every bit of data written to the array is written to both disks simultaneously. If one disk fails, the other continues to function, ensuring data availability.</p>
+</li>
+<li>
+<p><strong>Performance</strong>: RAID 1 provides good read performance because the controller can read data from either disk. Write performance is also good because both disks must be written simultaneously. However, this can lead to slightly lower write performance compared to other RAID levels.</p>
+</li>
+<li>
+<p><strong>Capacity</strong>: The total capacity of a RAID 1 array is equal to the capacity of a single disk. For example, if you use two 1TB disks, your array will have a total capacity of 1TB.</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: If one disk fails, you can replace it, and the array will continue to function normally once the new disk is initialized. No data recovery process is needed.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: RAID 1 is often used in systems where data integrity and availability are critical, such as servers running mission-critical applications or systems that require high uptime.</p>
+</li>
+</ol>
+<p>Here's a simple representation:</p>
+<ul>
+<li>Data written to Disk 1: ABCD</li>
+<li>Data written to Disk 2: ABCD</li>
+</ul>
+<p>If Disk 1 fails, the system can continue using Disk 2, ensuring no data loss.</p>
+<h2>Array Types (Parity - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), Array Types or RAID levels refer to different data storage schemes that combine multiple physical disks into a single logical unit for improved data redundancy, performance, or both. Here are brief explanations of the most common RAID levels, focusing on their parity and RAID aspects:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>:</p>
+<ul>
+<li>No parity or redundancy.</li>
+<li>Data is striped across multiple disks, improving performance but offering no data protection.</li>
+<li>If one disk fails, all data is lost.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 1 (Mirrored Volume)</strong>:</p>
+<ul>
+<li>No parity, but data is mirrored on two disks.</li>
+<li>Provides data redundancy, as a copy of the data exists on both disks.</li>
+<li>If one disk fails, the other continues to function, ensuring data availability.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 5</strong>:</p>
+<ul>
+<li>Uses parity for data redundancy.</li>
+<li>Data is striped across multiple disks, and parity information is distributed among them.</li>
+<li>Requires at least three disks.</li>
+<li>If one disk fails, data can be reconstructed using the parity information.</li>
+<li>Write operations are slower due to parity calculation.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 6</strong>:</p>
+<ul>
+<li>Similar to RAID 5, but uses two parity blocks instead of one.</li>
+<li>Requires at least four disks.</li>
+<li>Provides better data protection, as it can survive two disk failures.</li>
+<li>Write operations are slower due to calculating two parity blocks.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>:</p>
+<ul>
+<li>Combines mirroring (RAID 1) and striping (RAID 0).</li>
+<li>Data is mirrored on two disks, and then striped across those mirrored pairs.</li>
+<li>Requires at least four disks.</li>
+<li>Provides high data redundancy and good performance for read operations.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID 50 (or RAID 5+0)</strong>:</p>
+<ul>
+<li>Combines RAID 5 and RAID 0.</li>
+<li>Data is striped across multiple disks with parity (RAID 5), and then those stripes are striped again (RAID 0).</li>
+<li>Requires at least six disks.</li>
+<li>Offers good performance and data redundancy.</li>
+</ul>
+</li>
+</ol>
+<p>Each RAID level has its own trade-offs in terms of capacity, performance, and data redundancy. The choice of RAID level depends on the specific needs and requirements of the user or application.</p>
+<h2>Capacity (Parity - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks) storage, &quot;Capacity&quot; and &quot;Parity&quot; are key concepts that help understand how data is stored and protected across multiple disks. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Capacity</strong>: This refers to the total storage space provided by a RAID setup. When you create a RAID array, the capacity is determined by the number and size of the disks used, and the specific RAID level you choose. Here are a few examples:</p>
+<ul>
+<li><strong>RAID 0 (Striped)</strong>: The capacity is the sum of the capacities of all disks in the array. For example, if you have two 1TB disks, the total capacity will be 2TB.</li>
+<li><strong>RAID 1 (Mirrored)</strong>: The capacity is equal to the size of a single disk. For instance, with two 1TB disks, you'll have 1TB of usable space.</li>
+<li><strong>RAID 5</strong>: The capacity is calculated as (n-1) * disk_size, where n is the number of disks. With three 1TB disks, the usable capacity would be 2TB.</li>
+</ul>
+</li>
+<li>
+<p><strong>Parity</strong>: Parity is a technique used in RAID levels like RAID 5 and RAID 6 to provide data redundancy and enable data recovery in case of a disk failure. Here's how it works:</p>
+<ul>
+<li>When data is written to the array, the RAID controller calculates a value (the parity) based on the data being written. This parity is then stored on a separate disk (in RAID 5) or distributed across two disks (in RAID 6).</li>
+<li>If a disk fails, the parity information can be used to reconstruct the lost data from the remaining disks.</li>
+<li>Parity does not contribute to the usable capacity of the array. For example, in a RAID 5 setup with three 1TB disks, the parity disk doesn't add to the total usable capacity, which remains 2TB.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, capacity in RAID refers to the total storage space available for data, while parity is a technique used to provide data redundancy and enable data recovery in case of a disk failure in certain RAID levels.</p>
+<h2>Performance (Parity - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), Performance Parity refers to a type of RAID level that combines data and parity information across multiple disks to provide both data redundancy and improved performance. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Parity</strong>: Parity is a bit of data that is calculated based on the data written to other disks in the array. It's used to detect and correct errors or recover data in case of a disk failure.</p>
+</li>
+<li>
+<p><strong>RAID Levels</strong>: RAID levels are different ways of combining disks to provide data redundancy, performance improvement, or both. Some common RAID levels are RAID 1 (mirroring), RAID 5 (striping with distributed parity), and RAID 6 (striping with double distributed parity).</p>
+</li>
+<li>
+<p><strong>Performance Parity (RAID 5 and RAID 6)</strong>: In RAID 5 and RAID 6, data is striped across multiple disks, and parity information is distributed among the disks as well. This distribution allows for improved performance because read and write operations can be performed in parallel across multiple disks.</p>
+<ul>
+<li>
+<p><strong>RAID 5</strong>: Uses block-level striping with distributed parity. It requires at least three disks and provides data redundancy. However, a single disk failure can cause data loss until the parity information is rebuilt.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses double distributed parity, which provides an extra layer of redundancy. It requires at least four disks and can withstand two disk failures without data loss.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, Performance Parity in RAID refers to the use of parity information along with data striping across multiple disks to provide both data redundancy and improved performance. RAID 5 and RAID 6 are the most common examples of this.</p>
+<h2>Redundancy (Parity - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), redundancy refers to the use of multiple disks to provide data protection and increased reliability. Here's a brief explanation of redundancy in RAID, focusing on Parity and RAID levels:</p>
+<ol>
+<li>
+<p><strong>Parity</strong>: Parity is a bitwise operation that calculates the sum of all bits in a block of data. In RAID, parity is used to detect and correct errors or recover data in case of a disk failure. There are two types of parity:</p>
+<ul>
+<li><strong>Horizontal Parity (Row Parity)</strong>: Calculated across a row of data in a RAID array.</li>
+<li><strong>Vertical Parity (Diagonal Parity)</strong>: Calculated along a diagonal of data in a RAID array.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID Levels with Parity</strong>:</p>
+<ul>
+<li>
+<p><strong>RAID 4</strong>: Uses a dedicated parity disk with block-level striping. It can only tolerate a single disk failure at a time.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: Similar to RAID 4, but distributes parity information evenly across all disks. This allows for better performance and can tolerate a single disk failure at a time. The minimum number of disks required is 3.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: An extension of RAID 5, it uses two parity blocks instead of one. This allows for double the data protection and can tolerate up to two disk failures at a time. The minimum number of disks required is 4.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Redundancy in RAID provides several benefits:</p>
+<ul>
+<li><strong>Data Protection</strong>: In case of a disk failure, data can be reconstructed from the remaining disks using parity information.</li>
+<li><strong>Improved Reliability</strong>: RAID systems are less likely to fail completely, as they can continue operating with a failed disk.</li>
+<li><strong>Performance</strong>: Some RAID levels (like RAID 0, 1, 10, 5, and 6) can improve data read and write speeds by distributing data across multiple disks.</li>
+</ul>
+<h2>Data Recovery (Parity - RAID)</h2>
+<p>Data Recovery in the context of RAID (Redundant Array of Independent Disks) with Parity refers to the process of restoring lost or inaccessible data from a RAID system that uses parity for redundancy. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Basics</strong>: RAID is a data storage technology that combines multiple physical disks into a single logical unit to provide data redundancy, improve performance, or both. There are several RAID levels, and some of them use parity for error checking and data recovery.</p>
+</li>
+<li>
+<p><strong>Parity</strong>: Parity is a bit that indicates whether the number of 1s in a group of bits is even (even parity) or odd (odd parity). In RAID, parity is calculated across data on multiple disks and stored on a separate disk (or distributed across multiple disks). This parity information can be used to recover data in case of a disk failure.</p>
+</li>
+<li>
+<p><strong>Data Recovery with Parity</strong>: When a disk in a RAID array fails, the data on that disk can be reconstructed using the parity information from the remaining disks. Here's how it works:</p>
+<ul>
+<li>Let's say you have a RAID 5 array with four disks (D1, D2, D3, P). D1, D2, and D3 store data, and P stores parity.</li>
+<li>If D1 fails, the data on D1 can be reconstructed using the data from D2 and D3, and the parity from P.</li>
+<li>The process involves performing an XOR operation on the data from D2 and D3, and then performing another XOR operation with the parity from P to get the data that was on D1.</li>
+<li>Once the data is reconstructed, it can be written to a new disk that replaces the failed D1.</li>
+</ul>
+</li>
+<li>
+<p><strong>RAID Levels that use Parity</strong>: RAID levels that use parity for data recovery include RAID 4, RAID 5, and RAID 6. RAID 6 uses two parity disks, providing an additional level of redundancy.</p>
+</li>
+<li>
+<p><strong>Data Recovery Tools</strong>: Specialized software tools are available to perform data recovery on RAID systems. These tools can rebuild the RAID array and recover data in case of a disk failure or other data loss scenarios.</p>
+</li>
+</ol>
+<p>In summary, data recovery with parity in RAID involves using parity information stored on separate disks to reconstruct data in case of a disk failure, allowing for the recovery of lost or inaccessible data.</p>
+
+</body>
+</html>

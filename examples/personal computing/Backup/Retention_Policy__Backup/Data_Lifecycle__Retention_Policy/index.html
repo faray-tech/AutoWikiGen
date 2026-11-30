@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Data Lifecycle (Retention Policy)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Data Lifecycle (Retention Policy)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>The Data Lifecycle, in the context of Backup, refers to the stages that data goes through from creation to deletion or archival. A Retention Policy is a set of rules that dictate how long data should be kept at each stage of its lifecycle. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Creation</strong>: Data is created or generated, often in a production environment.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: To protect against data loss, the data is backed up. This is typically done incrementally, meaning only changes since the last backup are saved.</p>
+</li>
+<li>
+<p><strong>Retention</strong>: The backed-up data is retained for a specific period, as defined by the retention policy. This period can vary depending on legal, regulatory, or business needs. For example, financial data might need to be retained for 7 years due to tax laws, while other types of data might only need to be retained for a few months.</p>
+<ul>
+<li>
+<p><strong>Short-term Retention</strong>: Data is kept for a short period, usually to meet immediate recovery needs. This could be a few days to a few months.</p>
+</li>
+<li>
+<p><strong>Medium-term Retention</strong>: Data is kept for a longer period, often to meet legal or compliance needs. This could be a few months to a few years.</p>
+</li>
+<li>
+<p><strong>Long-term Retention</strong>: Data is kept for an extended period, often for historical or archival purposes. This could be several years or even decades.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Archival</strong>: Once the data has reached the end of its retention period, it may be moved to an archive. This is typically read-only storage, designed for long-term storage of data that doesn't need to be changed or accessed frequently.</p>
+</li>
+<li>
+<p><strong>Deletion/Disposal</strong>: After the archival period, if the data is no longer needed, it can be deleted or disposed of securely to prevent unauthorized access or data breaches.</p>
+</li>
+</ol>
+<p>The retention policy should be designed to balance the need to keep data for as long as it's useful or required, with the need to manage storage costs and minimize the risk of data breaches. It's important to regularly review and update the policy to ensure it remains relevant and effective.</p>
+<h2>Backup Window (Data Lifecycle)</h2>
+<p>In the context of data lifecycle and retention policy for backups, a Backup Window refers to a specific time interval during which data is backed up. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a Backup Window is to ensure that the backup process doesn't disrupt the normal operation of the systems or applications. It's a scheduled time slot when the system can afford to have reduced performance or downtime.</p>
+</li>
+<li>
+<p><strong>Timing</strong>: Backup Windows are typically scheduled during off-peak hours when system usage is low. For example, many organizations backup their data during late night or early morning hours.</p>
+</li>
+<li>
+<p><strong>Frequency and Duration</strong>: The frequency and duration of a Backup Window depend on the organization's Recovery Time Objective (RTO) and Recovery Point Objective (RPO). For instance, if a system needs to be restored within 4 hours (RTO) and data loss of up to 1 hour (RPO) is acceptable, then the Backup Window might be scheduled to run for 1 hour every day.</p>
+</li>
+<li>
+<p><strong>Impact on Retention Policy</strong>: The Backup Window directly impacts the Retention Policy. The duration of the Backup Window determines how many backups can be retained. For example, if a Backup Window runs for 1 hour every day, and the retention policy is to keep 7 days of backups, then the backup system must have enough storage to accommodate 7 days of data, and it should automatically delete backups older than 7 days to make room for new ones.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are two main types of Backup Windows:</p>
+<ul>
+<li><strong>Fixed Window</strong>: A specific time slot reserved for backups, regardless of the data size or backup duration.</li>
+<li><strong>Variable Window</strong>: The backup starts at a fixed time but can extend if necessary to complete the backup. This type is often used when the data size can vary significantly.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, the Backup Window is a critical aspect of data protection, as it ensures that backups are taken without disrupting normal operations, and it influences how many backups can be retained according to the organization's data retention policy.</p>
+<h2>RTO (Data Lifecycle)</h2>
+<p>RTO, or Recovery Time Objective, in the context of a retention policy for backups, refers to the duration of time within which a business process must be restored after a disruption (like data loss) to avoid unacceptable consequences. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Recovery Time Objective (RTO)</strong>: This is a service level agreement (SLA) that specifies the maximum amount of time that a business process can be down without causing unacceptable damage to the business. In the context of backups, RTO determines how quickly you need to recover your data after a loss.</p>
+</li>
+<li>
+<p><strong>Data Lifecycle</strong>: This refers to the stages that data goes through from creation or capture to its eventual archival or deletion. In the context of backups, the data lifecycle includes:</p>
+<ul>
+<li><strong>Creation/Modification</strong>: Data is created or changed in your production environment.</li>
+<li><strong>Backup</strong>: Data is backed up to a secondary storage location.</li>
+<li><strong>Retention</strong>: Data is stored for a specific period (defined by your retention policy).</li>
+<li><strong>Recovery</strong>: In case of data loss, the backed-up data is restored.</li>
+<li><strong>Deletion/Archival</strong>: Once the retention period is over, data is either deleted or archived.</li>
+</ul>
+</li>
+<li>
+<p><strong>Retention Policy</strong>: This policy determines how long data will be stored before it's either archived or deleted. It's crucial to align your RTO with your retention policy. For instance, if your RTO is 4 hours, your retention policy should ensure that you can recover data from a backup taken within the last 4 hours.</p>
+</li>
+</ol>
+<p>In summary, RTO in the context of a retention policy for backups is about ensuring that you can recover your data within a specified timeframe, and your retention policy should support this RTO by keeping backups for a sufficient duration.</p>
+<h2>RPO (Backup - Redundancy)</h2>
+<p>In the context of redundancy (backup), RPO stands for Recovery Point Objective. It's a measure of the point in time to which a business process must be restored after a disruption. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Recovery Point</strong>: This is the specific point in time to which you want to restore your data or system. It's the latest consistent version of your data that you're willing to lose in case of a disruption.</p>
+</li>
+<li>
+<p><strong>Recovery Point Objective (RPO)</strong>: This is the maximum acceptable amount of data loss measured in time. It's a service level agreement (SLA) between you and your backup provider, or within your own organization, stating how much data loss is tolerable in case of a disruption.</p>
+</li>
+</ol>
+<p>For example, if your RPO is 24 hours, it means you're willing to lose up to 24 hours of data in case of a disruption. After the disruption, your system should be restored to a point no more than 24 hours old.</p>
+<p>RPO is a crucial aspect of disaster recovery planning. It helps you determine the frequency and type of backups you need to meet your business continuity goals.</p>
+<h2>Retention Policy (Data Lifecycle)</h2>
+<p>In the context of data backup and retention, a Retention Policy, also known as a Data Lifecycle Policy, is a set of rules that defines how long data will be kept and how it will be managed over its lifetime. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup Retention</strong>: This is the core aspect of the policy. It specifies how many backups will be kept and for how long. For example, you might have a policy that retains:</p>
+<ul>
+<li>Daily backups for 30 days</li>
+<li>Weekly backups for 6 months</li>
+<li>Monthly backups for 1 year</li>
+<li>Annual backups indefinitely</li>
+</ul>
+</li>
+<li>
+<p><strong>Versioning</strong>: This determines how many versions of a backup are kept. For instance, if you have versioning set to 5, the system will keep the last 5 successful backups for each day.</p>
+</li>
+<li>
+<p><strong>Expiration</strong>: This sets a time limit after which backups will be automatically deleted. For example, a daily backup might expire after 30 days, while a weekly backup might expire after 6 months.</p>
+</li>
+<li>
+<p><strong>Aging</strong>: This refers to the process of moving older backups to slower, cheaper storage or even tape drives to save on storage costs.</p>
+</li>
+<li>
+<p><strong>Purging</strong>: This is the process of permanently deleting backups that have reached their expiration date or have been aged out.</p>
+</li>
+</ol>
+<p>The goal of a Retention Policy is to balance data protection (ensuring you can recover data if needed) with storage efficiency (not keeping data longer than necessary). It's crucial for compliance, disaster recovery, and data governance.</p>
+<h2>Data Deduplication</h2>
+<p>Data deduplication in storage hardware is a technique used to reduce the amount of data that needs to be stored by identifying and eliminating duplicate data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>How it works</strong>: Data deduplication works at the block level. It breaks down data into small blocks (usually 4KB to 8KB in size) and compares them. If a block is already stored, the new data is not stored again. Instead, a reference to the existing block is created.</p>
+</li>
+<li>
+<p><strong>Types of deduplication</strong>:</p>
+<ul>
+<li><strong>Source-based</strong>: This occurs before data is sent to the storage device, often at the client or server level.</li>
+<li><strong>Target-based</strong>: This occurs after data has been received by the storage device.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li><strong>Reduced storage requirements</strong>: By not storing duplicate data, you can save significant storage space.</li>
+<li><strong>Improved backup and restore times</strong>: Since only unique data is stored, backups are faster and restores can be quicker as well.</li>
+<li><strong>Cost savings</strong>: Less storage capacity is needed, which can lead to significant cost savings.</li>
+</ul>
+</li>
+<li>
+<p><strong>Drawbacks</strong>:</p>
+<ul>
+<li><strong>CPU overhead</strong>: The process of identifying and eliminating duplicates can use up CPU resources.</li>
+<li><strong>Complexity</strong>: Implementing deduplication can add complexity to storage systems.</li>
+<li><strong>Increased latency</strong>: The deduplication process can introduce some latency, especially during write operations.</li>
+</ul>
+</li>
+</ol>
+<h2>Incremental Backup (Backup - Redundancy)</h2>
+<p>Incremental Backup, in the context of redundancy (backup), is a type of backup strategy where only the changes made since the last backup are saved. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Full Backup</strong>: The first backup is always a full backup, where all data is saved.</p>
+</li>
+<li>
+<p><strong>Subsequent Incremental Backups</strong>: After the initial full backup, only the data that has changed since the last backup is saved. This includes new, modified, or deleted files.</p>
+</li>
+<li>
+<p><strong>Redundancy</strong>: Incremental backups provide redundancy by ensuring that you always have a recent copy of your data. If your primary data is lost or corrupted, you can restore it from your most recent full backup and then apply the subsequent incremental backups to get your data up-to-date.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>You perform a full backup on Monday (Backup 1).</li>
+<li>Throughout the week, you perform incremental backups on Tuesday, Wednesday, and Thursday (Backup 2, 3, and 4).</li>
+<li>If you need to restore your data on Friday, you would use Backup 1 (the full backup from Monday) and then apply Backup 2, 3, and 4 to get your data up-to-date.</li>
+</ul>
+<p>The advantage of incremental backups is that they require less storage space and time to perform, as they only need to save changes. However, restoring data can take longer as each incremental backup needs to be applied sequentially.</p>
+<h2>Full Backup (Backup - Data Protection)</h2>
+<p>In the context of data protection and privacy, a Full Backup is a comprehensive copy of all data within a system, database, or storage device. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Complete Data Copy</strong>: A full backup captures all data at a specific point in time. This includes files, databases, and other critical information.</p>
+</li>
+<li>
+<p><strong>Protection Against Data Loss</strong>: The primary purpose of a full backup is to protect against data loss. If data is lost or corrupted on the primary system, you can restore it from the backup.</p>
+</li>
+<li>
+<p><strong>Restore Point</strong>: A full backup serves as a restore point. If you need to restore data, you can do so from the most recent full backup.</p>
+</li>
+<li>
+<p><strong>Time and Storage</strong>: Full backups take more time and storage space compared to incremental or differential backups because they copy all data each time.</p>
+</li>
+<li>
+<p><strong>Privacy Considerations</strong>: From a privacy perspective, full backups are crucial because they ensure that all data is protected. However, it's also important to consider the security of the backup itself. Data in backup should be encrypted and access should be restricted to authorized personnel only.</p>
+</li>
+<li>
+<p><strong>Retention Policy</strong>: It's common to have a retention policy for full backups. For example, you might keep the most recent full backup and several incrementals, but delete older full backups to save storage space.</p>
+</li>
+</ol>
+<p>In summary, a full backup is a comprehensive copy of all data that provides a complete restore point and is a key component of a robust data protection strategy.</p>
+<p><a href="../../Offsite_Storage__Backup/index.html">Offsite Storage (Backup)</a></p>
+<h2>Data Encryption (Data Lifecycle)</h2>
+<p>Data encryption is a crucial process in the data lifecycle, especially when it comes to retention policies and backups. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Data at Rest</strong>: When data is stored, it's in 'at rest' state. In this state, data should be encrypted to prevent unauthorized access. Encryption transforms readable data into an unreadable format using mathematical algorithms. Only those with the correct decryption key can convert it back into a readable format. This is important for backups as they often store data at rest for extended periods.</p>
+</li>
+<li>
+<p><strong>Data in Transit</strong>: When data is moving, for example, during a backup process, it's in 'in transit' state. In this state, data should also be encrypted to protect it from being intercepted and read during transmission. This is crucial to prevent data breaches during backup processes.</p>
+</li>
+<li>
+<p><strong>Retention Policies and Backups</strong>: Retention policies dictate how long data should be kept. Backups are a key part of these policies as they allow data to be restored in case of loss or corruption. Here's how encryption fits in:</p>
+<ul>
+<li>
+<p><strong>Backup Creation</strong>: When a backup is created, the data is encrypted before it's stored. This ensures that even if the backup medium is stolen or accessed without authorization, the data remains protected.</p>
+</li>
+<li>
+<p><strong>Backup Storage</strong>: Backups are often stored off-site or in the cloud. Encryption ensures that even if the storage location is compromised, the data remains secure.</p>
+</li>
+<li>
+<p><strong>Backup Restoration</strong>: When data needs to be restored, the encrypted backup is decrypted using the correct key. This ensures that only authorized users can access the restored data.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Key Management</strong>: The decryption keys used to protect the data are themselves sensitive information. They should be securely managed and stored separately from the encrypted data to prevent unauthorized access.</p>
+</li>
+</ol>
+<p>In summary, data encryption is a vital part of the data lifecycle, especially in the context of retention policies and backups. It helps ensure that data remains secure and protected, even when it's not in use or being actively protected by other security measures.</p>
+<h2>Backup Verification (Data Lifecycle)</h2>
+<p>Backup Verification in the context of a Retention Policy (Backup) is a crucial process that ensures the integrity and usability of your backed-up data throughout its lifecycle. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Backup (Creation)</strong>: The first step is to create a backup of your data. This could be done using various methods like full, incremental, or differential backups.</p>
+</li>
+<li>
+<p><strong>Backup Verification (Validation)</strong>: After creating the backup, it's essential to verify that the backup is complete, accurate, and usable. This involves checking if:</p>
+<ul>
+<li>All expected data has been backed up.</li>
+<li>The backup file(s) are not corrupted.</li>
+<li>The backup can be restored successfully.</li>
+</ul>
+</li>
+<li>
+<p><strong>Retention Policy</strong>: A retention policy determines how long and how many versions of backups are kept. This policy is crucial for data protection and compliance reasons. For example, you might retain daily backups for a week, weekly backups for a month, and monthly backups for a year.</p>
+</li>
+<li>
+<p><strong>Subsequent Backup Verification</strong>: As new backups are created based on the retention policy, it's important to verify these as well. This ensures that the chain of backups is intact and that you can restore data from any point within the retention period.</p>
+</li>
+<li>
+<p><strong>Backup Expiration/Deletion</strong>: Once the retention period is over, the oldest backups are deleted to make space for new ones. This is typically done automatically based on the retention policy.</p>
+</li>
+<li>
+<p><strong>Regular Verification and Testing</strong>: It's not enough to verify backups only when they're created. Regular testing of restore processes and verification of backups is crucial to ensure that your data remains protected and that you can recover it if needed.</p>
+</li>
+</ol>
+<p>In essence, Backup Verification is a continuous process throughout the data lifecycle to ensure that your backups are reliable and that you can recover your data when needed, as per your retention policy.</p>
+
+</body>
+</html>

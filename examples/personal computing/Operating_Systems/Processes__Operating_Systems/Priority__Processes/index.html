@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Priority (Processes)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Priority (Processes)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, priority in processes refers to the order in which processes are scheduled to run on a CPU. The operating system uses a scheduling algorithm to determine which process should run at any given moment. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>High Priority</strong>: Processes with high priority are given more CPU time and are scheduled more frequently. They are considered more important or time-sensitive, so the OS ensures they get resources quickly. For example, real-time systems like airbag deployment or anti-lock braking systems require high priority to function correctly.</p>
+</li>
+<li>
+<p><strong>Low Priority</strong>: Processes with low priority are given less CPU time and are scheduled less frequently. They are considered less time-sensitive or less important, so the OS allows them to wait longer for resources. For instance, background tasks like file indexing or system updates typically have low priority.</p>
+</li>
+<li>
+<p><strong>Priority Scheduling</strong>: This is a simple scheduling algorithm where the OS maintains a list of processes sorted by priority. The highest priority process is always at the front of the list and is the next to run. When a process finishes or is blocked, the OS moves the next highest priority process to the front.</p>
+</li>
+<li>
+<p><strong>Preemptive vs Non-Preemptive</strong>: Priority scheduling can be preemptive or non-preemptive. In preemptive scheduling, a higher priority process can interrupt a lower priority process that is currently running. In non-preemptive scheduling, a process runs to completion before a higher priority process can start.</p>
+</li>
+<li>
+<p><strong>Priority Inversion</strong>: This is a problem that can occur in priority scheduling where a high priority process is blocked by a low priority process, leading to poor performance. To mitigate this, some systems use priority inheritance or priority ceiling protocols.</p>
+</li>
+</ol>
+<p>In summary, priority in processes helps the OS manage and allocate CPU time efficiently, ensuring that critical or time-sensitive tasks are handled promptly while less urgent tasks wait their turn.</p>
+<h2>Scheduling Algorithms (Priority - Processes)</h2>
+<p>In the context of operating systems, scheduling algorithms are used to determine which process should run at any given moment. When dealing with priority-based scheduling, each process is assigned a priority level, and the scheduler gives preference to processes with higher priorities. Here are a few common priority-based scheduling algorithms:</p>
+<ol>
+<li>
+<p><strong>First Come First Serve (FCFS) with Priority</strong>:</p>
+<ul>
+<li>Each process is assigned a priority level.</li>
+<li>The scheduler selects the process with the highest priority from the ready queue.</li>
+<li>If multiple processes have the same highest priority, the one that arrived first is chosen (FCFS within the priority level).</li>
+</ul>
+</li>
+<li>
+<p><strong>Shortest Job Next (SJN) with Priority</strong>:</p>
+<ul>
+<li>Similar to FCFS with Priority, but instead of choosing the process that arrived first among processes with the same highest priority, it selects the one with the smallest estimated execution time.</li>
+<li>This algorithm can lead to starvation for long processes with high priorities.</li>
+</ul>
+</li>
+<li>
+<p><strong>Highest Response Ratio Next (HRRN) with Priority</strong>:</p>
+<ul>
+<li>HRRN is a combination of priority and turnaround time.</li>
+<li>The response ratio is calculated as (waiting time + execution time) / execution time.</li>
+<li>The scheduler selects the process with the highest response ratio.</li>
+<li>This algorithm reduces the chance of starvation compared to SJN.</li>
+</ul>
+</li>
+<li>
+<p><strong>Multilevel Queue (MLQ) with Priority</strong>:</p>
+<ul>
+<li>Processes are divided into multiple queues based on their priority levels.</li>
+<li>The scheduler services the queues in a round-robin fashion, giving higher priority to queues with higher priority levels.</li>
+<li>Within each queue, processes are served in a FCFS manner.</li>
+</ul>
+</li>
+<li>
+<p><strong>Multilevel Feedback Queue (MLFQ) with Priority</strong>:</p>
+<ul>
+<li>MLFQ is an extension of MLQ, allowing processes to move between queues based on their behavior.</li>
+<li>Each queue has a base priority, and processes are given a dynamic priority based on their usage.</li>
+<li>If a process uses more than its fair share of CPU time, its priority is decreased, and it's moved to a lower priority queue.</li>
+<li>This algorithm helps prevent a single process from monopolizing the CPU.</li>
+</ul>
+</li>
+</ol>
+<h2>Process States (Priority - Processes)</h2>
+<p>In the context of operating systems, process states, also known as process status, refer to the various stages a process goes through during its lifetime. Here are the main process states, listed in the order they typically occur, along with their priorities:</p>
+<ol>
+<li>
+<p><strong>New</strong>: This is the initial state when a process is being created but has not yet been allocated memory or other resources. The priority is high as the OS aims to quickly allocate resources and start the process.</p>
+</li>
+<li>
+<p><strong>Ready</strong>: The process is now ready to run and is waiting for the CPU to become available. Ready processes are kept in a queue, and the OS scheduler determines which process to run based on priority, time quantum, or other scheduling algorithms. Priority is medium to high.</p>
+</li>
+<li>
+<p><strong>Running</strong>: The process is currently executing on the CPU. Priority is low as the process is already using the CPU, and the OS wants to give other processes a chance to run.</p>
+</li>
+<li>
+<p><strong>Waiting</strong>: The process is blocked, waiting for some event to occur (e.g., I/O operation to complete). The process has released the CPU and is waiting for an event to occur. Priority is low as the process is not using the CPU.</p>
+</li>
+<li>
+<p><strong>Terminated</strong>: The process has finished execution or has been explicitly terminated. The OS is in the process of cleaning up resources allocated to the process. Priority is low as the process is no longer running.</p>
+</li>
+</ol>
+<p>Here's a simple diagram to illustrate the flow:</p>
+<p>New → Ready → Running → Waiting → Ready → Running → ... → Terminated</p>
+<p>The priority of a process can change depending on its state. For example, a process in the 'New' state has a higher priority than one in the 'Waiting' state, as the OS wants to quickly start new processes and give CPU time to processes that are ready to run. However, a process in the 'Running' state has a lower priority, as it's already using the CPU and the OS wants to give other processes a chance to run.</p>
+<p><a href="../../Interrupts__Operating_Systems/Context_Switching__Interrupts/index.html">Context Switching (Interrupts)</a></p>
+<h2>Interrupts (Priority - Processes)</h2>
+<p>In the context of operating systems and processes, interrupts are signals sent by hardware or software to temporarily stop the current process and allow another process to run. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority and Interrupts</strong>: Each process has a priority level, which determines how important it is to run. When an interrupt occurs, the operating system (OS) checks the priority level of the process that was interrupted and the process that wants to run (the interrupting process).</p>
+</li>
+<li>
+<p><strong>Interrupt Priority Levels</strong>: Interrupts can have different priority levels. For example:</p>
+<ul>
+<li><strong>High Priority</strong>: These are typically used for critical tasks like handling keyboard or mouse inputs, or managing network traffic. They preempt (temporarily stop) lower priority processes.</li>
+<li><strong>Low Priority</strong>: These are usually used for background tasks or system maintenance. They wait until higher priority processes are finished.</li>
+</ul>
+</li>
+<li>
+<p><strong>Interrupt Handling</strong>: When an interrupt occurs, the OS saves the state of the current process, changes the process scheduler's state, and starts the interrupting process. Once the interrupting process is done, the OS restores the state of the previous process and resumes it.</p>
+</li>
+<li>
+<p><strong>Process Preemption</strong>: If the interrupting process has a higher priority than the current process, the current process is preempted. This means it's temporarily stopped and its state is saved. Once the interrupting process is done, the preempted process resumes.</p>
+</li>
+</ol>
+<p>In essence, interrupts help the OS manage multiple processes efficiently by allowing higher priority tasks to run when they need to, even if a lower priority task was currently running. This ensures that important tasks don't get stuck behind less important ones.</p>
+<h2>CPU Scheduling (Priority - Processes)</h2>
+<p>CPU Scheduling is a process in operating systems where the CPU is allocated to processes waiting in the ready queue. The scheduler, a component of the operating system, decides which process to run based on certain criteria. In the context of priority-based scheduling, each process is assigned a priority level, and the scheduler follows these rules:</p>
+<ol>
+<li>
+<p><strong>Highest Priority</strong>: The scheduler always selects the process with the highest priority to run on the CPU. If there are multiple processes with the same highest priority, the scheduler may use a round-robin or other fairness algorithm to decide which one to run.</p>
+</li>
+<li>
+<p><strong>Preemptive vs Non-Preemptive</strong>: Priority scheduling can be preemptive or non-preemptive.</p>
+<ul>
+<li><strong>Preemptive</strong>: If a higher priority process arrives while a lower priority process is running, the scheduler will stop (preempt) the lower priority process and start the higher priority one immediately.</li>
+<li><strong>Non-Preemptive</strong>: Once a process starts running, it will continue until it finishes or voluntarily gives up the CPU, even if a higher priority process arrives.</li>
+</ul>
+</li>
+<li>
+<p><strong>Priority Assignment</strong>: The priority can be assigned based on various factors such as process type (e.g., system processes have higher priority than user processes), process state (e.g., new processes have higher priority than old ones), or process requirements (e.g., processes that need the CPU for a short time have higher priority).</p>
+</li>
+<li>
+<p><strong>Drawbacks</strong>: While priority scheduling can ensure that high-priority processes are served quickly, it can lead to starvation for low-priority processes if they never get a chance to run. To mitigate this, some systems use aging, where a process's priority increases over time if it hasn't been scheduled.</p>
+</li>
+</ol>
+<p>Here's a simple example of priority scheduling:</p>
+<ul>
+<li>Process A with priority 3</li>
+<li>Process B with priority 2</li>
+<li>Process C with priority 1</li>
+</ul>
+<p>If all processes are in the ready queue, the scheduler will run Process C first, then Process B, and finally Process A.</p>
+<h2>I/O Scheduling (Priority - Processes)</h2>
+<p>I/O Scheduling in the context of processes in operating systems refers to the way the operating system manages and prioritizes the input/output (I/O) operations for processes. Here's a brief explanation of I/O scheduling based on process priority:</p>
+<ol>
+<li>
+<p><strong>Priority-based I/O Scheduling</strong>: In this scheme, the operating system assigns a priority to each process based on various factors such as process type, memory requirements, and CPU usage. The I/O scheduler then uses these priorities to determine the order in which I/O operations are performed.</p>
+<ul>
+<li>
+<p><strong>High Priority Processes</strong>: These processes are given preference in I/O scheduling. Their I/O requests are serviced first, reducing their waiting time. This is particularly useful for real-time or time-critical processes.</p>
+</li>
+<li>
+<p><strong>Low Priority Processes</strong>: These processes are made to wait longer for I/O resources. This is beneficial for background processes that are not time-critical and can afford to wait.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>First-Come, First-Served (FCFS) I/O Scheduling</strong>: In this simple scheduling scheme, I/O requests are serviced in the order they arrive in the I/O queue. The first process in the queue gets the I/O service first. However, this scheme can lead to high waiting times for processes that arrive later.</p>
+</li>
+<li>
+<p><strong>Shortest Job Next (SJN) I/O Scheduling</strong>: In this scheme, the I/O scheduler selects the process with the smallest I/O burst time from the ready queue. The idea is to minimize the average waiting time by servicing smaller requests first. However, this scheme can lead to starvation for processes with large I/O bursts.</p>
+</li>
+<li>
+<p><strong>Completely Fair Scheduler (CFS) I/O Scheduling</strong>: This scheme, used in Linux, aims to provide a fair share of I/O bandwidth to each process. It takes into account the process's nice value (a measure of its priority) and the amount of I/O it has already received. This helps to prevent high-priority processes from hogging I/O resources.</p>
+</li>
+</ol>
+<p>In all these schemes, the goal of I/O scheduling is to maximize throughput, minimize response time, and ensure fairness among processes. The choice of scheduling algorithm depends on the specific requirements and constraints of the system and the processes running on it.</p>
+<h2>Priority Inversion (Priority - Processes)</h2>
+<p>Priority Inversion in the context of processes in operating systems refers to a situation where a high-priority process is blocked by a low-priority process, leading to a reversal of their expected execution order. This can happen due to the following scenario:</p>
+<ol>
+<li>
+<p>Consider three processes P1, P2, and P3, where P1 has the highest priority, followed by P2, and P3 has the lowest priority.</p>
+</li>
+<li>
+<p>Initially, P3 is running, and P1 is waiting for a resource held by P3.</p>
+</li>
+<li>
+<p>When P3 finishes its critical section (where it holds the resource), it releases the resource and goes to sleep, allowing P1 to run.</p>
+</li>
+<li>
+<p>However, before P1 can run, P2 preempts P3 (since P2 has a higher priority than P3) and starts running.</p>
+</li>
+<li>
+<p>Now, P1 is blocked, waiting for P2 to finish, even though P2 has a lower priority than P1. This is the priority inversion.</p>
+</li>
+<li>
+<p>This situation can lead to poor performance and unfairness, as higher-priority processes are blocked by lower-priority ones.</p>
+</li>
+</ol>
+<p>Priority inversion can be prevented or mitigated using techniques like priority inheritance, where a high-priority process temporarily inherits the priority of a low-priority process it is waiting for, ensuring that the low-priority process can complete its critical section and release the resource quickly.</p>
+<h2>Real-Time Systems (Priority - Processes)</h2>
+<p>Real-Time Systems in the context of processes in Operating Systems refer to systems where correctness depends not only on the logical result of the computation but also on the time at which the result is produced. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority-Based Scheduling</strong>: Real-Time Systems often use priority-based scheduling for processes. Each process is assigned a priority level, and the scheduler gives preference to higher-priority processes. This ensures that critical tasks are executed promptly.</p>
+</li>
+<li>
+<p><strong>Deadlines</strong>: Real-Time Systems deal with processes that have deadlines. If a process doesn't complete its execution by its deadline, it's considered a missed deadline, which can lead to system failure or incorrect results.</p>
+</li>
+<li>
+<p><strong>Types of Real-Time Systems</strong>:</p>
+<ul>
+<li><strong>Hard Real-Time Systems</strong>: These are systems where missing a deadline is catastrophic, like in aircraft control systems. The operating system must guarantee that all deadlines are met.</li>
+<li><strong>Soft Real-Time Systems</strong>: These are systems where missing a deadline is undesirable but not catastrophic, like in multimedia applications. The system tries its best to meet deadlines, but it's not guaranteed.</li>
+</ul>
+</li>
+<li>
+<p><strong>Priority Inheritance Protocol (PIP)</strong>: This is a technique used in real-time systems to prevent priority inversion. In priority inversion, a high-priority process is blocked by a low-priority process, leading to a delay. PIP allows the low-priority process to inherit the priority of the high-priority process, ensuring timely execution.</p>
+</li>
+<li>
+<p><strong>Rate Monotonic Scheduling (RMS) and Earliest Deadline First (EDF)</strong>: These are specific scheduling algorithms used in real-time systems. RMS assigns priorities based on the period of the task, while EDF assigns priorities based on the earliest deadline.</p>
+</li>
+</ol>
+<h2>Preemptive vs Non-Preemptive</h2>
+<p>In the context of operating systems and process management, preemptive and non-preemptive are two different approaches to handling processes. Here's a brief explanation of each:</p>
+<ol>
+<li>
+<p><strong>Non-Preemptive (Cooperative Multitasking):</strong></p>
+<ul>
+<li>In a non-preemptive system, a process runs to completion without interruption.</li>
+<li>The operating system does not forcibly stop or suspend a process. Instead, it relies on the process to voluntarily give up control when it's idle or waiting for an event (like I/O).</li>
+<li>Examples: Early versions of MS-DOS and some real-time systems.</li>
+<li>Drawbacks: If a process goes into an infinite loop or doesn't voluntarily yield control, it can lead to system freeze or unresponsiveness.</li>
+</ul>
+</li>
+<li>
+<p><strong>Preemptive (Preemptive Multitasking):</strong></p>
+<ul>
+<li>In a preemptive system, the operating system can forcibly stop or suspend a process at any time and switch to another process.</li>
+<li>The OS uses a scheduler to decide which process should run at any given moment, based on factors like priority, CPU usage, and I/O wait time.</li>
+<li>Examples: Modern operating systems like Windows, macOS, Linux, and Unix.</li>
+<li>Benefits: It prevents a single process from monopolizing the CPU, ensuring fairness and responsiveness. It's particularly useful in multi-user and multi-tasking environments.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple comparison:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Non-Preemptive</th>
+<th>Preemptive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Control</strong></td>
+<td>Process decides when to yield</td>
+<td>OS decides when to preempt</td>
+</tr>
+<tr>
+<td><strong>Switching</strong></td>
+<td>Voluntary</td>
+<td>Forced</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td>Early MS-DOS</td>
+<td>Modern OS like Windows, macOS, Linux</td>
+</tr>
+<tr>
+<td><strong>Responsiveness</strong></td>
+<td>Can lead to system freeze</td>
+<td>Prevents a single process from monopolizing the CPU</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

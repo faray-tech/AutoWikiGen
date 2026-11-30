@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Incremental Backups (Backup - Storage)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Incremental Backups (Backup - Storage)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Incremental Backups, in the context of storage, are a type of backup strategy where only the changes made since the last backup are saved. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: The first backup is always a full backup, where all data is saved.</p>
+</li>
+<li>
+<p><strong>Incremental Backups</strong>: After the initial full backup, subsequent backups only save the data that has changed since the last backup. This includes new, modified, or deleted files.</p>
+</li>
+<li>
+<p><strong>Advantages</strong>:</p>
+<ul>
+<li><strong>Space Efficiency</strong>: Incremental backups save storage space because they only store changes, not the entire dataset.</li>
+<li><strong>Time Efficiency</strong>: Backups are faster as less data needs to be processed.</li>
+<li><strong>Reduced Network Load</strong>: For cloud backups, this can result in lower data transfer costs.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages</strong>:</p>
+<ul>
+<li><strong>Restore Time</strong>: Restoring data can take longer because each backup depends on the previous one. To restore to a certain point in time, you'd need to apply each incremental backup in sequence.</li>
+<li><strong>Complexity</strong>: Incremental backups can be more complex to manage and monitor.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Day 1: Full backup (100% of data)</li>
+<li>Day 2: Incremental backup (20% of data changed)</li>
+<li>Day 3: Incremental backup (15% of data changed)</li>
+</ul>
+<p>In this case, you'd have a full backup and two incremental backups, saving only the changes made on Day 2 and Day 3.</p>
+<h2>Full (Incremental Backups)</h2>
+<p>Full (Incremental) Backups in the context of backup storage refer to a backup strategy where a complete copy of the data is taken at regular intervals, and then only the changes since the last full backup are saved in subsequent backups. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: This is a complete copy of all selected data at a specific point in time. It includes everything - files, folders, settings, and system state. Full backups are the most comprehensive but also the most time-consuming and storage-intensive.</p>
+</li>
+<li>
+<p><strong>Incremental Backups</strong>: These are backups that only capture the changes made to the data since the last full or incremental backup. Incremental backups are faster and use less storage space than full backups, but they require the full backup to restore data.</p>
+</li>
+</ol>
+<p>In a Full (Incremental) Backup strategy, you would typically perform a full backup at the start, and then follow up with incremental backups at regular intervals (like daily or hourly). Here's how it works:</p>
+<ul>
+<li><strong>First Backup</strong>: You perform a full backup. This is your baseline.</li>
+<li><strong>Subsequent Backups</strong>: You perform incremental backups. These only capture the changes made since the last full or incremental backup.</li>
+<li><strong>Restore</strong>: To restore data, you need to use the most recent full backup and apply all the incremental backups that followed it.</li>
+</ul>
+<p>For example, if you have a full backup from yesterday and two incremental backups from today, to restore data to the current state, you would apply the full backup from yesterday and then apply both incremental backups from today.</p>
+<p>This strategy provides a good balance between storage efficiency and recovery flexibility, as it allows you to restore data to any point in time covered by the backups. However, it does require more effort and storage space than strategies that only use full backups.</p>
+<p><a href="../../../Backup/Backup_Frequency__Backup/Differential__Backup_Frequency/index.html">Differential (Backup Frequency)</a></p>
+<h2>Incremental (Incremental Backups)</h2>
+<p>Incremental backups, also known as differential backups, are a type of data backup strategy that only saves changes since the last backup. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: The first backup is always a full backup, which captures all data at a specific point in time.</p>
+</li>
+<li>
+<p><strong>Incremental Backups</strong>: After the initial full backup, subsequent backups are incremental. They only save the data that has changed since the last backup (either full or incremental). This includes new, modified, or deleted files.</p>
+</li>
+<li>
+<p><strong>Advantages</strong>:</p>
+<ul>
+<li><strong>Space Efficiency</strong>: Incremental backups take up less storage space because they only store changes, not the entire dataset.</li>
+<li><strong>Time Efficiency</strong>: Backing up only changes is faster than a full backup.</li>
+<li><strong>Restore Speed</strong>: Restores can be faster as well, as you only need to restore the full backup and the most recent incremental backup.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages</strong>:</p>
+<ul>
+<li><strong>Restore Complexity</strong>: Restoring data requires applying multiple backups (full and incrementals) in sequence, which can be complex.</li>
+<li><strong>Restore Time</strong>: While individual backups are fast, restoring data can take longer compared to full backups due to the sequential application of changes.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Day 1: Full backup (100% of data)</li>
+<li>Day 2: Incremental backup (20% of data changed)</li>
+<li>Day 3: Incremental backup (15% of data changed)</li>
+</ul>
+<p>In this case, to restore data from Day 2, you'd need the full backup and the Day 2 incremental. To restore data from Day 3, you'd need the full backup, the Day 2 incremental, and the Day 3 incremental.</p>
+<h2>Logical (Incremental Backups)</h2>
+<p>Logical, or Incremental Backups, are a type of backup strategy used in data storage and recovery. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: Before understanding incremental backups, let's first understand full backups. A full backup is a complete copy of all data at a specific point in time. It's the most comprehensive but also the most time-consuming and storage-intensive method.</p>
+</li>
+<li>
+<p><strong>Incremental Backup</strong>: Incremental backups, on the other hand, only backup the changes that have occurred since the last backup. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Initial Full Backup</strong>: You start by performing a full backup. This is your baseline.</p>
+</li>
+<li>
+<p><strong>Incremental Backups</strong>: After the initial full backup, you perform incremental backups. These backups only capture the changes that have occurred since the last backup (either a full backup or the last incremental backup).</p>
+</li>
+<li>
+<p><strong>Restore Process</strong>: When you need to restore data, you start with the full backup and then apply each subsequent incremental backup in order. This restores your data to the most recent state.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>The key benefits of incremental backups are:</p>
+<ul>
+<li><strong>Faster Backup Times</strong>: Since only changes are backed up, incremental backups are much faster than full backups.</li>
+<li><strong>Less Storage Space</strong>: Incremental backups take up less storage space because they only store changes, not the entire dataset.</li>
+<li><strong>Faster Restore Times</strong>: While the initial restore from the full backup might take some time, once that's done, applying incremental backups is quick.</li>
+</ul>
+<p>However, there are also some drawbacks:</p>
+<ul>
+<li><strong>Restore Complexity</strong>: Restoring data from incremental backups can be more complex than from full backups, as you need to apply each backup in order.</li>
+<li><strong>Risk of Data Loss</strong>: If you lose an incremental backup, you could lose all the changes that occurred since the last full backup.</li>
+</ul>
+<h2>Physical (Incremental Backups)</h2>
+<p>In the context of backup storage, a physical incremental backup is a type of backup strategy where only the changes made since the last backup are saved. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Full Backup</strong>: The first backup is always a full backup, where all data is backed up.</p>
+</li>
+<li>
+<p><strong>Subsequent Backups</strong>: After the initial full backup, every subsequent backup is an incremental backup. It only backs up the data that has changed since the last backup.</p>
+</li>
+<li>
+<p><strong>Backup Storage</strong>: Each incremental backup is stored separately. To restore data, you would need to restore the full backup first, then apply each incremental backup in sequence.</p>
+</li>
+<li>
+<p><strong>Advantages</strong>:</p>
+<ul>
+<li><strong>Space Efficient</strong>: Incremental backups take up less storage space because they only store changes.</li>
+<li><strong>Time Efficient</strong>: Backups are faster as only changes are backed up.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages</strong>:</p>
+<ul>
+<li><strong>Restore Time</strong>: Restoring data can take longer as each incremental backup needs to be applied.</li>
+<li><strong>Restore Complexity</strong>: Restoring data requires more steps compared to a full backup.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Full Backup (Day 1): All data is backed up.</li>
+<li>Incremental Backup (Day 2): Only data changed since Day 1 is backed up.</li>
+<li>Incremental Backup (Day 3): Only data changed since Day 2 is backed up.</li>
+</ul>
+<p>To restore data to Day 2, you'd need to restore the full backup from Day 1, then apply the incremental backup from Day 2.</p>
+<h2>Retention (Incremental Backups)</h2>
+<p>In the context of backup storage, retention, specifically Incremental Backups, is a strategy where only the changes made since the last backup are saved. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Full Backup</strong>: The first backup is always a full backup, where all data is saved.</p>
+</li>
+<li>
+<p><strong>Incremental Backups</strong>: After the initial full backup, subsequent backups only save the data that has changed since the last backup. This includes new, modified, or deleted files.</p>
+</li>
+<li>
+<p><strong>Retention Period</strong>: Retention in this context refers to how long these backup versions are kept. It's crucial to have a retention policy to ensure that you can recover data from a specific point in time within a reasonable period.</p>
+</li>
+</ol>
+<p>Here's why Incremental Backups are useful:</p>
+<ul>
+<li><strong>Space Efficiency</strong>: Since only changes are saved, incremental backups take up less storage space than full backups.</li>
+<li><strong>Time Efficiency</strong>: Incremental backups are faster to perform because they only need to process changes, not all data.</li>
+<li><strong>Recovery Flexibility</strong>: With a good retention policy, you can recover data from a specific point in time, which is crucial for disaster recovery and data integrity.</li>
+</ul>
+<p>However, there are some considerations:</p>
+<ul>
+<li><strong>Restore Time</strong>: While the backup process is faster, restoring data can take longer with incremental backups because you need to apply each change in sequence.</li>
+<li><strong>Complexity</strong>: Managing retention policies and ensuring all backups are consistent can be more complex than with full backups.</li>
+</ul>
+<h2>Rotation (Incremental Backups)</h2>
+<p>Rotation, in the context of backups, refers to a strategy where you keep multiple copies of your data, each at a different point in time. This is particularly useful for incremental backups, where you only backup changes since the last backup. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: This is the initial backup where all data is saved. After this, you only backup changes.</p>
+</li>
+<li>
+<p><strong>Incremental Backups</strong>: These are backups that only include changes made since the last backup. They are much faster and use less storage space than full backups.</p>
+</li>
+<li>
+<p><strong>Rotation</strong>: This is where you keep multiple copies of these incremental backups. The most common rotation strategies are:</p>
+<ul>
+<li>
+<p><strong>Grandfather-Father-Son (GFS)</strong>: This involves keeping three copies:<br />
+- The 'Son' is the most recent backup.<br />
+- The 'Father' is the backup before that.<br />
+- The 'Grandfather' is the backup before that.<br />
+- The 'Son' is typically a full backup, while the 'Father' and 'Grandfather' are incremental.</p>
+</li>
+<li>
+<p><strong>Tower of Hanoi (ToH)</strong>: This involves keeping a series of backups, each representing a full backup or an incremental backup. The number of backups kept depends on the retention policy.</p>
+</li>
+<li>
+<p><strong>Weekly, Daily, Hourly (WDH)</strong>: This involves keeping backups at different intervals (weekly, daily, hourly). The hourly backups are typically incremental, while the daily and weekly are full or differential.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>The purpose of rotation is to provide a way to recover data in case of data loss or corruption. It also helps in meeting compliance requirements by keeping data for a certain period.</p>
+<h2>Schedule (Incremental Backups)</h2>
+<p>In the context of backup storage, an Incremental Backup, also known as Schedule (Incremental), is a type of backup strategy that saves only the changes made since the last backup. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Full Backup</strong>: The first backup is a full backup, capturing all data at a specific point in time.</p>
+</li>
+<li>
+<p><strong>Subsequent Incremental Backups</strong>: After the initial full backup, incremental backups are scheduled at regular intervals (like daily, weekly, etc.). These backups only capture the data that has changed since the last backup, not the entire dataset.</p>
+</li>
+<li>
+<p><strong>Restore Process</strong>: When restoring data, you'll need to use the most recent full backup and all subsequent incremental backups. The system will apply each incremental backup in sequence to bring the data back to its most recent state.</p>
+</li>
+</ol>
+<p>Here's why this is useful:</p>
+<ul>
+<li><strong>Space Efficiency</strong>: Incremental backups take up less storage space because they only store changes, not the entire dataset.</li>
+<li><strong>Time Efficiency</strong>: Incremental backups are faster to perform because they only need to process changes, not the entire dataset.</li>
+<li><strong>Restore Speed</strong>: While the restore process itself can be slower due to applying multiple backups, the initial full backup is usually the most time-consuming part of the restore process.</li>
+</ul>
+<p>However, it's important to note that if you have a long gap between full backups, restoring data can be more complex and time-consuming. It's a trade-off between storage and time efficiency, and the best strategy depends on your specific needs.</p>
+<h2>Storage (Incremental Backups)</h2>
+<p>Incremental backups in the context of storage and backup are a type of backup strategy where only the changes made since the last backup are saved, rather than creating a new full backup of all data every time. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full Backup</strong>: A full backup is a complete copy of all data at a specific point in time. It's the most comprehensive but also the most time-consuming and storage-intensive type of backup.</p>
+</li>
+<li>
+<p><strong>Incremental Backup</strong>: Incremental backups, on the other hand, only save the changes that have occurred since the last backup (whether it was a full backup or another incremental backup). Here's how it works:</p>
+<ul>
+<li><strong>First Backup</strong>: You start with a full backup. This is the baseline for all future backups.</li>
+<li><strong>Subsequent Backups</strong>: Every time you perform an incremental backup, it only saves the data that has changed since the last backup. This includes new, modified, or deleted files.</li>
+<li><strong>Restore</strong>: When restoring data, you'll need to use the most recent full backup and apply all the subsequent incremental backups in order to get your data back to the most recent state.</li>
+</ul>
+</li>
+</ol>
+<p>The benefits of incremental backups include:</p>
+<ul>
+<li><strong>Faster Backup Times</strong>: Since only changes are saved, backups are quicker.</li>
+<li><strong>Less Storage Space</strong>: You only need to store the changes, not the entire dataset each time.</li>
+<li><strong>Reduced Bandwidth</strong>: For cloud backups, this can lead to significant cost savings.</li>
+</ul>
+<p>However, there are also some drawbacks:</p>
+<ul>
+<li><strong>Complex Restore Process</strong>: Restoring data can be more complex and time-consuming as you need to apply multiple backups.</li>
+<li><strong>Risk of Data Loss</strong>: If you lose the full backup or an incremental backup, you may not be able to restore all your data.</li>
+</ul>
+
+</body>
+</html>

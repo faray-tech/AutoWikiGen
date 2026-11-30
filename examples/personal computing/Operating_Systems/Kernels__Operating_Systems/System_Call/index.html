@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>System Call</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>System Call</h1>
+<p><a href="../index.html">Back</a></p>
+<p>A system call is a mechanism that allows a user-level process to request a service from the operating system's kernel. It's a way for user applications to interact with the system's hardware and services that are not directly accessible from user space. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: System calls provide a controlled and secure way for user applications to access hardware (like reading from or writing to disk, network I/O, etc.) and other system services (like process management, file operations, etc.).</p>
+</li>
+<li>
+<p><strong>Process</strong>: When a process makes a system call, it traps into the kernel mode, and the control transfers to the operating system. The kernel then performs the requested operation and returns control back to the user process.</p>
+</li>
+<li>
+<p><strong>Examples</strong>: Some common system calls include:</p>
+<ul>
+<li><code>fork()</code>: Creates a new process.</li>
+<li><code>read()</code> and <code>write()</code>: Reads from or writes to a file.</li>
+<li><code>open()</code> and <code>close()</code>: Opens or closes a file.</li>
+<li><code>exec()</code>: Executes a new program.</li>
+<li><code>exit()</code>: Terminates a process.</li>
+</ul>
+</li>
+<li>
+<p><strong>System Call Table</strong>: Each system call has a unique number, and the kernel maintains a system call table that maps these numbers to the corresponding system call functions.</p>
+</li>
+<li>
+<p><strong>System Call Wrappers</strong>: In high-level languages like C, system calls are typically wrapped in library functions (like <code>printf</code> for <code>write()</code>) to make them easier to use.</p>
+</li>
+</ol>
+<p>In essence, system calls are a crucial part of the interaction between user applications and the operating system, enabling processes to access system resources and services in a controlled and secure manner.</p>
+<h2>Interrupts (System Call)</h2>
+<p>Interrupts, in the context of kernels or operating systems, are a mechanism that allows the CPU to temporarily stop its current task and switch to another task, typically in response to an event or a request. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Hardware Interrupts</strong>: These are triggered by hardware events like keyboard presses, mouse movements, or timer ticks. When such an event occurs, the hardware sends an interrupt signal to the CPU. The CPU then stops its current task (the running process) and saves its state. It then jumps to the interrupt handler, a part of the kernel that knows how to handle the specific interrupt.</p>
+</li>
+<li>
+<p><strong>Software Interrupts (System Calls)</strong>: These are requests made by user processes to the kernel for services like reading from or writing to files, creating new processes, or sleeping (yielding control to the kernel). When a process makes a system call, it triggers an interrupt, and the CPU switches to the kernel mode. The kernel then handles the request and, once done, returns control back to the user process.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li>Interrupts allow the CPU to multitask, handling multiple processes and I/O devices efficiently.</li>
+<li>They enable communication between user processes and the kernel.</li>
+<li>The kernel's interrupt handlers manage the tasks that need to be done in response to the interrupt, such as reading from a device or handling a system call.</li>
+<li>Once the task is complete, the kernel restores the CPU's state and resumes the original process, allowing it to continue where it left off.</li>
+</ul>
+<h2>Kernel (System Call)</h2>
+<p>In the context of operating systems, a kernel is the core component that manages system resources and facilitates communication between hardware and software. It's the first program loaded into memory during the boot process. A kernel provides essential services like process management, memory management, device drivers, and more.</p>
+<p>One of the key aspects of a kernel is its role in handling system calls. System calls are a way for user applications to request services from the operating system's kernel. They are a well-defined interface between user applications and the kernel, providing a controlled and secure way for user processes to access hardware and other system resources.</p>
+<p>Here's a brief explanation of how system calls work in the context of kernels:</p>
+<ol>
+<li>
+<p><strong>User Mode to Kernel Mode</strong>: When a user application needs to perform a task that requires kernel privileges, it makes a system call. This causes a switch from user mode to kernel mode, where the kernel has full access to the system's resources.</p>
+</li>
+<li>
+<p><strong>System Call Number</strong>: Each system call is identified by a unique number. When a system call is made, this number is passed to the kernel.</p>
+</li>
+<li>
+<p><strong>System Call Table</strong>: The kernel maintains a system call table, which is an array of function pointers. Each entry in the table corresponds to a system call number and points to the corresponding system call function.</p>
+</li>
+<li>
+<p><strong>Dispatching</strong>: When the kernel receives a system call number, it uses it as an index into the system call table to find the corresponding function. This function is then executed to perform the requested task.</p>
+</li>
+<li>
+<p><strong>Return to User Mode</strong>: Once the system call function has completed its task, control is returned to the user application, and the system switches back to user mode.</p>
+</li>
+</ol>
+<p>Examples of system calls include read, write, open, close, fork, exec, wait, and many others, depending on the operating system. These allow user applications to perform tasks like reading from or writing to files, creating new processes, and more, while the kernel ensures that these operations are performed safely and efficiently.</p>
+<h2>User Mode (System Call)</h2>
+<p>In the context of operating systems and kernels, User Mode and System Call are crucial concepts that help manage the interaction between user applications and the kernel.</p>
+<ol>
+<li>
+<p><strong>User Mode</strong>: This is a mode of operation in which a process runs with limited privileges. In this mode, processes have restricted access to hardware and system resources to enhance system security and stability. Here are some key points about User Mode:</p>
+<ul>
+<li><strong>Process Isolation</strong>: Each process runs in its own address space, preventing one process from interfering with or accessing the memory of another process.</li>
+<li><strong>Limited Privileges</strong>: Processes can only perform actions that are allowed by the operating system. Any attempt to perform a privileged operation, like accessing hardware directly, will result in a system call.</li>
+<li><strong>User Space</strong>: The memory and resources allocated for user processes are managed by the kernel, which ensures that user processes don't consume excessive resources or interfere with each other.</li>
+</ul>
+</li>
+<li>
+<p><strong>System Call</strong>: A system call is a mechanism that allows user mode processes to request services from the kernel. When a process needs to perform an operation that requires privileged access, it makes a system call. Here's how it works:</p>
+<ul>
+<li><strong>Trap</strong>: The user process traps into the kernel mode by executing a special instruction (like <code>syscall</code> on x86_64 architectures).</li>
+<li><strong>Kernel Handling</strong>: The kernel takes control and validates the request. If the request is valid, it performs the required operation.</li>
+<li><strong>Return</strong>: Once the operation is complete, the kernel returns control to the user process, which resumes execution in user mode.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, User Mode provides a secure and isolated environment for user processes, while System Calls serve as a bridge between user processes and the kernel, enabling user processes to request privileged operations safely and efficiently.</p>
+<h2>Supervisor Mode</h2>
+<p>In operating systems, Supervisor Mode, also known as Kernel Mode, is a privileged mode of operation that allows direct access to hardware and system resources. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Privileged Access</strong>: In Supervisor Mode, the processor allows the running program (usually the operating system kernel) to access all the system's resources, including memory, I/O devices, and CPU registers. This is necessary for the kernel to manage the system and provide services to user applications.</p>
+</li>
+<li>
+<p><strong>Ring Architecture</strong>: Many operating systems use a concept called &quot;ring architecture&quot; to manage privilege levels. In this model, Supervisor Mode is typically Ring 0, the most privileged level. User applications run in less privileged rings (usually Ring 3), providing an additional layer of security.</p>
+</li>
+<li>
+<p><strong>System Calls</strong>: User applications can request services from the kernel by making system calls. When a system call is made, the CPU switches from User Mode to Supervisor Mode, allowing the kernel to execute the requested service.</p>
+</li>
+<li>
+<p><strong>Security</strong>: While Supervisor Mode provides the kernel with the necessary privileges to manage the system, it also poses a security risk. If the kernel is compromised (e.g., by a bug or a malicious program), an attacker could gain complete control of the system. This is why it's crucial for the kernel to be secure and for user applications to run in less privileged modes.</p>
+</li>
+</ol>
+<p>In summary, Supervisor Mode is a critical aspect of operating systems, enabling the kernel to manage system resources and provide services to user applications while maintaining a level of security through privilege separation.</p>
+<h2>System Libraries</h2>
+<p>System Libraries, often referred to as Kernels in the context of operating systems, are a set of essential libraries and software components that provide crucial services to the operating system and the applications running on it. Here's a brief explanation:</p>
+<ol>
+<li><strong>Kernels (Operating Systems)</strong>: The kernel is the core component of an operating system. It manages system resources, such as the CPU, memory, and I/O devices, and provides services to both the operating system and applications. The kernel is responsible for:
+<ul>
+<li>Process management: Creating, suspending, and terminating processes, and managing inter-process communication (IPC).</li>
+<li>Memory management: Allocating and deallocating memory, and managing virtual memory.</li>
+<li>Device drivers: Managing input/output (I/O) devices and providing a consistent interface for applications to interact with these devices.</li>
+<li>Security: Implementing security policies and controlling access to system resources.</li>
+</ul>
+</li>
+</ol>
+<p>Examples of kernels include Linux, Windows, and macOS.</p>
+<ol start="2">
+<li><strong>System Libraries</strong>: System libraries are collections of precompiled code that provide a wide range of functionality to applications. They are typically provided by the operating system and are linked with applications at compile-time or load-time. System libraries include:
+<ul>
+<li>Standard libraries: These provide fundamental functionality like string manipulation, mathematical operations, and file I/O. Examples include the C Standard Library (libc) and the .NET Framework Class Library.</li>
+<li>Graphics libraries: These help in rendering graphics and handling multimedia. Examples include OpenGL, DirectX, and Cairo.</li>
+<li>Network libraries: These facilitate network communication and data transfer. Examples include Berkeley Sockets, WinSock, and libcurl.</li>
+<li>System-specific libraries: These provide access to system-level functionality, such as file system access, process management, and hardware abstraction. Examples include the Windows API, POSIX, and the macOS frameworks.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, while the kernel is the core of the operating system that manages system resources and provides services, system libraries are collections of precompiled code that offer various functionalities to applications, making it easier for developers to create software without having to write everything from scratch. Both are essential components of an operating system and work together to provide a platform for running applications.</p>
+<h2>Registers (System Call)</h2>
+<p>In the context of operating systems and kernels, registers are special-purpose storage areas within a CPU that are used to hold data and addresses that the CPU is actively using. Here's a brief explanation of registers in the context of system calls:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Registers are used to pass data between the user space (user applications) and the kernel space (kernel services) during system calls. They allow the CPU to quickly access and manipulate data without having to fetch it from memory.</p>
+</li>
+<li>
+<p><strong>Types</strong>: Different registers serve different purposes:</p>
+<ul>
+<li><strong>General-purpose registers</strong> (like EAX, EBX, ECX, EDX in x86 architecture) are used to hold data or addresses.</li>
+<li><strong>Special-purpose registers</strong> have specific functions, such as:<br />
+- <strong>EIP (Extended Instruction Pointer)</strong>: Stores the address of the next instruction to be executed.<br />
+- <strong>ESP (Extended Stack Pointer)</strong>: Points to the top of the stack.<br />
+- <strong>EFLAGS</strong>: Contains flags that affect the flow of the program, like the zero flag (ZF) or carry flag (CF).</li>
+</ul>
+</li>
+<li>
+<p><strong>System Call Process</strong>: When a user application makes a system call, the following happens:</p>
+<ul>
+<li>The application places the system call number and any arguments in specific registers (e.g., EAX for the system call number, and other registers for arguments).</li>
+<li>A special instruction (like <code>int 0x80</code> on x86) is executed, which transfers control to the kernel.</li>
+<li>The kernel saves the current state of the registers and the program counter (EIP) on the stack.</li>
+<li>The kernel uses the system call number in EAX to determine which system call to execute.</li>
+<li>The kernel performs the requested operation and places the result in a specific register (e.g., EAX for return values).</li>
+<li>The kernel restores the previous state and returns control to the user application.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When a system call is made, a context switch occurs, meaning the kernel saves the current process's state and loads the kernel's state. This allows the kernel to handle the system call and then switch back to the user application when it's done.</p>
+</li>
+</ol>
+<h2>Arguments (System Call)</h2>
+<p>In the context of operating systems and kernels, system calls are a mechanism used by user applications to request services from the kernel. An argument is a piece of data passed from the user space to the kernel space during a system call. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>System Call</strong>: A system call is an interruption of the normal flow of a program to request a service from the operating system's kernel. It's a way for user applications to access hardware or perform other privileged operations that they wouldn't be able to do on their own.</p>
+</li>
+<li>
+<p><strong>Arguments</strong>: When a system call is made, the application passes one or more arguments to the kernel. These arguments provide the necessary information for the kernel to perform the requested service. For example, in a <code>write</code> system call, the arguments might include the file descriptor, the buffer to write from, and the number of bytes to write.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li>System call: <code>write</code></li>
+<li>Arguments:
+<ul>
+<li><code>fd</code>: The file descriptor of the file to write to.</li>
+<li><code>buf</code>: A pointer to the buffer containing the data to write.</li>
+<li><code>count</code>: The number of bytes to write.</li>
+</ul>
+</li>
+</ul>
+<p>In the kernel's perspective, these arguments are used to perform the requested operation. For instance, in the <code>write</code> system call, the kernel would use the arguments to write the specified data to the specified file.</p>
+<p>In summary, arguments in system calls are a way for user applications to communicate with the kernel, providing it with the necessary information to perform a requested service.</p>
+<h2>Return Values</h2>
+<p>In the context of operating systems and kernels, a return value is a value that a function or system call passes back to the caller when it completes its execution. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>System Calls</strong>: When a process makes a system call to request a service from the kernel (like reading from a file, creating a new process, etc.), the kernel executes the corresponding system call handler. After completing the task, the kernel returns a value to the process.</p>
+</li>
+<li>
+<p><strong>Error Indication</strong>: The most common use of return values is to indicate whether the system call was successful or not. A return value of 0 or a positive integer usually signifies success, while a negative value or an error code indicates an error occurred.</p>
+</li>
+<li>
+<p><strong>Data Return</strong>: In some cases, the return value can also carry data back to the process. For example, the <code>read()</code> system call returns the number of bytes actually read from the file, which is useful information for the process.</p>
+</li>
+</ol>
+<p>Here's a simple example in C:</p>
+<pre><code class="language-c">#include &lt;unistd.h&gt;
+#include &lt;stdio.h&gt;
+
+int main() {
+    int ret = read(STDIN_FILENO, buf, size);
+    if (ret == -1) {
+        perror(&quot;read&quot;);
+    } else {
+        printf(&quot;Read %d bytes\n&quot;, ret);
+    }
+    return 0;
+}
+</code></pre>
+<p>In this example, the <code>read()</code> system call returns the number of bytes read, or -1 if an error occurred. The return value is then checked and handled accordingly.</p>
+<h2>Error Codes (System Call)</h2>
+<p>Error codes in the context of kernels (operating systems) refer to the numerical values returned by system calls when an operation fails or encounters an error. System calls are a way for user applications to request services from the kernel, and the kernel responds with these error codes to indicate the outcome of the operation.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Successful Operation</strong>: When a system call completes successfully, it typically returns 0 or a positive value indicating the number of items affected or the size of the data returned.</p>
+</li>
+<li>
+<p><strong>Error Occurred</strong>: If an error occurs during the execution of a system call, the kernel returns a negative value, which is the error code. This error code is usually defined in a header file (like <code>&lt;errno.h&gt;</code> in Unix-like systems) and can be used to identify the specific error that occurred.</p>
+</li>
+<li>
+<p><strong>Error Handling</strong>: The application can check this error code using the <code>errno</code> variable (in Unix-like systems) or other platform-specific methods. Each error code corresponds to a specific error message that can be retrieved using functions like <code>strerror()</code> in Unix-like systems.</p>
+</li>
+</ol>
+<p>Here are a few examples of error codes in Unix-like systems:</p>
+<ul>
+<li><code>EACCES</code>: Permission denied</li>
+<li><code>EINVAL</code>: Invalid argument</li>
+<li><code>ENOMEM</code>: Not enough memory</li>
+<li><code>ENOENT</code>: No such file or directory</li>
+<li><code>EIO</code>: I/O error</li>
+</ul>
+<p>By using error codes, the kernel provides a way for applications to handle errors gracefully and take appropriate actions based on the type of error that occurred.</p>
+<h2>System Calls Table</h2>
+<p>A System Call Table, also known as a System Call Dispatch Table, is a data structure maintained by an operating system's kernel to manage system calls. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: System calls are a mechanism used by user applications to request services from the kernel. The system call table serves as an index or lookup table that maps system call numbers to their corresponding system call functions in the kernel.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: The table is typically an array of function pointers, where each entry corresponds to a specific system call number. The index of the array is the system call number, and the value at that index is the address of the corresponding system call function.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Here's a simplified example of what a system call table might look like in C:</p>
+</li>
+</ol>
+<pre><code class="language-c">typedef void (*syscall_ptr)(void);
+
+struct syscall_table {
+    syscall_ptr syscall0;  // System call number 0
+    syscall_ptr syscall1;  // System call number 1
+    // ... and so on for all system calls
+};
+
+struct syscall_table syscall_table = {
+    .syscall0 = syscall0_function,
+    .syscall1 = syscall1_function,
+    // ... and so on for all system calls
+};
+</code></pre>
+<ol start="4">
+<li>
+<p><strong>Usage</strong>: When a user application makes a system call, the kernel uses the system call number to index into the system call table. It then jumps to the address stored at that index, executing the corresponding system call function.</p>
+</li>
+<li>
+<p><strong>Security</strong>: The system call table plays a crucial role in the security of an operating system. It helps ensure that only valid system calls are executed, preventing unauthorized or malicious system calls from being invoked.</p>
+</li>
+</ol>
+
+</body>
+</html>

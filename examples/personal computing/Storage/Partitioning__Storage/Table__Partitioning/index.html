@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Table (Partitioning)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Table (Partitioning)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Table Partitioning is a technique used in database management systems to physically divide a large table into smaller, more manageable parts called partitions. Each partition is an independent part of the table, containing a subset of the table's data. Here are a few key aspects of table partitioning:</p>
+<ol>
+<li>
+<p><strong>Improved Query Performance</strong>: Partitioning can significantly improve query performance. If a query only needs to access a specific partition, the database can skip the other partitions, reducing the amount of data that needs to be scanned.</p>
+</li>
+<li>
+<p><strong>Easier Data Management</strong>: Partitioning makes it easier to manage large tables. You can perform operations like backup, restore, and archiving on individual partitions instead of the entire table.</p>
+</li>
+<li>
+<p><strong>Better Resource Utilization</strong>: Each partition can be placed on a separate disk or filegroup, allowing for better distribution of I/O operations and improved concurrency.</p>
+</li>
+<li>
+<p><strong>Types of Partitioning</strong>: There are several types of partitioning, including:</p>
+<ul>
+<li><strong>Range Partitioning</strong>: Data is divided based on a range of values in a specific column.</li>
+<li><strong>List Partitioning</strong>: Data is divided based on a list of values in a specific column.</li>
+<li><strong>Hash Partitioning</strong>: Data is divided based on the result of a hash function applied to a specific column.</li>
+<li><strong>Composite Partitioning</strong>: Data is divided based on a combination of the above methods.</li>
+</ul>
+</li>
+<li>
+<p><strong>Partition Switching and Merging</strong>: You can switch partitions with other tables or merge partitions to manage data more effectively.</p>
+</li>
+</ol>
+<p>In the context of storage, table partitioning can help optimize storage usage, improve data retrieval speeds, and simplify data management tasks.</p>
+<h2>Schema (Table)</h2>
+<p>In the context of database partitioning (or storage), a schema (or table) is the fundamental structure that defines how data is organized and stored. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Schema/Table</strong>: This is the logical structure that describes how data is organized in a database. It defines the tables, their columns, data types, constraints, and relationships. For example, in a simple library database, you might have tables like 'Books', 'Authors', and 'Loans', each with their own columns (e.g., 'Books' might have columns like 'BookID', 'Title', 'AuthorID', etc.).</p>
+</li>
+<li>
+<p><strong>Partitioning</strong>: This is a technique used to split a large table into smaller, more manageable parts called partitions. Each partition is an independent piece of the table, stored as a separate object in the database. Partitioning is used to improve query performance, manageability, and availability.</p>
+</li>
+</ol>
+<p>Here's how schemas (tables) relate to partitioning:</p>
+<ul>
+<li><strong>Range Partitioning</strong>: Data is divided based on a range of values in a specific column. For example, a 'Sales' table might be partitioned by 'SaleDate', with each partition containing sales data for a specific date range.</li>
+</ul>
+<pre><code>  CREATE TABLE Sales (
+    SaleID INT,
+    SaleDate DATE,
+    ProductID INT,
+    Quantity INT
+  )
+  PARTITION BY RANGE (SaleDate) (
+    PARTITION p0 VALUES LESS THAN ('2022-01-01'),
+    PARTITION p1 VALUES LESS THAN ('2022-02-01'),
+    ...
+  );
+</code></pre>
+<ul>
+<li>
+<p><strong>Hash Partitioning</strong>: Data is divided based on a hash function applied to a specific column. This ensures that data is evenly distributed across partitions.</p>
+</li>
+<li>
+<p><strong>List Partitioning</strong>: Data is divided based on a list of values in a specific column. This is useful when you want to partition data based on specific, discrete values.</p>
+</li>
+</ul>
+<p>In each of these cases, the schema (table) remains the same, but the data is physically split across multiple partitions based on the partitioning strategy. This allows for more efficient querying, as queries can be directed to specific partitions rather than scanning the entire table.</p>
+<h2>Indexes (Table)</h2>
+<p>In the context of database partitioning and storage, an index is a data structure that improves the speed of data retrieval operations on a database table. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Indexes are used to quickly locate data within a table without having to perform a full table scan. They are similar to the index in a book, where you can look up a topic and find the relevant page without reading every page.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: An index is typically a B-tree data structure, which is balanced and allows for efficient insertion, deletion, and lookup operations. It contains pointers to the data in the table, organized in a way that reflects the values in the indexed columns.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are several types of indexes, including:</p>
+<ul>
+<li><strong>Clustered Index</strong>: This is the default type of index in many databases. It determines the physical order of data in the table. A table can have only one clustered index.</li>
+<li><strong>Non-Clustered Index</strong>: These indexes do not affect the physical order of data in the table. A table can have multiple non-clustered indexes.</li>
+<li><strong>Unique Index</strong>: Ensures that the values in the indexed columns are unique.</li>
+<li><strong>Included Columns</strong>: These are non-key columns that are included in the index but not used to create the index key.</li>
+</ul>
+</li>
+<li>
+<p><strong>Partitioning</strong>: When a table is partitioned, each partition can have its own indexes. This allows for more efficient querying and maintenance operations, as they can be performed on a smaller subset of the data. For example, if a table is partitioned by date, you might create indexes on each partition that are specific to the date range in that partition.</p>
+</li>
+</ol>
+<p>In summary, indexes in the context of partitioning are crucial for improving query performance by allowing databases to quickly locate and retrieve data from specific partitions, rather than scanning the entire table.</p>
+<h2>Normalization (Table)</h2>
+<p>Normalization and Partitioning are both techniques used in database design and management, but they serve different purposes and are applied at different stages. Here's a brief explanation of each in the context of storage:</p>
+<ol>
+<li>
+<p><strong>Normalization (Table)</strong>:</p>
+<ul>
+<li>Normalization is a process to minimize data redundancy and improve data integrity by organizing the fields and tables of a database. It's primarily about organizing data within tables.</li>
+<li>It's done by dividing a table into smaller, related tables and defining relationships between them. This is achieved through a series of normal forms (like 1NF, 2NF, 3NF, etc.).</li>
+<li>Normalization helps in reducing data redundancy, improving data integrity, and making the database more flexible and efficient.</li>
+<li>However, it can lead to more complex queries as data is spread across multiple tables.</li>
+</ul>
+</li>
+<li>
+<p><strong>Partitioning (Storage)</strong>:</p>
+<ul>
+<li>Partitioning is a technique used to split a large table or index into smaller, more manageable parts called partitions. It's about organizing data across storage.</li>
+<li>Partitioning can be done based on different strategies like range, list, hash, or composite partitioning. Each strategy determines how data is distributed across partitions.</li>
+<li>The main goals of partitioning are to improve query performance, manageability, and availability. It can help in:<br />
+- <strong>Improving Query Performance</strong>: By reducing the amount of data that needs to be scanned.<br />
+- <strong>Easier Data Management</strong>: By allowing operations like backup, restore, and archival to be done on a partition level.<br />
+- <strong>Enhancing Availability</strong>: By enabling parallel processing and allowing for more granular data recovery.</li>
+<li>Unlike normalization, partitioning doesn't reduce data redundancy or improve data integrity. It's more about how data is physically stored and accessed.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, while both normalization and partitioning aim to improve database performance and management, they operate at different levels: normalization is about organizing data within tables, while partitioning is about organizing data across storage.</p>
+<h2>Joins (Table)</h2>
+<p>In the context of database partitioning and storage, a join is a fundamental operation used to combine rows from two or more tables based on a related column between them. Here's a brief explanation of joins in relation to partitioning:</p>
+<ol>
+<li>
+<p><strong>Partitioning</strong>: This is a method of splitting a large table into smaller, more manageable parts called partitions. Each partition is an independent table that can be stored separately, improving query performance and manageability.</p>
+</li>
+<li>
+<p><strong>Joins</strong>: When you need to retrieve data from multiple tables, you use joins. The type of join you use depends on the relationship between the tables. Here's how joins work with partitioned tables:</p>
+<ul>
+<li>
+<p><strong>Broadcast Join</strong>: In this join type, one table (usually the smaller one) is broadcasted to all partitions of the other table. This is useful when one table is significantly smaller than the other. Each partition performs a local join with the broadcasted table.</p>
+</li>
+<li>
+<p><strong>Hash Join</strong>: This join type is used when both tables are partitioned using the same hash function and the same partitioning columns. Each partition of one table is joined with the corresponding partition of the other table. This is efficient as it reduces data movement.</p>
+</li>
+<li>
+<p><strong>Sort-Merge Join</strong>: This join type is used when the tables are not partitioned on the join key. It involves sorting the tables based on the join key and then merging the sorted tables to perform the join.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In the context of partitioning, joins can be more complex and performance-critical. The goal is to minimize data movement and maximize local processing within each partition. The choice of join type depends on the size and structure of the tables, as well as the partitioning strategy used.</p>
+<h2>Partitions (Logical/Physical)</h2>
+<p>In the context of storage partitioning, both logical and physical partitions are used to divide a larger storage space into smaller, more manageable sections. Here's a brief explanation of each:</p>
+<ol>
+<li>
+<p><strong>Physical Partitioning:</strong></p>
+<ul>
+<li><strong>Definition:</strong> Physical partitioning involves dividing a physical storage device (like a hard disk or SSD) into multiple, independent sections called partitions.</li>
+<li><strong>Characteristics:</strong><br />
+- Each partition appears as a separate drive to the operating system.<br />
+- Data on one partition is independent of data on another partition.<br />
+- Partitions can have different file systems and be formatted separately.<br />
+- They can be used to organize data, improve performance, or create separate spaces for different operating systems (in case of multiboot systems).</li>
+<li><strong>Example:</strong> Dividing a 1TB hard disk into three partitions: one for the operating system (500GB), one for user data (300GB), and one for backup (200GB).</li>
+</ul>
+</li>
+<li>
+<p><strong>Logical Partitioning:</strong></p>
+<ul>
+<li><strong>Definition:</strong> Logical partitioning is a method used by some file systems to divide a single partition into smaller, logical units called logical drives or volumes.</li>
+<li><strong>Characteristics:</strong><br />
+- Logical partitions are not independent like physical partitions. They are part of a single, contiguous storage space.<br />
+- They share the same file system and are managed by the same volume manager.<br />
+- They can be resized dynamically, unlike physical partitions which require the entire partition to be resized.<br />
+- They are often used to create multiple volumes within a single partition, allowing for more flexible storage management.</li>
+<li><strong>Example:</strong> Using a volume manager like LVM (Logical Volume Manager) to divide a 1TB partition into three logical volumes: one for the operating system (500GB), one for user data (300GB), and one for backup (200GB).</li>
+</ul>
+</li>
+</ol>
+<h2>Clustering (Table)</h2>
+<p>In the context of partitioning (storage), clustering is a technique used to improve the performance of data retrieval operations by physically organizing related data together on disk. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Related Data</strong>: In a table, clustering groups together rows that have similar values in one or more columns, known as the clustering key. These columns are chosen based on the most frequent query conditions or join keys.</p>
+</li>
+<li>
+<p><strong>Physical Organization</strong>: The database engine physically arranges these similar rows together on the same disk block or page. This way, when a query is executed, the database can read multiple related rows with a single disk read, reducing the number of I/O operations and improving performance.</p>
+</li>
+<li>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li><strong>Improved Query Performance</strong>: By reducing the number of disk I/O operations, clustering can significantly speed up data retrieval, especially for queries that involve joins, aggregations, or range scans.</li>
+<li><strong>Reduced Disk Space</strong>: Since related rows are stored together, there's less wasted space due to empty space between rows.</li>
+</ul>
+</li>
+<li>
+<p><strong>Drawbacks</strong>:</p>
+<ul>
+<li><strong>Insertion Overhead</strong>: Inserting new rows can be slower, as the database needs to find the correct position for the new row within the cluster.</li>
+<li><strong>Maintenance Overhead</strong>: Clustering can make maintenance tasks like rebuilding indexes more complex and time-consuming.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Consider a table <code>Orders</code> with columns <code>OrderID</code>, <code>CustomerID</code>, <code>OrderDate</code>, etc. If most queries involve finding orders for a specific customer on a specific date, clustering on <code>CustomerID</code> and <code>OrderDate</code> would improve performance for these queries.</p>
+</li>
+</ol>
+<h2>Storage Engines (Table)</h2>
+<p>In the context of database partitioning and storage, a storage engine is a software component responsible for managing how data is physically stored, retrieved, and manipulated on disk. When discussing storage engines in relation to partitioning, we're typically referring to table-level partitioning, where a large table is divided into smaller, more manageable parts called partitions.</p>
+<p>Here's a brief explanation of some popular storage engines and their partitioning capabilities:</p>
+<ol>
+<li>
+<p><strong>InnoDB (Default in MySQL 5.7 and later)</strong>: InnoDB is a transactional storage engine that supports online table partitioning. It allows you to divide a large table into smaller parts based on a specific key (e.g., date, ID range), making it easier to manage and query. InnoDB supports range, list, and hash partitioning, among others.</p>
+</li>
+<li>
+<p><strong>MyISAM</strong>: MyISAM is a non-transactional storage engine that also supports table partitioning. It offers range, list, and extended (a combination of range and list) partitioning. MyISAM partitions are independent tables, which can lead to better performance and easier management, but they also require more disk space due to data redundancy.</p>
+</li>
+<li>
+<p><strong>NDB (Cluster)</strong>: NDB is a storage engine designed for high availability and scalability. It supports table partitioning, allowing you to distribute data across multiple data nodes in a MySQL cluster. NDB uses range partitioning based on a specific key.</p>
+</li>
+<li>
+<p><strong>Falcon</strong>: Falcon is a transactional storage engine that supports table partitioning. It uses range partitioning based on a specific key and provides online partitioning, allowing you to add or drop partitions without locking the entire table.</p>
+</li>
+</ol>
+<p>In summary, storage engines like InnoDB, MyISAM, NDB, and Falcon enable table-level partitioning, which helps improve performance, manageability, and scalability by dividing large tables into smaller, more manageable parts based on a specific key. The choice of storage engine depends on your specific use case, performance requirements, and the type of partitioning that best suits your needs.</p>
+<h2>Transactions (Table)</h2>
+<p>In the context of partitioning in storage, a transaction table is a type of table that is designed to handle large amounts of data efficiently by dividing it into smaller, more manageable parts called partitions. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Partitioning</strong>: This is a database design technique that involves splitting a large table into smaller, more manageable parts called partitions. Each partition is an independent, separate table that contains a subset of the data from the original table.</p>
+</li>
+<li>
+<p><strong>Transaction Table</strong>: In the context of partitioning, a transaction table is a table that is partitioned based on the transaction date or time. This is particularly useful in scenarios where data is inserted in chronological order, such as in financial or log data.</p>
+<ul>
+<li>
+<p><strong>Range Partitioning</strong>: The most common method for transaction tables is range partitioning. Here, the table is divided into partitions based on a range of transaction dates. For example, one partition might contain data from January 2021 to June 2021, another from July 2021 to December 2021, and so on.</p>
+</li>
+<li>
+<p><strong>Benefits</strong>: Partitioning transaction tables can provide several benefits, including:<br />
+- <strong>Improved Query Performance</strong>: Queries can be directed to specific partitions, reducing the amount of data that needs to be scanned.<br />
+- <strong>Easier Data Management</strong>: It's simpler to manage and maintain smaller tables.<br />
+- <strong>Better Backup and Recovery</strong>: Each partition can be backed up and recovered independently.<br />
+- <strong>Better Archiving</strong>: Old data can be moved to slower, cheaper storage or even archived off-site.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Consider a large table named <code>Sales</code> with columns <code>SaleID</code>, <code>ProductID</code>, <code>Quantity</code>, <code>Price</code>, and <code>SaleDate</code>. If this table is partitioned by <code>SaleDate</code>, queries like &quot;Show me all sales from last month&quot; can be significantly faster, as they only need to scan the relevant partition(s).</p>
+</li>
+</ol>
+<h2>ACID (Table)</h2>
+<p>In the context of database partitioning (also known as data partitioning or horizontal partitioning), ACID is an acronym that describes the properties of reliable database transactions. Here's a brief explanation of ACID in relation to partitioning:</p>
+<ol>
+<li>
+<p><strong>Atomicity</strong>: This ensures that all operations within the transaction are successful, or if any operation fails, the transaction fails, and the database remains unchanged. In partitioning, atomicity is crucial to maintain data consistency across all partitions. If a transaction spans multiple partitions, it must either succeed on all partitions or fail on all partitions to maintain data integrity.</p>
+</li>
+<li>
+<p><strong>Consistency</strong>: This property ensures that the transaction brings the database from one valid state to another. In partitioning, consistency is maintained by ensuring that the same data rules and constraints apply to each partition. For example, if a primary key constraint exists on a table, it should be enforced on each partition of that table.</p>
+</li>
+<li>
+<p><strong>Isolation</strong>: This property ensures that the intermediate state of a transaction is invisible to other transactions. In partitioning, isolation is important to prevent conflicts and data anomalies when multiple transactions are accessing or modifying data across different partitions. This is typically controlled using isolation levels (e.g., READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, or SERIALIZABLE).</p>
+</li>
+<li>
+<p><strong>Durability</strong>: This property ensures that once a transaction is committed, it will remain committed even in case of a system failure. In partitioning, durability is maintained by writing the transaction's changes to non-volatile storage (like disk) on all partitions involved in the transaction. This ensures that the data will persist even if there's a system crash or power loss.</p>
+</li>
+</ol>
+<p>In summary, ACID properties are essential for maintaining data consistency and integrity in partitioned databases. They ensure that transactions are processed reliably and predictably, even when data is spread across multiple partitions.</p>
+<h2>Data Types (Table)</h2>
+<p>In the context of partitioning or storage, a data type table is a structured format used to define and organize data based on its type or kind. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of a data type table in partitioning is to ensure that data is stored efficiently and can be retrieved quickly. It helps in managing and organizing data by categorizing it into different types or categories.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: A data type table typically consists of columns (attributes) and rows (records). Each column represents a specific data type or category, and each row represents a record or an instance of data.</p>
+</li>
+<li>
+<p><strong>Examples</strong>: Here are a few examples of data type tables in the context of partitioning:</p>
+<ul>
+<li><strong>Partitioning by Date</strong>: In a time-series data scenario, a data type table might have columns like 'Date', 'Month', 'Year', 'DayOfWeek', etc. Each row would represent a specific date, and the table would be partitioned based on these date-related columns.</li>
+</ul>
+</li>
+</ol>
+<pre><code>     Date        Month  Year  DayOfWeek
+     2022-01-01  1      2022  Saturday
+</code></pre>
+<pre><code>- **Partitioning by Customer**: In a customer data scenario, a data type table might have columns like 'CustomerID', 'CustomerName', 'Country', 'City', etc. Each row would represent a specific customer, and the table would be partitioned based on these customer-related columns.
+</code></pre>
+<pre><code>     CustomerID  CustomerName  Country  City
+     1           John Doe      USA      New York
+</code></pre>
+<ol start="4">
+<li><strong>Benefits</strong>: Using data type tables for partitioning offers several benefits, including improved query performance, easier data management, and better data organization.</li>
+</ol>
+
+</body>
+</html>

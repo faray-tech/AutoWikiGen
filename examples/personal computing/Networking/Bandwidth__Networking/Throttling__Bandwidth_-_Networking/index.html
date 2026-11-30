@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Throttling (Bandwidth - Networking)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Throttling (Bandwidth - Networking)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Throttling in the context of networking, particularly in relation to bandwidth, refers to the deliberate reduction or limiting of data transfer rate or network bandwidth for a specific user, application, or service. This is often done to manage network resources efficiently, prevent abuse, or ensure fairness among users. Here are a few types of throttling:</p>
+<ol>
+<li>
+<p><strong>Bandwidth Throttling</strong>: This is the most common form of throttling, where the maximum data transfer rate is limited. For example, an Internet Service Provider (ISP) might throttle bandwidth for users who exceed their monthly data allowance or during peak usage hours to prevent network congestion.</p>
+</li>
+<li>
+<p><strong>Connection Throttling</strong>: This involves limiting the number of simultaneous connections a user or application can make. For instance, a server might throttle the number of connections from a single IP address to prevent a single user from monopolizing resources.</p>
+</li>
+<li>
+<p><strong>Rate Limiting</strong>: This is similar to throttling but is usually applied to specific actions or requests rather than overall bandwidth. For example, a website might limit the number of login attempts per minute to prevent brute force attacks.</p>
+</li>
+</ol>
+<p>Throttling can be implemented at various points in a network, including at the ISP level, on a corporate network, or by individual applications. While it can help manage network resources, it can also be used to intentionally degrade service quality, a practice known as &quot;degradation&quot; or &quot;downgrading&quot;.</p>
+<h2>Rate Limiting (Throttling)</h2>
+<p>Rate Limiting, also known as Throttling, in the context of bandwidth (networking) refers to the process of controlling the data transfer rate between a source and a destination. This is typically used to prevent network congestion, ensure fair resource allocation, and protect against denial-of-service (DoS) attacks. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Rate</strong>: This is the speed at which data is sent or received, usually measured in bits per second (bps) or bytes per second (Bps).</p>
+</li>
+<li>
+<p><strong>Limiting/Throttling</strong>: This involves setting a cap on the rate to control the flow of data. For instance, if a network has a bandwidth of 100 Mbps, rate limiting could be set to 50 Mbps to ensure that no single user or process can consume more than half of the available bandwidth.</p>
+</li>
+<li>
+<p><strong>Types of Rate Limiting</strong>:</p>
+<ul>
+<li><strong>Ingress Rate Limiting</strong>: This controls the rate at which data enters a network or a device. It's useful for preventing a single source from overwhelming a network.</li>
+<li><strong>Egress Rate Limiting</strong>: This controls the rate at which data leaves a network or a device. It's useful for preventing a single source from consuming too much bandwidth.</li>
+<li><strong>Burst Rate Limiting</strong>: This allows for short bursts of data at a higher rate than the sustained rate. It's useful for accommodating sudden increases in traffic, like when many users request a popular web page at the same time.</li>
+</ul>
+</li>
+<li>
+<p><strong>Implementation</strong>: Rate limiting can be implemented at various points in a network, such as at the router, switch, or server level. It can also be implemented in software, for example, in application-level protocols like HTTP.</p>
+</li>
+</ol>
+<p>In essence, rate limiting is a traffic management technique that helps maintain network performance, prevent abuse, and ensure fairness among users.</p>
+<h2>Burst Size</h2>
+<p>Burst Size in networking, specifically in the context of bandwidth, refers to the maximum amount of data that can be transmitted over a network in a short period of time, typically measured in bits per second (bps). It's called a &quot;burst&quot; because it's a sudden, high-intensity data transfer, rather than a steady, continuous flow.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Peak Rate</strong>: Burst size is often used to describe the peak rate at which data can be sent. This is the maximum speed at which data can travel through a network, like a highway's speed limit.</p>
+</li>
+<li>
+<p><strong>Short Duration</strong>: The burst size is achieved for a short duration. After this burst, the data transfer rate may drop to a lower, sustained rate.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Burst size is particularly relevant in network protocols that use windowing or sliding window techniques for data transfer, like TCP (Transmission Control Protocol). It's also important in network design and planning to ensure that the network can handle peak loads.</p>
+</li>
+</ol>
+<p>For example, consider a network with a burst size of 100 Mbps. This means that for a brief period, the network can handle data transfer at a rate of 100 megabits per second. However, this rate might not be sustainable for extended periods.</p>
+<h2>Window Size</h2>
+<p>In networking, the term &quot;Window Size&quot; is often used in the context of windowed protocols like TCP (Transmission Control Protocol). It refers to the amount of data that can be sent without waiting for an acknowledgment (ACK) from the receiver. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Bandwidth</strong>: This is the maximum data transfer rate of a network connection. It's usually measured in bits per second (bps) or bytes per second (Bps).</p>
+</li>
+<li>
+<p><strong>Window Size</strong>: This is a subset of the bandwidth, determined by the sender's buffer size and the receiver's advertised window size. It's typically expressed in bytes or segments.</p>
+</li>
+</ol>
+<p>Here's how it works:</p>
+<ul>
+<li>The sender sends a certain amount of data (up to the window size) and then waits for an ACK from the receiver.</li>
+<li>Once the ACK is received, the sender can send more data.</li>
+<li>The window size helps to optimize the use of the available bandwidth. If the window size is too small, the sender will be idle too often, wasting bandwidth. If it's too large, the sender might overwhelm the receiver, leading to packet loss or delayed ACKs.</li>
+</ul>
+<p>For example, if the window size is 1000 bytes and the bandwidth is 100 Mbps (12.5 MBps), the sender can send 1000 bytes every 80 milliseconds (1000 bytes / 12.5 MBps). This helps to keep the network efficient and prevents congestion.</p>
+<h2>Backoff</h2>
+<p>In networking, &quot;Backoff&quot; is a technique used to prevent overwhelming a server or network with too many requests in a short period. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of backoff is to control the rate at which clients send requests to a server. This is particularly useful in scenarios where the server might be under heavy load or experiencing temporary issues.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: When a client receives a specific response from the server (like a retry-after header or a 503 Service Unavailable status), it waits for a certain amount of time before sending the next request. This waiting period is the &quot;backoff&quot; time.</p>
+</li>
+<li>
+<p><strong>Exponential Backoff</strong>: A common strategy is to use exponential backoff, where the waiting time increases exponentially with each failed attempt. For example, the client might wait 1 second, then 2 seconds, then 4 seconds, and so on. This helps to prevent a large number of requests from being sent in a short period, which could overwhelm the server.</p>
+</li>
+<li>
+<p><strong>Jitter</strong>: To prevent a large number of clients from retrying at the same time (which could defeat the purpose of backoff), a random &quot;jitter&quot; is often added to the backoff time. This means the client waits a random amount of time within the backoff interval.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Here's a simple example of exponential backoff with jitter:</p>
+<ul>
+<li>Backoff factor: 2</li>
+<li>Jitter factor: 0.5</li>
+<li>Initial backoff time: 1 second</li>
+</ul>
+</li>
+</ol>
+<p>After a failed request, the client waits for 1 + (1 * 0.5) = 1.5 seconds before retrying. If the next attempt fails, the client waits for 2 + (2 * 0.5) = 3 seconds, and so on.</p>
+<h2>Retry</h2>
+<p>In networking, particularly in the context of bandwidth management, &quot;Retry&quot; is a mechanism used to handle situations where data transmission fails due to network issues. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Transmission</strong>: When a device sends data (like a packet) over the network, it expects an acknowledgment (ACK) from the receiver to confirm that the data was received successfully.</p>
+</li>
+<li>
+<p><strong>No Acknowledgment</strong>: If the receiver doesn't send an ACK within a certain time frame (defined by the network protocol), the sender assumes the data was lost or not received, and the transmission is considered a failure.</p>
+</li>
+<li>
+<p><strong>Retry</strong>: Instead of giving up, the sender will attempt to resend the data. This is called a &quot;retry&quot;. The number of retries and the time between them are typically defined by the protocol or the network's configuration.</p>
+</li>
+<li>
+<p><strong>Backoff</strong>: To prevent overwhelming the network with too many retries in a short period, the time between retries often increases with each attempt. This is known as &quot;exponential backoff&quot;.</p>
+</li>
+<li>
+<p><strong>Success or Failure</strong>: If the receiver eventually sends an ACK, the transmission is successful. If the maximum number of retries is reached without success, the transmission fails, and the data may need to be resent from the beginning.</p>
+</li>
+</ol>
+<p>In the context of bandwidth, retries can impact network performance. Too many retries can consume bandwidth and slow down other transmissions, while too few retries might lead to data loss. Therefore, the retry mechanism is an important aspect of bandwidth management and network optimization.</p>
+<h2>Thresholds (Throttling)</h2>
+<p>In the context of networking, particularly with reference to bandwidth, &quot;thresholds&quot; or &quot;throttling&quot; refers to the practice of limiting the rate at which data is sent or received over a network connection. This is often done to prevent network congestion, ensure fairness among users, or to control the usage of a particular service.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Bandwidth</strong>: This is the maximum data transfer rate of a network or internet connection. It's typically measured in bits per second (bps).</p>
+</li>
+<li>
+<p><strong>Threshold</strong>: This is a predefined limit or level. In the context of bandwidth, it's a specific data transfer rate.</p>
+</li>
+<li>
+<p><strong>Throttling</strong>: This is the process of controlling or reducing the data transfer rate to a certain level when the bandwidth usage exceeds the threshold.</p>
+</li>
+</ol>
+<p>For example, consider a network with a bandwidth of 100 Mbps (megabits per second). If the threshold is set at 50 Mbps, then when the network usage exceeds this threshold, throttling will kick in, reducing the data transfer rate to 50 Mbps or below. This helps to manage network traffic and prevent overloading.</p>
+<p>Throttling can be implemented at various levels, from individual applications to entire networks, and it's often used in scenarios like:</p>
+<ul>
+<li>Network traffic management in data centers.</li>
+<li>Limiting the download speed of peer-to-peer file sharing to prevent network congestion.</li>
+<li>Controlling the data usage of mobile devices to prevent excessive charges.</li>
+<li>Ensuring fairness among users by preventing a single user from consuming too much bandwidth.</li>
+</ul>
+<h2>Tokens (Throttling)</h2>
+<p>In the context of networking, tokens (also known as token bucket or token rate) are used for bandwidth throttling, which is a technique to control the rate at which data is sent or received over a network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Token Bucket Concept</strong>: Imagine a bucket that fills up at a constant rate, determined by the token generation rate. Tokens represent the amount of data that can be sent or received.</p>
+</li>
+<li>
+<p><strong>Bandwidth Throttling</strong>: When data is sent or received, tokens are consumed from the bucket. If there are enough tokens, the data is transmitted. If not, the transmission is delayed until enough tokens are available. This way, the data transmission rate is limited to the token generation rate, effectively throttling the bandwidth.</p>
+</li>
+<li>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li><strong>Fairness</strong>: Token bucket ensures fairness among different data streams or users. Each stream gets a share of the bandwidth proportional to its token generation rate.</li>
+<li><strong>Burst Control</strong>: It prevents sudden bursts of data from overwhelming the network, ensuring a steady and predictable data flow.</li>
+<li><strong>Preventing Network Congestion</strong>: By controlling the data transmission rate, token bucket helps prevent network congestion and potential denial-of-service (DoS) attacks.</li>
+</ul>
+</li>
+<li>
+<p><strong>Parameters</strong>:</p>
+<ul>
+<li><strong>Token Generation Rate (TGR)</strong>: The rate at which tokens are generated, determining the maximum data transmission rate.</li>
+<li><strong>Bucket Size</strong>: The maximum number of tokens that can be stored in the bucket. It determines the maximum burst size.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, tokens in bandwidth throttling serve as a pacing mechanism, ensuring that data is sent or received at a controlled rate, preventing network congestion, and promoting fairness among users or data streams.</p>
+<h2>Quotas (Throttling)</h2>
+<p>In the context of networking, quotas or throttling are mechanisms used to control and manage bandwidth usage. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Quotas</strong>: Quotas are limits set on the amount of bandwidth a user, application, or device can use within a specific time frame. They are often used to prevent a single user or application from consuming all the available bandwidth and degrading the performance of the network for others. Quotas can be set on a daily, weekly, or monthly basis, and they can be reset automatically at the end of the specified period.</p>
+</li>
+<li>
+<p><strong>Throttling</strong>: Throttling is a technique used to enforce these quotas. When a user or application reaches its quota, the network traffic is 'throttled' or slowed down. This means that the data transfer rate is reduced, making the connection seem slower. Throttling can be done in various ways, such as:</p>
+<ul>
+<li><strong>Token Bucket</strong>: This is a simple and commonly used method where a certain number of 'tokens' are allocated per time interval. Each unit of data consumed uses one token. Once the tokens are used up, the data transfer rate is reduced.</li>
+<li><strong>Leaky Bucket</strong>: Similar to the token bucket, but tokens are added to the bucket at a constant rate, regardless of how many tokens are used. This helps to smooth out sudden bursts of traffic.</li>
+<li><strong>FIFO (First-In-First-Out)</strong>: This method simply queues data and processes it in the order it was received. If the queue fills up, data may be dropped or throttled.</li>
+</ul>
+</li>
+</ol>
+<p>Quotas and throttling are crucial in managing network resources, ensuring fairness among users, and preventing abuse or accidental misuse of bandwidth. They are commonly used in home networks, corporate networks, and cloud services.</p>
+<h2>Cooldowns</h2>
+<p>In networking, particularly in the context of bandwidth management, a cooldown is a period of time after a certain action or event during which no further action of the same type is allowed. This is often used to prevent network congestion or to ensure fair resource allocation among users or processes.</p>
+<p>For example, consider a network with limited bandwidth. If a user starts downloading a large file, they might consume a significant portion of the available bandwidth. To prevent this user from monopolizing the network and degrading service for other users, the network administrator might implement a cooldown policy. After the user finishes their download, they would be prevented from starting another large download for a certain period of time, known as the cooldown period. This gives other users a chance to use the network and helps maintain fairness and stability.</p>
+
+</body>
+</html>

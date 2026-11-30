@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Levels (Logs - Troubleshooting)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Levels (Logs - Troubleshooting)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of troubleshooting, &quot;Levels&quot; or &quot;Log Levels&quot; refer to the different categories or priorities assigned to messages in a log file. These levels help in organizing and filtering log information based on their severity or importance. Here's a brief explanation of common log levels, from lowest to highest priority:</p>
+<ol>
+<li>
+<p><strong>DEBUG</strong>: Detailed information about the flow of the program. These logs are typically used for development and debugging purposes. They provide the most detailed information but can generate a large volume of data.</p>
+</li>
+<li>
+<p><strong>INFO</strong>: Confirmation that things are working as expected. INFO logs are useful for understanding the normal flow of the application and can help in understanding user interactions.</p>
+</li>
+<li>
+<p><strong>WARN</strong>: An indication that something unexpected happened, or an error occurred that didn't prevent the program from working. WARN logs help in identifying potential issues before they become critical.</p>
+</li>
+<li>
+<p><strong>ERROR</strong>: A serious problem has occurred that has prevented the program from working as expected. ERROR logs are crucial for identifying and fixing issues that are affecting the application's functionality.</p>
+</li>
+<li>
+<p><strong>CRITICAL/FATAL</strong>: The most severe level, indicating that the program has crashed or is unable to continue running. CRITICAL/FATAL logs are essential for post-mortem analysis and understanding the root cause of failures.</p>
+</li>
+</ol>
+<p>When troubleshooting, you would typically start by looking at ERROR, WARN, and CRITICAL/FATAL logs to identify and understand the most severe issues first. Then, you might use DEBUG and INFO logs to gather more detailed information about the events leading up to the problem.</p>
+<p>Here's an example of how log levels might look in a log file:</p>
+<pre><code>2022-03-15 12:34:56, DEBUG, User authenticated successfully
+2022-03-15 12:35:10, INFO, User started a new task
+2022-03-15 12:35:20, WARN, Task processing took longer than expected
+2022-03-15 12:35:30, ERROR, Failed to save task data to the database
+2022-03-15 12:35:40, CRITICAL, Application has crashed
+</code></pre>
+<h2>Fault Isolation</h2>
+<p>Fault Isolation, in the context of troubleshooting, is a process used to identify and isolate the cause of a problem or fault in a system. Here's a brief explanation, focusing on logs:</p>
+<ol>
+<li>
+<p><strong>Understanding the Problem</strong>: The first step is to clearly define the problem. This could be an error message, a system failure, or a performance issue.</p>
+</li>
+<li>
+<p><strong>Collecting Logs</strong>: Logs are records of events that occur within a system. They can provide valuable insights into what's happening when a problem occurs. Collect logs from relevant sources, such as:</p>
+<ul>
+<li>Application logs (e.g., web server, database, application code)</li>
+<li>System logs (e.g., operating system, network devices)</li>
+<li>Infrastructure logs (e.g., cloud provider, virtualization platform)</li>
+</ul>
+</li>
+<li>
+<p><strong>Analyzing Logs</strong>: Review the logs around the time the problem occurred. Look for any unusual or error messages that might indicate the root cause. Here are some things to consider:</p>
+<ul>
+<li>Check for any patterns or trends in the logs.</li>
+<li>Look for any logs that mention the affected component or service.</li>
+<li>Pay attention to timestamps to understand the sequence of events.</li>
+</ul>
+</li>
+<li>
+<p><strong>Correlating Logs</strong>: If the problem spans multiple components or services, you'll need to correlate logs from different sources to understand the flow of events. This can help you identify where the problem started and how it propagated.</p>
+</li>
+<li>
+<p><strong>Isolating the Fault</strong>: Based on your analysis, try to isolate the fault to a specific component, service, or piece of code. This could be the root cause of the problem.</p>
+</li>
+<li>
+<p><strong>Verifying the Solution</strong>: Once you've identified the cause, implement a fix or workaround. Then, verify that the problem has been resolved by checking the logs again to ensure no similar issues are occurring.</p>
+</li>
+<li>
+<p><strong>Documenting the Process</strong>: Keep a record of the steps you took to isolate the fault. This can help others troubleshoot similar issues in the future and can also serve as a reminder for you if the problem recurs.</p>
+</li>
+</ol>
+<p>By following this process, you can effectively use logs to isolate faults and troubleshoot problems in a systematic way.</p>
+<h2>Log Analysis (Levels)</h2>
+<p>Log analysis in the context of troubleshooting involves examining log files to identify, understand, and resolve issues in a system or application. Here's a brief explanation of log analysis levels:</p>
+<ol>
+<li>
+<p><strong>Basic Log Analysis (Level 1):</strong></p>
+<ul>
+<li><strong>Purpose:</strong> Quickly identify if there's an issue and its severity.</li>
+<li><strong>Focus:</strong> Log file existence, recent activity, and error messages.</li>
+<li><strong>Tools:</strong> Basic text editors, simple log viewers, or command-line tools like <code>tail</code> or <code>less</code>.</li>
+<li><strong>Example:</strong> Checking if a web server's access log shows recent requests and if there are any obvious errors.</li>
+</ul>
+</li>
+<li>
+<p><strong>Intermediate Log Analysis (Level 2):</strong></p>
+<ul>
+<li><strong>Purpose:</strong> Understand the sequence of events leading to an issue.</li>
+<li><strong>Focus:</strong> Time-stamped events, related log entries, and changes in system behavior.</li>
+<li><strong>Tools:</strong> Log viewers with search and filter capabilities, simple log parsing scripts.</li>
+<li><strong>Example:</strong> Tracing a user's session through a web application's logs to understand why they encountered an error.</li>
+</ul>
+</li>
+<li>
+<p><strong>Advanced Log Analysis (Level 3):</strong></p>
+<ul>
+<li><strong>Purpose:</strong> Deep dive into complex issues, optimize performance, and identify trends.</li>
+<li><strong>Focus:</strong> Detailed log analysis, metrics, and statistical analysis.</li>
+<li><strong>Tools:</strong> Log aggregation platforms (e.g., ELK Stack, Splunk), log parsing libraries (e.g., Logstash, Fluentd), and data visualization tools.</li>
+<li><strong>Example:</strong> Analyzing server logs over time to identify trends in resource usage, detect anomalies, or optimize application performance.</li>
+</ul>
+</li>
+<li>
+<p><strong>Expert Log Analysis (Level 4):</strong></p>
+<ul>
+<li><strong>Purpose:</strong> Investigate rare, complex, or hard-to-reproduce issues.</li>
+<li><strong>Focus:</strong> Deep understanding of the system, advanced log analysis techniques, and correlation with other data sources.</li>
+<li><strong>Tools:</strong> Advanced log analysis tools, custom scripts, and machine learning algorithms for predictive maintenance.</li>
+<li><strong>Example:</strong> Correlating logs with network data, system metrics, and other data sources to diagnose a rare, intermittent issue in a distributed system.</li>
+</ul>
+</li>
+</ol>
+<h2>Error Codes (Levels)</h2>
+<p>Error codes in logs are crucial for troubleshooting as they provide specific information about issues that have occurred. Here's a brief explanation of different levels of error codes:</p>
+<ol>
+<li>
+<p><strong>Info (Informational)</strong>: These are not errors but important events or status updates. They help understand the normal flow of the system.</p>
+<ul>
+<li>Example: <code>200 OK</code> (HTTP status code for successful requests)</li>
+</ul>
+</li>
+<li>
+<p><strong>Warning (Non-critical)</strong>: These indicate potential issues or unexpected behavior, but the system can still function. They should be addressed to prevent bigger problems.</p>
+<ul>
+<li>Example: <code>WARN: Disk space is low</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Error (Critical)</strong>: These signify that something has gone wrong, and the system may not be functioning as expected. They require immediate attention.</p>
+<ul>
+<li>Example: <code>ERROR: Database connection failed</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Fatal (Severe)</strong>: These indicate a severe issue that has caused the system to stop functioning or crash. They often require immediate intervention.</p>
+<ul>
+<li>Example: <code>FATAL: Application has thrown an uncaught exception</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Trace (Debug)</strong>: These are detailed logs that help developers understand the flow of the application. They are usually enabled in debug mode and disabled in production.</p>
+<ul>
+<li>Example: <code>TRACE: Entering method 'processRequest'</code></li>
+</ul>
+</li>
+</ol>
+<p>When troubleshooting, it's essential to start from the most severe error codes (Fatal, Error) and work your way down to less critical issues (Warning, Info). This helps prioritize the resolution of problems and keeps the system running smoothly.</p>
+<h2>Troubleshooting Steps (Levels)</h2>
+<p>Troubleshooting steps or levels in the context of logs (troubleshooting) refer to the systematic approach to identify, understand, and resolve issues by analyzing log data. Here's a brief explanation of the key levels:</p>
+<ol>
+<li>
+<p><strong>Log Collection and Centralization:</strong></p>
+<ul>
+<li><strong>Level 1:</strong> Gather logs from various sources like servers, applications, and network devices.</li>
+<li><strong>Level 2:</strong> Centralize these logs in a single, searchable repository (e.g., ELK Stack, Splunk, or cloud-based solutions like AWS CloudWatch or Azure Log Analytics).</li>
+</ul>
+</li>
+<li>
+<p><strong>Log Analysis:</strong></p>
+<ul>
+<li><strong>Level 1:</strong> Use log analysis tools to search, filter, and aggregate logs based on specific criteria (e.g., timestamp, source, error type).</li>
+<li><strong>Level 2:</strong> Apply log parsing and normalization to convert raw logs into structured data, making it easier to analyze and correlate events.</li>
+</ul>
+</li>
+<li>
+<p><strong>Identify and Understand the Issue:</strong></p>
+<ul>
+<li><strong>Level 1:</strong> Use log analysis to identify the root cause of the problem. This may involve searching for specific error messages, tracing sequences of events, or using anomaly detection algorithms.</li>
+<li><strong>Level 2:</strong> Correlate logs with other data sources like metrics, network traffic, or external services to gain a comprehensive understanding of the issue.</li>
+</ul>
+</li>
+<li>
+<p><strong>Resolution and Verification:</strong></p>
+<ul>
+<li><strong>Level 1:</strong> Based on the identified root cause, take appropriate actions to resolve the issue. This could involve fixing a configuration error, updating software, or optimizing resource usage.</li>
+<li><strong>Level 2:</strong> Verify that the issue has been resolved by checking logs for the absence of the error or by confirming that the system behaves as expected.</li>
+</ul>
+</li>
+<li>
+<p><strong>Post-Mortem and Documentation:</strong></p>
+<ul>
+<li><strong>Level 1:</strong> Document the troubleshooting process, the identified issue, and the resolution steps taken. This helps in knowledge sharing and future reference.</li>
+<li><strong>Level 2:</strong> Conduct a post-mortem analysis to understand why the issue occurred, how it could have been prevented, and what improvements can be made to the logging, monitoring, or alerting processes.</li>
+</ul>
+</li>
+</ol>
+<p>By following these troubleshooting steps and levels, you can effectively use logs to identify, understand, and resolve issues in your systems and applications.</p>
+<h2>Root Cause Analysis (Diagnostics)</h2>
+<p>Root Cause Analysis (RCA) in the context of software troubleshooting is a methodical process to identify the underlying cause of a software issue or failure. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Identify the Problem</strong>: The first step is to clearly define the problem. This includes understanding what happened, when it happened, and who was affected.</p>
+</li>
+<li>
+<p><strong>Collect Data</strong>: Gather as much information as possible about the issue. This could include error messages, logs, user reports, or any other relevant data.</p>
+</li>
+<li>
+<p><strong>Formulate Hypotheses</strong>: Based on the data collected, formulate possible causes for the problem. These are your hypotheses.</p>
+</li>
+<li>
+<p><strong>Test Hypotheses</strong>: For each hypothesis, create a test or experiment to validate or invalidate it. This could involve reproducing the issue in a controlled environment, or checking specific conditions that would confirm or deny the hypothesis.</p>
+</li>
+<li>
+<p><strong>Identify the Root Cause</strong>: Once you've tested your hypotheses, you should be able to identify the root cause of the problem. This is the most fundamental reason for the issue, not just a symptom.</p>
+</li>
+<li>
+<p><strong>Implement a Permanent Solution</strong>: Once the root cause is identified, implement a solution that addresses it directly. This should prevent the issue from recurring.</p>
+</li>
+<li>
+<p><strong>Verify the Solution</strong>: After implementing the solution, verify that it has resolved the issue. This often involves testing the software under the same conditions that led to the original problem.</p>
+</li>
+</ol>
+<p>Tools and techniques used in software RCA include:</p>
+<ul>
+<li><strong>5 Whys</strong>: A simple but powerful tool that involves asking &quot;why&quot; five times to get to the root cause.</li>
+<li><strong>Fishbone Diagram (Cause-and-Effect Diagram)</strong>: A visual tool that helps organize potential causes of a problem.</li>
+<li><strong>Fault Tree Analysis</strong>: A top-down approach that starts with the problem and works backwards to identify potential causes.</li>
+<li><strong>Pareto Analysis</strong>: A statistical tool that helps identify the most important factors contributing to a problem.</li>
+</ul>
+<h2>Symptom Diagnosis</h2>
+<p>Symptom Diagnosis using Logs (Troubleshooting) is a process to identify and resolve issues in a system or application by analyzing and interpreting log data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Identify the Symptom</strong>: First, you need to understand the problem or symptom. This could be an error message, a system failure, or a performance issue.</p>
+</li>
+<li>
+<p><strong>Collect Logs</strong>: Gather relevant logs from the system or application where the symptom is occurring. Logs are text files that record events, errors, and other activities. They can be found in various locations depending on the system.</p>
+</li>
+<li>
+<p><strong>Understand Log Format</strong>: Different systems and applications have different log formats. Some common formats include plain text, JSON, or structured logs like ELK (Elasticsearch, Logstash, Kibana).</p>
+</li>
+<li>
+<p><strong>Search and Filter Logs</strong>: Use log search tools or commands (like <code>grep</code>, <code>tail</code>, or specialized tools like ELK Stack, Splunk, or Datadog) to find relevant entries related to the symptom. You might need to filter logs based on timestamps, severity, or specific keywords.</p>
+</li>
+<li>
+<p><strong>Analyze Logs</strong>: Read and analyze the relevant log entries to understand the root cause of the symptom. Look for patterns, errors, or unusual activities. Here are some things to consider:</p>
+<ul>
+<li><strong>Sequence of Events</strong>: Logs often record events in the order they occurred. Understanding this sequence can help trace the cause of an issue.</li>
+<li><strong>Error Messages</strong>: These can provide direct clues about what went wrong.</li>
+<li><strong>Performance Issues</strong>: Look for signs of high CPU usage, memory leaks, or slow queries.</li>
+</ul>
+</li>
+<li>
+<p><strong>Correlate Logs</strong>: If the symptom spans multiple components or services, you might need to correlate logs from different sources to get a complete picture.</p>
+</li>
+<li>
+<p><strong>Troubleshoot and Resolve</strong>: Based on your analysis, take appropriate actions to resolve the issue. This could involve fixing a configuration error, updating software, optimizing performance, or even escalating the issue to a relevant team or vendor.</p>
+</li>
+<li>
+<p><strong>Document and Learn</strong>: Once the issue is resolved, document the steps taken to fix it and what you've learned. This can help in future troubleshooting efforts.</p>
+</li>
+</ol>
+<h2>System Restore (Levels)</h2>
+<p>System Restore, also known as System Protection, is a feature in Windows operating systems that allows you to restore your system to a previous state, helping you troubleshoot and resolve issues. Here's how it works in the context of logs and troubleshooting:</p>
+<ol>
+<li>
+<p><strong>Restore Points</strong>: System Restore creates restore points at regular intervals or when significant system changes occur, such as installing new software or drivers. These restore points are snapshots of your system's state, including registry settings, installed programs, and system files.</p>
+</li>
+<li>
+<p><strong>System Restore Levels</strong>: Each restore point is assigned a level, which indicates the type of changes that were made to the system at that point. There are three main levels:</p>
+<ul>
+<li>
+<p><strong>Level 1 (Base):</strong> This is the initial restore point created when you first enable System Protection. It represents a clean, unmodified state of your system.</p>
+</li>
+<li>
+<p><strong>Level 2 (Install):</strong> These restore points are created when you install new software or drivers. They allow you to undo the changes made by the installation if any issues arise.</p>
+</li>
+<li>
+<p><strong>Level 3 (Misc):</strong> These are miscellaneous restore points created when other significant system changes occur, such as when you run a system maintenance task or make other notable changes.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Troubleshooting with System Restore</strong>: When troubleshooting issues, you can use System Restore to revert your system to a previous state. This can help you determine if a recent change caused the problem, or if the issue is related to a specific restore point. Here's how you can use it:</p>
+<ul>
+<li>Open the System Properties (sysdm.cpl) by searching for it in the Start menu.</li>
+<li>Click on the 'System Protection' tab.</li>
+<li>Click on 'System Restore...'.</li>
+<li>Choose a restore point and click 'Next'.</li>
+<li>Review the changes that will be made and click 'Finish'.</li>
+</ul>
+</li>
+<li>
+<p><strong>Logs and System Restore</strong>: System Restore doesn't typically create logs that you can view directly. However, you can check the System event log (Event Viewer &gt; Windows Logs &gt; System) for any related events, such as when a restore point was created or when System Restore was run.</p>
+</li>
+</ol>
+<p>By understanding and using System Restore levels, you can effectively troubleshoot issues by reverting your system to a previous state, helping you identify and resolve problems more efficiently.</p>
+<h2>Backup Recovery</h2>
+<p>Backup Recovery, specifically focusing on logs for troubleshooting, is a critical process in maintaining data integrity and system reliability. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: This is the process of creating a copy of your data that can be used to restore the original in case of data loss or corruption. Backups can be full (entire dataset), incremental (only changes since the last backup), or differential (all changes since the last full backup).</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: This is the process of restoring data from a backup. It's typically used when data has been lost, corrupted, or deleted, or when you need to revert to a previous state (like after a failed update).</p>
+</li>
+<li>
+<p><strong>Logs</strong>: Many systems and applications maintain logs, which are records of events, errors, warnings, and other relevant information. These logs can be invaluable for troubleshooting issues, understanding system behavior, and identifying trends.</p>
+</li>
+<li>
+<p><strong>Troubleshooting with Logs</strong>: When recovering from a backup, logs can help you understand what went wrong and how to prevent it in the future. Here's how you might use them:</p>
+<ul>
+<li>
+<p><strong>Identify the Root Cause</strong>: By examining logs, you can often pinpoint the root cause of an issue. This could be a software bug, hardware failure, or user error.</p>
+</li>
+<li>
+<p><strong>Verify the Recovery</strong>: After restoring from a backup, check the logs to ensure that the system is functioning as expected. Any errors or warnings that appear after the recovery could indicate that the backup was incomplete or corrupted.</p>
+</li>
+<li>
+<p><strong>Learn from Mistakes</strong>: Analyzing logs can help you understand what went wrong and how to prevent it in the future. This could involve updating software, improving processes, or providing better user training.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Best Practices</strong>: Some best practices for backup recovery and log management include:</p>
+<ul>
+<li>
+<p><strong>Regular Backups</strong>: Make sure to perform backups regularly to minimize data loss in case of an issue.</p>
+</li>
+<li>
+<p><strong>Test Restores</strong>: Regularly test your backups to ensure they're working correctly and that you can restore data if needed.</p>
+</li>
+<li>
+<p><strong>Log Rotation and Archival</strong>: Regularly rotate and archive logs to prevent them from filling up your storage and to maintain a historical record of system events.</p>
+</li>
+<li>
+<p><strong>Log Monitoring</strong>: Implement log monitoring tools to automatically alert you of critical issues or unusual activity.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2>Escalation Paths (Levels)</h2>
+<p>In the context of troubleshooting using logs, Escalation Paths or Levels refer to a structured approach to handling and resolving issues based on the severity and complexity of the problem. Here's a brief explanation of the typical escalation levels:</p>
+<ol>
+<li>
+<p><strong>Level 1 (L1) - Initial Response:</strong></p>
+<ul>
+<li>First line of support, often handled by customer service or junior IT staff.</li>
+<li>They typically have access to basic tools and knowledge bases to resolve common issues.</li>
+<li>For log troubleshooting, L1 might look at basic log files, check for obvious errors, and try simple solutions.</li>
+</ul>
+</li>
+<li>
+<p><strong>Level 2 (L2) - Technical Support:</strong></p>
+<ul>
+<li>More experienced and technical staff handle L2 escalations.</li>
+<li>They have access to more advanced tools and have deeper technical knowledge.</li>
+<li>For logs, L2 might analyze more complex log patterns, use log analysis tools, and troubleshoot based on specific error codes or trends.</li>
+</ul>
+</li>
+<li>
+<p><strong>Level 3 (L3) - Escalated Support:</strong></p>
+<ul>
+<li>Senior technical staff or specialists handle L3 escalations.</li>
+<li>They have access to the most advanced tools and have deep expertise in specific areas.</li>
+<li>For log troubleshooting, L3 might involve in-depth log analysis, debugging, or even code changes to resolve complex issues.</li>
+</ul>
+</li>
+</ol>
+<p>Here's how these levels might apply to log troubleshooting:</p>
+<ul>
+<li><strong>L1:</strong> &quot;The application is down. Let's check the application logs for any recent errors.&quot;</li>
+<li><strong>L2:</strong> &quot;We're seeing a high number of 'Database Connection Failed' errors. Let's check the database logs and see if there are any related issues.&quot;</li>
+<li><strong>L3:</strong> &quot;The issue seems to be caused by a new code change. Let's debug the application and review the source code to understand and fix the problem.&quot;</li>
+</ul>
+<p>Each level escalates the issue to the next level of support if it can't be resolved at the current level, ensuring that the most appropriate resources are used to resolve the issue efficiently.</p>
+<h2>Documentation (Levels)</h2>
+<p>In the context of logs and troubleshooting, documentation levels refer to the different types of log messages that are generated by a system or application, each providing a different level of detail about the events occurring within it. These levels help in understanding the severity and nature of issues when troubleshooting. Here are the most common documentation levels:</p>
+<ol>
+<li>
+<p><strong>DEBUG</strong>: These are the most detailed logs, containing information about the flow of the program, function entries and exits, and other low-level details. They are extremely useful for developers during the development and testing phases but should be avoided in production environments due to the high volume of data they generate.</p>
+</li>
+<li>
+<p><strong>INFO</strong>: Info logs provide high-level information about the system's operation, such as successful operations, startups, and shutdowns. They help understand the system's overall health and behavior.</p>
+</li>
+<li>
+<p><strong>WARN</strong>: Warning logs indicate potential issues or unexpected behavior that doesn't necessarily cause an immediate problem. They serve as early indicators of possible future issues and are useful for proactive monitoring and maintenance.</p>
+</li>
+<li>
+<p><strong>ERROR</strong>: Error logs signify that an issue has occurred, leading to a failure or unexpected behavior. They are crucial for troubleshooting as they often provide the root cause of problems.</p>
+</li>
+<li>
+<p><strong>CRITICAL/FATAL</strong>: These are the most severe logs, indicating that the system has encountered a critical error and may have crashed or become unavailable. They are essential for post-mortem analysis and understanding the cause of system failures.</p>
+</li>
+</ol>
+<p>Here's a simple comparison:</p>
+<ul>
+<li>DEBUG: &quot;I'm doing this now&quot;</li>
+<li>INFO: &quot;I've done this&quot;</li>
+<li>WARN: &quot;Something unusual happened&quot;</li>
+<li>ERROR: &quot;I've failed to do this&quot;</li>
+<li>CRITICAL/FATAL: &quot;I've crashed and burned&quot;</li>
+</ul>
+
+</body>
+</html>

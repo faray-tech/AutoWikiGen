@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Encryption (Secure Connections)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Encryption (Secure Connections)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Encryption in the context of security is a process that transforms readable data, known as plaintext, into an unreadable format, known as ciphertext, using mathematical algorithms. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of encryption is to ensure confidentiality and integrity of data. It prevents unauthorized access and tampering, even if the data is intercepted or stolen.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: Encryption algorithms take plaintext and a secret key as inputs and produce ciphertext as output. The key is a piece of information that dictates the output of the encryption algorithm. Without the correct key, the ciphertext appears to be random and unreadable.</p>
+</li>
+<li>
+<p><strong>Types of Encryption</strong>: There are two main types of encryption:</p>
+<ul>
+<li><strong>Symmetric Encryption</strong>: Both the sender and receiver use the same secret key to encrypt and decrypt data. Examples include AES (Advanced Encryption Standard) and 3DES (Triple Data Encryption Standard).</li>
+<li><strong>Asymmetric Encryption (Public Key Cryptography)</strong>: Here, a pair of keys is used - a public key for encryption and a private key for decryption. This allows secure communication without the need for a secret key exchange. Examples include RSA and DSA.</li>
+</ul>
+</li>
+<li>
+<p><strong>Secure Connections</strong>: Encryption is crucial for secure connections, especially over the internet. It's used in protocols like HTTPS (Hypertext Transfer Protocol Secure) to protect data in transit. When you see a lock icon in your browser's address bar, it indicates that the connection is encrypted using SSL/TLS (Secure Sockets Layer/Transport Layer Security).</p>
+</li>
+<li>
+<p><strong>Decryption</strong>: The process of converting ciphertext back into plaintext is called decryption. This requires the same key that was used for encryption.</p>
+</li>
+</ol>
+<p>In essence, encryption is like a secret language that only authorized parties can understand, ensuring that sensitive information remains secure.</p>
+<p><a href="../../../Privacy/Encryption__Privacy/AES__Encryption_-_Privacy/index.html">AES (Encryption - Privacy)</a></p>
+<h2>RSA (Encryption - Privacy - Security)</h2>
+<p>RSA, which stands for Rivest-Shamir-Adleman, is a widely used public-key cryptography algorithm that's fundamental to internet security and privacy. Here's a brief explanation of how it works in the context of privacy and security:</p>
+<ol>
+<li>
+<p><strong>Encryption (Privacy)</strong>: In RSA, every user has a pair of keys: a public key and a private key. The public key is used for encryption, and the private key is used for decryption.</p>
+<ul>
+<li>
+<p><strong>Public Key</strong>: This key is freely distributed and is used to encrypt messages. It's made up of two large prime numbers (p and q) and their product (n = p * q), along with an exponent (e) that is relatively prime to (p-1) * (q-1). The public key is (e, n).</p>
+</li>
+<li>
+<p><strong>Private Key</strong>: This key is kept secret and is used to decrypt messages. It's derived from the public key and is (d, n), where d is the modular multiplicative inverse of e modulo (p-1) * (q-1).</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>When Alice wants to send a private message to Bob, she encrypts it using Bob's public key. The encryption process involves modular exponentiation: <code>c = m^e mod n</code>, where <code>m</code> is the message and <code>c</code> is the ciphertext.</p>
+<ol start="2">
+<li>
+<p><strong>Privacy</strong>: RSA provides privacy by ensuring that only the intended recipient (Bob) can read the message. Even if an eavesdropper intercepts the ciphertext, they can't decrypt it without the private key. The security of RSA relies on the difficulty of factoring large numbers, which is currently considered computationally infeasible.</p>
+</li>
+<li>
+<p><strong>Security</strong>: RSA also provides security through digital signatures and key exchange. Here's how:</p>
+<ul>
+<li>
+<p><strong>Digital Signatures</strong>: Alice can sign a message by encrypting a hash of the message with her private key. Bob can verify the signature using Alice's public key. This ensures the message's integrity (it hasn't been tampered with) and authenticity (it was sent by Alice).</p>
+</li>
+<li>
+<p><strong>Key Exchange</strong>: RSA can be used to securely exchange symmetric keys. For example, Alice and Bob can generate a random symmetric key (K) and encrypt it with each other's public keys. They can then use K to encrypt and decrypt messages with a symmetric algorithm like AES, which is faster than RSA.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, RSA provides privacy by allowing secure communication between parties, and it provides security by ensuring the integrity and authenticity of messages, as well as enabling secure key exchange.</p>
+<h2>SSL/TLS (Encryption - Secure Connections)</h2>
+<p>SSL/TLS stands for Secure Sockets Layer/Transport Layer Security. It's a protocol used to establish secure, encrypted connections between two systems, typically a client (like a web browser) and a server (like a website). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Encryption</strong>: SSL/TLS uses encryption to protect data in transit. When you connect to a website using HTTPS (the 'S' stands for 'Secure'), the data sent between your browser and the server is encrypted. This means that even if someone intercepts the data, they won't be able to understand it without the decryption key.</p>
+</li>
+<li>
+<p><strong>Handshake</strong>: When you connect to a website, a process called the SSL/TLS handshake occurs. This involves several steps:</p>
+<ul>
+<li>The client (your browser) sends a request to the server.</li>
+<li>The server responds with its digital certificate, which includes its public key.</li>
+<li>The client verifies the certificate with the server's certificate authority (CA).</li>
+<li>The client generates a symmetric key (a secret key used for encryption) and encrypts it with the server's public key.</li>
+<li>The server decrypts the symmetric key using its private key.</li>
+<li>Both the client and server use the symmetric key to encrypt and decrypt data sent between them.</li>
+</ul>
+</li>
+<li>
+<p><strong>Authentication</strong>: SSL/TLS also provides authentication. The server's digital certificate includes its name, which the client can verify with the CA. This ensures that you're connecting to the correct server and not an imposter.</p>
+</li>
+<li>
+<p><strong>Integrity</strong>: SSL/TLS ensures that data sent between the client and server can't be tampered with. It uses a hashing algorithm to create a unique 'fingerprint' of the data, which is sent along with the data itself. If the data is altered in any way, the fingerprint will no longer match, alerting the recipient to the tampering.</p>
+</li>
+</ol>
+<p>In essence, SSL/TLS provides three key things: encryption to protect data, authentication to verify identity, and integrity to ensure data hasn't been tampered with. This makes it a crucial part of secure connections on the internet.</p>
+<h2>Public Key (Encryption - Secure Connections)</h2>
+<p>Public Key Encryption, also known as asymmetric encryption, is a method used to establish secure connections and ensure data confidentiality in communication. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Key Pair</strong>: In public key encryption, a pair of keys is generated: a public key and a private key. The public key is meant to be shared widely, while the private key must be kept secret.</p>
+</li>
+<li>
+<p><strong>Encryption</strong>: When you want to send a secure message, you use the recipient's public key to encrypt the data. This can be done by anyone who has access to the public key.</p>
+</li>
+<li>
+<p><strong>Decryption</strong>: Only the intended recipient can decrypt the message using their private key. Even if someone intercepts the encrypted message, they can't decrypt it without the private key.</p>
+</li>
+<li>
+<p><strong>Digital Signatures</strong>: Public key encryption also enables digital signatures. A sender can use their private key to sign a message, and anyone can verify the signature using the sender's public key. This ensures the message's integrity and authenticity.</p>
+</li>
+<li>
+<p><strong>Key Exchange</strong>: To establish a secure connection, both parties exchange their public keys. They can then use these keys to encrypt and decrypt messages sent between them.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Alice wants to send a secure message to Bob.</li>
+<li>Alice gets Bob's public key.</li>
+<li>Alice encrypts her message using Bob's public key.</li>
+<li>Bob receives the encrypted message and decrypts it using his private key.</li>
+</ul>
+<p>This way, only Bob can read Alice's message, ensuring confidentiality. If Bob wants to reply securely, he would use Alice's public key to encrypt his message.</p>
+<h2>Private Key (Encryption - Secure Connections)</h2>
+<p>A Private Key in the context of secure connections, specifically in public-key cryptography, is a secret piece of information known only to the owner of the key pair. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Key Pair</strong>: A pair of keys consists of a public key and a private key. They are mathematically linked, meaning anything encrypted with one can only be decrypted with the other.</p>
+</li>
+<li>
+<p><strong>Public Key</strong>: This is freely distributed and used to encrypt data or verify digital signatures. It's like a lock that anyone can use to lock something, but only the owner of the matching private key can unlock it.</p>
+</li>
+<li>
+<p><strong>Private Key</strong>: This is kept secret and used to decrypt data or create digital signatures. It's like the key that only the owner has to unlock the 'locks' created by the public key. It's crucial to keep this key secure, as anyone with access to it can decrypt data meant for you or forge your digital signature.</p>
+</li>
+</ol>
+<p>Here's how they work together for secure connections:</p>
+<ul>
+<li>
+<p><strong>Encryption</strong>: When you want to send a secure message, you use the recipient's public key to encrypt it. Only the recipient's private key can decrypt it.</p>
+</li>
+<li>
+<p><strong>Digital Signatures</strong>: To sign a message, you use your private key to create a unique 'signature'. Anyone can verify this signature using your public key, ensuring the message was indeed sent by you.</p>
+</li>
+</ul>
+<p>In summary, the private key is a critical component of secure connections, providing confidentiality and authenticity, as it's the secret half of the key pair that only the owner should have access to.</p>
+<p><a href="../../../Backup/Encryption__Backup/Cipher__Encryption_-_Backup/index.html">Cipher (Encryption - Backup)</a></p>
+<p><a href="../../Encryption__Security/Hashing__Encryption_-_Security/index.html">Hashing (Encryption - Security)</a></p>
+<p><a href="../../../Privacy/Encryption__Privacy/Symmetric__Encryption_-_Privacy/index.html">Symmetric (Encryption - Privacy)</a></p>
+<p><a href="../../Encryption__Security/Asymmetric__Encryption_-_Security/index.html">Asymmetric (Encryption - Security)</a></p>
+<h2>Hybrid (Encryption - Secure Connections)</h2>
+<p>Hybrid encryption, in the context of secure connections, is a cryptographic method that combines the benefits of symmetric and asymmetric encryption. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Asymmetric Encryption (Public Key Cryptography)</strong>: This involves using a pair of keys - a public key for encryption and a private key for decryption. It's secure but computationally expensive.</p>
+</li>
+<li>
+<p><strong>Symmetric Encryption</strong>: This uses the same key for both encryption and decryption. It's fast but requires a secure way to exchange the key.</p>
+</li>
+</ol>
+<p>In a hybrid encryption scheme:</p>
+<ul>
+<li>A symmetric key (also known as a session key) is generated to encrypt the actual data.</li>
+<li>The symmetric key is then encrypted using the recipient's public key. This ensures only the intended recipient, who has the corresponding private key, can decrypt it.</li>
+<li>The encrypted data and the encrypted symmetric key are sent together.</li>
+</ul>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li>Alice wants to send a message to Bob.</li>
+<li>Alice generates a symmetric key (Ks) and uses it to encrypt the message (M) to get C = Enc(Ks, M).</li>
+<li>Alice encrypts the symmetric key (Ks) using Bob's public key (Pb) to get Ks_enc = Enc(Pb, Ks).</li>
+<li>Alice sends both C and Ks_enc to Bob.</li>
+<li>Bob decrypts Ks_enc using his private key (Pb^-1) to get Ks.</li>
+<li>Bob decrypts C using Ks to get the original message M.</li>
+</ul>
+<p>This method provides the confidentiality of asymmetric encryption with the speed of symmetric encryption, making it a popular choice for secure connections. It's used in protocols like Transport Layer Security (TLS) and Secure/Multipurpose Internet Mail Extensions (S/MIME).</p>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>File Systems (Partitioning)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>File Systems (Partitioning)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>File systems and partitioning are fundamental concepts in computer storage management. Here's a brief explanation of each:</p>
+<ol>
+<li><strong>File System</strong>: A file system is a logical structure used by the operating system to organize, manage, and store data on storage devices like hard disks, SSDs, or even USB drives. It defines how files are stored and retrieved, and it manages how the storage space is allocated and deallocated. Some common file systems include FAT32, NTFS (used in Windows), ext4 (used in Linux), and HFS+ or APFS (used in macOS).</li>
+</ol>
+<p>Key components of a file system include:</p>
+<pre><code>- **Files**: Data stored in a structured format.
+- **Directories/Folders**: Containers that hold files and other directories.
+- **Metadata**: Information about files and directories, such as their names, sizes, creation dates, and permissions.
+</code></pre>
+<ol start="2">
+<li>
+<p><strong>Partitioning</strong>: Partitioning is the process of dividing a physical storage device into smaller, independent sections called partitions. Each partition can have its own file system, operating system, and set of files. This allows you to:</p>
+<ul>
+<li><strong>Organize data</strong>: You can store different types of data or separate data for different purposes on different partitions.</li>
+<li><strong>Run multiple operating systems</strong>: By creating multiple partitions, each with its own operating system, you can dual-boot or multi-boot your computer.</li>
+<li><strong>Improve performance</strong>: Some file systems perform better on smaller partitions, so dividing a large drive into smaller partitions can improve overall performance.</li>
+</ul>
+</li>
+</ol>
+<p>Here are some key terms related to partitioning:</p>
+<pre><code>- **Primary Partition**: A partition that can contain an operating system. A drive can have up to four primary partitions.
+- **Extended Partition**: A special type of partition that can contain logical drives. A drive can have only one extended partition.
+- **Logical Drive**: A partition created within an extended partition. A drive can have up to 128 logical drives.
+- **Boot Partition**: A partition that contains the bootloader and is used to boot the operating system.
+</code></pre>
+<p>In summary, a file system is the software structure that manages how data is stored and retrieved on a storage device, while partitioning is the process of dividing a physical storage device into smaller, independent sections, each with its own file system.</p>
+<h2>Partitioning (File Systems - Partitioning)</h2>
+<p>In the context of storage, partitioning refers to the process of dividing a physical storage device, such as a hard disk or SSD, into smaller, logical units called partitions. Each partition is an independent section of the drive that can be formatted with a specific file system and used for different purposes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Partitioning serves several purposes:</p>
+<ul>
+<li><strong>Organization</strong>: It helps organize data by separating it into different partitions for different types of data or uses, such as operating system files, user data, or system recovery tools.</li>
+<li><strong>Security</strong>: It can enhance security by isolating sensitive data in separate partitions that can be encrypted or have restricted access.</li>
+<li><strong>Backup and Recovery</strong>: It simplifies backup and recovery processes, as you can backup or restore individual partitions rather than the entire drive.</li>
+<li><strong>Resizing and Migrating</strong>: It allows for resizing or migrating partitions without affecting the entire drive.</li>
+</ul>
+</li>
+<li>
+<p><strong>Types of Partitions</strong>: There are two main types of partitions:</p>
+<ul>
+<li><strong>Primary Partition</strong>: These are used to store data and can be bootable. A drive can have up to four primary partitions.</li>
+<li><strong>Extended Partition</strong>: This is a container for logical drives. A drive can have only one extended partition, which can be divided into multiple logical drives.</li>
+</ul>
+</li>
+<li>
+<p><strong>Partitioning Tools</strong>: Most modern operating systems provide built-in tools for partitioning, such as:</p>
+<ul>
+<li>Windows: Disk Management (diskmgmt.msc) or third-party tools like EaseUS Partition Master or MiniTool Partition Wizard.</li>
+<li>macOS: Disk Utility (Disk Utility.app)</li>
+<li>Linux: GParted or fdisk</li>
+</ul>
+</li>
+<li>
+<p><strong>Partition Table</strong>: The partition table is a data structure that stores information about the partitions on a disk. It's typically located in the first sector of the drive. Common partition table types include MBR (Master Boot Record) and GPT (GUID Partition Table).</p>
+</li>
+</ol>
+<h2>Formatting (File Systems - Partitioning)</h2>
+<p>In the context of storage, formatting and partitioning are two distinct processes that help manage and organize data on storage devices like hard drives or SSDs. Here's a brief explanation of each:</p>
+<ol>
+<li><strong>Partitioning</strong>: This is the process of dividing a physical storage device into smaller, logical units called partitions. Each partition appears as a separate drive to the operating system and can be formatted with a specific file system, have its own drive letter (in Windows), and be mounted at a specific mount point (in Linux). Partitioning is useful for:
+<ul>
+<li>Organizing data: You can use different partitions for different types of data or users.</li>
+<li>Improving performance: Each partition can have its own I/O queue, reducing contention and potentially improving performance.</li>
+<li>Enhancing security: Data on one partition is isolated from data on other partitions, providing an additional layer of security.</li>
+<li>Supporting multiple operating systems: You can create partitions for each operating system you want to install on a computer.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example of what partitioning looks like:</p>
+<pre><code>   /dev/sda1  465.76 GiB  Microsoft basic data  C:
+   /dev/sda2  1.00 GiB  Microsoft reserved  OEM:
+   /dev/sda3  464.76 GiB  Linux filesystem  D:
+</code></pre>
+<ol start="2">
+<li><strong>Formatting</strong>: Formatting is the process of preparing a partition for use by adding a file system. A file system is a logical structure that the operating system uses to organize and manage data on the partition. Formatting creates the necessary data structures (like the Master File Table in NTFS or the superblock in ext4) and initializes the partition. Formatting is necessary before you can save data to a partition. Here are a few things to note about formatting:
+<ul>
+<li>It erases all existing data on the partition, so make sure to back up important data before formatting.</li>
+<li>It defines the file system type (like NTFS, FAT32, ext4, etc.) that the partition will use.</li>
+<li>It initializes the partition, making it ready for use by the operating system.</li>
+</ul>
+</li>
+</ol>
+<p>Here's an example of formatting a partition using the <code>mkfs</code> command in Linux:</p>
+<pre><code>   sudo mkfs -t ext4 /dev/sda3
+</code></pre>
+<p>In summary, partitioning is about dividing a physical storage device into logical units, while formatting is about preparing a partition for use by adding a file system. Both processes are crucial for managing and organizing data on storage devices.</p>
+<p><a href="../../File_Systems__Storage/Mounting__File_Systems_-_Storage/index.html">Mounting (File Systems - Storage)</a></p>
+<h2>Files (File Systems - File Management)</h2>
+<p>In the context of file management, a file is a named collection of data stored on a storage device such as a hard drive or SSD. It's the fundamental unit of data in a computer's file system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>File System</strong>: This is the logical structure used by the operating system to manage how files are stored and retrieved. Examples include FAT32, NTFS (used in Windows), ext4 (used in Linux), and HFS+ (used in macOS).</p>
+</li>
+<li>
+<p><strong>File Attributes</strong>: Each file has attributes that describe its properties. These include:</p>
+<ul>
+<li><strong>Name</strong>: A unique identifier within its directory.</li>
+<li><strong>Type</strong>: Defines the file's format and content (e.g., text, image, executable).</li>
+<li><strong>Size</strong>: The amount of storage the file occupies.</li>
+<li><strong>Location</strong>: The file's position on the storage device.</li>
+<li><strong>Timestamp</strong>: When the file was created, last modified, and last accessed.</li>
+<li><strong>Permissions</strong>: Rules governing who can read, write, or execute the file.</li>
+</ul>
+</li>
+<li>
+<p><strong>File Operations</strong>: File management involves various operations like:</p>
+<ul>
+<li><strong>Create</strong>: Making a new file.</li>
+<li><strong>Read</strong>: Accessing a file's content.</li>
+<li><strong>Write</strong>: Modifying a file's content.</li>
+<li><strong>Delete</strong>: Removing a file.</li>
+<li><strong>Rename</strong>: Changing a file's name.</li>
+<li><strong>Move/Copy</strong>: Changing a file's location or creating a duplicate.</li>
+</ul>
+</li>
+<li>
+<p><strong>Directory (Folder)</strong>: A collection of files and other directories. It helps organize files hierarchically.</p>
+</li>
+<li>
+<p><strong>Path</strong>: The location of a file in the directory hierarchy. For example, in the path &quot;C:\Users\User\Documents\Report.txt&quot;, &quot;Report.txt&quot; is the file, and &quot;C:\Users\User\Documents&quot; is the directory.</p>
+</li>
+</ol>
+<p>Effective file management helps keep data organized, secure, and easily accessible. It's a crucial aspect of using computers and operating systems.</p>
+<h2>Directories (File Systems - Partitioning)</h2>
+<p>In the context of partitioning storage, directories are a fundamental concept in file systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>File System</strong>: A file system is a logical structure used by the operating system to organize, manage, and store data on storage devices like hard disks, SSDs, or even USB drives. It's like a filing cabinet for your computer.</p>
+</li>
+<li>
+<p><strong>Partitioning</strong>: Partitioning is the process of dividing a physical storage device into smaller, logical units called partitions. Each partition can have its own file system and can be formatted and mounted independently. This allows you to organize your data, improve performance, and enhance security by isolating different types of data or applications.</p>
+</li>
+<li>
+<p><strong>Directories (Folders)</strong>: Within a file system, directories (also known as folders) are used to organize files hierarchically. They are containers that hold files and other directories. Here's how they work in the context of partitioning:</p>
+<ul>
+<li>
+<p><strong>Root Directory</strong>: Each partition has a root directory, which is the top-level directory. It's the starting point for navigating the file system on that partition. For example, in Linux, the root directory is <code>/</code>, and in Windows, it's <code>C:\</code> or <code>D:\</code>, depending on the drive letter assigned to the partition.</p>
+</li>
+<li>
+<p><strong>Subdirectories</strong>: Directories can contain other directories, creating a tree-like structure. These are called subdirectories or child directories. For instance, in <code>/home/user/documents</code>, <code>/home</code> is the parent directory, and <code>documents</code> is a subdirectory.</p>
+</li>
+<li>
+<p><strong>Files</strong>: Directories also contain files, which are the basic units of data storage. Files can be documents, images, executables, or any other type of data.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>So, in the context of partitioning, directories help organize the data within each partition, making it easier to manage and access. Each partition can have its own directory structure, allowing for better organization and isolation of data.</p>
+<p><a href="../../../Operating_Systems/File_Systems__Operating_Systems/Inodes__File_Systems_-_Operating_Systems/index.html">Inodes (File Systems - Operating Systems)</a></p>
+<h2>Block Devices (File Systems - Partitioning)</h2>
+<p>In the context of storage, a block device is a type of device that the operating system treats as if it were a physical storage device, such as a hard disk or SSD. It's called a &quot;block&quot; device because data is read or written in fixed-size blocks, typically 512 bytes or 4096 bytes in size.</p>
+<p>File systems and partitioning are closely related to block devices. Here's a brief explanation:</p>
+<ol>
+<li><strong>Partitioning</strong>: This is the process of dividing a physical storage device into smaller, logical units called partitions. Each partition is independent and can have its own file system and be mounted separately. For example, you might have one partition for the operating system and another for user data. Partitioning is done using tools like fdisk (for MBR) or parted (for GPT) in Linux, or Disk Management in Windows.</li>
+</ol>
+<p>Here's a simple example of partitioning a 100GB disk into two partitions:</p>
+<pre><code>   +-----------+-----------+
+   | Partition1| Partition2|
+   +-----------+-----------+
+   | 50GB      | 50GB      |
+   +-----------+-----------+
+</code></pre>
+<ol start="2">
+<li><strong>File Systems</strong>: A file system is a logical structure used to organize and manage data on a storage device. It defines how files are stored, named, and accessed. Examples include ext4, NTFS, and FAT32. After partitioning, each partition needs to be formatted with a file system before it can be used to store data.</li>
+</ol>
+<p>In the above example, you might format Partition1 with ext4 and Partition2 with NTFS.</p>
+<p>Here's how they relate to block devices:</p>
+<ul>
+<li>A block device is divided into partitions using partitioning tools.</li>
+<li>Each partition is then formatted with a file system using tools like mkfs (make file system) in Linux or Format in Windows.</li>
+<li>The operating system mounts these file systems to make them accessible to users and applications as directories (e.g., /home, /boot, C:).</li>
+</ul>
+<p>So, in essence, block devices are the physical storage units, partitioning divides them into logical units, and file systems organize and manage data within those logical units.</p>
+<h2>Superblocks</h2>
+<p>Superblocks are a fundamental concept in file systems, used to manage and organize data on storage devices like hard drives or SSDs. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: Superblocks are used to store metadata about the file system, such as the file system type, the size of the file system, the number of data blocks, and the location of the root directory. They also contain information about the free and used blocks on the disk.</p>
+</li>
+<li>
+<p><strong>Location</strong>: Superblocks are typically located at a fixed position on the disk, usually at the beginning, to make it easy for the operating system to find them when mounting the file system.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: The exact structure of a superblock varies depending on the file system type, but it generally includes:</p>
+<ul>
+<li>File system type and version.</li>
+<li>Block size and total number of blocks.</li>
+<li>Number of free blocks and a list of free block addresses.</li>
+<li>Location of the root directory.</li>
+<li>Checksum or other integrity checks to ensure the superblock's validity.</li>
+</ul>
+</li>
+<li>
+<p><strong>Importance</strong>: Superblocks play a crucial role in the functioning of a file system. They help the operating system understand the layout and status of the file system, allowing it to read, write, and manage files effectively. They also aid in error checking and recovery.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: Some file systems maintain backup superblocks to improve reliability. If the primary superblock becomes corrupted or inaccessible, the backup can be used to restore the file system.</p>
+</li>
+</ol>
+<p>In summary, superblocks are like the file system's control center, providing essential information that enables the operating system to interact with and manage the file system.</p>
+<h2>File Allocation Table (FAT)</h2>
+<p>The File Allocation Table (FAT) is a critical component of many file systems, particularly in the context of operating systems. It's a data structure used by the file system to keep track of where all the files are stored on a disk. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: FAT's primary purpose is to map the clusters on the disk to the files and directories stored on it. It helps the operating system locate the pieces of a file scattered across the disk, a process known as file fragmentation.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: The FAT is divided into entries, where each entry corresponds to a cluster on the disk. Each entry contains a value that indicates whether the cluster is in use or free, and if it's in use, which cluster comes next in the file.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are several versions of FAT, with FAT32 and exFAT being the most common today. FAT32 is used in older systems and has a maximum file size limit of 4GB, while exFAT is used in modern systems and has no such limit.</p>
+</li>
+<li>
+<p><strong>Location</strong>: The FAT is typically located near the beginning of the disk, along with the boot sector and other critical system information. This is to ensure that the system can access it quickly and reliably.</p>
+</li>
+<li>
+<p><strong>Usage</strong>: FAT is used in various operating systems, including Windows (for removable drives and older versions of the NTFS file system), macOS (for compatibility with Windows), and Linux (for compatibility with other systems).</p>
+</li>
+</ol>
+<p>In essence, the FAT is like a roadmap for the file system, guiding it to the correct locations on the disk where the files are stored.</p>
+<h2>Journaling (File Systems - Partitioning)</h2>
+<p>Journaling in the context of file systems and partitioning refers to a feature that keeps track of changes to be made to the file system in a journal or log before actually committing those changes to the disk. This is particularly useful in storage systems for several reasons:</p>
+<ol>
+<li>
+<p><strong>Data Integrity</strong>: If the system crashes or loses power during a write operation, the journal allows the file system to recover to a consistent state. This is because the changes are not immediately written to the disk, but are first recorded in the journal. After the journal entry is complete, the changes are then written to the disk.</p>
+</li>
+<li>
+<p><strong>Performance</strong>: Journaling can improve performance by reducing the number of disk writes. Instead of writing data and metadata simultaneously, which can be slow, the journaling file system writes metadata to the journal first, then writes the data. This can lead to faster write operations.</p>
+</li>
+<li>
+<p><strong>Data Safety</strong>: In case of a sudden power loss or system crash, the journal can be used to roll back any incomplete transactions, ensuring data consistency and preventing data loss.</p>
+</li>
+</ol>
+<p>In the context of partitioning, journaling is often used in conjunction with file systems like ext3, ext4, or Btrfs in Linux. When a partition is formatted with one of these file systems, the journaling feature can be enabled to provide these benefits. For example, when you format a partition with <code>mkfs.ext4 /dev/sda1</code>, the <code>-j</code> or <code>-E journal_dev</code> option can be used to enable journaling.</p>
+<p><a href="../../../Operating_Systems/File_Systems__Operating_Systems/FAT/index.html">FAT</a></p>
+<p><a href="../../File_Systems__Storage/NTFS__File_Systems_-_Storage/index.html">NTFS (File Systems - Storage)</a></p>
+<p><a href="../../../Operating_Systems/File_Systems__Operating_Systems/Ext4/index.html">Ext4</a></p>
+<h2>ZFS (File Systems - Partitioning)</h2>
+<p>ZFS is a combined file system and logical volume manager developed by Sun Microsystems (now owned by Oracle). It's known for its high data integrity, scalability, and advanced features. Here's a brief explanation of ZFS in the context of partitioning (storage):</p>
+<ol>
+<li>
+<p><strong>Pool Creation</strong>: In ZFS, instead of partitioning a disk like traditional file systems (e.g., ext4, NTFS), you create a storage pool. A pool is a collection of physical disks that ZFS manages as a single entity. You can add or remove disks from a pool dynamically, making it highly scalable.</p>
+</li>
+<li>
+<p><strong>Virtual Devices</strong>: Within a pool, you create virtual devices, which are similar to volumes or partitions in traditional systems. These virtual devices are called &quot;zvols&quot; and can be resized dynamically. Each zvol can be used as a block device for other operating systems or as a file system for ZFS.</p>
+</li>
+<li>
+<p><strong>Data Organization</strong>: ZFS organizes data into datasets, which are similar to directories in traditional file systems. Each dataset can have its own permissions, quotas, and snapshots. Datasets can be nested within other datasets to create a hierarchical structure.</p>
+</li>
+<li>
+<p><strong>Snapshots and Clones</strong>: ZFS allows you to create point-in-time snapshots of datasets and zvols. These snapshots are space-efficient and can be rolled back to if needed. You can also create clones, which are writable copies of a snapshot.</p>
+</li>
+<li>
+<p><strong>Data Deduplication and Compression</strong>: ZFS uses data deduplication to eliminate duplicate data within a pool, saving storage space. It also offers built-in compression to further reduce the amount of data stored.</p>
+</li>
+<li>
+<p><strong>RAID-Z and RAID-Z2</strong>: ZFS supports software RAID levels (RAID-Z and RAID-Z2) that provide data redundancy and protection against disk failures. These are similar to traditional RAID levels but with some unique features, like the ability to expand the RAID set by adding more disks.</p>
+</li>
+</ol>
+<p>Here's a simple example of creating a ZFS pool and a zvol:</p>
+<pre><code class="language-bash"># Create a pool named 'tank' using disks c and d
+zpool create tank c d
+
+# Create a zvol named 'data' in the 'tank' pool
+zvol create -v tank/data
+</code></pre>
+<p>In this context, partitioning refers to the process of dividing a physical disk into smaller, manageable units. In ZFS, this is done by creating virtual devices (zvols) within a storage pool, providing a more flexible and dynamic approach to storage management compared to traditional partitioning schemes.</p>
+<h2>LVM</h2>
+<p>LVM, or Logical Volume Manager, is a storage management system used in Linux that allows you to create, resize, and manage logical volumes (LVs) on top of physical volumes (PVs). Here's a brief explanation of how LVM partitioning works:</p>
+<ol>
+<li>
+<p><strong>Physical Volumes (PVs)</strong>: These are the actual physical storage devices or partitions that you want to manage with LVM. You can add or remove PVs from an LVM configuration as needed.</p>
+</li>
+<li>
+<p><strong>Volume Groups (VGs)</strong>: A volume group is a collection of one or more physical volumes that LVM manages as a single entity. You can create, delete, or extend volume groups as needed.</p>
+</li>
+<li>
+<p><strong>Logical Volumes (LVs)</strong>: Logical volumes are dynamic storage volumes created on top of volume groups. They can be resized, expanded, or shrunk as needed, and they can be used to create file systems or swap areas.</p>
+</li>
+</ol>
+<p>Here's a simple example of how you might create an LVM partition:</p>
+<ul>
+<li>First, create a physical volume on a partition or entire disk:</li>
+</ul>
+<pre><code>  pvcreate /dev/sdb
+</code></pre>
+<ul>
+<li>Next, create a volume group using the physical volume:</li>
+</ul>
+<pre><code>  vgcreate myvg /dev/sdb
+</code></pre>
+<ul>
+<li>Finally, create a logical volume within the volume group:</li>
+</ul>
+<pre><code>  lvcreate --size 10G --name mylv myvg
+</code></pre>
+<p>In this example, a 10GB logical volume named <code>mylv</code> is created within the volume group <code>myvg</code>, which is on top of the physical volume <code>/dev/sdb</code>. You can then format and mount this logical volume like any other partition.</p>
+<h2>RAID (File Systems - Partitioning)</h2>
+<p>RAID, which stands for Redundant Array of Independent Disks, is a data storage technology that combines multiple physical disks into a single logical unit to provide increased data reliability, performance, or both. In the context of partitioning (storage), RAID is used to create and manage multiple virtual disks (RAID sets) from a group of physical disks.</p>
+<p>Here are some key aspects of RAID in relation to partitioning:</p>
+<ol>
+<li>
+<p><strong>RAID Levels</strong>: Different RAID levels offer various combinations of data redundancy and performance. Some common RAID levels are:</p>
+<ul>
+<li><strong>RAID 0</strong>: Striping (no redundancy, improved performance)</li>
+<li><strong>RAID 1</strong>: Mirroring (full redundancy, slightly improved performance)</li>
+<li><strong>RAID 5</strong>: Striping with distributed parity (parity for redundancy, good performance)</li>
+<li><strong>RAID 6</strong>: Striping with double distributed parity (double parity for redundancy, good performance)</li>
+<li><strong>RAID 10 (or RAID 0+1)</strong>: Mirroring and striping (full redundancy, high performance)</li>
+</ul>
+</li>
+<li>
+<p><strong>Partitioning within RAID</strong>: When you create a RAID set, it appears as a single disk to the operating system. You can then partition this virtual disk just like you would a single physical disk. For example, you might create multiple partitions on a RAID 1 (mirrored) set to separate the operating system, user data, and swap space.</p>
+</li>
+<li>
+<p><strong>RAID and Disk Failure</strong>: In RAID setups, if one disk fails, data can often be reconstructed from the remaining disks, preventing data loss. This is why RAID is commonly used in critical systems where data integrity is paramount.</p>
+</li>
+<li>
+<p><strong>RAID and Performance</strong>: Depending on the RAID level, read and write operations can be distributed across multiple disks, improving performance. This is particularly useful in scenarios with high I/O demands, such as databases or file servers.</p>
+</li>
+</ol>
+<p>In summary, RAID is a way to combine multiple physical disks into a single logical unit, providing data redundancy, improved performance, or both. It's often used in conjunction with partitioning to manage and organize data on these virtual disks.</p>
+
+</body>
+</html>

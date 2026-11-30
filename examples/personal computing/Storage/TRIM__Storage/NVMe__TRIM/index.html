@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>NVMe (TRIM)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>NVMe (TRIM)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>NVMe (Non-Volatile Memory Express) is a high-speed, high-efficiency storage interface designed for solid-state drives (SSDs) and other non-volatile storage devices. It's an evolution of the traditional SATA interface, offering significantly improved performance, lower latency, and higher throughput.</p>
+<p>NVMe also supports a feature called TRIM, which is crucial for maintaining the performance and lifespan of SSDs. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>TRIM Command</strong>: TRIM is a command that allows an operating system (OS) to inform an SSD which blocks of data are no longer needed and can be wiped internally. This is important because SSDs have a finite number of program-erase cycles, and each time data is written or erased, a cycle is used.</p>
+</li>
+<li>
+<p><strong>Benefits of TRIM</strong>:</p>
+<ul>
+<li><strong>Performance</strong>: By allowing the SSD to manage its internal data more efficiently, TRIM helps maintain the drive's performance over time. Without TRIM, the SSD would need to search through all its blocks to find the ones that can be reused, leading to slower write speeds.</li>
+<li><strong>Lifespan</strong>: TRIM helps prolong the SSD's lifespan by reducing the number of program-erase cycles. It allows the SSD to reuse blocks of data more efficiently, preventing excessive wear and tear.</li>
+</ul>
+</li>
+<li>
+<p><strong>TRIM and the OS</strong>: Modern operating systems like Windows, macOS, and Linux support TRIM. When you delete a file, the OS sends a TRIM command to the SSD, marking the data as no longer needed. However, this only works if TRIM is enabled and supported by the SSD.</p>
+</li>
+</ol>
+<p>In summary, NVMe TRIM is a feature that helps maintain the performance and lifespan of SSDs by allowing the OS to inform the drive which data blocks are no longer needed, enabling the SSD to manage its internal data more efficiently.</p>
+<h2>TRIM Command</h2>
+<p>The TRIM command, also known as TRIM (Storage), is a feature used in solid-state drives (SSDs) to improve their performance and lifespan. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: TRIM allows the operating system (OS) to inform the SSD which blocks of data are no longer needed and can be wiped internally. This is important because SSDs have a limited number of program-erase cycles, and unnecessary data can consume these cycles, reducing the drive's lifespan.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: When you delete a file, the OS marks the data as &quot;ineligible&quot; for read. However, the data remains on the SSD until it's overwritten. TRIM tells the SSD to overwrite these blocks immediately, freeing up space and preventing unnecessary wear.</p>
+</li>
+<li>
+<p><strong>Enablement</strong>: TRIM is enabled by default in modern operating systems like Windows, macOS, and Linux. However, it's crucial to ensure it's enabled, especially when moving from a mechanical hard drive to an SSD.</p>
+</li>
+<li>
+<p><strong>Benefits</strong>: Enabling TRIM can lead to several benefits, including:</p>
+<ul>
+<li>Improved performance: TRIM helps maintain optimal write performance by keeping the SSD's internal garbage collection process efficient.</li>
+<li>Better lifespan: By reducing unnecessary write cycles, TRIM helps extend the life of your SSD.</li>
+<li>Faster deletion: TRIM allows deleted data to be removed instantly, making the deletion process faster.</li>
+</ul>
+</li>
+</ol>
+<h2>Flash Wear</h2>
+<p>Flash Wear, also known as TRIM (for SATA) or UNMAP (for NVMe), is a feature that helps manage and prolong the lifespan of solid-state drives (SSDs). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Wear Leveling</strong>: SSDs have a limited number of program-erase cycles for each cell. When data is deleted or rewritten, the SSD needs to mark the space as erasable. This is where TRIM/UNMAP comes in.</p>
+</li>
+<li>
+<p><strong>TRIM (SATA)</strong>: TRIM is a command used by the host (like your computer) to inform the SSD which blocks of data are no longer needed and can be wiped internally. This allows the SSD to perform its own wear leveling more effectively, improving performance and extending the drive's lifespan.</p>
+</li>
+<li>
+<p><strong>UNMAP (NVMe)</strong>: Similar to TRIM, UNMAP is a command used in NVMe drives to tell the drive which blocks of data can be freed up. It's more efficient and flexible than TRIM, as it can handle larger amounts of data and is more suitable for enterprise and data center environments.</p>
+</li>
+<li>
+<p><strong>Benefits</strong>: Enabling TRIM or UNMAP can lead to better performance, as the SSD can use its resources more efficiently. It also helps maintain the drive's write endurance, extending its lifespan.</p>
+</li>
+<li>
+<p><strong>Enablement</strong>: TRIM is usually enabled by default in modern operating systems, but it's a good idea to check if it's enabled on your system. UNMAP is typically enabled in enterprise environments.</p>
+</li>
+</ol>
+<h2>Garbage Collection (NVMe - TRIM)</h2>
+<p>Garbage Collection (GC) in the context of TRIM (Storage), specifically for NVMe drives, refers to a process that helps manage and optimize the performance of solid-state drives (SSDs). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>TRIM</strong>: TRIM is a command that allows an operating system to inform an SSD which blocks of data are no longer needed and can be wiped internally. This is important because SSDs have a limited number of program-erase cycles, and writing new data to a block that already contains data (a process called &quot;overwriting&quot;) requires erasing the old data first, which consumes additional cycles.</p>
+</li>
+<li>
+<p><strong>Garbage Collection (GC)</strong>: When TRIM is enabled, the SSD's controller uses the received TRIM commands to mark the unneeded data blocks for deletion. However, it doesn't immediately erase these blocks. Instead, it keeps track of them and groups them together in a process called &quot;garbage collection&quot;. This is done to minimize the number of erase operations and thus prolong the SSD's lifespan.</p>
+</li>
+<li>
+<p><strong>NVMe and TRIM</strong>: NVMe (Non-Volatile Memory Express) is a high-speed interface and communication protocol for accessing solid-state storage media. NVMe drives support the TRIM command, allowing the operating system to manage SSD wear and tear more effectively. When TRIM is enabled, the NVMe drive's controller can efficiently perform garbage collection in the background, ensuring optimal performance and extending the drive's lifespan.</p>
+</li>
+</ol>
+<p>In summary, Garbage Collection in the context of TRIM for NVMe drives is a process that helps manage and optimize SSD performance by efficiently handling unneeded data blocks, reducing wear and tear, and maintaining the drive's speed and reliability.</p>
+<h2>Over-Provisioning (TRIM - SSDs)</h2>
+<p>Over-provisioning (OP) in the context of Solid State Drives (SSDs) is a technique used to improve performance, endurance, and data reliability. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Reserved Space</strong>: Over-provisioning involves setting aside a portion of the SSD's total storage capacity that is not available for user data. This reserved space is used by the SSD's controller for various purposes.</p>
+</li>
+<li>
+<p><strong>TRIM Command</strong>: TRIM is a command used by the operating system (OS) to inform the SSD which blocks of data are no longer needed and can be wiped internally. This allows the SSD to manage its internal resources more efficiently. Over-provisioning provides additional blocks that can be used to satisfy TRIM commands, improving the SSD's performance over time.</p>
+</li>
+<li>
+<p><strong>Wear Leveling</strong>: SSDs have a limited number of program-erase cycles before they start to degrade. Over-provisioning helps in wear leveling, a process where the SSD's controller spreads out the wear evenly across the entire storage area, including the reserved space. This extends the SSD's lifespan.</p>
+</li>
+<li>
+<p><strong>Garbage Collection</strong>: SSDs use a process called garbage collection to reclaim blocks of data that are no longer needed. Over-provisioning provides additional blocks that can be used for garbage collection, improving the SSD's performance.</p>
+</li>
+<li>
+<p><strong>Error Correction</strong>: The reserved space can also be used to store error correction codes, further improving data reliability.</p>
+</li>
+</ol>
+<p>In summary, over-provisioning is a beneficial feature in SSDs that helps maintain performance, extends the SSD's lifespan, and improves data reliability. It's an important consideration when choosing an SSD, as higher over-provisioning ratios typically indicate better performance and endurance.</p>
+<h2>Namespace</h2>
+<p>In the context of Azure Storage, a Namespace is a container for your data objects, similar to a folder in a file system. It's the first level of organization in Azure Storage. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: A Namespace is used to group and organize your storage accounts. It's the top-level container for your data, and it's the first part of the URI used to address your data.</p>
+</li>
+<li>
+<p><strong>Structure</strong>: A Namespace is part of the URI structure for your storage account. For example, in the URI <code>https://myaccount.blob.core.windows.net/mycontainer</code>, <code>myaccount</code> is the Namespace (or storage account name).</p>
+</li>
+<li>
+<p><strong>TRIM (Storage)</strong>: TRIM is a command used to remove data from a storage account. When you TRIM a Namespace, you're essentially deleting the entire storage account and all its data. This is a permanent action and cannot be undone.</p>
+</li>
+</ol>
+<p>So, in simple terms, a Namespace in Azure Storage is like a folder that contains all your data, and TRIM is a command used to delete that folder and all its contents.</p>
+<h2>LBA</h2>
+<p>LBA, or Logical Block Addressing, is a method used in computer storage systems to identify and locate data on storage devices like hard disks, SSDs, and others. It's a way of addressing data blocks on these devices, which are typically organized into a grid of blocks.</p>
+<p>TRIM, on the other hand, is a command used in storage systems, particularly with SSDs (Solid State Drives). It's part of the ATA (Advanced Technology Attachment) command set. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>TRIM Command</strong>: When you delete a file on an SSD, the space it occupied isn't immediately reusable. The SSD's controller marks the space as available, but the data is still there until it's overwritten. This can lead to performance degradation over time.</p>
+</li>
+<li>
+<p><strong>TRIM's Role</strong>: The TRIM command solves this issue. When a file is deleted, the SSD's controller sends a TRIM command to the firmware, which then marks the blocks as empty and ready for reuse. This allows the SSD to perform at its peak speed and efficiency.</p>
+</li>
+<li>
+<p><strong>Enabling TRIM</strong>: To ensure TRIM is enabled, you need to check your operating system's settings. It's enabled by default in modern versions of Windows, macOS, and Linux. If it's not enabled, you can manually enable it to maintain your SSD's performance and longevity.</p>
+</li>
+</ol>
+<h2>Endurance (NVMe - TRIM)</h2>
+<p>TRIM is a command used in storage systems, particularly in solid-state drives (SSDs), to inform the drive which blocks of data are no longer needed and can be wiped internally. This is important because SSDs have a limited number of program-erase cycles, and each time you delete a file, the SSD has to perform additional work to mark the data as invalid. TRIM helps to optimize this process by allowing the SSD to reclaim blocks of data that are no longer in use, improving performance and extending the lifespan of the drive.</p>
+<p>In the context of NVMe (Non-Volatile Memory Express), TRIM works similarly to how it does in SATA-based SSDs. NVMe is a high-speed, high-performance interface designed for SSDs, and it supports the TRIM command to help manage and optimize SSD performance. When you delete a file on an NVMe SSD, the operating system sends a TRIM command to the drive, telling it to free up the space occupied by that file. This allows the SSD to perform garbage collection more efficiently, improving overall performance and ensuring that the drive remains reliable over time.</p>
+<p>In summary, TRIM is a crucial command for maintaining the health and performance of SSDs, and NVMe SSDs benefit from TRIM just like their SATA-based counterparts.</p>
+<h2>Performance (NVMe - TRIM)</h2>
+<p>TRIM is a command used in storage systems to inform the flash memory that blocks of data are no longer needed and can be wiped internally. This is particularly important for Solid State Drives (SSDs) and NVMe (Non-Volatile Memory Express) drives, as they have limited write cycles and can degrade over time if not managed properly.</p>
+<p>When you delete a file on an SSD or NVMe drive, the operating system marks the space as available, but the data remains on the drive until it's overwritten. TRIM allows the drive to reclaim this space immediately, ensuring that the drive remains performant and extends its lifespan.</p>
+<p>In the context of NVMe, TRIM is supported and used in a similar way to SSDs. NVMe drives can benefit from TRIM as it helps to maintain optimal performance by preventing the drive from becoming full of invalid data that can't be reused. To ensure TRIM is enabled on your NVMe drive, you can check your operating system's documentation or use tools like <code>fstrim</code> on Linux or <code>Optimize-Drive</code> in Windows.</p>
+<h2>NVMe-oF (Controller Types)</h2>
+<p>NVMe-oF (NVMe over Fabrics) is a protocol that allows NVMe storage devices to be accessed over a network, extending the benefits of NVMe's high-speed, low-latency performance to shared storage environments. In the context of RAID (Redundant Array of Independent Disks), NVMe-oF can be used with different controller types to create shared NVMe storage solutions. Here are the main controller types:</p>
+<ol>
+<li>
+<p><strong>Target Controller (TC)</strong>: This is the most common type used in NVMe-oF RAID setups. A target controller presents NVMe namespaces (similar to LUNs in SCSI) over a network, allowing hosts to access them as if they were local NVMe devices. Target controllers can be hardware-based (like those found in NVMe-oF switches or appliances) or software-based (running on a standard server).</p>
+</li>
+<li>
+<p><strong>Initiator Controller (IC)</strong>: Initiator controllers are found on the host side and are responsible for sending NVMe commands over the network to the target controller. They present the NVMe-oF namespace as a local NVMe device to the operating system and applications.</p>
+</li>
+<li>
+<p><strong>Hybrid Controller</strong>: Some controllers combine the functionality of both target and initiator controllers. These controllers can present local NVMe devices as targets over the network while also acting as initiators to connect to remote NVMe-oF targets.</p>
+</li>
+</ol>
+<p>In a RAID context, multiple NVMe-oF targets can be combined using software or hardware RAID controllers to create RAID arrays, providing data redundancy and improved performance. For example, you could have:</p>
+<ul>
+<li>A software RAID controller running on a server that manages an NVMe-oF RAID 1 (mirroring) or RAID 5 (striping with parity) setup between multiple NVMe-oF targets.</li>
+<li>A hardware RAID controller in an NVMe-oF switch or appliance that manages the RAID array and presents it as a single NVMe-oF target to initiators.</li>
+</ul>
+<p>NVMe-oF controllers enable flexible, high-performance shared storage solutions for use cases like virtualization, databases, and big data processing. They allow for better scalability and easier management compared to traditional SCSI-based storage solutions.</p>
+
+</body>
+</html>

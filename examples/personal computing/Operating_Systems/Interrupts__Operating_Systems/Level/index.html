@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Level</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Level</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, &quot;Level&quot; often refers to the level of abstraction or the layer in the system's architecture. Here are three common levels in operating systems:</p>
+<ol>
+<li>
+<p><strong>Kernel Level (0):</strong></p>
+<ul>
+<li>This is the lowest level, closest to the hardware.</li>
+<li>It manages system resources like CPU, memory, and I/O devices.</li>
+<li>Examples: Windows Kernel, Linux Kernel, macOS Kernel.</li>
+</ul>
+</li>
+<li>
+<p><strong>Shell Level (1):</strong></p>
+<ul>
+<li>The shell is the user interface to the operating system.</li>
+<li>It provides a command-line interface (CLI) or graphical user interface (GUI) for users to interact with the system.</li>
+<li>Examples: Command Prompt (cmd) in Windows, Terminal in macOS, Bash in Linux.</li>
+</ul>
+</li>
+<li>
+<p><strong>Application Level (2):</strong></p>
+<ul>
+<li>This is the highest level where user applications run.</li>
+<li>Applications can be anything from web browsers to games, and they rely on the services provided by the lower levels.</li>
+<li>Examples: Google Chrome, Microsoft Word, Steam.</li>
+</ul>
+</li>
+</ol>
+<h2>Process (Hierarchy)</h2>
+<p>In the context of file systems in operating systems, a process hierarchy, also known as a process tree, is a tree-like structure that represents the parent-child relationship between processes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Root Process (init/Idle)</strong>: The root of the process hierarchy is the init or idle process, which is the first process started by the operating system during bootstrapping. It has a process ID (PID) of 0 and is responsible for managing other processes.</p>
+</li>
+<li>
+<p><strong>Parent-Child Relationship</strong>: Each process in the hierarchy can create new processes, which become its children. These children can, in turn, create their own children, forming a tree-like structure. The parent process is responsible for managing its child processes, including their creation, termination, and resource allocation.</p>
+</li>
+<li>
+<p><strong>Process Groups and Sessions</strong>: Related processes can be grouped together into process groups, and these groups can be further organized into sessions. This helps in managing processes that are related to a specific user activity or task.</p>
+</li>
+<li>
+<p><strong>Process Hierarchy Example</strong>: Consider a simple web browsing session. The web browser process is a child of the init process. When you open a new tab, a new process is created as a child of the browser process. If you play a video, another process is created as a child of the tab process. This forms a hierarchy where each process is a child of its parent, and they all share resources and communicate with each other through inter-process communication (IPC) mechanisms.</p>
+</li>
+</ol>
+<p>Understanding the process hierarchy is crucial for system management tasks like process monitoring, debugging, and resource allocation, as it provides a clear view of how processes are related to each other and how they interact.</p>
+<h2>Thread (Context Switching - Threads)</h2>
+<p>In the context of operating systems, a thread is a lightweight process within another process. Here's a brief explanation of threads, focusing on context switching:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: A thread is a unit of execution within a process. It has its own stack, local variables, and program counter, but it shares the same memory space (heap and global variables) with other threads in the same process.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When a thread is executing, the CPU is said to be in that thread's context. Context switching is the process of saving the current thread's context (CPU registers, program counter, etc.) and loading the context of another thread, so that the other thread can start or resume execution. This is done by the operating system's scheduler.</p>
+</li>
+<li>
+<p><strong>Why Context Switching Matters</strong>: Context switching is important for several reasons:</p>
+<ul>
+<li><strong>Multitasking</strong>: It allows multiple threads (and processes) to share a single CPU, giving the illusion that they are running concurrently.</li>
+<li><strong>Responsiveness</strong>: In user interfaces, context switching allows the system to respond to user inputs even when a thread is busy performing a long operation.</li>
+<li><strong>Resource Sharing</strong>: Threads within the same process can share resources, reducing overhead compared to processes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching Overhead</strong>: While context switching allows for multitasking, it's not free. Each context switch involves saving and restoring the context, which takes time and CPU cycles. Too many context switches can lead to performance degradation.</p>
+</li>
+</ol>
+<p>Here's a simple example of context switching:</p>
+<ul>
+<li>Thread A is running and makes a system call (e.g., waiting for I/O).</li>
+<li>The OS saves Thread A's context and puts it in a waiting queue.</li>
+<li>The OS selects another runnable thread, say Thread B, and loads its context.</li>
+<li>Thread B starts running.</li>
+<li>When Thread A's I/O operation completes, the OS puts it back in the runnable state and schedules it to run again, loading its context and saving Thread B's context.</li>
+</ul>
+<p>This cycle repeats, allowing multiple threads to share a single CPU.</p>
+<h2>Scheduling (Level)</h2>
+<p>In the context of operating systems and interrupts, scheduling refers to the process of managing and deciding which process or task should run at a given moment. When it comes to interrupts, scheduling is particularly important because interrupts are asynchronous events that can occur at any time, potentially disrupting the current process.</p>
+<p>Here's a brief explanation of scheduling in relation to interrupts:</p>
+<ol>
+<li>
+<p><strong>Interrupt Request (IRQ)</strong>: An interrupt is initiated when a hardware device (like a keyboard, mouse, or timer) sends an IRQ to the processor. This IRQ is a signal that an event has occurred and the processor should handle it.</p>
+</li>
+<li>
+<p><strong>Interrupt Controller</strong>: The interrupt controller is a hardware component that manages IRQs. It receives IRQs from devices, prioritizes them if necessary, and sends them to the processor.</p>
+</li>
+<li>
+<p><strong>Interrupt Service Routine (ISR)</strong>: When the processor receives an IRQ, it temporarily stops the current process (saving its state) and starts executing the ISR, which is a specific piece of code designed to handle the interrupt. The ISR is part of the device driver for the interrupting device.</p>
+</li>
+<li>
+<p><strong>Interrupt Scheduling</strong>: Since multiple interrupts can occur simultaneously or in rapid succession, the operating system needs to schedule which ISR to run and in what order. This is done using an interrupt descriptor table (IDT) in the CPU, which maps interrupt vectors to their corresponding ISRs.</p>
+</li>
+<li>
+<p><strong>Interrupt Nesting</strong>: Interrupts can be nested, meaning an interrupt can occur while another is being serviced. The OS must manage this to prevent infinite recursion or deadlock. It does this by keeping track of the interrupt nesting level and ensuring that the current interrupt is at a higher priority than any pending interrupts.</p>
+</li>
+<li>
+<p><strong>Interrupt Latency</strong>: The time taken from an interrupt occurring to the start of its ISR is called interrupt latency. Minimizing this latency is crucial for real-time systems.</p>
+</li>
+</ol>
+<p>In summary, scheduling in the context of interrupts is about managing the order and priority of interrupt service routines to ensure efficient and fair handling of asynchronous hardware events.</p>
+<h2>Concurrency (Synchronization - Threads)</h2>
+<p>In the context of operating systems and threads, concurrency and synchronization are crucial concepts that allow multiple threads to execute simultaneously while sharing resources and data. Here's a brief explanation:</p>
+<ol>
+<li><strong>Concurrency</strong>: This is a property of systems in which several processes or threads can start, interact with each other, and proceed independently. In the context of threads, concurrency refers to the ability of multiple threads to run at the same time within a single process. This is achieved by time-sharing, where the operating system rapidly switches between threads, giving the illusion that they are running simultaneously.</li>
+</ol>
+<p>Key aspects of concurrency include:</p>
+<pre><code>- **Thread creation**: A process can create multiple threads to perform different tasks concurrently.
+- **Resource sharing**: Threads within the same process share resources like memory, which can lead to data inconsistency if not managed properly.
+- **Non-deterministic behavior**: Due to the unpredictable nature of thread scheduling, the order in which threads execute can vary, leading to non-deterministic behavior.
+</code></pre>
+<ol start="2">
+<li><strong>Synchronization</strong>: Since threads share resources and run concurrently, it's crucial to ensure that they access and modify shared data in a controlled manner to avoid inconsistencies and errors. This is where synchronization comes into play. Synchronization mechanisms allow threads to coordinate their actions and ensure data consistency.</li>
+</ol>
+<p>Common synchronization techniques include:</p>
+<pre><code>- **Mutual exclusion**: Ensuring that only one thread can access a shared resource at a time. This is typically achieved using locks or mutexes.
+- **Condition variables**: Allowing threads to wait for a specific condition to be met before proceeding. This is useful for implementing producer-consumer patterns and other similar scenarios.
+- **Semaphores**: Providing a more general synchronization mechanism that can control access to multiple instances of a resource.
+- **Monitors**: High-level synchronization constructs that combine mutual exclusion and condition variables to provide a safe and convenient way to synchronize threads.
+</code></pre>
+<p>In summary, concurrency enables multiple threads to run simultaneously within a process, while synchronization ensures that these threads access and modify shared data in a controlled and consistent manner, preventing race conditions and other concurrency-related issues.</p>
+<p><a href="../../Threads__Operating_Systems/Synchronization__Threads/index.html">Synchronization (Threads)</a></p>
+<h2>Deadlock (Race Condition)</h2>
+<p>In the context of threads in operating systems, a deadlock and a race condition are both concurrency-related issues, but they manifest differently. Let's briefly explain each:</p>
+<ol>
+<li><strong>Race Condition</strong>: This occurs when two or more threads can access and manipulate shared data concurrently, and the final result depends on the interleaving of their actions. Race conditions can lead to unpredictable and incorrect results, often referred to as &quot;non-deterministic&quot; behavior. Here's a simple example:</li>
+</ol>
+<pre><code class="language-python">   # Thread 1
+   balance = 100
+   Thread1: balance -= 50
+   Thread2: balance -= 50
+</code></pre>
+<p>If both threads run concurrently, the final balance could be either 0 (if Thread1 runs first) or -50 (if Thread2 runs first). The correct behavior would be a final balance of 0, but due to the race condition, this is not guaranteed.</p>
+<ol start="2">
+<li>
+<p><strong>Deadlock</strong>: A deadlock occurs when two or more threads are blocked forever, waiting for each other to release resources. Here's a classic example of a deadlock involving two threads and two resources (A and B):</p>
+<ul>
+<li>Thread 1 holds resource A and is waiting for resource B.</li>
+<li>Thread 2 holds resource B and is waiting for resource A.</li>
+</ul>
+</li>
+</ol>
+<p>Both threads are blocked and cannot proceed, leading to a deadlock. Here's a simple representation:</p>
+<pre><code>   Thread 1: Hold(A), Wait(B)
+   Thread 2: Hold(B), Wait(A)
+</code></pre>
+<p>To prevent deadlocks, operating systems use strategies like resource ordering (e.g., always request resources in the same order) or deadlock avoidance algorithms (e.g., Banker's algorithm).</p>
+<p>In summary, while both race conditions and deadlocks are concurrency issues, a race condition leads to unpredictable results due to concurrent access to shared data, while a deadlock occurs when threads are blocked waiting for each other to release resources.</p>
+<h2>Memory Management (Level)</h2>
+<p>In the context of operating systems and interrupts, memory management is a crucial aspect that ensures efficient and secure usage of a computer's memory. Here's a brief explanation of memory management in relation to interrupts:</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: Interrupts are signals sent by hardware or software to the processor, indicating an event that needs immediate attention. This could be a keyboard press, a network packet arrival, or a timer tick. When an interrupt occurs, the CPU temporarily stops its current task and switches to the interrupt handler, a piece of code designed to deal with the interrupt.</p>
+</li>
+<li>
+<p><strong>Memory Management Unit (MMU)</strong>: The MMU is a hardware component that manages the memory of a computer. It translates virtual addresses (used by processes) into physical addresses (used by hardware) and performs other memory-related tasks.</p>
+</li>
+<li>
+<p><strong>Memory Management in Interrupts</strong>: When an interrupt occurs, the CPU needs to save its current state (including the program counter, processor status, and registers) to the stack or a special-purpose control block called a Task State Segment (TSS). This is because the interrupt handler might need to use these registers, and the CPU needs to return to the correct point in the interrupted process once the interrupt is handled.</p>
+<ul>
+<li>
+<p><strong>Stack</strong>: The stack is a Last-In-First-Out (LIFO) data structure used for temporary storage. When an interrupt occurs, the CPU pushes its current state onto the stack. When the interrupt is handled, the CPU pops its state back from the stack, allowing it to resume where it left off.</p>
+</li>
+<li>
+<p><strong>Task State Segment (TSS)</strong>: In some operating systems, like early versions of Windows, the TSS is used instead of the stack. The TSS contains information about the state of a task (process) and is used to save and restore the context of a process when an interrupt occurs.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Memory Protection</strong>: Memory management also involves protecting memory from unauthorized access. When an interrupt occurs, the interrupt handler should only be able to access memory that it's supposed to. The MMU ensures this by using page tables to map virtual addresses to physical addresses, and by setting access permissions for each page of memory.</p>
+</li>
+</ol>
+<p>In summary, memory management in the context of interrupts involves saving and restoring the CPU's state, protecting memory from unauthorized access, and ensuring that the interrupt handler can only access memory it's supposed to. This is crucial for maintaining system stability, security, and efficiency.</p>
+<h2>File Systems (Level)</h2>
+<p>In the context of operating systems and interrupts, a file system's level refers to the layer in the system call hierarchy that handles file-related operations. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>User Level (User Mode)</strong>: This is the level where most application software runs. In this level, file operations are performed using system calls, which are requests made by user processes to the operating system's kernel. Examples include <code>open</code>, <code>read</code>, <code>write</code>, <code>close</code>, etc. These system calls are handled by the file system at the next level.</p>
+</li>
+<li>
+<p><strong>Kernel Level (Kernel Mode)</strong>: The kernel is the core of the operating system that manages system resources and facilitates communication between hardware and software. When a user-level process makes a system call for a file operation, the kernel takes control and switches to kernel mode. The file system, which is a part of the kernel, then processes the request.</p>
+<ul>
+<li>
+<p><strong>File System Level</strong>: Within the kernel, the file system is responsible for managing and organizing files on storage devices. It maintains metadata about files (like their names, sizes, locations, permissions, etc.) and handles operations like creating, reading, writing, deleting, and moving files. It also manages directories and handles file sharing and access control.</p>
+</li>
+<li>
+<p><strong>Device Driver Level</strong>: Below the file system, there's the device driver level. Device drivers are software components that manage specific hardware devices, such as hard disks or SSDs. They handle low-level operations like reading and writing data to the physical storage medium.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>So, in the context of interrupts, when a process needs to perform a file operation, it makes a system call, which causes an interrupt. The CPU then switches to kernel mode, and the file system processes the request. If the request involves reading or writing data, the file system interacts with the device driver to perform the actual I/O operation on the storage device.</p>
+<h2>I/O Operations (Level)</h2>
+<p>In the context of operating systems and interrupts, I/O (Input/Output) operations are those that involve data transfer between a device (like a keyboard, mouse, or disk drive) and the main memory of a computer. Here's a brief explanation of I/O operations in relation to interrupts:</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: An interrupt is a signal to the processor emitted by a hardware or software event, indicating an event that needs immediate attention. In the case of I/O operations, interrupts are used to notify the processor that an I/O device has completed an operation or needs service.</p>
+</li>
+<li>
+<p><strong>I/O Operations and Interrupts</strong>: When an I/O operation is initiated, the processor sets up the data transfer and then continues executing other tasks. The I/O device, once it has completed its part of the operation, generates an interrupt signal. Here's a simplified breakdown:</p>
+<ul>
+<li>
+<p><strong>Device Initiated I/O</strong>: The device sends a request to the processor to start an I/O operation. The processor sets up the operation and then returns to its current task.</p>
+</li>
+<li>
+<p><strong>Interrupt</strong>: Once the device has completed its part of the operation, it sends an interrupt signal to the processor. This interrupt is a request for the processor to stop its current task and handle the I/O device's request.</p>
+</li>
+<li>
+<p><strong>Interrupt Service Routine (ISR)</strong>: The processor temporarily stops its current task and starts executing the ISR, which is a specific piece of code designed to handle the interrupt. The ISR completes the I/O operation, updates any necessary data structures, and then returns control to the processor.</p>
+</li>
+<li>
+<p><strong>Return to Normal Operation</strong>: The processor resumes its previous task or moves on to the next one in its queue.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>This process allows the processor to handle multiple I/O operations concurrently, as it can switch between tasks while waiting for I/O devices to complete their part of the operation. This is a key aspect of how operating systems manage I/O operations efficiently.</p>
+<h2>Device Drivers (Level)</h2>
+<p>In the context of operating systems and interrupts, a device driver's level refers to the privilege level at which the device driver operates. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Privilege Levels</strong>: Modern operating systems use a concept called privilege levels or rings to control the access rights of different software components. The most common is a two-level model:</p>
+<ul>
+<li><strong>Ring 0 (Kernel Mode)</strong>: The highest privilege level where the operating system kernel and device drivers run. They have full access to the hardware and can perform any operation.</li>
+<li><strong>Ring 3 (User Mode)</strong>: The lowest privilege level where user applications run. They have limited access to the hardware and can only perform operations allowed by the operating system.</li>
+</ul>
+</li>
+<li>
+<p><strong>Device Drivers and Interrupts</strong>: Device drivers often run in Ring 0 because they need to interact directly with hardware to manage devices like keyboards, mice, network interfaces, etc. When a device needs attention (e.g., a packet arrives at the network interface), it generates an interrupt signal to the CPU.</p>
+</li>
+<li>
+<p><strong>Interrupt Handling</strong>: The CPU temporarily stops its current task, saves its state, and switches to the device driver's code in Ring 0 to handle the interrupt. The device driver then services the device, handles the interrupt, and restores the CPU's state before returning control to the original task.</p>
+</li>
+</ol>
+<p>So, in the context of interrupts, the device driver's level refers to its ability to run in Ring 0, allowing it to handle hardware interrupts and manage devices efficiently and securely.</p>
+
+</body>
+</html>

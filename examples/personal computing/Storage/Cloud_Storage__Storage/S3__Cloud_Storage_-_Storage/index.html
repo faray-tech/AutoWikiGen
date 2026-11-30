@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S3 (Cloud Storage - Storage)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>S3 (Cloud Storage - Storage)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Amazon Simple Storage Service (Amazon S3) is a scalable, high-speed, web-based cloud storage service provided by Amazon Web Services (AWS). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Object Storage</strong>: S3 stores data as objects (files and their metadata) in buckets, which are similar to folders. Each object is stored as a separate entity, making it easy to manage and retrieve individual files.</p>
+</li>
+<li>
+<p><strong>Scalability</strong>: S3 is designed to scale automatically to meet your storage needs. You can store and retrieve any amount of data at any time, from anywhere on the web.</p>
+</li>
+<li>
+<p><strong>Accessibility</strong>: Data stored in S3 can be made accessible to anyone on the internet via a URL, or kept private with access controls. This makes it useful for serving static websites, storing and retrieving any amount of data for archiving, or distributing large objects to users via a simple URL.</p>
+</li>
+<li>
+<p><strong>Durability and Availability</strong>: S3 is designed for 99.999999999% (11 9's) of durability, meaning that you can store your data with a high level of confidence that it will be available when you need it. It also provides high availability with multiple copies of data across different facilities and locations.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: S3 is commonly used for:</p>
+<ul>
+<li>Website hosting and serving static content (images, videos, etc.)</li>
+<li>Data backup and archiving</li>
+<li>Data lakes for big data analytics</li>
+<li>Application data storage and retrieval</li>
+<li>Media storage and distribution (e.g., for video streaming services)</li>
+</ul>
+</li>
+<li>
+<p><strong>Pricing</strong>: S3 offers different storage classes (Standard, Intelligent-Tiering, One Zone-IA, IA, Glacier, etc.) to optimize costs based on how frequently you access your data. You only pay for the storage you use, with no upfront costs or long-term commitments.</p>
+</li>
+</ol>
+<p>In summary, Amazon S3 is a flexible, scalable, and reliable cloud storage service that can be used for a wide range of use cases, from serving static websites to storing and retrieving large amounts of data for archiving or analysis.</p>
+<h2>Buckets (S3)</h2>
+<p>In the context of Amazon Simple Storage Service (S3), a &quot;bucket&quot; is the fundamental container for storing objects (files and their metadata) in the cloud. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Bucket Name</strong>: Each bucket has a unique name that you specify when you create it. This name must be globally unique across all existing bucket names in Amazon S3.</p>
+</li>
+<li>
+<p><strong>Bucket Location</strong>: You specify the geographic location where you want to create the bucket. This location determines the Amazon S3 region where the bucket and its contents are stored.</p>
+</li>
+<li>
+<p><strong>Bucket Contents</strong>: A bucket can contain zero or more objects (files and their metadata). Each object is identified by a unique key (name) within the bucket.</p>
+</li>
+<li>
+<p><strong>Bucket Permissions</strong>: You can set permissions at the bucket level to control access to the bucket and its contents. You can make a bucket private or public, and you can grant or deny access to specific AWS accounts or IAM users.</p>
+</li>
+<li>
+<p><strong>Bucket Policies and Access Control Lists (ACLs)</strong>: You can use bucket policies and ACLs to define access control for your bucket and its contents. This helps you manage who can access your data and what actions they can perform.</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: By default, S3 stores all versions of an object (every time you upload or modify an object), and you can enable versioning for a bucket to keep multiple versions of an object.</p>
+</li>
+</ol>
+<p>In summary, a bucket in Amazon S3 is like a folder in a traditional file system, where you store your data (objects) and can control access to that data using permissions and policies.</p>
+<h2>Objects (S3)</h2>
+<p>In the context of Cloud Storage, specifically Amazon S3 (Simple Storage Service), an Object is a fundamental unit of data stored in S3. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Data Unit</strong>: An Object is the basic data unit stored in S3. It consists of:</p>
+<ul>
+<li><strong>Data</strong>: The actual content of the file or data you want to store.</li>
+<li><strong>Key</strong>: A unique identifier for the Object within a Bucket. It's similar to a file path and name on a local file system.</li>
+<li><strong>Metadata</strong>: Data about the Object, such as its size, content type, last modified date, etc.</li>
+<li><strong>Storage Class</strong>: The type of storage used for the Object, like Standard, Intelligent-Tiering, One Zone-IA, etc.</li>
+</ul>
+</li>
+<li>
+<p><strong>Bucket</strong>: Objects are stored in Buckets, which are like containers for Objects. Each Object within a Bucket has a unique Key (name) that makes it distinguishable from other Objects in the same Bucket.</p>
+</li>
+<li>
+<p><strong>Access</strong>: You can manage access to Objects using permissions and policies. You can make Objects public or private, and control who can access them.</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: S3 also supports versioning for Objects, allowing you to keep multiple versions of an Object in the same Bucket, each with its own unique version ID.</p>
+</li>
+</ol>
+<p>Here's a simple example of what an Object might look like in S3:</p>
+<ul>
+<li>Bucket: <code>my-bucket</code></li>
+<li>Key (Object name): <code>documents/report.pdf</code></li>
+<li>Data: The binary data of the PDF file</li>
+<li>Metadata:
+<ul>
+<li>Content-Type: <code>application/pdf</code></li>
+<li>Content-Length: <code>123456</code></li>
+<li>Last-Modified: <code>2022-01-01T00:00:00Z</code></li>
+</ul>
+</li>
+<li>Storage Class: <code>STANDARD</code></li>
+</ul>
+<h2>Keys (S3)</h2>
+<p>In the context of Amazon S3 (Simple Storage Service), a &quot;key&quot; is a unique identifier for an object (file) stored in an S3 bucket. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Bucket</strong>: Imagine an S3 bucket as a container for objects (files). You can think of it like a folder on your computer.</p>
+</li>
+<li>
+<p><strong>Key (Object Key)</strong>: Each object (file) within a bucket is identified by a key, also known as an object key. This key is similar to a file path and name on your computer. It's unique within its bucket and follows this format: <code>&lt;bucket-name&gt;/&lt;object-key&gt;</code>.</p>
+<ul>
+<li><code>&lt;bucket-name&gt;</code>: The name of the bucket where the object is stored.</li>
+<li><code>&lt;object-key&gt;</code>: The unique identifier for the object within the bucket. It can include slashes (<code>/</code>) to represent folder hierarchies.</li>
+</ul>
+</li>
+</ol>
+<p>For example, if you have a bucket named <code>my-bucket</code> and you store an object named <code>documents/report.pdf</code>, the key for that object would be <code>documents/report.pdf</code>. When you want to access that object, you would use the following URL: <code>https://s3.amazonaws.com/my-bucket/documents/report.pdf</code>.</p>
+<p>Keys are used to retrieve, list, and manage objects in an S3 bucket. They help organize and identify objects within the hierarchical structure of a bucket.</p>
+<h2>Storage Classes (S3)</h2>
+<p>In the context of cloud storage, Storage Classes refer to different service levels offered by cloud providers like Amazon Web Services (AWS) to store and retrieve data based on access frequency and durability requirements. Here's a brief explanation of Storage Classes in AWS S3 (Simple Storage Service):</p>
+<ol>
+<li>
+<p><strong>Standard</strong>: This is the default storage class for S3. It's designed for data that is accessed frequently and requires high durability and availability. It's suitable for websites, mobile apps, and big data workloads.</p>
+</li>
+<li>
+<p><strong>Intelligent-Tiering</strong>: This class automatically moves data between four tiers (S3 Frequent Access, S3 Infrequent Access, S3 Archive, and S3 Deep Archive) based on access patterns. It's ideal for data with unpredictable or changing access patterns.</p>
+</li>
+<li>
+<p><strong>Infrequent Access (IA)</strong>: This class is for data that is not accessed every day, but you want to retrieve it quickly when needed. It's suitable for disaster recovery, long-term backups, and older data that needs to be accessed occasionally.</p>
+</li>
+<li>
+<p><strong>Archive</strong>: This class is for data that is rarely accessed and has a long retrieval time. It's suitable for long-term backup, disaster recovery, and regulatory compliance.</p>
+</li>
+<li>
+<p><strong>Deep Archive</strong>: This is the lowest-cost storage class and is for data that is rarely accessed and has a very long retrieval time. It's suitable for digital preservation, regulatory compliance, and cold storage.</p>
+</li>
+</ol>
+<p>Each storage class has different pricing structures for storage, requests, and data retrieval, so you can choose the one that best fits your needs and budget.</p>
+<h2>Lifecycle Policies (S3)</h2>
+<p>In the context of Amazon Simple Storage Service (Amazon S3), Lifecycle Policies are a feature that enables you to automate the movement and transition of objects (files) between storage classes based on the age of the objects and their access patterns. This helps you optimize storage costs by moving infrequently accessed data to lower-cost storage classes.</p>
+<p>Here's a brief explanation of how Lifecycle Policies work:</p>
+<ol>
+<li>
+<p><strong>Define Lifecycle Rules</strong>: You create a lifecycle policy and define rules that specify when and where you want Amazon S3 to move or delete your objects. Each rule consists of the following elements:</p>
+<ul>
+<li><strong>Prefix</strong>: Specifies the key name prefix for the objects that the rule applies to.</li>
+<li><strong>Status</strong>: Enables or disables the rule.</li>
+<li><strong>Transition</strong>: Specifies when to transition objects to a different storage class. You can set a date (in ISO 8601 format) or specify a number of days after which the transition should occur.</li>
+<li><strong>Transition storage class</strong>: Specifies the storage class to transition the objects to. For example, you might transition objects from the S3 Standard storage class to the S3 Standard-IA storage class after 30 days.</li>
+<li><strong>Expiration</strong>: Specifies when to permanently delete objects. You can set a date or specify a number of days after which the objects should be deleted.</li>
+</ul>
+</li>
+<li>
+<p><strong>Apply Lifecycle Policy</strong>: You apply the lifecycle policy to a bucket or a prefix within a bucket. Once applied, Amazon S3 automatically transitions or deletes objects that match the rules defined in the policy.</p>
+</li>
+</ol>
+<p>Here's an example of what a Lifecycle Policy might look like in JSON format:</p>
+<pre><code class="language-json">{
+  &quot;Rules&quot;: [
+    {
+      &quot;ID&quot;: &quot;Move to Standard-IA after 30 days&quot;,
+      &quot;Prefix&quot;: &quot;prefix&quot;,
+      &quot;Status&quot;: &quot;Enabled&quot;,
+      &quot;Transition&quot;: {
+        &quot;Days&quot;: 30,
+        &quot;StorageClass&quot;: &quot;STANDARD_IA&quot;
+      }
+    },
+    {
+      &quot;ID&quot;: &quot;Delete old backups&quot;,
+      &quot;Prefix&quot;: &quot;backup&quot;,
+      &quot;Status&quot;: &quot;Enabled&quot;,
+      &quot;Expiration&quot;: {
+        &quot;Days&quot;: 90
+      }
+    }
+  ]
+}
+</code></pre>
+<p>In this example, objects with the prefix &quot;prefix&quot; will be transitioned to the S3 Standard-IA storage class after 30 days, and objects with the prefix &quot;backup&quot; will be permanently deleted after 90 days.</p>
+<h2>Versioning (S3)</h2>
+<p>In the context of Amazon Simple Storage Service (S3), versioning is a feature that enables you to keep multiple variants of an object in the same bucket. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Enable Versioning</strong>: To use versioning, you need to enable it at the bucket level. Once enabled, every time you upload, update, or delete an object, a new version of that object is saved.</p>
+</li>
+<li>
+<p><strong>Versions and Objects</strong>: Each version of an object is identified by a unique version ID. The current version of an object is the one that's displayed when you list or retrieve objects in the bucket. Older versions are stored alongside the current one.</p>
+</li>
+<li>
+<p><strong>Delete and Restore</strong>: When you delete an object, only the current version is deleted. Older versions are retained. You can restore any version of an object at any time.</p>
+</li>
+<li>
+<p><strong>MFA Delete</strong>: For an added layer of security, you can enable Multi-Factor Authentication (MFA) Delete. Once enabled, you can't permanently delete any version of an object in the bucket, or delete the bucket itself, without MFA.</p>
+</li>
+<li>
+<p><strong>Versioning Status</strong>: Each object in a bucket has a versioning status. The status can be one of the following: <code>Enabled</code>, <code>Suspended</code>, or <code>Disabled</code>. When versioning is suspended, new versions of objects are not created, but existing versions are not deleted.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>You upload a file named <code>example.txt</code> to a bucket with versioning enabled.</li>
+<li>You upload a new version of <code>example.txt</code>. Now, you have two versions of the same object in the bucket: <code>example.txt</code> (version 1) and <code>example.txt</code> (version 2).</li>
+<li>If you delete <code>example.txt</code>, only the current version (version 2) is deleted. You can still access version 1.</li>
+</ul>
+<h2>MFA Delete</h2>
+<p>MFA Delete for Cloud Storage (Storage) is a security feature that requires users to provide an additional form of authentication, known as Multi-Factor Authentication (MFA), before they can delete an object (like an image or file) from a Google Cloud Storage bucket. This adds an extra layer of security to prevent accidental or unauthorized deletions. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Enabling MFA Delete</strong>: You need to enable MFA Delete at the bucket level. Once enabled, users will need to provide an MFA token in addition to their password when performing a delete operation.</p>
+</li>
+<li>
+<p><strong>MFA Methods</strong>: Google supports several MFA methods, including:</p>
+<ul>
+<li>Authenticator app (like Google Authenticator or Authy)</li>
+<li>Security keys (like Titan Security Keys or YubiKey)</li>
+<li>Phone calls or SMS</li>
+</ul>
+</li>
+<li>
+<p><strong>Impact</strong>: Enabling MFA Delete can help prevent data loss due to:</p>
+<ul>
+<li>Accidental deletions</li>
+<li>Unauthorized access (even if an attacker has obtained a password)</li>
+<li>Malicious insiders</li>
+</ul>
+</li>
+<li>
+<p><strong>Exceptions</strong>: MFA Delete doesn't apply to bucket-level operations like deleting the bucket itself or changing its permissions. It only applies to object-level delete operations.</p>
+</li>
+<li>
+<p><strong>Access Control</strong>: Only users with the 'STORAGE_OBJECT_DELETE' role can delete objects. Enabling MFA Delete doesn't change this, but it requires these users to provide an MFA token before they can delete objects.</p>
+</li>
+</ol>
+<h2>IAM Policies</h2>
+<p>IAM Policies, or Identity and Access Management Policies, are used to define the permissions and access control for users, groups, and services in a cloud storage context. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: IAM Policies in Cloud Storage are used to control who (principal) can do what (actions) on which resources (objects, buckets, or projects).</p>
+</li>
+<li>
+<p><strong>Structure</strong>: An IAM Policy is a JSON document that includes the following components:</p>
+<ul>
+<li><strong>bindings</strong>: A list of members (users, groups, or services) and their roles (roles are predefined sets of permissions).</li>
+<li><strong>version</strong>: The version of the policy language.</li>
+<li><strong>etag</strong>: A unique identifier for the policy.</li>
+</ul>
+</li>
+<li>
+<p><strong>Permissions</strong>: Permissions are defined using actions and resources. Actions are verbs like <code>read</code>, <code>write</code>, <code>delete</code>, etc. Resources are the objects, buckets, or projects that these actions are performed on.</p>
+</li>
+</ol>
+<p>Here's a simple example of an IAM Policy for Cloud Storage:</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;1&quot;,
+  &quot;bindings&quot;: [
+    {
+      &quot;role&quot;: &quot;roles/storage.objectAdmin&quot;,
+      &quot;members&quot;: [
+        &quot;user:john.doe@example.com&quot;,
+        &quot;group:admins@example.com&quot;
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>In this example, the user <code>john.doe@example.com</code> and the group <code>admins@example.com</code> are granted the <code>storage.objectAdmin</code> role, which allows them to perform all actions on all objects in the specified bucket(s).</p>
+<ol start="4">
+<li>
+<p><strong>Best Practices</strong>: It's a good practice to follow the principle of least privilege, granting only the necessary permissions to perform a task. Also, using predefined roles can help manage permissions more effectively.</p>
+</li>
+<li>
+<p><strong>Managing Policies</strong>: You can manage IAM Policies using the Google Cloud Console, <code>gcloud</code> command-line tool, or the Cloud Storage JSON API.</p>
+</li>
+</ol>
+<h2>Cross-Region Replication</h2>
+<p>Cross-Region Replication (CRR) in Cloud Storage is a feature that allows you to automatically replicate your data across multiple regions in a cloud provider's infrastructure. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of CRR is to provide data durability and availability. By replicating data across different regions, you can protect your data from potential data loss due to disasters or failures in a single region.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: You configure CRR by specifying the source bucket (the bucket you want to replicate) and one or more destination buckets (where the data will be replicated). When you upload or update an object in the source bucket, the changes are automatically replicated to the destination buckets.</p>
+</li>
+<li>
+<p><strong>Replication Options</strong>: You can choose between two replication methods:</p>
+<ul>
+<li><strong>Asynchronous</strong>: This is the default method. It provides near real-time replication with a slight delay (usually a few seconds). It's suitable for most use cases where you need high availability but can tolerate a small delay.</li>
+<li><strong>Synchronous</strong>: This method provides strong consistency, ensuring that every write to the source bucket is immediately replicated to the destination buckets. However, it may introduce some latency.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use Cases</strong>: CRR is useful in various scenarios, such as:</p>
+<ul>
+<li>Ensuring data durability and availability in case of regional outages or disasters.</li>
+<li>Serving content to users from the nearest region to improve performance.</li>
+<li>Meeting regulatory requirements that mandate data storage in specific geographic locations.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cost</strong>: While CRR provides additional data durability, it also incurs additional storage costs, as you're essentially storing the same data in multiple locations. You should consider this when planning your storage strategy.</p>
+</li>
+</ol>
+<h2>Transfer Acceleration</h2>
+<p>Transfer Acceleration is a feature offered by many cloud storage services to improve the speed and efficiency of data transfers, especially for large datasets. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of Transfer Acceleration is to reduce the time it takes to upload or download data to/from cloud storage. This is particularly useful for data-intensive tasks like data migration, backup, or syncing large files between locations.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: Transfer Acceleration uses a network of edge locations (also known as edge caching) to store frequently accessed data. When you enable this feature, the cloud storage service automatically routes your data transfers through these edge locations. Here's a simplified process:</p>
+<ul>
+<li>When you upload data, it's first sent to the nearest edge location.</li>
+<li>The edge location then transfers the data to the cloud storage service's data center.</li>
+<li>When you download data, the process is reversed. The data is first sent from the data center to the nearest edge location, which then sends it to your device.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li><strong>Faster transfers</strong>: By reducing the distance data has to travel, Transfer Acceleration can significantly speed up data transfers.</li>
+<li><strong>Reduced costs</strong>: Since data is transferred over shorter distances, you may also see a reduction in data transfer costs.</li>
+<li><strong>Improved performance</strong>: Faster data transfers can lead to improved performance for your applications and services.</li>
+</ul>
+</li>
+<li>
+<p><strong>Examples</strong>: Many cloud storage providers offer Transfer Acceleration, including Amazon S3 (with Transfer Acceleration), Google Cloud Storage (with Transfer Acceleration), and Azure Blob Storage (with Premium Data Transfer).</p>
+</li>
+</ol>
+
+</body>
+</html>

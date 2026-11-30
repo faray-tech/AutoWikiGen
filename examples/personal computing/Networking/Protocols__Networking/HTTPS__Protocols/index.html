@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HTTPS (Protocols)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>HTTPS (Protocols)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>HTTPS stands for Hypertext Transfer Protocol Secure. It's a protocol used for secure communication over a computer network, specifically the internet. Here's a brief explanation of how it works in the context of networking:</p>
+<ol>
+<li>
+<p><strong>Hypertext Transfer Protocol (HTTP)</strong>: Before understanding HTTPS, let's briefly discuss HTTP. It's the protocol used for transmitting hypertext requests on the World Wide Web. When you type a URL into your web browser and hit enter, your browser sends an HTTP request to the server associated with that URL. The server then responds with an HTTP response, which your browser renders as a web page.</p>
+</li>
+<li>
+<p><strong>Secure Sockets Layer (SSL) / Transport Layer Security (TLS)</strong>: HTTPS uses an additional layer of security on top of HTTP, provided by SSL or its successor, TLS. These protocols establish an encrypted connection between the client (your web browser) and the server (the website you're visiting). This ensures that any data exchanged between the two is kept private and secure.</p>
+</li>
+<li>
+<p><strong>Handshake</strong>: When you connect to a website using HTTPS, the following happens:</p>
+<ul>
+<li>The client (your browser) sends a request to the server to establish a secure connection.</li>
+<li>The server responds with its digital certificate, which includes its public key.</li>
+<li>The client verifies the certificate with a trusted Certificate Authority (CA) to ensure the server is who it claims to be.</li>
+<li>The client generates a secret key and encrypts it with the server's public key, then sends it back to the server.</li>
+<li>The server decrypts the secret key using its private key.</li>
+<li>Both the client and the server use this secret key to encrypt and decrypt data sent between them.</li>
+</ul>
+</li>
+<li>
+<p><strong>Encryption</strong>: Once the secure connection is established, all data sent between the client and the server is encrypted using the secret key. This means that even if someone intercepts the data, they won't be able to understand it without the secret key.</p>
+</li>
+<li>
+<p><strong>Port Number</strong>: HTTPS uses port 443 by default, while HTTP uses port 80. This allows network devices to differentiate between secure and non-secure connections.</p>
+</li>
+</ol>
+<p>In essence, HTTPS is the secure version of HTTP, providing an encrypted connection between the client and the server, which helps protect sensitive data like login credentials, personal information, and other confidential data.</p>
+<h2>SSL/TLS (HTTPS - Protocols)</h2>
+<p>SSL (Secure Sockets Layer) and its successor, TLS (Transport Layer Security), are protocols used for secure communication over a computer network. They are the foundation of HTTPS (Hypertext Transfer Protocol Secure), which is the secure version of HTTP used for transmitting data over the web.</p>
+<p>Here's a brief explanation of these protocols in the context of networking:</p>
+<ol>
+<li>
+<p><strong>SSL/TLS</strong>: These protocols provide a secure, encrypted connection between two points, such as a web server and a browser. They use a combination of symmetric and asymmetric encryption to secure data in transit. Here's how they work:</p>
+<ul>
+<li>
+<p><strong>Handshake</strong>: The client (like a browser) and the server (like a website) establish a secure connection. They agree on a set of encryption algorithms and generate temporary keys.</p>
+</li>
+<li>
+<p><strong>Encryption</strong>: Data is encrypted using the agreed-upon algorithms and the temporary keys. Only the intended recipient can decrypt the data with their private key.</p>
+</li>
+<li>
+<p><strong>Integrity</strong>: SSL/TLS also ensures that data hasn't been tampered with during transmission. It uses a hashing function to create a unique 'fingerprint' of the data, which is then checked at the receiving end.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>HTTPS</strong>: HTTPS is the secure version of HTTP, the protocol used for transmitting data on the web. It uses SSL/TLS to encrypt data before it's sent over the network. Here's why HTTPS is important:</p>
+<ul>
+<li>
+<p><strong>Privacy</strong>: HTTPS prevents eavesdropping, tampering, and message forgery. This is crucial for protecting sensitive information like login credentials, personal data, and financial transactions.</p>
+</li>
+<li>
+<p><strong>Authentication</strong>: HTTPS ensures that users are communicating with the intended website, not an imposter. It does this by using digital certificates to verify the server's identity.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In essence, SSL/TLS provide the security layer for HTTPS, ensuring that data transmitted over the web is secure and private. They are a fundamental part of modern web security.</p>
+<h2>Certificates (HTTPS - Protocols)</h2>
+<p>Certificates, in the context of networking protocols, particularly HTTPS (Hypertext Transfer Protocol Secure), play a crucial role in ensuring secure communication over the internet. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>What are Certificates?</strong><br />
+Certificates, also known as digital certificates or public key certificates, are electronic documents that bind a public key to an individual or entity, such as a person, device, or server. They are issued by a trusted third-party authority called a Certificate Authority (CA).</p>
+</li>
+<li>
+<p><strong>How do they work in HTTPS?</strong><br />
+In HTTPS, certificates are used to establish a secure, encrypted connection between a client (like a web browser) and a server (like a website). Here's a simplified explanation of the process:</p>
+<ul>
+<li>The server sends its certificate to the client. This certificate contains the server's public key and other information like the server's domain name and the CA's digital signature.</li>
+<li>The client receives the certificate and checks if it's still valid and issued by a trusted CA. If both checks pass, the client uses the server's public key to encrypt a random number and sends it back to the server.</li>
+<li>The server, which has the corresponding private key, decrypts the random number and sends it back to the client, encrypted with the client's public key.</li>
+<li>The client decrypts the random number using its private key, confirming that the server has the correct private key. This process is called a &quot;handshake&quot; and results in a secure, encrypted connection.</li>
+</ul>
+</li>
+<li>
+<p><strong>Why are they important?</strong><br />
+Certificates are important for several reasons in HTTPS:</p>
+<ul>
+<li><strong>Authentication</strong>: They ensure that the client is communicating with the intended server and not an imposter.</li>
+<li><strong>Encryption</strong>: They enable encrypted communication, preventing eavesdropping and data tampering.</li>
+<li><strong>Integrity</strong>: They ensure that the data sent from the server to the client hasn't been tampered with during transmission.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, certificates are a fundamental part of HTTPS, helping to maintain the security, privacy, and reliability of data transmitted over the internet.</p>
+<h2>Handshake (SSL/TLS)</h2>
+<p>Handshake in the context of Secure Connections, specifically referring to SSL/TLS, is a critical process that occurs when a client (like a web browser) connects to a server (like a website) over a network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The handshake ensures that the connection is secure and that both the client and server can trust each other. It also allows them to agree on the encryption methods they'll use to protect the data they exchange.</p>
+</li>
+<li>
+<p><strong>Steps</strong>: The handshake involves several steps:</p>
+<ul>
+<li>
+<p><strong>Hello</strong>: The client sends a <code>ClientHello</code> message to the server, listing the cipher suites (combinations of encryption algorithms) it supports, as well as a random number.</p>
+</li>
+<li>
+<p><strong>Server Response</strong>: The server responds with a <code>ServerHello</code> message, choosing one of the offered cipher suites and sending its own random number. It also sends its digital certificate, which contains its public key and is signed by a trusted Certificate Authority (CA).</p>
+</li>
+<li>
+<p><strong>Client Validation</strong>: The client validates the server's certificate with the CA's public key, ensuring the server is who it claims to be.</p>
+</li>
+<li>
+<p><strong>Client Key Exchange</strong>: The client generates a secret key and encrypts it with the server's public key, sending it in a <code>ClientKeyExchange</code> message. This secret key will be used to encrypt the data sent during the session.</p>
+</li>
+<li>
+<p><strong>Change Cipher Spec</strong>: Both client and server send a <code>ChangeCipherSpec</code> message, indicating they will use the agreed-upon cipher suite for sending encrypted messages.</p>
+</li>
+<li>
+<p><strong>Finished</strong>: Both client and server send a <code>Finished</code> message, which is a hash of all the handshake messages. This ensures that no one has tampered with the handshake process.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Result</strong>: After the handshake, both the client and server have a secret key that only they know. They use this key to encrypt and decrypt the data they send to each other, ensuring that even if someone intercepts the data, they can't read it.</p>
+</li>
+</ol>
+<p>This process is crucial for secure communication over the internet, as it prevents eavesdropping, tampering, and message forgery. It's the foundation of secure protocols like HTTPS, which is used to protect data in transit between web applications and servers.</p>
+<h2>Encryption (HTTPS - Protocols)</h2>
+<p>Encryption in the context of networking protocols, particularly HTTPS, is a method of converting plaintext into an unreadable format called ciphertext to prevent unauthorized access and eavesdropping. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>HTTPS (Hypertext Transfer Protocol Secure)</strong>: HTTPS is the secure version of HTTP, the protocol used for transmitting data on the web. It uses encryption to protect data in transit between a client (like a web browser) and a server (like a website).</p>
+</li>
+<li>
+<p><strong>Protocols Involved</strong>:</p>
+<ul>
+<li><strong>SSL/TLS (Secure Sockets Layer/Transport Layer Security)</strong>: These are the protocols used for encrypting the data. TLS is the successor to SSL, with the latest version being TLS 1.3.</li>
+<li><strong>HTTPS uses a &quot;handshake&quot; process to establish an encrypted connection</strong>:<br />
+- <strong>Hello</strong>: The client and server exchange a hello message to agree on the version of the protocol to use.<br />
+- <strong>Certificate Exchange</strong>: The server sends its digital certificate to the client. This certificate contains the server's public key.<br />
+- <strong>Key Exchange</strong>: The client generates a symmetric key (a secret key) and encrypts it with the server's public key. This encrypted key is then sent to the server.<br />
+- <strong>Finished</strong>: Both client and server send a &quot;finished&quot; message to confirm that the handshake is complete.</li>
+</ul>
+</li>
+<li>
+<p><strong>Encryption Process</strong>:</p>
+<ul>
+<li>Once the secure connection is established, all data sent between the client and server is encrypted using the symmetric key.</li>
+<li>The server's private key is used to decrypt the data received from the client.</li>
+<li>This ensures that even if someone intercepts the data, they won't be able to read it without the decryption key.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of Encryption in HTTPS</strong>:</p>
+<ul>
+<li><strong>Confidentiality</strong>: Only the intended recipient can understand the information.</li>
+<li><strong>Integrity</strong>: The data cannot be tampered with during transmission without being detected.</li>
+<li><strong>Authentication</strong>: The digital certificate ensures that the client is communicating with the correct server, preventing man-in-the-middle attacks.</li>
+</ul>
+</li>
+</ol>
+<h2>Port 443</h2>
+<p>Port 443 is a well-known port number used in TCP/IP networks, specifically for the Hypertext Transfer Protocol Secure (HTTPS). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Protocol</strong>: HTTPS is a secure version of the Hypertext Transfer Protocol (HTTP), the protocol used for transmitting data over the web. It uses an encrypted connection to protect data from eavesdropping and tampering.</p>
+</li>
+<li>
+<p><strong>Port Number</strong>: Ports are used to identify different applications or services on a device. Port 443 is reserved for HTTPS by the Internet Assigned Numbers Authority (IANA).</p>
+</li>
+<li>
+<p><strong>Usage</strong>: When you access a website using HTTPS (like &quot;https://www.example.com&quot;), your device establishes a connection to the server on port 443. This ensures that the data sent between your device and the server is encrypted and secure.</p>
+</li>
+<li>
+<p><strong>SSL/TLS</strong>: The security of HTTPS is provided by the Secure Sockets Layer (SSL) and Transport Layer Security (TLS) protocols. When you connect to a website using HTTPS, your device and the server negotiate an encryption method, and then all communication is encrypted using that method.</p>
+</li>
+</ol>
+<p>So, in simple terms, Port 443 is used to ensure secure communication over the internet.</p>
+<h2>Secure Sockets</h2>
+<p>Secure Sockets Layer (SSL) and its successor, Transport Layer Security (TLS), are protocols used for secure communication over a computer network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of SSL/TLS is to provide a secure, encrypted connection between two systems (like a web server and a browser) to protect data in transit from eavesdropping, tampering, and message forgery.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: SSL/TLS uses a combination of symmetric and asymmetric encryption. Here's a simplified breakdown:</p>
+<ul>
+<li>
+<p><strong>Handshake</strong>: The client (e.g., browser) and server (e.g., website) establish a secure connection. They agree on a set of algorithms and create temporary keys for encryption and decryption.</p>
+</li>
+<li>
+<p><strong>Encryption</strong>: Data is encrypted using the agreed-upon algorithms and the temporary keys. Only the intended recipient can decrypt the data with their private key.</p>
+</li>
+<li>
+<p><strong>Integrity</strong>: SSL/TLS also ensures that data hasn't been tampered with during transmission. It uses a hashing function to create a unique 'fingerprint' of the data, which is then checked at the receiving end.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Ports</strong>: SSL/TLS uses port 443 by default for secure communication. You can recognize secure connections by looking for &quot;https&quot; in the URL and the padlock icon in the browser's address bar.</p>
+</li>
+<li>
+<p><strong>Certificates</strong>: SSL/TLS uses digital certificates (like SSL certificates) to identify the entities participating in the communication and to establish trust.</p>
+</li>
+<li>
+<p><strong>Versions</strong>: The current version of TLS is 1.3, which is the most secure and efficient. Older versions (like SSL 2.0, SSL 3.0, and TLS 1.0/1.1) are considered insecure and should not be used.</p>
+</li>
+</ol>
+<p>In essence, SSL/TLS is a critical component of internet security, enabling secure data transmission and protecting sensitive information like login credentials, personal data, and financial transactions.</p>
+<h2>HTTP to HTTPS</h2>
+<p>HTTP and HTTPS are both protocols used for transmitting data over the web, but they differ in the level of security they provide:</p>
+<ol>
+<li>
+<p><strong>HTTP (Hypertext Transfer Protocol)</strong>:</p>
+<ul>
+<li>It's the foundation of data communication on the web.</li>
+<li>It operates on port 80 by default.</li>
+<li>HTTP is plaintext, meaning data sent using HTTP can be easily read and intercepted.</li>
+<li>It's less secure and not suitable for transmitting sensitive information like passwords or credit card numbers.</li>
+</ul>
+</li>
+<li>
+<p><strong>HTTPS (Hypertext Transfer Protocol Secure)</strong>:</p>
+<ul>
+<li>HTTPS is an encrypted version of HTTP.</li>
+<li>It uses an SSL (Secure Sockets Layer) or TLS (Transport Layer Security) certificate to establish a secure, encrypted connection between the web server and the browser.</li>
+<li>It operates on port 443 by default.</li>
+<li>HTTPS provides several benefits over HTTP:<br />
+- <strong>Encryption</strong>: Data is encrypted before being sent, making it unreadable to anyone who intercepts it.<br />
+- <strong>Authentication</strong>: It ensures that users are communicating with the intended website and not an imposter.<br />
+- <strong>Integrity</strong>: It confirms that the data has not been tampered with during transmission.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, while HTTP is the standard protocol for web communication, HTTPS is the secure version of HTTP that should be used when transmitting sensitive data to prevent eavesdropping and tampering.</p>
+<h2>Cipher Suites (HTTPS - Protocols)</h2>
+<p>Cipher Suites in the context of HTTPS (Hypertext Transfer Protocol Secure) and networking protocols are a set of algorithms and parameters used to establish a secure, encrypted connection between two parties, typically a client (like a web browser) and a server (like a website). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Cipher</strong>: A cipher is a method of encrypting and decrypting data. In the context of HTTPS, ciphers are used to encrypt the data sent between the client and the server to prevent eavesdropping.</p>
+</li>
+<li>
+<p><strong>Suite</strong>: A cipher suite is a combination of a cipher, a key exchange mechanism, and a message authentication code (MAC). It's a complete set of algorithms that provide secure communication.</p>
+</li>
+<li>
+<p><strong>HTTPS Protocols</strong>: HTTPS uses several protocols to establish a secure connection. The most common are:</p>
+<ul>
+<li><strong>TLS (Transport Layer Security)</strong>: TLS is the most widely used protocol for securing data transmission on the internet. It's the successor to SSL (Secure Sockets Layer). The current version is TLS 1.3.</li>
+<li><strong>SSL (Secure Sockets Layer)</strong>: SSL is an older protocol used for secure communication. It's now deprecated and replaced by TLS.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cipher Suites in HTTPS</strong>: When a client connects to an HTTPS server, they first perform a &quot;handshake&quot; to agree on a cipher suite. Here's a simplified explanation of the process:</p>
+<ul>
+<li>The client sends a list of cipher suites it supports to the server.</li>
+<li>The server chooses the strongest cipher suite that both parties support.</li>
+<li>They then exchange keys and establish a secure, encrypted connection using the agreed-upon cipher suite.</li>
+</ul>
+</li>
+</ol>
+<p>Some examples of cipher suites include:</p>
+<ul>
+<li><code>TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</code></li>
+<li><code>TLS_DHE_RSA_WITH_AES_256_CBC_SHA256</code></li>
+<li><code>TLS_RSA_WITH_AES_256_CBC_SHA</code></li>
+</ul>
+<p>Each of these cipher suites uses a different combination of algorithms for key exchange, encryption, and message authentication. The choice of cipher suite depends on the capabilities of the client and server, as well as the security requirements of the application.</p>
+<h2>Public/Private Keys</h2>
+<p>Public and Private Keys are fundamental concepts in cryptography and networking, particularly in secure communication protocols. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Public Key</strong>: This is a key that is freely available and can be shared with anyone. It's used to:</p>
+<ul>
+<li><strong>Encrypt</strong> data: When you want to send a secure message, you can use the recipient's public key to encrypt the data. Only the recipient's corresponding private key can decrypt it.</li>
+<li><strong>Verify</strong> digital signatures: If someone sends you a message that they claim was sent by them, you can use their public key to verify that the message was indeed signed with their private key.</li>
+</ul>
+</li>
+<li>
+<p><strong>Private Key</strong>: This is a secret key that should never be shared with anyone. It's used to:</p>
+<ul>
+<li><strong>Decrypt</strong> data: Only the owner of the private key can decrypt data that was encrypted with the corresponding public key.</li>
+<li><strong>Sign</strong> data: When you want to send a message and prove that it was sent by you, you can sign it with your private key. Anyone can verify this signature using your public key.</li>
+</ul>
+</li>
+</ol>
+<p>In networking protocols, these keys are often used in combination with other technologies like SSL/TLS (Secure Sockets Layer/Transport Layer Security) for secure communication over the internet. Here's a simple example of how they work in a secure communication protocol:</p>
+<ul>
+<li>Alice wants to send a secure message to Bob.</li>
+<li>Bob shares his public key with Alice.</li>
+<li>Alice encrypts her message using Bob's public key.</li>
+<li>Alice sends the encrypted message to Bob.</li>
+<li>Bob receives the message and decrypts it using his private key.</li>
+</ul>
+<p>This way, only Bob can read the message, and he can be sure it was sent by Alice (if she signed it with her private key).</p>
+<h2>Server/Client Authentication</h2>
+<p>Server/Client Authentication in networking refers to the process by which a client (like a web browser) proves its identity to a server (like a web server), and vice versa. This is crucial for ensuring secure communication and protecting sensitive data. Here are two common authentication protocols:</p>
+<ol>
+<li>
+<p><strong>Basic Authentication</strong>:</p>
+<ul>
+<li>This is a simple challenge-response protocol defined by the Internet Engineering Task Force (IETF).</li>
+<li>The server sends a challenge (a nonce or a random value) to the client.</li>
+<li>The client responds with a value calculated using the challenge, a shared secret (like a password), and a hashing algorithm.</li>
+<li>The server verifies the response using the same shared secret and accepts or rejects the authentication based on the result.</li>
+<li>However, Basic Authentication is not secure on its own because it sends credentials in plaintext. It's typically used over secure connections like HTTPS.</li>
+</ul>
+</li>
+<li>
+<p><strong>Digest Authentication</strong>:</p>
+<ul>
+<li>This is an improvement over Basic Authentication, also defined by IETF.</li>
+<li>Like Basic, the server sends a challenge (a nonce) to the client.</li>
+<li>The client responds with a value calculated using the challenge, the shared secret (a password), the requested resource, and a hashing algorithm.</li>
+<li>The server verifies the response using the same shared secret and accepts or rejects the authentication based on the result.</li>
+<li>Digest Authentication provides better security than Basic because it doesn't send the password in plaintext. However, it's still vulnerable to dictionary attacks if the password is weak.</li>
+</ul>
+</li>
+<li>
+<p><strong>Token-based Authentication (like JWT)</strong>:</p>
+<ul>
+<li>In this method, the client authenticates with the server, and the server responds with a token (like a JSON Web Token - JWT).</li>
+<li>The client includes this token in subsequent requests to authenticate.</li>
+<li>The server verifies the token and grants or denies access based on its validity and the permissions associated with it.</li>
+<li>Token-based authentication is more secure and flexible than Basic and Digest, as it allows for more complex data structures and better control over access rights.</li>
+</ul>
+</li>
+<li>
+<p><strong>TLS/SSL Authentication</strong>:</p>
+<ul>
+<li>This is a form of mutual authentication where the server proves its identity to the client using a digital certificate.</li>
+<li>The client verifies the certificate's authenticity with a trusted Certificate Authority (CA).</li>
+<li>TLS/SSL authentication is used to establish secure, encrypted connections (like HTTPS) and is not typically used for user authentication, but rather for server authentication.</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Google Cloud Storage</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Google Cloud Storage</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Google Cloud Storage (GCS) is a scalable, secure, and durable object storage service provided by Google Cloud Platform. It's designed to store and retrieve any amount of data at any time, making it suitable for a wide range of use cases, such as serving website content, storing data for archival and disaster recovery, or distributing large data objects to users via direct download. Here are some key features of Google Cloud Storage:</p>
+<ol>
+<li>
+<p><strong>Scalability</strong>: GCS automatically scales to meet your storage needs, from a few GB to multiple petabytes.</p>
+</li>
+<li>
+<p><strong>Durability</strong>: GCS stores data redundantly across multiple locations to ensure high durability. You can choose the redundancy option that best fits your needs, from regional to multi-regional storage.</p>
+</li>
+<li>
+<p><strong>Security</strong>: GCS offers several security features, including customer-managed encryption keys, Identity and Access Management (IAM) for access control, and VPC Service Controls for additional security.</p>
+</li>
+<li>
+<p><strong>Access Control</strong>: You can control access to your data using IAM roles and permissions, as well as object-level access controls.</p>
+</li>
+<li>
+<p><strong>Integration</strong>: GCS integrates well with other Google Cloud services, such as Google Cloud Functions, Google Cloud Run, and Google Kubernetes Engine, making it easy to build serverless and containerized applications.</p>
+</li>
+<li>
+<p><strong>Pricing</strong>: GCS offers a pay-as-you-go pricing model, with no upfront costs or long-term commitments. You only pay for the storage you use and the operations you perform.</p>
+</li>
+</ol>
+<p>In summary, Google Cloud Storage is a flexible, scalable, and secure object storage service that can help you store, retrieve, and manage your data in the cloud.</p>
+<h2>Buckets (Google Cloud Storage)</h2>
+<p>In Google Cloud Storage (GCS), a Bucket is a container for storing objects (files and their metadata). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Naming and Location</strong>: Each bucket has a unique name that must be globally unique across all GCS users. It's located in a specific storage class and region.</p>
+</li>
+<li>
+<p><strong>Objects</strong>: A bucket can contain zero or more objects. An object is the basic storage unit in GCS, consisting of data (file content) and metadata (data about the data, like file name, content type, etc.).</p>
+</li>
+<li>
+<p><strong>Access Control</strong>: You can control access to buckets and their objects using Identity and Access Management (IAM) policies and access control lists (ACLs).</p>
+</li>
+<li>
+<p><strong>Storage Classes</strong>: Buckets can be created in different storage classes, which determine the cost and performance characteristics of the data. The storage classes include Standard, Nearline, Coldline, Archive, and others.</p>
+</li>
+<li>
+<p><strong>Lifecycle Management</strong>: You can manage the lifecycle of objects in a bucket by setting up lifecycle policies. These policies can automatically transition objects between storage classes or delete them based on your specified rules.</p>
+</li>
+<li>
+<p><strong>Versioning</strong>: By enabling versioning on a bucket, you can keep multiple versions of an object, allowing you to recover older versions if needed.</p>
+</li>
+</ol>
+<p>In essence, a bucket in GCS is like a folder on your local file system, and objects are like files within that folder. However, unlike traditional file systems, GCS buckets are globally unique and can be accessed via HTTP or using the GCS client libraries.</p>
+<h2>Objects (Google Cloud Storage)</h2>
+<p>In the context of Google Cloud Storage (GCS), an &quot;Object&quot; refers to the fundamental unit of data stored in a GCS bucket. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Bucket</strong>: Imagine a bucket as a container or folder where you store your objects (data). A bucket is a top-level resource in GCS, and it's named globally, meaning it must be unique across all of Google Cloud Storage.</p>
+</li>
+<li>
+<p><strong>Object</strong>: An object is the data that you want to store in a bucket. It consists of two main parts:</p>
+<ul>
+<li><strong>Data</strong>: This is the actual content you want to store, such as a file, image, or any other type of data.</li>
+<li><strong>Metadata</strong>: This is data about the data. It includes information like the object's name, content type, size, creation time, and other attributes.</li>
+</ul>
+</li>
+</ol>
+<p>Each object is identified by its name (or key) within its bucket. For example, if you have a bucket named <code>my-bucket</code> and you store an object named <code>my-file.txt</code>, the object's full path would be <code>my-bucket/my-file.txt</code>.</p>
+<p>Objects in GCS can be any type of data, and they can be public or private, depending on how you configure their access controls. You can store and retrieve objects using the GCS Console, command-line tools, or client libraries in various programming languages.</p>
+<h2>Classes</h2>
+<p>Classes in cloud storage, often referred to as storage classes, are different tiers or levels of service designed to optimize cost and performance based on how frequently you access your data. Here are a few common storage classes:</p>
+<ol>
+<li>
+<p><strong>Standard Storage (Standard, Standard-IA, Standard-Bulk)</strong>: This is the default storage class for most objects. It provides high durability and high availability, with frequent access to your data.</p>
+<ul>
+<li><strong>Standard</strong>: For frequently accessed data.</li>
+<li><strong>Standard-IA (Infrequent Access)</strong>: For data accessed less frequently, but requires rapid access when needed.</li>
+<li><strong>Standard-Bulk</strong>: For large amounts of data that is infrequently accessed and can be retrieved several hours in advance.</li>
+</ul>
+</li>
+<li>
+<p><strong>Intelligent-Tiering</strong>: This class automatically moves data between three tiers (Frequent, Infrequent, Archive) based on access patterns, optimizing costs without performance impact.</p>
+</li>
+<li>
+<p><strong>Archive Storage (Archive, Deep Archive)</strong>: These classes are for data that is rarely accessed and can be retrieved on demand within several hours.</p>
+<ul>
+<li><strong>Archive</strong>: For data that needs to be retrieved within 24 hours.</li>
+<li><strong>Deep Archive</strong>: For data that can be retrieved within 48 hours, providing the lowest storage price.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cold Storage (Glacier, Glacier Deep Archive)</strong>: These classes are for long-term backup and disaster recovery, with retrieval times ranging from several minutes to several hours.</p>
+<ul>
+<li><strong>Glacier</strong>: For data that needs to be retrieved within 3-5 hours.</li>
+<li><strong>Glacier Deep Archive</strong>: For data that can be retrieved within 12 hours, offering the lowest cost for long-term storage.</li>
+</ul>
+</li>
+</ol>
+<p>Each storage class has different pricing structures for storage, retrieval, and data transfer, so choosing the right class depends on your specific needs in terms of access frequency and cost optimization.</p>
+<h2>Locations</h2>
+<p>Locations in the context of cloud storage (storage) refer to the physical or logical places where your data is stored. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Physical Locations (Data Centers)</strong>: Cloud storage providers like Amazon Web Services (AWS), Microsoft Azure, and Google Cloud Platform (GCP) have data centers around the world. These are physical buildings that house servers and other hardware. When you choose a location, you're specifying which data center your data will be stored in.</p>
+</li>
+<li>
+<p><strong>Regions</strong>: Cloud providers divide their data centers into regions. A region is a geographic area that contains multiple availability zones (see below). For example, AWS has regions like US East (Ohio), Europe (Ireland), and Asia Pacific (Singapore).</p>
+</li>
+<li>
+<p><strong>Availability Zones (AZs)</strong>: Within each region, there are availability zones. An availability zone is an isolated location that provides independent power, cooling, and networking. This ensures high availability and fault tolerance. For instance, in the US East (Ohio) region, there are three availability zones: us-east-2a, us-east-2b, and us-east-2c.</p>
+</li>
+<li>
+<p><strong>Logical Locations (Buckets/Containers)</strong>: Once you've chosen a physical location, you'll create a logical location to store your data. This could be a bucket in Amazon S3, a container in Azure Blob Storage, or a bucket in Google Cloud Storage. These are like folders where you can store your objects (files).</p>
+</li>
+</ol>
+<p>Choosing a location is important for factors like latency (how quickly data can be accessed), data sovereignty (where your data is stored legally), and cost (prices can vary by location).</p>
+<h2>Pricing</h2>
+<p>Pricing for cloud storage services typically varies based on several factors, including the amount of data stored, the frequency of access, and the specific features or services used. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Storage Capacity</strong>: Most cloud storage providers charge based on the amount of data stored. This is usually measured in gigabytes (GB) or terabytes (TB). For example, Amazon S3 (Simple Storage Service) charges around $0.023 per GB for the first 50TB in the US East (Ohio) region.</p>
+</li>
+<li>
+<p><strong>Data Transfer</strong>: Providers also charge for data transfer, which is the amount of data that moves in and out of the storage service. This can vary based on whether the data is transferred within the same region or across regions. For instance, Google Cloud Storage charges $0.07 per GB for data egress (outgoing data) within the same region, but $0.09 per GB for data egress to other regions.</p>
+</li>
+<li>
+<p><strong>Request Rates</strong>: Providers may also charge for the number of requests made to their storage services. This includes GET, PUT, POST, LIST, and other operations. For example, Microsoft Azure Blob Storage charges for the number of transactions per second (TPS) and the number of transactions per hour (TPH).</p>
+</li>
+<li>
+<p><strong>Additional Services</strong>: Some providers offer additional services like data backup, archiving, or data processing, which may incur additional costs.</p>
+</li>
+<li>
+<p><strong>Free Tier</strong>: Many providers offer a free tier, allowing you to use a certain amount of storage and data transfer for free each month. This is a great way to try out the service without incurring any costs.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li><strong>Amazon S3</strong>: $0.023 per GB for the first 50TB in the US East (Ohio) region, with data transfer costs varying based on region and type of transfer.</li>
+<li><strong>Google Cloud Storage</strong>: $0.02 per GB for the first 50TB in the US region, with data egress costs varying based on destination.</li>
+<li><strong>Microsoft Azure Blob Storage</strong>: Pricing varies based on the type of storage (Standard, Premium, or Archive) and the region. Data transfer costs also vary based on the destination.</li>
+</ul>
+<p>Prices are subject to change and may vary based on the specific needs of your application. It's always a good idea to use the pricing calculators provided by the cloud storage providers to estimate your costs.</p>
+<h2>IAM (Google Cloud Storage)</h2>
+<p>IAM, or Identity and Access Management, in the context of Google Cloud Storage (GCS) is a service that enables you to manage access to your GCS resources. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Access Control</strong>: IAM allows you to control who (users, groups, or services) has what type of access (permissions) to your GCS buckets and objects (files).</p>
+</li>
+<li>
+<p><strong>Roles and Permissions</strong>: IAM uses predefined roles that group related permissions together. For GCS, these roles include:</p>
+<ul>
+<li><code>storage.objectCreator</code>: Can create, update, and delete objects (files) in buckets.</li>
+<li><code>storage.objectViewer</code>: Can view metadata and download objects.</li>
+<li><code>storage.objectManager</code>: Can manage (create, update, delete, and view) objects.</li>
+<li><code>storage.admin</code>: Can manage buckets and objects, including creating, updating, deleting, and viewing.</li>
+</ul>
+</li>
+<li>
+<p><strong>Bucket and Object Level Access</strong>: You can set IAM permissions at the bucket level, which applies to all objects within that bucket. You can also set permissions at the object level for more granular control.</p>
+</li>
+<li>
+<p><strong>Audit Logs</strong>: IAM also provides audit logs, allowing you to monitor and track changes made to your GCS resources.</p>
+</li>
+</ol>
+<p>Here's a simple example of how to grant a user the <code>storage.objectViewer</code> role on a bucket using the Google Cloud Console:</p>
+<ul>
+<li>Open the Cloud Console and go to the GCS Browser.</li>
+<li>Select the bucket you want to manage.</li>
+<li>Click on &quot;Permissions&quot; in the left-hand menu.</li>
+<li>Click &quot;Add Member&quot; and enter the user's email address.</li>
+<li>Select the <code>storage.objectViewer</code> role from the dropdown menu.</li>
+<li>Click &quot;Save&quot;.</li>
+</ul>
+<p>Now, the specified user has view-only access to the objects in that bucket.</p>
+<h2>Lifecycle (Google Cloud Storage)</h2>
+<p>In the context of Google Cloud Storage (GCS), the Lifecycle policy is a feature that allows you to automatically manage and transition objects (files) between storage classes based on your access needs and cost optimization goals. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary purpose of a Lifecycle policy is to move objects between storage classes (like Multi-Regional, Regional, Nearline, Coldline, and Archive) to optimize costs and performance. It helps you transition objects from more expensive, faster storage classes to cheaper, slower ones as they age or become less frequently accessed.</p>
+</li>
+<li>
+<p><strong>Components</strong>:</p>
+<ul>
+<li><strong>Age</strong>: Specifies the age of an object in days.</li>
+<li><strong>Storage Class</strong>: The storage class to which the object will be transitioned.</li>
+<li><strong>Action</strong>: The action to perform on the object (either 'Transition' or 'Delete').</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Here's a simple Lifecycle policy example:</p>
+</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;lifecycle&quot;: {
+    &quot;rule&quot;: [
+      {
+        &quot;action&quot;: {
+          &quot;type&quot;: &quot;Transition&quot;,
+          &quot;storageClass&quot;: &quot;NEARLINE&quot;
+        },
+        &quot;condition&quot;: {
+          &quot;age&quot;: 30,
+          &quot;isLive&quot;: false
+        }
+      },
+      {
+        &quot;action&quot;: {
+          &quot;type&quot;: &quot;Delete&quot;,
+          &quot;storageClass&quot;: &quot;COLDLINE&quot;
+        },
+        &quot;condition&quot;: {
+          &quot;age&quot;: 365,
+          &quot;isLive&quot;: false
+        }
+      }
+    ]
+  }
+}
+</code></pre>
+<p>In this example, objects that haven't been accessed for 30 days will be transitioned to the NEARLINE storage class, and objects that haven't been accessed for 365 days will be deleted.</p>
+<ol start="4">
+<li><strong>Application</strong>: Lifecycle policies are applied at the bucket level. You can create, update, or delete Lifecycle policies using the GCS Console, <code>gsutil</code> command-line tool, or the GCS JSON API.</li>
+</ol>
+<p>By using Lifecycle policies, you can automate the process of managing your storage costs and performance based on your specific needs.</p>
+<h2>Versioning (Google Cloud Storage)</h2>
+<p>In the context of Google Cloud Storage (GCS), versioning is a feature that allows you to keep multiple versions of an object (file) in a bucket. This is particularly useful when you want to track changes to an object over time or when you need to recover previous versions of an object.</p>
+<p>Here's a brief explanation of how versioning works in GCS:</p>
+<ol>
+<li>
+<p><strong>Enabled or Disabled</strong>: Versioning is enabled or disabled at the bucket level. When enabled, every time an object is updated, a new version of that object is created, and the previous version is kept.</p>
+</li>
+<li>
+<p><strong>Object Versions</strong>: Each version of an object is identified by a version ID. The version ID is a unique identifier for that specific version of the object. The most recent version is always the live version, and previous versions are considered historical.</p>
+</li>
+<li>
+<p><strong>Listing Versions</strong>: You can list all versions of an object using the GCS console, gsutil command-line tool, or the GCS JSON API. This allows you to see the version history of an object.</p>
+</li>
+<li>
+<p><strong>Restoring Previous Versions</strong>: You can restore a historical version of an object, making it the live version. This can be useful if you've accidentally overwritten or deleted a file, or if you want to revert to a previous state of an object.</p>
+</li>
+<li>
+<p><strong>Versioning and Deletion</strong>: When you delete an object, GCS doesn't actually delete the object; it just marks the most recent version as deleted. The previous versions are still available and can be restored if needed.</p>
+</li>
+<li>
+<p><strong>Multi-Region Versioning</strong>: GCS also offers multi-region versioning, which creates and stores object versions in multiple regions for enhanced durability and availability.</p>
+</li>
+</ol>
+<p>Here's a simple example using <code>gsutil</code>:</p>
+<ul>
+<li>To enable versioning: <code>gsutil versioning set on my-bucket</code></li>
+<li>To list versions of an object: <code>gsutil ls -v gs://my-bucket/my-object</code></li>
+<li>To restore a previous version: <code>gsutil restore -u gs://my-bucket/my-object#version-id</code></li>
+</ul>
+<h2>CORS (Google Cloud Storage)</h2>
+<p>CORS, or Cross-Origin Resource Sharing, is a security feature implemented in web browsers that prevents web applications from making requests to different domains unless explicitly allowed. In the context of Google Cloud Storage (GCS), CORS is crucial for serving static web content stored in GCS buckets to a website hosted on a different domain.</p>
+<p>When a browser makes a request to a GCS object (like an image or a script), it checks the response's <code>Access-Control-Allow-Origin</code> header. If the header is not present or does not match the origin of the request, the browser blocks the request due to the same-origin policy.</p>
+<p>To enable CORS in GCS, you need to set the <code>Access-Control-Allow-Origin</code> header in the object's metadata. You can do this using the GCS console, gsutil command-line tool, or the GCS JSON API. Here's an example using gsutil:</p>
+<pre><code class="language-bash">gsutil headers set -h &quot;Access-Control-Allow-Origin: https://example.com&quot; gs://my-bucket/my-object
+</code></pre>
+<p>In this example, the object <code>my-object</code> in the bucket <code>my-bucket</code> will be accessible from the domain <code>https://example.com</code>.</p>
+<p>Additionally, you can set other CORS-related headers, such as <code>Access-Control-Allow-Methods</code>, <code>Access-Control-Allow-Headers</code>, and <code>Access-Control-Max-Age</code>, to further customize the CORS behavior for your GCS objects.</p>
+<p>For more information, refer to the official Google Cloud Storage documentation on CORS: https://cloud.google.com/storage/docs/cross-origin</p>
+<h2>Signed URLs</h2>
+<p>Signed URLs, also known as presigned URLs, are temporary, time-limited URLs that grant access to private objects in Google Cloud Storage (GCS). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Temporary Access</strong>: Signed URLs are valid for a specified duration, typically between 15 minutes and 1 day. After this time, the URL becomes invalid, and access to the object is denied.</p>
+</li>
+<li>
+<p><strong>Access Control</strong>: They provide fine-grained access control. You can specify the exact permissions (GET, PUT, DELETE) for the URL. For example, you can create a URL that allows only reading (GET) an object, preventing unauthorized uploads or deletions.</p>
+</li>
+<li>
+<p><strong>Generation</strong>: Signed URLs are generated using your service account's key, which must have the appropriate permissions to access the object. You can generate these URLs using the GCS client libraries or the REST API.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Signed URLs are useful in various scenarios, such as:</p>
+<ul>
+<li>Sharing private files with users without giving them direct access to your GCS bucket.</li>
+<li>Allowing users to upload files to a specific object in your bucket.</li>
+<li>Providing temporary access to objects for background tasks or services.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example using the Google Cloud Storage client library for Python:</p>
+<pre><code class="language-python">from google.cloud import storage
+
+def generate_signed_url(bucket_name, object_name, expiration=3600):
+    &quot;&quot;&quot;Generate a signed URL for accessing the object.&quot;&quot;&quot;
+    storage_client = storage.Client()
+    bucket = storage_client.get_bucket(bucket_name)
+    blob = bucket.blob(object_name)
+
+    url = blob.generate_signed_url(
+        version=&quot;v4&quot;,
+        expiration=expiration,
+        method=&quot;GET&quot;,
+    )
+
+    return url
+</code></pre>
+
+</body>
+</html>

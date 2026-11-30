@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fish</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Fish</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Fish is a user-friendly, interactive shell for Unix-like operating systems. It's known for its simplicity, speed, and powerful features. Here are some key points about Fish:</p>
+<ol>
+<li>
+<p><strong>Interactive</strong>: Fish is designed to be used interactively, providing immediate feedback and suggestions as you type commands.</p>
+</li>
+<li>
+<p><strong>Easy to Learn</strong>: Fish has a simple syntax that's easy to understand, making it a great choice for both beginners and experienced users.</p>
+</li>
+<li>
+<p><strong>Autocompletion</strong>: Fish offers powerful autocompletion, which can suggest commands, options, and even file names as you type.</p>
+</li>
+<li>
+<p><strong>Scripting</strong>: Fish is also a scripting language. It's used to write scripts for automating tasks, and it has built-in support for features like variables, loops, and conditionals.</p>
+</li>
+<li>
+<p><strong>Cross-Platform</strong>: Fish is available on various Unix-like systems, including Linux, macOS, and FreeBSD.</p>
+</li>
+<li>
+<p><strong>Fish Shell Scripts</strong>: Fish scripts have the <code>.fish</code> extension, and they're typically stored in the user's home directory in a file called <code>config.fish</code>, where you can customize your shell environment.</p>
+</li>
+</ol>
+<p>Here's a simple example of what Fish looks like:</p>
+<pre><code class="language-bash">$ echo Hello, World!
+Hello, World!
+
+$ fish -c &quot;echo Hello, World!&quot;
+Hello, World!
+</code></pre>
+<p>In the first example, you're typing the command directly in the Fish shell. In the second, you're running a Fish command from the command line.</p>
+<h2>File Descriptors (Fish)</h2>
+<p>In the context of shells and operating systems, File Descriptors, often referred to as FDs, are a way for the kernel to keep track of open files. They are positive integers used to represent open files, and they are assigned by the kernel when a file is opened.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Standard File Descriptors</strong>: The shell provides three standard file descriptors by default:</p>
+<ul>
+<li><strong>0 (stdin)</strong>: Represents the standard input. It's typically connected to the keyboard or a terminal device. Commands read input from stdin by default.</li>
+<li><strong>1 (stdout)</strong>: Represents the standard output. It's typically connected to the terminal or a file. Commands write output to stdout by default.</li>
+<li><strong>2 (stderr)</strong>: Represents the standard error. It's also typically connected to the terminal. Commands write error messages to stderr by default.</li>
+</ul>
+</li>
+<li>
+<p><strong>File Descriptor Table</strong>: Each process has its own file descriptor table, which is a data structure maintained by the kernel. When a file is opened, a new entry is added to this table, and a unique file descriptor is assigned.</p>
+</li>
+<li>
+<p><strong>Redirections</strong>: Shells allow you to redirect these file descriptors to different files or devices. For example, you can redirect stdout to a file using the <code>&gt;</code> operator, like so: <code>echo &quot;Hello, World!&quot; &gt; output.txt</code>. This changes the destination of stdout from the terminal to the file <code>output.txt</code>.</p>
+</li>
+<li>
+<p><strong>Piping</strong>: Shells also allow you to pipe the output of one command to the input of another using the <code>|</code> operator. This is done by connecting the stdout of the first command to the stdin of the second command.</p>
+</li>
+</ol>
+<p>In essence, file descriptors are a fundamental part of how shells and the underlying operating system manage input/output operations. They provide a way for processes to communicate with each other and with the kernel.</p>
+<h2>Fork</h2>
+<p>In the context of operating systems and shells, a &quot;fork&quot; is a system call that creates a new process by duplicating the calling process. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Parent Process</strong>: The original process that makes the fork() call is known as the parent process. It continues to execute after the fork() call returns.</p>
+</li>
+<li>
+<p><strong>Child Process</strong>: The new process created by the fork() call is called the child process. It's a copy of the parent process, sharing the same memory space initially, but with a unique process ID (PID).</p>
+</li>
+<li>
+<p><strong>Return Value</strong>: The return value of fork() is used to differentiate between the parent and child processes. In the parent process, the return value is the child's PID. In the child process, the return value is 0.</p>
+</li>
+</ol>
+<p>Here's a simple example in C:</p>
+<pre><code class="language-c">#include &lt;unistd.h&gt;
+#include &lt;stdio.h&gt;
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        // This is the child process
+        printf(&quot;Child process: PID = %d\n&quot;, getpid());
+    } else {
+        // This is the parent process
+        printf(&quot;Parent process: PID = %d, Child's PID = %d\n&quot;, getpid(), pid);
+    }
+
+    return 0;
+}
+</code></pre>
+<p>In this example, the parent process will print its own PID and the child's PID, while the child process will only print its own PID.</p>
+<h2>Exec</h2>
+<p>An executable file, often referred to as an &quot;exec&quot;, is a file that contains instructions that a computer's processor can understand and execute. These files are essential for running software and applications on a computer. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Format</strong>: Executable files are typically stored in a specific format that the operating system can interpret and execute. The format varies depending on the operating system. For example:</p>
+<ul>
+<li>Windows: .exe (e.g., <code>program.exe</code>)</li>
+<li>Linux/MacOS: ELF (Executable and Linkable Format) for 64-bit systems, Mach-O for macOS (e.g., <code>program</code> or <code>program.app</code>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Creation</strong>: Executable files are usually created by compiling source code written in a programming language like C, C++, or Go. This process translates the human-readable code into machine code that the computer can understand and execute.</p>
+</li>
+<li>
+<p><strong>Execution</strong>: When you run an executable file, the operating system loads it into memory and starts executing its instructions. This is how software and applications run on your computer.</p>
+</li>
+<li>
+<p><strong>Portability</strong>: Executable files are not portable across different operating systems. An executable file created for Windows won't run on Linux or macOS, and vice versa. However, some tools and techniques, like Wine for Windows on Linux, or virtual machines, can help run executables on unsupported systems.</p>
+</li>
+<li>
+<p><strong>Security</strong>: Executable files can pose a security risk if they come from untrusted sources, as they can contain malicious code. Always be cautious when running executables, especially from unknown sources.</p>
+</li>
+</ol>
+<h2>Pipes</h2>
+<p>In the context of operating systems, Pipes, also known as FIFOs (First-In-First-Out), are a simple form of inter-process communication (IPC) mechanism. They allow processes to communicate with each other by reading and writing data through a shared file in the file system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Unidirectional</strong>: Pipes are unidirectional, meaning data can only flow in one direction. A pipe has two ends: one for writing (writing process) and one for reading (reading process).</p>
+</li>
+<li>
+<p><strong>Created on-the-fly</strong>: Pipes are created as needed by the operating system and are typically deleted when they're no longer in use.</p>
+</li>
+<li>
+<p><strong>No data persistence</strong>: Data written into a pipe might be lost if the reading process doesn't read it before the writing process closes the pipe.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: Pipes provide a simple form of synchronization between processes. The writing process will block if the pipe is full, and the reading process will block if the pipe is empty.</p>
+</li>
+</ol>
+<p>Here's a simple example of how pipes can be used in Unix/Linux using the <code>pipe()</code> system call and <code>fork()</code>:</p>
+<pre><code class="language-c">#include &lt;unistd.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdio.h&gt;
+
+int main() {
+    int fd[2];
+    pid_t p;
+
+    if (pipe(fd) == -1) {
+        fprintf(stderr, &quot;Pipe failed\n&quot;);
+        return EXIT_FAILURE;
+    }
+
+    p = fork();
+    if (p &lt; 0) {
+        fprintf(stderr, &quot;Fork failed\n&quot;);
+        return EXIT_FAILURE;
+    } else if (p &gt; 0) { // Parent process
+        close(fd[0]); // Close the read end of the pipe
+        write(fd[1], &quot;Hello, child!\n&quot;, 13);
+    } else { // Child process
+        close(fd[1]); // Close the write end of the pipe
+        char buf[1024];
+        read(fd[0], buf, 1024);
+        printf(&quot;Received: %s&quot;, buf);
+    }
+
+    return 0;
+}
+</code></pre>
+<p>In this example, the parent process writes a message to the pipe, and the child process reads it.</p>
+<h2>FIFOs</h2>
+<p>FIFOs, or First-In-First-Out, are a type of data structure used in operating systems to facilitate inter-process communication (IPC). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Named Pipes</strong>: FIFOs are also known as named pipes. They are similar to regular pipes (used for communication between a parent and child process), but they are named and can be used for communication between unrelated processes.</p>
+</li>
+<li>
+<p><strong>Unidirectional</strong>: FIFOs are unidirectional, meaning data flows in one direction only. If you want bi-directional communication, you'll need two FIFOs.</p>
+</li>
+<li>
+<p><strong>First-In-First-Out</strong>: As the name suggests, the first data to enter the FIFO is the first data to leave. This makes FIFOs a simple and efficient way for processes to exchange data.</p>
+</li>
+<li>
+<p><strong>Creation and Usage</strong>: FIFOs are created using the <code>mkfifo</code> system call, and processes communicate using the standard file I/O system calls like <code>read</code> and <code>write</code>.</p>
+</li>
+</ol>
+<p>Here's a simple example of how processes can use FIFOs:</p>
+<ul>
+<li>Process A writes data to the FIFO: <code>write(fifo_fd, data, size);</code></li>
+<li>Process B reads data from the FIFO: <code>read(fifo_fd, data, size);</code></li>
+</ul>
+<p>FIFOs are useful in scenarios where processes need to exchange data, but they don't have a parent-child relationship, or when you want to avoid the complexity of other IPC mechanisms like sockets or shared memory.</p>
+<h2>Signals (Termination)</h2>
+<p>In the context of operating systems and processes, signals are a software interrupt that can be sent to a process to notify it of an event that requires its attention. Signals are used to communicate between processes and to handle exceptional conditions. Here's a brief explanation of signals in the context of process termination:</p>
+<ol>
+<li>
+<p><strong>Termination Signals</strong>: Some signals are specifically designed to cause a process to terminate. These are often referred to as termination signals. Here are a few examples:</p>
+<ul>
+<li>
+<p><strong>SIGTERM (Signal 15)</strong>: This is a standard signal sent to request process termination. The process can perform any necessary cleanup and then exit. It's the most polite way to ask a process to terminate.</p>
+</li>
+<li>
+<p><strong>SIGKILL (Signal 9)</strong>: This is a kill signal that cannot be caught or ignored by a process. It forces the process to terminate immediately. It's used when a process is not responding to other signals.</p>
+</li>
+<li>
+<p><strong>SIGINT (Signal 2)</strong>: This is sent when the user interrupts the process, usually by pressing Ctrl+C. The process can handle this signal and clean up before exiting.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Signal Handling</strong>: Processes can handle these signals using signal handling mechanisms provided by the operating system. This allows the process to perform some cleanup tasks before exiting. Here's a simple example in C:</p>
+</li>
+</ol>
+<pre><code class="language-c">   #include &lt;signal.h&gt;
+   #include &lt;stdio.h&gt;
+
+   void handle_sigterm(int sig) {
+       printf(&quot;Received SIGTERM, performing cleanup...\n&quot;);
+   }
+
+   int main() {
+       signal(SIGTERM, handle_sigterm);
+       // ... rest of the code ...
+       return 0;
+   }
+</code></pre>
+<p>In this example, when the process receives a SIGTERM signal, it will call the <code>handle_sigterm</code> function to perform any necessary cleanup before exiting.</p>
+<h2>Processes (Fish)</h2>
+<p>In the context of shells (command-line interfaces) in operating systems, a process is a dynamic entity that represents an executing program or a part of a program. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process ID (PID)</strong>: Each process is identified by a unique number called the Process ID (PID). This is assigned by the operating system when the process is created.</p>
+</li>
+<li>
+<p><strong>Parent and Child Processes</strong>: Processes can create new processes, called child processes, which are copies of the parent process. The parent process is the one that creates the child process.</p>
+</li>
+<li>
+<p><strong>Process States</strong>: A process goes through several states during its lifetime, including:</p>
+<ul>
+<li><strong>New</strong>: The process is being created but is not yet ready to run.</li>
+<li><strong>Ready</strong>: The process is ready to run and waiting for the CPU.</li>
+<li><strong>Running</strong>: The process is currently executing on the CPU.</li>
+<li><strong>Waiting</strong>: The process is waiting for an event (like I/O completion) to occur.</li>
+<li><strong>Terminated</strong>: The process has finished execution.</li>
+</ul>
+</li>
+<li>
+<p><strong>Process Attributes</strong>: Each process has attributes like process ID, parent process ID, process state, CPU usage, memory usage, etc.</p>
+</li>
+<li>
+<p><strong>Process Control in Shells</strong>: Shells provide commands to manage processes. For example:</p>
+<ul>
+<li><code>ps</code>: Lists currently running processes.</li>
+<li><code>kill</code>: Sends signals to processes to terminate them or perform other actions.</li>
+<li><code>fg</code> and <code>bg</code>: Move processes to the foreground or background.</li>
+<li><code>jobs</code>: Lists and manages background jobs.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of shells, understanding processes is crucial for managing and controlling the programs you run.</p>
+<p><a href="../../../Hardware/CPU__Hardware/Threads__CPU/index.html">Threads (CPU)</a></p>
+<h2>Sockets (Fish)</h2>
+<p>In the context of shells (command-line interpreters) in operating systems, a &quot;socket&quot; is not a type of fish, but rather a programming interface for network communication. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Socket</strong>: In computing, a socket is a logical endpoint of communication at the network layer. It's a combination of an IP address and a port number. Sockets are used to establish network connections and facilitate communication between processes on the same or different hosts.</p>
+</li>
+<li>
+<p><strong>Sockets in Shells</strong>: Shells often provide commands and utilities to work with sockets. Here are a few examples:</p>
+<ul>
+<li><strong>netstat</strong> (network statistics): This command can display information about all sockets in use on the system, including the program that's using them, the state of the socket (like LISTEN or ESTABLISHED), and the local and remote addresses.</li>
+</ul>
+</li>
+</ol>
+<p>Example: <code>netstat -tunapl</code> (displays all sockets, with TCP and UDP protocols, in numeric and alphanumeric format, showing the program name and the process ID)</p>
+<pre><code>- **ss** (socket statistics): Similar to netstat, ss is a utility for investigating the sockets. It can display more information than netstat, including the size of the receive and send queues.
+</code></pre>
+<p>Example: <code>ss -tunapl</code> (similar to the netstat example above)</p>
+<pre><code>- **nc** (netcat) or **telnet**: These are utilities that allow you to open a connection to a remote host on a specified port. They can be used to test if a service is running or to send data to a server.
+</code></pre>
+<p>Example: <code>nc -zv localhost 22</code> (tries to connect to the SSH service on the local host)</p>
+<p>In summary, while sockets in shells refer to network communication endpoints, they have nothing to do with the aquatic animals. They are a crucial part of network programming and system administration.</p>
+
+</body>
+</html>

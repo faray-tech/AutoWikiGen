@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Stash</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Stash</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Stash is a backup and version control system developed by Bitbucket, which is a web-based hosting service for version control using Git. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Backup</strong>: Stash allows you to backup your code and other important files. It stores these backups in a remote location, which can be accessed from anywhere with an internet connection.</p>
+</li>
+<li>
+<p><strong>Version Control</strong>: Stash keeps track of changes made to your files over time. This means you can see who made what changes, when, and why. It also allows you to revert to previous versions if needed.</p>
+</li>
+<li>
+<p><strong>Collaboration</strong>: Stash facilitates collaboration among developers. It allows multiple people to work on the same project without overwriting each other's changes. It also provides features like pull requests, code reviews, and branching to manage and discuss changes.</p>
+</li>
+<li>
+<p><strong>Integration</strong>: Stash can be integrated with other tools and services, such as continuous integration and deployment tools, to automate the software development process.</p>
+</li>
+<li>
+<p><strong>Security</strong>: Stash provides access controls to ensure that only authorized users can access and modify your backups.</p>
+</li>
+</ol>
+<p>In essence, Stash is a tool that helps manage and protect your code and other important files, making it easier to collaborate with others and ensuring that you don't lose your work.</p>
+<h2>Snapshots (Backup - Retention Policy)</h2>
+<p>In the context of backup and retention policy, a snapshot is a point-in-time copy of data that can be used to restore data in case of loss or corruption. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>What is a Snapshot?</strong></p>
+<ul>
+<li>A snapshot is a copy of data at a specific point in time. It captures the state of data at that moment, including all changes made since the last backup.</li>
+<li>Snapshots are typically read-only and do not affect the performance of the original data.</li>
+</ul>
+</li>
+<li>
+<p><strong>Snapshots in Retention Policy:</strong></p>
+<ul>
+<li>A retention policy determines how long and how many snapshots are kept. This is crucial for data protection and recovery.</li>
+<li>Here's how it works:<br />
+- <strong>Retention Period:</strong> This is the length of time a snapshot is kept. For example, if the retention period is 30 days, a snapshot will be deleted after 30 days.<br />
+- <strong>Number of Snapshots:</strong> This determines how many snapshots are kept at any given time. For example, if the policy is to keep the last 7 snapshots, once the 8th snapshot is created, the oldest one will be deleted.</li>
+<li>The retention policy helps ensure that you have multiple points to restore data from, while also managing storage space by deleting old snapshots.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use Cases:</strong></p>
+<ul>
+<li>Snapshots are used to restore data to a specific point in time, which can be useful in cases of accidental deletion, corruption, or ransomware attacks.</li>
+<li>They are also used to test and validate backups, and to meet compliance requirements that mandate data retention for a certain period.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, snapshots are a key component of a robust backup and disaster recovery strategy, providing multiple points for data restoration and helping to ensure business continuity.</p>
+<h2>Repositories (Stash)</h2>
+<p>In the context of version control and backup, a repository, often referred to as a &quot;stash&quot; in Git, is a storage location where multiple copies of a project are stored. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Centralized Repository</strong>: In traditional version control systems like Subversion (SVN), there's a single, central repository where everyone pushes their changes. This is like a central backup location. If something goes wrong on a local machine, you can always pull the latest version from the repository.</p>
+</li>
+<li>
+<p><strong>Distributed Repository (Stash)</strong>: In distributed version control systems like Git, every user has a local repository on their machine, which is a full-fledged backup of the project. This is what's meant by &quot;stash&quot; in Git. Here's why it's useful:</p>
+<ul>
+<li>
+<p><strong>Backup</strong>: If your local machine crashes, you can clone your repository from another machine where you've pushed your changes. This is a form of backup.</p>
+</li>
+<li>
+<p><strong>Offline Work</strong>: You can work on your project even when you're offline. Your local repository has all the history and data you need.</p>
+</li>
+<li>
+<p><strong>Conflict Resolution</strong>: If there are conflicts between your local changes and someone else's changes, Git can help you resolve them.</p>
+</li>
+<li>
+<p><strong>Branching and Merging</strong>: Git allows you to create branches for different features or experiments. You can merge these branches into the main branch (usually called 'master' or 'main') when you're ready.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>So, in essence, repositories (or stashes in Git) serve as backups and provide a way to manage and track changes in your project over time.</p>
+<h2>Branches</h2>
+<p>Branches in version control, specifically in Git, are a way to isolate changes to a specific feature or bug fix without affecting the main codebase. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Main Branches</strong>: These are typically the <code>main</code> or <code>master</code> branch, which represents the stable, production-ready code. Everyone in the team should be able to pull and use this branch without fear of breaking changes.</p>
+</li>
+<li>
+<p><strong>Feature Branches</strong>: When you want to work on a new feature, you create a new branch from <code>main</code>. This allows you to make changes without affecting the main codebase. Once your feature is complete, you can merge it back into <code>main</code>.</p>
+</li>
+</ol>
+<pre><code>   git checkout -b new-feature main
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Bug Fix Branches</strong>: Similar to feature branches, these are used to fix bugs. They are also created from <code>main</code> and merged back once the fix is complete.</p>
+</li>
+<li>
+<p><strong>Development Branches</strong>: These are used to integrate features and bug fixes before they are merged into <code>main</code>. They are typically named <code>develop</code> and are used in Git Flow and GitHub Flow methodologies.</p>
+</li>
+<li>
+<p><strong>Merging</strong>: Once you're done with your changes, you can merge your branch into <code>main</code> or <code>develop</code> using <code>git merge</code>.</p>
+</li>
+</ol>
+<pre><code>   git checkout main
+   git merge new-feature
+</code></pre>
+<ol start="6">
+<li><strong>Deleting Branches</strong>: After merging, you can delete the branch using <code>git branch -d branch-name</code> or <code>git branch -D branch-name</code> (force delete).</li>
+</ol>
+<p>Branches help maintain a clean and organized codebase by keeping related changes together and preventing them from affecting other parts of the project. They also allow for easier collaboration among developers.</p>
+<h2>Tags (Stash)</h2>
+<p>In the context of version control systems like Git, tags are a way to mark specific points in the project history as important. They are like bookmarks or labels that you can create to signify a specific state of your project at a certain point in time. Here are a few key points about tags:</p>
+<ol>
+<li>
+<p><strong>Read-Only</strong>: Once a tag is created, it's read-only. This means you can't accidentally modify the code that's tagged. It's a snapshot of the project at that point in time.</p>
+</li>
+<li>
+<p><strong>Naming</strong>: Tags are usually named using semantic versioning (like <code>v1.0.0</code>), but you can name them anything that makes sense to you or your team. Some teams use dates (<code>v20220101</code>), others use release names (<code>vReleaseCandidate1</code>).</p>
+</li>
+<li>
+<p><strong>Lightweight and Annotated</strong>: Git supports both lightweight and annotated tags. Lightweight tags are just a reference to a specific commit, while annotated tags have a message and the creator's name and email. Most teams use annotated tags.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: Tags serve as a backup point. If you need to revert to a specific state of your project, you can checkout to that tag. This is particularly useful when you want to keep track of releases or specific versions of your project.</p>
+</li>
+</ol>
+<p>Here's how you can create, list, and checkout a tag in Git:</p>
+<ul>
+<li>To create a tag: <code>git tag v1.0.0</code></li>
+<li>To list tags: <code>git tag</code></li>
+<li>To checkout a tag: <code>git checkout tags/v1.0.0</code> (this will put you in a detached HEAD state) or <code>git checkout -b new-branch v1.0.0</code> (this will create a new branch at that tag)</li>
+</ul>
+<h2>Remotes</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>Remotes in the context of version control systems like Git are essentially remote repositories where you can store your project's code. They allow you to:</p>
+<ol>
+<li>
+<p><strong>Backup Your Code</strong>: The most basic function of a remote is to serve as a backup for your local code. If something happens to your local machine, your code is still safe on the remote.</p>
+</li>
+<li>
+<p><strong>Collaboration</strong>: Remotes facilitate collaboration among developers. You can push your changes to a remote, and others can pull those changes into their local repositories. This allows teams to work together on the same project without overwriting each other's changes.</p>
+</li>
+<li>
+<p><strong>Access Control</strong>: Remotes often come with access control features. You can set permissions to allow certain users to read, write, or manage the repository.</p>
+</li>
+</ol>
+<p>Here's a simple example of how you might interact with a remote using Git:</p>
+<ul>
+<li>
+<p>To add a remote to your local repository, you would use the command <code>git remote add origin &lt;remote_url&gt;</code>. The <code>origin</code> is a common name given to the first remote, and <code>&lt;remote_url&gt;</code> is the URL of the remote repository.</p>
+</li>
+<li>
+<p>To push your local changes to the remote, you would use <code>git push origin main</code> (or <code>master</code>, depending on your default branch name).</p>
+</li>
+<li>
+<p>To pull changes from the remote into your local repository, you would use <code>git pull origin main</code>.</p>
+</li>
+</ul>
+<p>Some popular platforms for hosting remote repositories include GitHub, GitLab, and Bitbucket. They provide web-based interfaces for managing and accessing your repositories, along with additional features like issue tracking, project management tools, and more.</p>
+<h2>Clone</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>In the context of version control systems, a &quot;clone&quot; is essentially a copy of a repository. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Repository</strong>: Imagine a repository as a central storage unit for a project's files and their history. It keeps track of every change made to the project, who made the change, and when.</p>
+</li>
+<li>
+<p><strong>Clone</strong>: When you clone a repository, you're creating a copy of that entire repository, including all the project's files and their history. This copy is usually made on your local machine, but it can also be on a remote server.</p>
+</li>
+</ol>
+<p>Here's why cloning is useful:</p>
+<ul>
+<li>
+<p><strong>Backup</strong>: Cloning serves as a backup. If something goes wrong with the original repository, you can always go back to your clone.</p>
+</li>
+<li>
+<p><strong>Offline Work</strong>: You can clone a repository to work on it offline. Any changes you make are local until you decide to push them back to the original repository.</p>
+</li>
+<li>
+<p><strong>Experimenting</strong>: Cloning allows you to experiment with new features or changes without affecting the original project. If things go wrong, you can simply delete your clone and clone it again.</p>
+</li>
+<li>
+<p><strong>Collaboration</strong>: In a team setting, each team member typically has their own clone of the repository to work on. They can then push their changes back to the original repository once they're ready.</p>
+</li>
+</ul>
+<p>In popular version control systems like Git, the command to clone a repository is <code>git clone &lt;repository_url&gt;</code>. This command creates a new directory with the project's files and initializes a new Git repository in that directory.</p>
+<h2>Pull (Stash)</h2>
+<p>In the context of version control systems, particularly Git, &quot;Pull&quot; and &quot;Stash&quot; are two different operations with distinct purposes:</p>
+<ol>
+<li><strong>Pull</strong>: This is a combination of two other Git commands: <code>fetch</code> and <code>merge</code> (or <code>rebase</code>). Here's a breakdown:
+<ul>
+<li><code>fetch</code>: This command downloads changes from a remote repository without integrating them into your local working directory or branch. It updates your local repository's remote-tracking branches.</li>
+<li><code>merge</code> or <code>rebase</code>: After fetching, you can either merge the changes into your local branch (using <code>merge</code>) or apply them on top of your local branch (using <code>rebase</code>).</li>
+</ul>
+</li>
+</ol>
+<p>So, <code>git pull</code> is essentially a shortcut for <code>git fetch</code> followed by either <code>git merge</code> or <code>git rebase</code>. It's used to update your local repository with changes from the remote repository.</p>
+<ol start="2">
+<li><strong>Stash</strong>: This is a way to save changes you've made locally that aren't yet committed, so you can apply them later. Here's how it works:
+<ul>
+<li>When you run <code>git stash</code>, Git takes the differences between your working directory and the last commit, and saves them for later use. It also updates your working directory to match the state of your last commit, effectively &quot;undoing&quot; the changes you've made.</li>
+<li>You can then apply these stashed changes later using <code>git stash apply</code> (or <code>git stash pop</code>, which also removes the stashed changes).</li>
+</ul>
+</li>
+</ol>
+<p>In summary, <code>pull</code> is used to retrieve and integrate changes from a remote repository, while <code>stash</code> is used to temporarily save and manage local changes that you're not ready to commit yet.</p>
+<h2>Push (Stash)</h2>
+<p>In the context of version control systems, &quot;Push&quot; and &quot;Stash&quot; are two different operations with distinct purposes:</p>
+<ol>
+<li>
+<p><strong>Push</strong>: This is a fundamental operation in version control systems like Git. When you push, you're essentially sending your local changes (commits) to a remote repository. Here's a simple breakdown:</p>
+<ul>
+<li>You make changes to your local files.</li>
+<li>You stage those changes using the <code>git add</code> command.</li>
+<li>You commit those staged changes with a meaningful commit message using <code>git commit</code>.</li>
+<li>Finally, you push those commits to a remote repository using <code>git push</code>. This allows others to pull your changes into their local repositories.</li>
+</ul>
+</li>
+<li>
+<p><strong>Stash</strong>: This is a Git feature that allows you to temporarily save (or &quot;stash&quot;) changes you've made to your working directory and index (staging area), so you can go back to them later. Here's how it works:</p>
+<ul>
+<li>You've made some changes to your files, but you're not ready to commit them yet.</li>
+<li>You use <code>git stash save</code> to save those changes. This removes the changes from your working directory and index, and saves them in a &quot;stash&quot; area.</li>
+<li>You can then continue working on other changes or switch branches without worrying about the stashed changes.</li>
+<li>When you're ready to apply the stashed changes, you use <code>git stash apply</code>. If you no longer need the stashed changes, you can use <code>git stash drop</code> or <code>git stash clear</code> to remove them.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, push is about sharing your changes with others, while stash is about temporarily saving your changes so you can work on other things without cluttering your current workspace.</p>
+<h2>Fetch</h2>
+<p>Fetch is a command-line tool used for version control and backup in the GitHub ecosystem. It's designed to simplify and automate the process of fetching and updating changes from a remote repository. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Version Control</strong>: Fetch helps manage different versions of a project's codebase. It allows you to track changes, revert to previous versions, and collaborate with others by sharing and merging changes.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: By fetching changes from a remote repository, you're essentially creating a backup of your project. If something goes wrong on your local machine, you can always pull the latest version from the remote.</p>
+</li>
+<li>
+<p><strong>Command-Line Tool</strong>: Fetch is used via the command line. Here are a few basic commands:</p>
+<ul>
+<li>
+<p><code>git fetch</code>: This command downloads changes from a remote repository, but it doesn't integrate those changes into your local project. It's like getting a preview of what's on the remote.</p>
+</li>
+<li>
+<p><code>git pull</code>: This command combines two actions: <code>git fetch</code> and <code>git merge</code> or <code>git rebase</code>. It downloads changes from a remote repository and integrates them into your local project.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Remote Repository</strong>: Fetch works with remote repositories hosted on platforms like GitHub, GitLab, or Bitbucket. It allows you to sync your local project with the remote one, ensuring everyone on the team is working with the latest version.</p>
+</li>
+</ol>
+<p>In essence, Fetch is a crucial tool for version control and backup, enabling collaboration and ensuring that you always have a recent copy of your project.</p>
+<h2>Diff</h2>
+<p>Diff, in the context of version control and backups, is a tool or process that compares two versions of a file or set of files and shows the differences between them. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of diff is to help users understand what changes have been made between two versions. This is particularly useful in version control systems like Git, where you might want to see what's changed in a file before committing it, or when comparing different branches or commits.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: Diff tools typically use a line-by-line comparison to highlight additions (usually shown in green), deletions (shown in red), and changes (shown in a different color or format). They also indicate the context around the changes to help users understand the overall impact.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Here's a simple example of what diff output might look like:</p>
+</li>
+</ol>
+<pre><code>   --- a/file.txt   2022-01-01 12:00:00.000000000 +0000
+   +++ b/file.txt   2022-01-01 12:00:01.000000000 +0000
+   @@ -1,3 +1,4 @@
+    This is line 1.
+   -This is line 2.
+    This is line 3.
+   +This is new line 2.
+</code></pre>
+<p>In this example, line 2 has been deleted, and a new line 2 has been added.</p>
+<ol start="4">
+<li><strong>Usage in backups</strong>: While diff is primarily used in version control, it can also be useful for comparing backups to ensure that they're complete and accurate. By running diff on the backup and the original files, you can quickly see if any data is missing or has been changed.</li>
+</ol>
+<p>In summary, diff is a powerful tool for understanding and comparing changes between different versions of files, making it an essential part of version control and backup processes.</p>
+<h2>Commit (Stash)</h2>
+<p>In the context of version control systems, especially Git, &quot;Commit&quot; and &quot;Stash&quot; are two important concepts that help manage changes to your codebase and keep your working directory clean. Here's a brief explanation of each:</p>
+<ol>
+<li><strong>Commit</strong>: A commit is a snapshot of your project at a particular point in time. It captures all the changes you've made to your files since the last commit. When you commit, Git takes a snapshot of your files, their content, and the commit message you provide. This creates a new entry in the commit history of your repository.</li>
+</ol>
+<p>Key aspects of a commit:</p>
+<pre><code>- It's a permanent record of changes.
+- It has a unique ID (commit hash) for identification.
+- It includes a commit message, describing the changes made.
+- It's associated with a specific branch.
+</code></pre>
+<p>To commit changes, you typically use the command <code>git commit</code>.</p>
+<ol start="2">
+<li><strong>Stash</strong>: Sometimes, you might want to save changes you've made without committing them, perhaps because they're not ready for commit, or you want to switch to another branch that has conflicts with your changes. This is where &quot;stash&quot; comes in.</li>
+</ol>
+<p>Stashing saves your changes temporarily, allowing you to switch branches or perform other operations without committing. The stashed changes can be reapplied later when you're ready to commit them.</p>
+<p>Key aspects of stashing:</p>
+<pre><code>- It's a temporary save of changes.
+- It doesn't create a new commit; instead, it saves changes as a &quot;stash entry&quot;.
+- You can apply, list, drop, or pop stashed changes as needed.
+- Stashed changes are associated with the repository, not a specific branch.
+</code></pre>
+<p>To stash changes, you typically use the command <code>git stash</code>. For example, <code>git stash save &quot;WIP changes&quot;</code> saves your changes with a specific message, and <code>git stash apply</code> reapplies the most recent stash entry.</p>
+<p>In summary, while both commits and stashes save changes, commits are permanent records in the commit history, and stashes are temporary saves that can be reapplied later.</p>
+
+</body>
+</html>

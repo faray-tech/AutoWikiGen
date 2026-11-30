@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Subnets (Network Connectivity)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Subnets (Network Connectivity)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Subnets, short for &quot;subnetworks,&quot; are a critical concept in network troubleshooting. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: A subnet is a range of IP addresses used to divide a network into smaller, more manageable segments. It's defined by a subnet mask, which is a number that determines how many bits are used to identify the network and how many are used for host addresses.</p>
+</li>
+<li>
+<p><strong>Purpose</strong>: Subnets serve several purposes in troubleshooting:</p>
+<ul>
+<li><strong>Isolation</strong>: They help isolate network issues. If a problem is occurring in one subnet, it's less likely to affect others.</li>
+<li><strong>Traffic Control</strong>: They control broadcast traffic. Broadcasts are sent to all devices on a network, and too many can slow down performance. Smaller subnets reduce broadcast traffic.</li>
+<li><strong>Security</strong>: They provide an additional layer of security. If one subnet is compromised, others may not be affected.</li>
+</ul>
+</li>
+<li>
+<p><strong>Troubleshooting with Subnets</strong>: When troubleshooting network connectivity issues, understanding subnets is crucial:</p>
+<ul>
+<li><strong>Network Reachability</strong>: You need to know if devices are on the same subnet to determine if a router is needed for communication. If they're not, you might be dealing with a routing issue.</li>
+<li><strong>Subnet Mask Issues</strong>: Incorrect subnet masks can cause connectivity problems. For example, if a device has a subnet mask that's too large, it might not be able to communicate with other devices on its own network.</li>
+<li><strong>Subnet Overlaps</strong>: Overlapping subnets can cause routing loops and other connectivity issues.</li>
+</ul>
+</li>
+<li>
+<p><strong>Subnet Calculations</strong>: To work with subnets effectively, you need to be able to calculate them. This involves converting IP addresses and subnet masks between binary and decimal formats, and using subnet calculators can help with this.</p>
+</li>
+</ol>
+<p>In summary, understanding subnets is key to troubleshooting network connectivity issues, as it helps you identify and isolate problems, control traffic, and improve security.</p>
+<h2>IP Addressing (Subnets - Network Connectivity)</h2>
+<p>IP Addressing and Subnets play a crucial role in network connectivity and troubleshooting. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Addressing</strong>: An IP (Internet Protocol) address is a unique numerical identifier assigned to each device connected to a computer network. It's like a device's postal address, allowing data to be sent and received. IP addresses are written in dotted-decimal notation, like 192.168.1.1. There are two versions of IP addresses in use today: IPv4 (like 192.168.1.1) and IPv6 (like 2001:0db8:85a3:0000:0000:8a2e:0370:7334).</p>
+</li>
+<li>
+<p><strong>Subnets</strong>: A subnet, short for &quot;subnetwork&quot;, is a range of IP addresses used to divide a network into smaller, more manageable parts. It's defined by a subnet mask, which is a bitmask used to divide the IP address into two parts: the network address and the host address. For example, using the subnet mask 255.255.255.0 (or /24 in CIDR notation), the network address is the first three octets (e.g., 192.168.1), and the host address is the last octet (e.g., 1, 2, ..., 254).</p>
+<ul>
+<li><strong>Network Address</strong>: This is the first address in a subnet, used to identify the network itself. It's not assignable to a host.</li>
+<li><strong>Broadcast Address</strong>: This is the last address in a subnet, used to send data to all hosts on the network at once.</li>
+<li><strong>Usable Host Range</strong>: This is the range of IP addresses between the network address and the broadcast address that can be assigned to hosts.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of network connectivity troubleshooting:</p>
+<ul>
+<li><strong>Ping</strong>: A basic troubleshooting tool that sends ICMP echo request packets to test if a remote host is reachable. It uses the IP address of the target device.</li>
+<li><strong>Trace Route</strong>: This tool traces the route that data takes as it goes from one network point to another. It uses IP addresses to identify each hop along the way.</li>
+<li><strong>Subnet Calculations</strong>: Understanding subnets helps in identifying which devices are on the same network segment, which can help isolate network connectivity issues.</li>
+<li><strong>IP Configuration</strong>: Incorrect IP address or subnet configuration can lead to connectivity issues. Tools like <code>ipconfig</code> (Windows) or <code>ifconfig</code> (Linux) can help verify IP settings.</li>
+<li><strong>DNS Resolution</strong>: If a device's IP address is known but not its hostname, or vice versa, DNS resolution issues can cause connectivity problems. Tools like <code>nslookup</code> or <code>dig</code> can help diagnose DNS issues.</li>
+</ul>
+<h2>Subnet Masks</h2>
+<p>In networking, a subnet mask is a number that defines a range of IP addresses that can be used within a specific network. It's a 32-bit number that works in conjunction with an IP address to identify which part of the address is the network portion and which part is the host portion.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li><strong>IP Address</strong>: This is a unique identifier for a device on a network, like 192.168.1.1.</li>
+<li><strong>Subnet Mask</strong>: This is a number that helps divide the IP address into network and host portions. For example, the subnet mask 255.255.255.0 (or /24 in CIDR notation) means that the first 24 bits of the IP address are used for the network, and the last 8 bits are used for the host.</li>
+</ol>
+<p>Here's how it works with the IP address 192.168.1.1 and subnet mask 255.255.255.0:</p>
+<ul>
+<li>Network: 192.168.1.0 (First 24 bits of the IP address)</li>
+<li>Host: 1 (Last 8 bits of the IP address)</li>
+</ul>
+<p>So, all IP addresses from 192.168.1.1 to 192.168.1.254 belong to the same network. This is useful for routing traffic within a network and for managing IP addresses efficiently.</p>
+<h2>CIDR (IP Addressing - Subnets)</h2>
+<p>CIDR, which stands for Classless Inter-Domain Routing, is a method used in IP addressing to create subnets. It's a way of allocating IP addresses more efficiently than the traditional classful network addressing scheme. Here's a brief explanation of CIDR in the context of subnets:</p>
+<ol>
+<li>
+<p><strong>IP Addressing</strong>: An IP address is a unique identifier for devices connected to a network. It consists of two parts: the network address and the host address. For example, in the IP address 192.168.1.1/24, '192.168.1' is the network address, and '1' is the host address.</p>
+</li>
+<li>
+<p><strong>Subnets</strong>: A subnet is a range of IP addresses used to divide a larger network into smaller, more manageable parts. This is useful for organizing and controlling network traffic, improving routing efficiency, and providing better security.</p>
+</li>
+<li>
+<p><strong>CIDR Notation</strong>: CIDR notation is used to represent a subnet. It's written as an IP address followed by a slash and the number of bits used for the network portion. For instance, in 192.168.1.0/24:</p>
+<ul>
+<li>'192.168.1.0' is the network address.</li>
+<li>'/24' indicates that the first 24 bits are used for the network portion, leaving 8 bits for hosts.</li>
+</ul>
+</li>
+<li>
+<p><strong>CIDR and Subnets</strong>: CIDR allows for variable-length subnet masks (VLSM), meaning the number of bits used for the network portion can vary. This allows for more flexible and efficient subnet creation. For example, you can create subnets like 192.168.1.0/24, 192.168.1.0/25, 192.168.1.0/26, etc., each with a different number of usable host addresses.</p>
+</li>
+<li>
+<p><strong>Benefits of CIDR</strong>: CIDR helps to reduce the size of routing tables, making routing more efficient. It also allows for more efficient use of IP addresses, as it eliminates the waste that occurs with classful addressing.</p>
+</li>
+</ol>
+<h2>Routing (IP Addressing - Subnets)</h2>
+<p>In the context of networking, routing and IP addressing with subnets are fundamental concepts that help devices communicate over a network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Addressing</strong>: Every device connected to a network needs a unique identifier to communicate with others. This is done using Internet Protocol (IP) addresses. An IP address is a numerical label assigned to each device connected to a network. It's typically written as four numbers separated by periods (e.g., 192.168.1.1).</p>
+</li>
+<li>
+<p><strong>Subnets</strong>: A subnet, short for &quot;subnetwork,&quot; is a range of IP addresses used to divide a network into smaller subnetworks. This is done for various reasons, including network management, security, and efficiency. When you divide a network into subnets, you're essentially creating smaller, more manageable networks within the larger one.</p>
+</li>
+</ol>
+<p>For example, consider the IP address range 192.168.0.0 to 192.168.255.255. This is a single network, but it can be divided into subnets. If we divide it into four subnets, each subnet would have the following range:</p>
+<pre><code>- Subnet 1: 192.168.0.0 - 192.168.63.255
+- Subnet 2: 192.168.64.0 - 192.168.127.255
+- Subnet 3: 192.168.128.0 - 192.168.191.255
+- Subnet 4: 192.168.192.0 - 192.168.255.255
+</code></pre>
+<ol start="3">
+<li><strong>Routing</strong>: Routing is the process of selecting the best path for forwarding network traffic. When a device needs to send data to another device on a different subnet, it uses the router to do so. The router uses a routing table to determine the best path for the data to take. The routing table contains information about the available networks and the next hop router for each network.</li>
+</ol>
+<p>In essence, subnets help organize and manage networks, and routing is the process that enables communication between these subnets. Together, they form a crucial part of how data is transmitted over the internet.</p>
+<h2>Gateway (Subnets - Network Connectivity)</h2>
+<p>In the context of network connectivity troubleshooting, a gateway is a crucial component that acts as an entrance to a different network. Here's a brief explanation of how it relates to subnets and network connectivity:</p>
+<ol>
+<li>
+<p><strong>Subnets</strong>: A subnet, or subnetwork, is a range of IP addresses used to divide a network into smaller, more manageable segments. Each subnet is identified by a unique network address and a subnet mask. For example, in the IP address 192.168.1.100 with a subnet mask of 255.255.255.0, the network address is 192.168.1.0, and the subnet includes all IP addresses from 192.168.1.1 to 192.168.1.254.</p>
+</li>
+<li>
+<p><strong>Gateway</strong>: The gateway is the default route for a network. It's the IP address where network traffic is sent when the destination IP address is outside the local subnet. The gateway is typically the IP address of the router that connects the local network to other networks, such as the internet.</p>
+<ul>
+<li>For instance, if a device with IP address 192.168.1.100 (in the subnet we mentioned earlier) wants to communicate with a device on a different subnet or the internet, it will send the traffic to its default gateway, which might be 192.168.1.1.</li>
+</ul>
+</li>
+<li>
+<p><strong>Network Connectivity Troubleshooting</strong>: When troubleshooting network connectivity issues, the gateway plays a significant role:</p>
+<ul>
+<li>
+<p><strong>Incorrect or Unreachable Gateway</strong>: If the gateway is incorrectly configured or unreachable, devices on the local network won't be able to communicate with external networks or the internet. To troubleshoot this, you can:<br />
+- Verify that the gateway IP address is correct.<br />
+- Ping the gateway from a device on the local network to ensure it's reachable.<br />
+- Check if there are any network devices (like routers or switches) between the device and the gateway that might be causing issues.</p>
+</li>
+<li>
+<p><strong>Routing Issues</strong>: If the gateway is reachable but there are still connectivity issues, there might be routing issues. You can use tools like <code>traceroute</code> (on Unix-based systems) or <code>tracert</code> (on Windows) to trace the route that packets take and identify any network hops causing problems.</p>
+</li>
+<li>
+<p><strong>Subnet-Related Issues</strong>: Incorrect subnet configurations or misconfigured subnet masks can also cause connectivity issues. To troubleshoot this, ensure that the subnet masks are correctly configured, and that devices on different subnets can communicate with each other through the gateway.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, understanding the role of gateways and subnets is essential for troubleshooting network connectivity issues, as they are key components in routing network traffic between different networks.</p>
+<h2>DNS (DNS Resolution)</h2>
+<p>DNS, or Domain Name System, is a hierarchical decentralized naming system for computers, services, and other resources connected to the Internet or a private network. It translates human-readable domain names, like &quot;example.com&quot;, into Internet Protocol (IP) addresses, such as &quot;93.184.216.34&quot;, that computers can understand and connect to.</p>
+<p>DNS resolution is the process by which a client (like your web browser) looks up the IP address associated with a given domain name. Here's a simplified step-by-step breakdown of the DNS resolution process:</p>
+<ol>
+<li>
+<p><strong>Recursive DNS Server</strong>: When you enter a URL in your browser, your device sends a request to your Internet Service Provider's (ISP) DNS server, which is a recursive DNS server. This server is responsible for resolving domain names all the way down to the authoritative DNS server.</p>
+</li>
+<li>
+<p><strong>Root Nameserver</strong>: The recursive DNS server first queries the root nameserver (like &quot;a.root-servers.net&quot;). The root nameserver doesn't know the location of all domain names, but it knows where to find the specific Top-Level Domain (TLD) nameserver for the domain (like &quot;.com&quot; or &quot;.org&quot;).</p>
+</li>
+<li>
+<p><strong>TLD Nameserver</strong>: The recursive DNS server then queries the TLD nameserver (like &quot;com.verisign-grs.com&quot; for &quot;.com&quot; domains). The TLD nameserver knows where to find the authoritative DNS server for the specific domain.</p>
+</li>
+<li>
+<p><strong>Authoritative DNS Server</strong>: The recursive DNS server then queries the authoritative DNS server for the domain (like &quot;ns.example.com&quot; for &quot;example.com&quot;). This server has the record for the specific domain and returns the IP address associated with it.</p>
+</li>
+<li>
+<p><strong>Cache</strong>: The recursive DNS server caches the response for a certain amount of time (usually a few minutes to a few hours) to speed up future lookups for the same domain.</p>
+</li>
+<li>
+<p><strong>Client</strong>: Finally, the recursive DNS server returns the IP address to the client, which can now establish a connection to the server at that IP address.</p>
+</li>
+</ol>
+<p>This entire process typically takes only milliseconds, allowing for quick and efficient communication between devices on the internet.</p>
+<p><a href="../../../Networking/IP_Addressing__Networking/DHCP__IP_Addressing_-_Networking/index.html">DHCP (IP Addressing - Networking)</a></p>
+<h2>Broadcast (IPv4)</h2>
+<p>In the context of IP addressing and networking, Broadcast is a communication method where data is transmitted to all devices on a network segment simultaneously. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IPv4 Broadcast Address</strong>: In IPv4, a broadcast address is a special IP address that represents all hosts on a given network. It's the highest usable IP address in a network. For example, in a Class C network with the network address 192.168.1.0, the broadcast address would be 192.168.1.255.</p>
+</li>
+<li>
+<p><strong>Broadcasting Mechanism</strong>: When a device sends a broadcast, it sends the data out of all its network interfaces. Each device on the network receives the broadcast, but only the devices that understand the broadcast's content process it. For instance, if a device broadcasts an ARP request, only the device with the matching IP address will respond.</p>
+</li>
+<li>
+<p><strong>Broadcast Domain</strong>: A broadcast domain is a logical grouping of network interfaces that can communicate with each other using broadcast messages. All devices within the same broadcast domain can communicate with each other directly, but devices in different broadcast domains cannot communicate directly without going through a router.</p>
+</li>
+<li>
+<p><strong>Broadcast Storm</strong>: While broadcasts are useful, they can also cause issues. If too many devices broadcast at once, it can overwhelm the network, leading to a broadcast storm. This is why broadcast traffic is typically limited or controlled using features like IGMP (Internet Group Management Protocol) for multicast traffic.</p>
+</li>
+<li>
+<p><strong>Difference from Multicast</strong>: Unlike broadcast, which sends data to all devices, multicast sends data to a specific group of devices that have joined a multicast group. This is more efficient for one-to-many communications.</p>
+</li>
+</ol>
+<h2>Network Segmentation (Subnets - Network Connectivity)</h2>
+<p>Network segmentation is a fundamental concept in network connectivity and troubleshooting. It involves dividing a large network into smaller, isolated subnetworks, or subnets. Here's a brief explanation of its role in network connectivity troubleshooting:</p>
+<ol>
+<li>
+<p><strong>Isolation</strong>: By segmenting a network, you isolate potential issues within a specific subnet. This makes it easier to identify and troubleshoot problems because you can focus on a smaller, manageable part of the network rather than the entire network.</p>
+</li>
+<li>
+<p><strong>Traffic Control</strong>: Network segmentation helps control and manage network traffic. By limiting broadcast traffic to a specific subnet, it reduces the overall network traffic and improves performance.</p>
+</li>
+<li>
+<p><strong>Security</strong>: Segmenting a network enhances security by isolating sensitive areas of the network. If an attacker breaches one subnet, they won't have direct access to other subnets, limiting the potential damage.</p>
+</li>
+<li>
+<p><strong>Troubleshooting</strong>: When troubleshooting connectivity issues, network segmentation provides clear boundaries for troubleshooting. For example, if a device can't connect to the network, you can first determine which subnet it's trying to connect to, and then focus your troubleshooting efforts there.</p>
+</li>
+</ol>
+<p>Here's a simple example of how network segmentation helps in troubleshooting:</p>
+<ul>
+<li>Consider a network with three subnets: 192.168.1.0/24, 192.168.2.0/24, and 192.168.3.0/24.</li>
+<li>A device in 192.168.1.0 can't connect to a device in 192.168.2.0.</li>
+<li>Without segmentation, you'd have to check every device and connection in the entire network.</li>
+<li>With segmentation, you can focus your troubleshooting on the connection between 192.168.1.0 and 192.168.2.0, making the process more efficient.</li>
+</ul>
+<p>In essence, network segmentation is a powerful tool for managing and troubleshooting network connectivity issues by dividing a complex network into smaller, more manageable parts.</p>
+<h2>VLANs (Supernetting)</h2>
+<p>VLANs (Virtual LANs) and Subnets are both concepts used in networking to segment and manage networks, but they operate at different layers of the OSI model and serve slightly different purposes.</p>
+<ol>
+<li>
+<p><strong>Subnets (Layer 3)</strong>:</p>
+<ul>
+<li>Subnets are a range of IP addresses used to divide a network into smaller, more manageable parts.</li>
+<li>They are created by using a subnet mask to borrow bits from the host portion of an IP address, increasing the number of networks but reducing the number of hosts per network.</li>
+<li>Subnets are used to control routing between networks and are defined by IP addresses and subnet masks.</li>
+<li>They operate at the network layer (Layer 3) of the OSI model.</li>
+</ul>
+</li>
+<li>
+<p><strong>VLANs (Layer 2)</strong>:</p>
+<ul>
+<li>VLANs are a way to group together devices on a network that are physically separated from each other.</li>
+<li>They allow devices to communicate as if they were on the same LAN, even if they are connected to different switches.</li>
+<li>VLANs are defined by VLAN IDs and operate at the data link layer (Layer 2) of the OSI model.</li>
+<li>They are used to increase network security, simplify network management, and improve performance.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of subnets, VLANs can be used to further segment a subnet into smaller broadcast domains. For example, a /24 subnet (256 IP addresses) can be divided into multiple VLANs, with each VLAN having its own broadcast domain and set of IP addresses. This helps to improve network performance and security by reducing the number of devices in each broadcast domain.</p>
+<p>Here's a simple example:</p>
+<ul>
+<li>A /24 subnet (192.168.1.0/24) can be divided into:
+<ul>
+<li>VLAN 10: 192.168.1.1 - 192.168.1.64</li>
+<li>VLAN 20: 192.168.1.65 - 192.168.1.128</li>
+<li>VLAN 30: 192.168.1.129 - 192.168.1.192</li>
+<li>VLAN 40: 192.168.1.193 - 192.168.1.224</li>
+<li>VLAN 50: 192.168.1.225 - 192.168.1.254</li>
+</ul>
+</li>
+</ul>
+
+</body>
+</html>

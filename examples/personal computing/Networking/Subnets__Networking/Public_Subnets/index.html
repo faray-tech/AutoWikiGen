@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Public Subnets</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Public Subnets</h1>
+<p><a href="../index.html">Back</a></p>
+<p>A Public Subnet in networking is a range of IP addresses that are reachable from the internet. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Public IP Addresses</strong>: Public subnets use public IP addresses, which are globally unique and routable on the internet. These are typically assigned by your internet service provider (ISP) or a regional internet registry.</p>
+</li>
+<li>
+<p><strong>Internet Connectivity</strong>: Devices in a public subnet can communicate directly with the internet. This means they can initiate outgoing connections and receive incoming connections from the internet.</p>
+</li>
+<li>
+<p><strong>Security</strong>: Public subnets are exposed to the internet, so they require appropriate security measures. This often includes firewalls, security groups, and network access control lists (NACLs) to control inbound and outbound traffic.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Public subnets are commonly used for:</p>
+<ul>
+<li>Web servers (like those hosting websites)</li>
+<li>Email servers</li>
+<li>VPN servers</li>
+<li>Load balancers</li>
+<li>Bastion hosts (jump servers)</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: In Amazon Web Services (AWS), a public subnet is one that has a route to an internet gateway or a NAT device, allowing instances in that subnet to connect to the internet.</p>
+</li>
+</ol>
+<h2>CIDR (Public Subnets)</h2>
+<p>CIDR, which stands for Classless Inter-Domain Routing, is a method used to create unique network addresses and subnet masks. In the context of subnets, CIDR is used to divide a larger IP network into smaller subnets.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Address and Subnet Mask</strong>: An IP address is a unique identifier for devices on the internet. A subnet mask is used to divide an IP network into smaller subnets. In the older Classful networking, subnet masks were fixed based on the class of the IP address. CIDR allows for more flexible and efficient use of IP addresses by using variable-length subnet masks (VLSM).</p>
+</li>
+<li>
+<p><strong>CIDR Notation</strong>: CIDR notation is a compact way of representing an IP address and its associated routing prefix (subnet mask). It's written as &quot;IP Address/Subnet Prefix Length&quot;. For example, 192.168.1.0/24 represents the network 192.168.1.0 with a subnet mask of 255.255.255.0 (or /24 in CIDR notation).</p>
+</li>
+<li>
+<p><strong>Public Subnets</strong>: Public subnets are used to connect to the internet. They are assigned a public IP address range by an Internet Service Provider (ISP). These subnets are typically used in the following ways:</p>
+<ul>
+<li><strong>Internet Gateway</strong>: The public subnet is connected to the internet gateway, which routes traffic between the VPC (Virtual Private Cloud) and the internet.</li>
+<li><strong>Bastion Hosts</strong>: In some cases, a public subnet is used to host bastion hosts, which are used to securely access resources in private subnets.</li>
+<li><strong>Load Balancers</strong>: Public subnets are used to place load balancers, which distribute incoming application traffic across multiple targets.</li>
+</ul>
+</li>
+<li>
+<p><strong>Private Subnets</strong>: Unlike public subnets, private subnets are not directly connected to the internet. They are used to launch instances that do not need to be directly accessible from the internet. Private subnets use private IP address ranges, which are reserved by RFC 1918 for internal networks.</p>
+</li>
+</ol>
+<p>In summary, CIDR is a method used to create unique network addresses and subnet masks, allowing for more efficient use of IP addresses. Public subnets are used to connect to the internet and typically host resources that need to be accessible from the internet, while private subnets are used for resources that do not need direct internet access.</p>
+<h2>IP Range (Public Subnets)</h2>
+<p>In the context of networking, an IP range, or more specifically a public IP range, refers to a group of consecutive public IP addresses that are reserved for a specific purpose or organization. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Public IP Addresses</strong>: These are globally unique addresses that identify devices connected to the internet. They are assigned by Internet Assigned Numbers Authority (IANA) to Internet Service Providers (ISPs), which further distribute them to their customers.</p>
+</li>
+<li>
+<p><strong>IP Range (Public Subnets)</strong>: A public IP range, or public subnet, is a contiguous block of public IP addresses reserved for a specific network or organization. For example, an ISP might have a public IP range of 100.0.0.0/8, which includes all IP addresses from 100.0.0.0 to 100.255.255.255.</p>
+<ul>
+<li>The first number (100) is the major network number.</li>
+<li>The next two numbers (0.0) are the minor network number.</li>
+<li>The last number (0) is the host number, which can range from 0 to 255.</li>
+<li>The /8 indicates that the first 8 bits are used for the network portion, leaving 24 bits for the host portion.</li>
+</ul>
+</li>
+<li>
+<p><strong>Purpose of Public IP Ranges</strong>: Public IP ranges are used to route internet traffic to and from devices connected to the internet. They are essential for connecting devices to the global internet and enabling communication between them.</p>
+</li>
+<li>
+<p><strong>Subnetting</strong>: Public IP ranges can be further divided into smaller subnets, each with its own range of IP addresses. This is done using subnet masks, which divide the IP address into network and host portions. For example, a /24 subnet mask (255.255.255.0) would create 256 subnets, each with a range of 256 IP addresses.</p>
+</li>
+</ol>
+<p>In summary, public IP ranges are a crucial part of internet networking, allowing devices to communicate with each other using unique, globally recognized addresses.</p>
+<h2>Availability (Public Subnets)</h2>
+<p>In the context of networking, particularly in Amazon Web Services (AWS), a Public Subnet is a subnet that is connected to the internet. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Availability</strong>: This term refers to the ability of a system or component to be accessible and usable upon demand by an authorized entity. In the context of subnets, it's about ensuring that your resources are reachable when needed.</p>
+</li>
+<li>
+<p><strong>Public Subnet</strong>: A public subnet is a subnet that has direct connectivity to the internet. Here's why it's called &quot;public&quot;:</p>
+<ul>
+<li><strong>Route to Internet Gateway (IGW)</strong>: Public subnets have a route to an Internet Gateway (IGW), which allows traffic to flow between the subnet and the internet.</li>
+<li><strong>Assign Public IP</strong>: Instances launched in a public subnet are automatically assigned a public IP address, making them reachable from the internet.</li>
+<li><strong>Accessible from the Internet</strong>: Resources in a public subnet can be accessed from the internet, making it suitable for services like web servers, load balancers, and other internet-facing services.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple comparison:</p>
+<ul>
+<li>Public Subnet: Connected to the internet, instances have public IP addresses, accessible from the internet.</li>
+<li>Private Subnet: Not directly connected to the internet, instances have private IP addresses, not accessible from the internet without a NAT device or a VPN connection.</li>
+</ul>
+<h2>Security Groups</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>In the context of networking, especially in AWS (Amazon Web Services), Security Groups and Subnets are both fundamental concepts for managing network traffic and security.</p>
+<ol>
+<li>
+<p><strong>Security Groups:</strong></p>
+<ul>
+<li>Security Groups act as a virtual firewall for your EC2 instances (Virtual Servers in the Cloud).</li>
+<li>They control inbound and outbound traffic to and from your instances.</li>
+<li>You define rules for a security group that specify the protocols, ports, and source IP ranges or security groups that you want to allow or deny access to your instances.</li>
+<li>Security groups are associated with instances, so any traffic that isn't allowed by the security group rules will be denied.</li>
+<li>They are stateful, meaning that if you allow inbound traffic, the security group automatically allows the corresponding outbound traffic in response.</li>
+</ul>
+</li>
+<li>
+<p><strong>Subnets:</strong></p>
+<ul>
+<li>A Subnet is a range of IP addresses in the Amazon VPC (Virtual Private Cloud).</li>
+<li>It's a way to divide a VPC into smaller networks.</li>
+<li>Each subnet is isolated from other subnets within the same VPC, but you can control the routing of traffic between them.</li>
+<li>Subnets are typically used to isolate resources within a VPC, for example, to place resources in different Availability Zones for high availability and fault tolerance.</li>
+<li>Each subnet must reside within a specific Availability Zone.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple relationship between them:</p>
+<ul>
+<li>A VPC can contain multiple Subnets.</li>
+<li>Each Subnet can contain multiple EC2 instances.</li>
+<li>Each EC2 instance is associated with a Security Group (and can be associated with multiple security groups).</li>
+</ul>
+<p>So, while Security Groups control the traffic to and from instances, Subnets help organize and isolate those instances within a VPC.</p>
+<h2>Route Tables (Public Subnets)</h2>
+<p>In the context of networking, particularly in Amazon Web Services (AWS), a Route Table is a virtual routing table that AWS uses to route traffic between subnets. Here's a brief explanation of Route Tables in relation to Subnets:</p>
+<ol>
+<li>
+<p><strong>Subnets</strong>: A subnet is a range of IP addresses in the VPC (Virtual Private Cloud) that you've defined. It's a way to divide a VPC into smaller, isolated networks. Each subnet must reside within a single Availability Zone.</p>
+</li>
+<li>
+<p><strong>Route Tables</strong>: A Route Table is associated with a specific subnet. It contains a set of rules, called routes, that determine where network traffic from the subnet is directed. Each subnet in your VPC must be associated with a Route Table.</p>
+<ul>
+<li>
+<p><strong>Public Subnets</strong>: These are subnets that have a route to the internet. They are typically used for resources that need to be accessible from the internet, like web servers. Here's how a Route Table for a Public Subnet works:</p>
+<pre><code>  - It has a local route for traffic within the VPC.
+  - It has a route to an Internet Gateway (IGW) for traffic destined for the internet. The IGW is a horizontally scalable, redundant, and highly available VPC component that allows communication between instances in your VPC and the internet.
+</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple representation:</p>
+<pre><code>Subnet (Public) -&gt; Route Table (Public) -&gt; Internet Gateway -&gt; Internet
+</code></pre>
+<p>In this setup, instances in the Public Subnet can communicate with the internet, and instances in other subnets can communicate with instances in the Public Subnet, but not directly with the internet unless they also have a route to the IGW in their Route Table.</p>
+<h2>Internet Gateway</h2>
+<p>An Internet Gateway is a device that connects a local network to the internet. It's typically a router, which performs several key functions:</p>
+<ol>
+<li>
+<p><strong>Routing</strong>: It forwards data packets between different networks. When a device on your local network wants to communicate with the internet, the gateway receives the data and sends it on its way.</p>
+</li>
+<li>
+<p><strong>Default Gateway</strong>: This is the IP address used by devices on a local network to access the internet. When a device needs to communicate with an external network, it sends the data to the default gateway, which then routes it to the appropriate destination.</p>
+</li>
+<li>
+<p><strong>NAT (Network Address Translation)</strong>: This is a process where the gateway changes the IP address of the data packets to its own public IP address before sending them out to the internet. This is useful when multiple devices on a local network need to share a single public IP address.</p>
+</li>
+</ol>
+<p>Now, let's talk about subnets in networking:</p>
+<p>A subnet, short for &quot;subnetwork&quot;, is a range of IP addresses used to divide a network into smaller, more manageable parts. Here's a brief explanation:</p>
+<ul>
+<li>
+<p><strong>IP Address</strong>: This is a unique numerical identifier assigned to each device connected to a network. It's written as four numbers separated by periods (e.g., 192.168.1.1).</p>
+</li>
+<li>
+<p><strong>Subnet Mask</strong>: This is a number that defines the range of IP addresses that belong to a particular subnet. It's also written as four numbers separated by periods (e.g., 255.255.255.0).</p>
+</li>
+<li>
+<p><strong>Subnet</strong>: A subnet is a range of IP addresses defined by the subnet mask. For example, if you have a subnet mask of 255.255.255.0, you can have up to 254 devices on that subnet (since the first and last IP addresses are reserved).</p>
+</li>
+</ul>
+<p>Subnets are useful for several reasons, including:</p>
+<ul>
+<li><strong>Network Organization</strong>: They allow you to organize your network into smaller, more manageable parts.</li>
+<li><strong>Security</strong>: They can help improve network security by isolating parts of the network from each other.</li>
+<li><strong>Efficiency</strong>: They can help make more efficient use of IP addresses by allowing you to use private IP addresses (which can't be routed over the internet) on your local network.</li>
+</ul>
+<h2>VPC (Public Subnets)</h2>
+<p>In the context of networking, especially in Amazon Web Services (AWS), a VPC (Virtual Private Cloud) is a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network that you've defined. Within a VPC, you can create subnets, which are ranges of IP addresses in the VPC.</p>
+<p>A public subnet is a type of subnet within a VPC that has direct connectivity to the internet. Here are some key points about public subnets:</p>
+<ol>
+<li>
+<p><strong>Direct Internet Access</strong>: Resources (like EC2 instances) launched in a public subnet have direct access to the internet and can be accessed from the internet. This is because public subnets are connected to an internet gateway or a NAT device that provides internet connectivity.</p>
+</li>
+<li>
+<p><strong>Public IP Addresses</strong>: Resources in a public subnet are assigned a public IP address by default. This means they can be accessed using their public IP address or public DNS name.</p>
+</li>
+<li>
+<p><strong>No Additional Charge</strong>: There's no additional charge for using public subnets. You're charged for the resources you run within them, but not for the subnets themselves.</p>
+</li>
+<li>
+<p><strong>Security Considerations</strong>: While public subnets provide easy internet access, they also pose security risks. It's important to secure your resources appropriately, for example, by using security groups and network access control lists (NACLs).</p>
+</li>
+</ol>
+<p>Here's a simple diagram to illustrate:</p>
+<pre><code>+--------+   +--------+
+| Internet |---| IGW    |
++--------+   +--------+
+       |             |
++----v----+       +----v----+
+| Public |       | Private |
+| Subnet |       | Subnet  |
++----+----+       +----+----+
+     |           |
++---v---+       +---v---+
+| EC2  |       | EC2    |
+| Instance|       | Instance|
++--------+       +--------+
+</code></pre>
+<h2>DNS Resolution (Public Subnets)</h2>
+<p>DNS Resolution in the context of Subnets (Networking) refers to the process of translating human-readable domain names (like www.example.com) into machine-readable IP addresses (like 93.184.216.34) within the context of a specific subnet. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>DNS (Domain Name System)</strong>: This is like a phonebook for the internet. It translates human-readable domain names into IP addresses that computers can understand and connect to.</p>
+</li>
+<li>
+<p><strong>Subnet</strong>: A subnet is a range of IP addresses used to divide a network into smaller subnetworks, each with its own IP address range. For example, in the IP address 192.168.1.1/24, the subnet is 192.168.1.0/24, which includes all IP addresses from 192.168.1.0 to 192.168.1.255.</p>
+</li>
+<li>
+<p><strong>DNS Resolution in a Subnet</strong>: When a device within a subnet needs to communicate with a device outside its subnet (like a website on the internet), it needs to know the IP address of the destination. Here's how DNS resolution works in this context:</p>
+<ul>
+<li>The device sends a request to its configured DNS server (usually the gateway of the subnet) with the domain name it wants to reach.</li>
+<li>The DNS server checks its local cache for the IP address. If it's not found, it starts a process of queries to other DNS servers on the internet to find the IP address.</li>
+<li>Once the IP address is resolved, it's sent back to the original device. The device can then establish a connection with the destination using the IP address.</li>
+<li>In the case of public subnets, the DNS resolution process is similar, but the IP addresses resolved are public IP addresses (like 93.184.216.34) that are routable on the global internet.</li>
+</ul>
+</li>
+</ol>
+<p>So, in essence, DNS resolution in the context of subnets is about translating domain names into IP addresses that devices within a subnet can use to communicate with devices outside their subnet.</p>
+<h2>DHCP (Public Subnets)</h2>
+<p>DHCP stands for Dynamic Host Configuration Protocol. In the context of subnets (networking), DHCP is a protocol used to automate the process of assigning IP addresses to devices on a network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Public Subnets</strong>: Public subnets are those that are directly connected to the internet. They use public IP addresses, which are globally unique and routable on the internet. DHCP can be used in public subnets to dynamically assign these public IP addresses to devices.</p>
+</li>
+<li>
+<p><strong>DHCP Server</strong>: In a public subnet, a DHCP server is typically deployed. This server is responsible for managing the IP address pool for the subnet. When a device (like a computer, printer, or router) connects to the network, it sends a DHCPDISCOVER broadcast message to find available DHCP servers.</p>
+</li>
+<li>
+<p><strong>DHCP Process</strong>: The DHCP server responds with a DHCPOFFER message, offering an IP address from its pool. The device then sends a DHCPREQUEST message to confirm it accepts the offered IP address. The DHCP server responds with a DHCPACK message, confirming the IP address assignment. This process is known as DHCP leasing.</p>
+</li>
+<li>
+<p><strong>DHCP Lease</strong>: The assigned IP address is leased to the device for a specific period, known as a lease time. Once the lease expires, the device can renew it with the same DHCP server, or it can obtain a new IP address from a different DHCP server.</p>
+</li>
+<li>
+<p><strong>DHCP Options</strong>: DHCP also allows the server to provide additional configuration information to the client, such as the DNS server address, default gateway, and other network-specific parameters. These are known as DHCP options.</p>
+</li>
+<li>
+<p><strong>DHCP Relay</strong>: In larger networks, a DHCP relay agent is used to forward DHCP messages between subnets. This allows a single DHCP server to manage IP addresses for multiple subnets.</p>
+</li>
+</ol>
+<p>In summary, DHCP in the context of public subnets helps manage the dynamic assignment and configuration of public IP addresses for devices connected to the internet.</p>
+
+</body>
+</html>

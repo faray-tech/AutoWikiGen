@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Context Switching (Interrupts)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Context Switching (Interrupts)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Context switching, also known as process switching, is a fundamental concept in operating systems (OS) that allows multiple processes to share a single CPU. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Context</strong>: The context of a process refers to the information that the OS needs to manage and switch between processes. This includes the CPU registers, program counter, stack pointer, and other relevant information.</p>
+</li>
+<li>
+<p><strong>Context Switching (Interrupts)</strong>: When an event occurs that requires the OS to switch from one process to another (like a timer interrupt or an I/O interrupt), the OS saves the current process's context and loads the new process's context. This is what we call a context switch.</p>
+</li>
+</ol>
+<p>Here's a step-by-step breakdown of a context switch due to an interrupt:</p>
+<ul>
+<li>The current process (Process A) is running on the CPU.</li>
+<li>An interrupt occurs (e.g., a timer ticks, or an I/O device needs attention).</li>
+<li>The CPU saves the current process's context (Process A's registers, program counter, etc.) to its process control block (PCB) in memory.</li>
+<li>The OS's interrupt handler takes control. It identifies the interrupt source and calls the appropriate interrupt service routine (ISR).</li>
+<li>The ISR handles the interrupt (e.g., it might read data from an I/O device or update a timer).</li>
+<li>Once the ISR is done, it signals the OS that it's ready to switch back to a process.</li>
+<li>The OS selects a new process (Process B) to run. If Process B was waiting for the interrupt (e.g., it was waiting for data from the I/O device), it's now ready to run. If not, the OS might select another process from the ready queue.</li>
+<li>The OS loads Process B's context from its PCB into the CPU registers.</li>
+<li>Process B starts running on the CPU.</li>
+</ul>
+<p>This process repeats continuously, giving the illusion that multiple processes are running simultaneously, even though only one process can run on the CPU at a time.</p>
+<h2>Process States (Context Switching - Interrupts)</h2>
+<p>In the context of operating systems, process states and context switching are closely related to interrupts, which are signals sent by hardware or software to the processor to temporarily stop its current process. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process States</strong>: A process in an operating system can be in one of several states at any given time. These states determine what the process is doing or waiting for. The main process states are:</p>
+<ul>
+<li><strong>New</strong>: The process is being created but has not yet been allocated memory.</li>
+<li><strong>Ready</strong>: The process is ready to run and is waiting for the CPU.</li>
+<li><strong>Running</strong>: The process is currently executing on the CPU.</li>
+<li><strong>Waiting</strong>: The process is waiting for some event (like I/O operation) to complete.</li>
+<li><strong>Terminated</strong>: The process has finished execution.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When an interrupt occurs, the CPU must stop its current process (which could be a user process or the operating system itself) and save its current state (context) so it can be resumed later. This is called a context switch. The context includes the CPU registers, program counter, and other relevant information. The CPU then loads the context of the next process to run.</p>
+</li>
+<li>
+<p><strong>Interrupts</strong>: Interrupts can be hardware (like a keyboard press, timer tick, or device request) or software (like a system call). When an interrupt occurs, the CPU saves its current context, stops the current process, and starts handling the interrupt. After the interrupt is serviced, the CPU restores the context of the previous process and resumes it. This can cause a context switch if the previous process is not the same as the one that will resume.</p>
+</li>
+</ol>
+<p>Here's a simple sequence of events:</p>
+<ul>
+<li>A process is in the &quot;Running&quot; state.</li>
+<li>An interrupt occurs (e.g., a timer tick).</li>
+<li>The CPU saves the current process's context and changes its state to &quot;Waiting&quot;.</li>
+<li>The CPU starts handling the interrupt, which might involve running a different process (e.g., an interrupt service routine).</li>
+<li>After the interrupt is serviced, the CPU restores the context of the previous process and resumes it, putting it back in the &quot;Running&quot; state.</li>
+</ul>
+<p>This process allows multiple processes to share a single CPU, giving the illusion that they are running concurrently.</p>
+<h2>Interrupts (Context Switching - Interrupts)</h2>
+<p>In the context of operating systems, interrupts are signals sent by hardware or software to the processor, indicating that an event has occurred which requires immediate attention. Here's a brief explanation of how interrupts relate to context switching:</p>
+<ol>
+<li>
+<p><strong>Interrupt Source</strong>: An interrupt can be generated by various sources like hardware devices (e.g., keyboard, mouse, network interface), software (e.g., system calls), or even by the processor itself (e.g., division by zero).</p>
+</li>
+<li>
+<p><strong>Interrupt Request (IRQ)</strong>: When an interrupt occurs, the interrupt source sends an IRQ to the processor. The processor acknowledges the IRQ and temporarily stops its current task (context).</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: The processor saves the current context (i.e., the state of the process it was running, including CPU registers, program counter, etc.) and loads the interrupt service routine (ISR) context. This is essentially a context switch from the current process to the ISR.</p>
+</li>
+<li>
+<p><strong>Handling the Interrupt</strong>: The ISR is a small piece of code that knows how to handle the interrupt. It performs the necessary actions to service the interrupt, such as reading data from a device or handling an error.</p>
+</li>
+<li>
+<p><strong>Returning from Interrupt</strong>: Once the ISR has finished its task, it signals the processor to return from the interrupt. The processor restores the context of the process it was running before the interrupt and resumes execution from where it left off.</p>
+</li>
+<li>
+<p><strong>Priority and Nesting</strong>: Interrupts have priorities, and the processor handles them in order of priority. If an interrupt occurs while another interrupt is being serviced, the second interrupt is said to be &quot;nested&quot; within the first. The processor keeps track of nested interrupts and ensures that they are handled correctly.</p>
+</li>
+</ol>
+<p>In essence, interrupts cause context switches, allowing the processor to temporarily pause one task (the current process) to handle another task (the interrupt service routine), and then resume the original task once the interrupt has been serviced. This mechanism enables the processor to manage multiple tasks and devices efficiently.</p>
+<h2>Scheduler (Context Switching - Interrupts)</h2>
+<p>In the context of operating systems, a scheduler is a crucial component responsible for managing and allocating processing time to multiple processes or threads. It decides which process should run at any given moment, ensuring fairness and efficiency. Here's how it relates to interrupts:</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: Interrupts are signals sent by hardware or software to the processor, indicating an event that needs immediate attention. For example, a keyboard press, a timer expiration, or a network packet arrival can generate interrupts. When an interrupt occurs, the CPU temporarily stops its current task (the running process) and switches to a special interrupt service routine (ISR) to handle the event.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When an interrupt occurs, the scheduler performs a context switch. Context switching involves saving the current process's state (CPU registers, program counter, etc.) and loading the new process's state. This allows the CPU to switch from one process to another, giving the appearance that they are running concurrently.</p>
+</li>
+</ol>
+<p>Here's how the scheduler is involved in the interrupt process:</p>
+<ul>
+<li>When an interrupt occurs, the CPU saves the current process's context (context switch out) and starts handling the interrupt.</li>
+<li>The ISR might involve updating data structures, handling the event, or scheduling a new process (like a device driver process for a completed I/O operation).</li>
+<li>After the ISR finishes, the scheduler decides which process to run next based on its scheduling algorithm (e.g., round-robin, priority-based, etc.).</li>
+<li>The scheduler performs a context switch to the selected process (context switch in), and the CPU starts executing the new process.</li>
+</ul>
+<p>In essence, the scheduler manages the context switching process triggered by interrupts, ensuring that each process gets a fair share of the CPU's time and that important events are handled promptly.</p>
+<h2>Registers (Context Switching - Interrupts)</h2>
+<p>In the context of operating systems and interrupts, registers play a crucial role in the process of context switching, which occurs when an interrupt is serviced. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Registers</strong>: These are small, high-speed memory areas within a CPU. They are used to store data and addresses that the CPU is currently using. Some of the important registers in this context are:</p>
+<ul>
+<li><strong>Program Counter (PC)</strong>: Stores the address of the next instruction to be executed.</li>
+<li><strong>Stack Pointer (SP)</strong>: Points to the top of the stack, which is used for temporary storage of data and function return addresses.</li>
+<li><strong>Processor Status Register (PSR)</strong>: Stores the current state of the CPU, including flags like carry, zero, interrupt enable, etc.</li>
+</ul>
+</li>
+<li>
+<p><strong>Interrupts</strong>: An interrupt is a signal to the processor emitted by a hardware or software event indicating an event that needs immediate attention. When an interrupt occurs, the CPU temporarily stops its current task to service the interrupt.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When an interrupt occurs, the CPU performs a context switch to save the current process's context (i.e., the values of its registers) and load the context of the interrupt service routine (ISR). Here's how it works:</p>
+<ul>
+<li>The CPU saves the current PC, PSR, and other necessary registers onto the stack or into the process's memory space.</li>
+<li>The CPU sets the PC to the address of the ISR.</li>
+<li>After servicing the interrupt (which might involve executing a few instructions or jumping to a new process), the CPU restores the previous PC, PSR, and other registers from the stack.</li>
+<li>The CPU then resumes executing the interrupted process from where it left off.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, registers are used to store the context of the current process during an interrupt, allowing the CPU to temporarily switch to servicing the interrupt and then switch back to the original process without losing its state. This is a key mechanism that enables multitasking and real-time processing in operating systems.</p>
+<h2>Context (Context Switching - Interrupts)</h2>
+<p>In the context of operating systems, context switching and interrupts are closely related concepts that deal with how a system manages multiple processes or tasks.</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: An interrupt is a signal to the processor emitted by a hardware or software event indicating an event that needs immediate attention. For example, when you press a key on your keyboard, an interrupt is sent to the CPU, telling it to stop what it's doing and handle the keyboard input. The CPU temporarily stops its current task, saves its state (this is called context), and starts handling the interrupt. Once the interrupt is serviced, the CPU restores the previous context and resumes the previous task.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: Context switching is the process of storing the current context (CPU registers, program counter, etc.) of a process and loading the context of another process. This is done when the CPU needs to switch from one process to another, either because the current process has been interrupted (by an interrupt or a timer), or because the process has voluntarily given up the CPU (e.g., it's waiting for I/O).</p>
+</li>
+</ol>
+<p>Here's a simple breakdown of how context switching works in the context of interrupts:</p>
+<ul>
+<li>The CPU is running Process A.</li>
+<li>An interrupt occurs (e.g., a keyboard press).</li>
+<li>The CPU saves the current context of Process A (this is the context switch).</li>
+<li>The CPU starts handling the interrupt, which involves running an Interrupt Service Routine (ISR).</li>
+<li>Once the ISR is done, the CPU restores the context of Process A (another context switch).</li>
+<li>The CPU resumes running Process A where it left off.</li>
+</ul>
+<p>This process allows the CPU to handle multiple tasks efficiently, giving the illusion that they're running concurrently, even though the CPU is actually switching between them very rapidly.</p>
+<h2>Time Slice</h2>
+<p>In the context of operating systems, a time slice, also known as a time quantum, is a brief interval of time during which a process is allowed to execute. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Preemptive Multitasking</strong>: Modern operating systems use preemptive multitasking, which means that the OS can pause a process and switch to another process at any time. This is where time slices come into play.</p>
+</li>
+<li>
+<p><strong>Time Slice Duration</strong>: The OS determines the duration of a time slice. It's typically a short period, often measured in milliseconds. For example, a time slice might be 10-100 milliseconds.</p>
+</li>
+<li>
+<p><strong>Process Execution</strong>: When a process is scheduled to run, it gets a time slice. If the process doesn't complete within that time, the OS pauses it and saves its state. This is done using a technique called context switching.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: The OS then switches to another process, giving it a time slice. This continues with different processes, creating the illusion that they're running simultaneously, even though they're actually taking turns.</p>
+</li>
+<li>
+<p><strong>Interrupts</strong>: The term &quot;interrupts&quot; is related to this process. An interrupt is a signal to the processor emitted by the OS when a time slice is over, or when an event occurs that requires immediate attention (like a keystroke or a network packet arrival). The processor then stops the current process and starts the next one.</p>
+</li>
+</ol>
+<p>So, in essence, a time slice is a way for the OS to manage multiple processes, giving each a fair chance to run and preventing any one process from monopolizing the CPU.</p>
+<p><a href="../Priority__Interrupts/index.html">Priority (Interrupts)</a></p>
+<h2>Preemption (Context Switching - Interrupts)</h2>
+<p>Preemption in the context of interrupts in operating systems refers to the process of temporarily halting the current process (or thread) that's running on a CPU, and switching to another process or thread that's waiting to run. This is triggered by an interrupt, which is a signal sent by a hardware device or a software event to the CPU, indicating that it needs immediate attention.</p>
+<p>Here's a brief explanation of how it works:</p>
+<ol>
+<li>
+<p><strong>Interrupt Request (IRQ)</strong>: A device sends an IRQ to the CPU when it needs service, like when a keyboard key is pressed, or data is ready to be sent over a network.</p>
+</li>
+<li>
+<p><strong>Interrupt Vector Table</strong>: The CPU jumps to the appropriate interrupt service routine (ISR) using the interrupt vector table, which is a data structure that maps interrupt requests to their corresponding ISRs.</p>
+</li>
+<li>
+<p><strong>Preemption</strong>: While the ISR is running, if another process or thread needs to run (for example, due to a higher priority or a timer interrupt), the CPU can preempt the current process. This means it saves the current process's state (including its CPU registers and program counter), and switches to the new process or thread.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: The CPU loads the new process's context (its saved state), and starts executing its instructions. This is known as a context switch.</p>
+</li>
+<li>
+<p><strong>Returning to the previous process</strong>: Once the ISR or the new process is done, the CPU can return to the previous process, restoring its context and continuing its execution from where it left off.</p>
+</li>
+</ol>
+<p>Preemption ensures that the CPU's time is shared fairly among processes and that high-priority tasks or interrupts don't block the system for too long. It's a key mechanism for achieving concurrency and multitasking in operating systems.</p>
+<h2>Atomic Operations (Context Switching - Interrupts)</h2>
+<p>Atomic Operations, in the context of interrupts in operating systems, are operations that are performed as a single, indivisible unit. They are crucial when dealing with interrupts because they ensure that the system's state remains consistent and protected from concurrent modifications. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: Interrupts are signals sent by hardware or software to the processor, indicating an event that needs immediate attention. When an interrupt occurs, the processor temporarily stops its current task, saves its state, and starts servicing the interrupt.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: Context switching is the process of storing the current state of a process (context) and loading the context of another process. This happens when an interrupt occurs, allowing the system to switch from the current process to the interrupt service routine (ISR).</p>
+</li>
+<li>
+<p><strong>Atomic Operations</strong>: Atomic operations are used during context switching to ensure that critical sections of code are executed without interruption. They are especially important in the following scenarios:</p>
+<ul>
+<li>
+<p><strong>Saving and Restoring Context</strong>: When saving the current process's context, it's crucial to ensure that the process's registers and other relevant data are not modified by another process or an interrupt while the context is being saved. Similarly, when restoring a context, it's important that the new context is fully loaded before the process resumes execution.</p>
+</li>
+<li>
+<p><strong>Managing Shared Resources</strong>: When multiple processes share resources like memory or I/O devices, atomic operations are used to ensure that one process doesn't interfere with another while they're accessing or modifying shared data.</p>
+</li>
+<li>
+<p><strong>Interrupt Handling</strong>: When an interrupt occurs, the system must ensure that the interrupt service routine (ISR) is executed without being interrupted by another interrupt. This is achieved by making the ISR execution atomic.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Atomic operations are typically implemented using hardware instructions or system calls that ensure the operation's indivisibility. For example, the <code>test_and_set</code> instruction is used to achieve mutual exclusion in critical sections, ensuring that only one process can execute the critical section at a time.</p>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Deadlines (Scheduling)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Deadlines (Scheduling)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of operating systems, deadlines are time constraints associated with tasks or processes to ensure they complete within a specified time frame. Here's a brief explanation of deadlines in scheduling:</p>
+<ol>
+<li>
+<p><strong>Preemptive vs. Non-preemptive Scheduling</strong>:</p>
+<ul>
+<li><strong>Preemptive Scheduling</strong>: The scheduler can interrupt a running process if a higher priority process arrives. Deadlines are crucial here as the scheduler can preempt a process if it's likely to miss its deadline.</li>
+<li><strong>Non-preemptive Scheduling</strong>: Once a process starts, it runs to completion without interruption. Deadlines are less critical as the scheduler can't prevent a process from missing its deadline.</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>:</p>
+<ul>
+<li><strong>First-Come, First-Served (FCFS)</strong>: Simple and non-preemptive. Deadlines are not considered.</li>
+<li><strong>Shortest Job First (SJF) and Shortest Remaining Time (SRT)</strong>: Preemptive. Deadlines are considered, but not guaranteed.</li>
+<li><strong>Priority Scheduling</strong>: Assigns a priority to each process based on factors like memory requirements, CPU usage, or user importance. Deadlines can be considered as a priority factor.</li>
+<li><strong>Rate Monotonic Scheduling (RMS) and Earliest Deadline First (EDF)</strong>: Used for real-time systems with hard deadlines. RMS assigns priorities based on the period of the task, while EDF selects the task with the earliest absolute deadline.</li>
+</ul>
+</li>
+<li>
+<p><strong>Deadline Misses and Slack Time</strong>: If a process misses its deadline, it's considered a deadline miss. Slack time is the difference between the deadline and the time when the process becomes available to run. It's used to determine if a process can be delayed without missing its deadline.</p>
+</li>
+</ol>
+<p>In summary, deadlines in operating systems help manage and prioritize processes, especially in real-time systems where missing a deadline can have critical consequences.</p>
+<h2>Scheduling (Deadlines)</h2>
+<p>In the context of operating systems, scheduling with deadlines, often referred to as real-time scheduling, is a type of process scheduling that ensures tasks complete before a specified deadline. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Deadline</strong>: A deadline is a time constraint by which a task must complete. It's crucial in real-time systems where missing a deadline can lead to system failure or unacceptable performance, such as in avionics, automotive, or multimedia applications.</p>
+</li>
+<li>
+<p><strong>Scheduling Algorithm</strong>: The operating system uses a scheduling algorithm to decide which process to run at any given moment. In deadline-based scheduling, the algorithm considers the deadline along with other factors like process priority, CPU burst time, or I/O burst time.</p>
+</li>
+<li>
+<p><strong>Types of Real-Time Scheduling</strong>:</p>
+<ul>
+<li><strong>Hard Real-Time</strong>: Missing a deadline is catastrophic. Examples include aircraft flight control systems.</li>
+<li><strong>Soft Real-Time</strong>: Missing a deadline is undesirable but not catastrophic. Examples include multimedia applications.</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling Algorithms for Deadlines</strong>:</p>
+<ul>
+<li><strong>Rate Monotonic Scheduling (RMS)</strong>: RMS assigns priorities based on the period of the task. Shorter periods get higher priorities.</li>
+<li><strong>Earliest Deadline First (EDF)</strong>: EDF gives the highest priority to the task with the earliest absolute deadline.</li>
+<li><strong>Least Laxity First (LLF)</strong>: LLF prioritizes tasks based on the difference between their deadline and the time they've already used.</li>
+</ul>
+</li>
+<li>
+<p><strong>Schedulability Tests</strong>: These tests, like the Rate Monotonic Analysis (RMA) or the EDF test, determine if a set of tasks can meet their deadlines with a given scheduling algorithm.</p>
+</li>
+</ol>
+<p>In essence, scheduling with deadlines is about ensuring that the operating system can meet the time constraints of processes, making it critical for real-time systems.</p>
+<h2>Priority (Deadlines)</h2>
+<p>In the context of operating systems and scheduling, priority (or deadlines) is a mechanism used to determine the order in which processes or threads are executed by the CPU. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority</strong>: Each process or thread is assigned a priority level, which can be static (fixed throughout the process's lifetime) or dynamic (can change based on certain conditions). The operating system's scheduler uses these priorities to decide which process to run next. Generally, higher priority processes are given preference over lower priority ones.</p>
+</li>
+<li>
+<p><strong>Deadlines</strong>: In real-time systems, processes often have strict deadlines by which they must complete. If a process misses its deadline, it may be considered late or even failed. The scheduler in such systems must ensure that processes are executed in time to meet their deadlines.</p>
+</li>
+</ol>
+<p>Here are a few common scheduling algorithms that consider priority or deadlines:</p>
+<ul>
+<li>
+<p><strong>First-Come, First-Served (FCFS)</strong>: The simplest scheduling algorithm, where processes are executed in the order they arrive in the ready queue. Priority is based on arrival time, with earlier arrivals having higher priority.</p>
+</li>
+<li>
+<p><strong>Shortest Job Next (SJN)</strong>: This algorithm selects the process with the smallest estimated execution time. The priority is based on the process's size, with smaller processes having higher priority.</p>
+</li>
+<li>
+<p><strong>Priority Scheduling</strong>: In this algorithm, each process is assigned a priority, and the scheduler always selects the process with the highest priority. If multiple processes have the same priority, they can be scheduled using another algorithm like FCFS or SJN.</p>
+</li>
+<li>
+<p><strong>Earliest Deadline First (EDF)</strong>: This algorithm is used in real-time systems. It selects the process with the earliest absolute deadline. If multiple processes have the same deadline, they can be scheduled using another algorithm like FCFS or SJN.</p>
+</li>
+<li>
+<p><strong>Rate Monotonic Scheduling (RMS) and Least Laxity First (LLF)</strong>: These are advanced algorithms used in real-time systems that consider the periodicity of processes and the laxity (the difference between the deadline and the remaining execution time) to determine priority.</p>
+</li>
+</ul>
+<h2>Preemption (Real-Time Scheduling)</h2>
+<p>Preemption in the context of real-time scheduling in operating systems refers to the ability of a higher priority task to interrupt a lower priority task that is currently executing. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority-Based Scheduling</strong>: Real-time systems often use priority-based scheduling algorithms, such as Rate Monotonic Scheduling (RMS) or Earliest Deadline First (EDF). Each task is assigned a priority based on its deadline or period.</p>
+</li>
+<li>
+<p><strong>Preemptive Scheduling</strong>: In preemptive scheduling, if a higher priority task arrives while a lower priority task is executing, the lower priority task is immediately suspended (or preempted) and the higher priority task starts executing. This ensures that critical, high-priority tasks are given CPU time when they need it.</p>
+</li>
+<li>
+<p><strong>Preemption Point</strong>: Preemption occurs at a preemption point, which is a point in the code where it's safe to suspend a task. In some systems, preemption can occur at any time, while in others, it's only allowed at specific points to minimize the overhead of context switching.</p>
+</li>
+<li>
+<p><strong>Preemption Overhead</strong>: While preemption ensures that high-priority tasks get CPU time, it also incurs overhead due to context switching. This includes saving the state of the current task, loading the state of the new task, and flushing the processor pipeline. Minimizing this overhead is crucial in real-time systems.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Task A has a higher priority than Task B.</li>
+<li>Task B is currently executing.</li>
+<li>Task A arrives and is ready to run.</li>
+<li>Since Task A has a higher priority, Task B is preempted, and Task A starts executing.</li>
+</ul>
+<p>In this way, preemption helps ensure that real-time systems meet their deadlines and maintain the correct behavior even when multiple tasks have varying priorities and arrival times.</p>
+<h2>Real-Time (Deadlines)</h2>
+<p>In the context of operating systems and scheduling, real-time systems are those that must guarantee a response within a specified time constraint, or deadline. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Deadlines</strong>: Real-time systems have strict timing constraints. A task must complete its execution before a certain deadline. If a task misses its deadline, it's considered a failure, even if the task eventually completes.</p>
+</li>
+<li>
+<p><strong>Types of Real-Time Systems</strong>:</p>
+<ul>
+<li><strong>Hard Real-Time Systems</strong>: These are safety-critical systems where missing a deadline can lead to catastrophic results, like in aircraft control systems or life support systems. The operating system must guarantee that all deadlines are met.</li>
+<li><strong>Soft Real-Time Systems</strong>: These are systems where missing a deadline degrades the quality of service, but doesn't lead to system failure. Examples include multimedia applications or video games.</li>
+</ul>
+</li>
+<li>
+<p><strong>Real-Time Scheduling</strong>: Real-time scheduling algorithms are designed to meet these deadlines. They prioritize tasks based on their deadlines and the amount of processing time they require. Some common real-time scheduling algorithms include:</p>
+<ul>
+<li>Earliest Deadline First (EDF)</li>
+<li>Rate Monotonic Scheduling (RMS)</li>
+<li>Least Laxity First (LLF)</li>
+</ul>
+</li>
+<li>
+<p><strong>Real-Time Operating Systems (RTOS)</strong>: These are operating systems specifically designed for real-time systems. They have minimal overhead and predictable response times, ensuring that tasks meet their deadlines.</p>
+</li>
+</ol>
+<p>In summary, real-time systems in the context of scheduling are about ensuring that tasks complete their execution within strict time constraints to maintain system functionality and, in some cases, safety.</p>
+<h2>Deadline Miss</h2>
+<p>In the context of operating systems and process scheduling, a &quot;Deadline Miss&quot; refers to a scenario where a process or task fails to complete its execution within a specified time constraint, known as the deadline. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Deadline</strong>: This is a time constraint set by the system or the user for a process to complete its execution. Deadlines are often used in real-time systems where missing a deadline can lead to significant issues, such as in safety-critical systems like airbag deployment or autonomous vehicles.</p>
+</li>
+<li>
+<p><strong>Deadline Miss</strong>: When a process fails to meet its deadline, it's said to have experienced a &quot;Deadline Miss&quot;. This can happen due to several reasons, such as:</p>
+<ul>
+<li>The process requires more CPU time than allocated.</li>
+<li>The process is waiting for I/O operations or other resources.</li>
+<li>The system scheduler is not efficient in meeting deadlines.</li>
+<li>The system is overloaded with too many processes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Consequences</strong>: A deadline miss can have various consequences depending on the system and the process involved. In some cases, it might lead to:</p>
+<ul>
+<li>Degraded performance or quality of service.</li>
+<li>Loss of data or information.</li>
+<li>System failure or crash.</li>
+<li>In real-time systems, it could lead to safety or security issues.</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: To mitigate deadline misses, various scheduling algorithms are used, such as Rate Monotonic Scheduling (RMS), Earliest Deadline First (EDF), or Least Laxity First (LLF). These algorithms aim to schedule processes in a way that maximizes the likelihood of meeting their deadlines.</p>
+</li>
+</ol>
+<h2>Timers</h2>
+<p>In the context of operating systems, a timer is a hardware or software component that measures the passage of time. Here's a brief explanation of timers in relation to scheduling:</p>
+<ol>
+<li>
+<p><strong>Hardware Timer</strong>: This is a physical timer built into the CPU or the system's hardware. It generates periodic interrupts at fixed intervals, typically in the range of milliseconds. These interrupts are used by the operating system to manage processes and threads, including scheduling.</p>
+</li>
+<li>
+<p><strong>Software Timer</strong>: These are implemented in software and run on top of the hardware timer. They provide more flexibility and accuracy than hardware timers. Software timers can be set to expire at a specific time in the future, or after a specific interval.</p>
+</li>
+<li>
+<p><strong>Timer Interrupts</strong>: When a timer expires, it generates an interrupt, which is a signal to the processor that an event has occurred. The processor then stops what it's doing and services the interrupt. In the context of scheduling, timer interrupts are used to:</p>
+<ul>
+<li>
+<p><strong>Preemptive Scheduling</strong>: When a process has been allocated CPU time, the timer interrupt can preempt it (stop it temporarily) and allow another process to run. This is crucial for multitasking and ensuring fairness among processes.</p>
+</li>
+<li>
+<p><strong>Scheduling Algorithms</strong>: Timer interrupts are used to implement scheduling algorithms like Round Robin, where each process is given a fixed time slice (quantum) to run before being preempted.</p>
+</li>
+<li>
+<p><strong>System Calls and I/O Operations</strong>: Timers are also used to manage system calls and I/O operations. For example, if a process is waiting for I/O, the timer can be used to wake it up when the I/O operation is complete.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, timers play a vital role in operating systems by enabling multitasking, fair process scheduling, and efficient management of system resources.</p>
+<h2>Interrupts (Priority - Processes)</h2>
+<p>In the context of operating systems and processes, interrupts are signals sent by hardware or software to temporarily stop the current process and allow another process to run. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority and Interrupts</strong>: Each process has a priority level, which determines how important it is to run. When an interrupt occurs, the operating system (OS) checks the priority level of the process that was interrupted and the process that wants to run (the interrupting process).</p>
+</li>
+<li>
+<p><strong>Interrupt Priority Levels</strong>: Interrupts can have different priority levels. For example:</p>
+<ul>
+<li><strong>High Priority</strong>: These are typically used for critical tasks like handling keyboard or mouse inputs, or managing network traffic. They preempt (temporarily stop) lower priority processes.</li>
+<li><strong>Low Priority</strong>: These are usually used for background tasks or system maintenance. They wait until higher priority processes are finished.</li>
+</ul>
+</li>
+<li>
+<p><strong>Interrupt Handling</strong>: When an interrupt occurs, the OS saves the state of the current process, changes the process scheduler's state, and starts the interrupting process. Once the interrupting process is done, the OS restores the state of the previous process and resumes it.</p>
+</li>
+<li>
+<p><strong>Process Preemption</strong>: If the interrupting process has a higher priority than the current process, the current process is preempted. This means it's temporarily stopped and its state is saved. Once the interrupting process is done, the preempted process resumes.</p>
+</li>
+</ol>
+<p>In essence, interrupts help the OS manage multiple processes efficiently by allowing higher priority tasks to run when they need to, even if a lower priority task was currently running. This ensures that important tasks don't get stuck behind less important ones.</p>
+<h2>Context Switch (Deadlines)</h2>
+<p>In the context of operating systems and scheduling, a context switch, also known as a process switch, is the mechanism by which the operating system (OS) suspends one process and resumes another. This is done to manage multiple processes efficiently on a single CPU. Here's a brief explanation with a focus on deadlines:</p>
+<ol>
+<li>
+<p><strong>Preemptive Scheduling</strong>: In many systems, the OS uses preemptive scheduling, where a process's execution can be interrupted at any time, even if it hasn't finished, to switch to another process. This is particularly important when dealing with real-time systems or processes with deadlines.</p>
+</li>
+<li>
+<p><strong>Deadlines</strong>: Some processes have strict deadlines, meaning they must complete by a certain time. If a process misses its deadline, it may be considered late or even failed. For example, a process controlling a robot's movement might have a deadline to avoid a collision.</p>
+</li>
+<li>
+<p><strong>Context Switching and Deadlines</strong>: When a process with a deadline is running, the OS must ensure that it's given enough CPU time to complete before the deadline. However, if a higher-priority process arrives, the OS might preempt the current process, leading to a context switch. If this happens too frequently or for too long, the process with the deadline might not complete in time.</p>
+</li>
+<li>
+<p><strong>Scheduling Algorithms and Deadlines</strong>: To manage deadlines, the OS uses scheduling algorithms like Earliest Deadline First (EDF), Rate Monotonic Scheduling (RMS), or Deadline Monotonic Scheduling (DMS). These algorithms prioritize processes based on their deadlines, ensuring that critical processes with impending deadlines get the CPU time they need.</p>
+</li>
+<li>
+<p><strong>Context Switch Overhead</strong>: While context switching allows the OS to manage multiple processes, it's not free. Each context switch involves saving the current process's state, loading the new process's state, and flushing the processor's instruction pipeline. This overhead can impact performance, so minimizing unnecessary context switches is crucial, especially for real-time systems with tight deadlines.</p>
+</li>
+</ol>
+<p>In summary, context switching in the context of scheduling and deadlines is a critical aspect of operating systems, enabling them to manage multiple processes while trying to meet the deadlines of real-time processes.</p>
+<h2>I/O Completion</h2>
+<p>I/O Completion Ports (IOCP) is a feature in Windows operating systems that allows an application to perform asynchronous I/O operations more efficiently. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Asynchronous I/O</strong>: Instead of blocking the application's execution while waiting for I/O operations (like reading from or writing to a file, network, etc.) to complete, IOCP allows the application to continue executing other tasks.</p>
+</li>
+<li>
+<p><strong>Completion Ports</strong>: A completion port is a kernel object that allows multiple threads to process completed I/O operations concurrently. When an I/O operation completes, the I/O manager posts a packet to the completion port, and a thread can then process this packet.</p>
+</li>
+<li>
+<p><strong>IOCP Threads</strong>: The application creates a set of worker threads that are associated with the completion port. When an I/O operation completes, one of these threads is signaled to process the completed I/O operation.</p>
+</li>
+<li>
+<p><strong>Efficiency</strong>: IOCP is efficient because it reduces the overhead of context switching. Instead of each thread waiting for its own I/O operation to complete, multiple threads can process completed I/O operations from the completion port, allowing for better CPU utilization.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown of how it works:</p>
+<ul>
+<li>An application creates a completion port and associates it with one or more I/O operations.</li>
+<li>The application creates a set of worker threads that are associated with the completion port.</li>
+<li>When an I/O operation completes, the I/O manager posts a packet to the completion port.</li>
+<li>One of the worker threads processes the completed I/O operation.</li>
+<li>The application can continue executing other tasks while waiting for I/O operations to complete.</li>
+</ul>
+
+</body>
+</html>

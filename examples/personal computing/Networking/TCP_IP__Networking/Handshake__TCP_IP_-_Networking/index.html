@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Handshake (TCP/IP - Networking)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Handshake (TCP/IP - Networking)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Handshake in the context of TCP/IP networking refers to the initial process of establishing a connection between two devices on a network. This process is also known as the three-way handshake. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>SYN (Synchronize Sequence Numbers)</strong>: The client sends a SYN packet to the server. This packet includes a randomly chosen Initial Sequence Number (ISN) that the client will use to identify data sent during this connection.</p>
+</li>
+<li>
+<p><strong>SYN-ACK (Synchronize Acknowledgment)</strong>: The server responds with a SYN-ACK packet. This packet also includes an ISN chosen by the server, and it acknowledges the client's ISN by incrementing it by 1.</p>
+</li>
+<li>
+<p><strong>ACK (Acknowledgment)</strong>: The client sends an ACK packet to confirm receipt of the server's ISN. This packet acknowledges the server's ISN by incrementing it by 1.</p>
+</li>
+</ol>
+<p>After these three steps, a reliable connection is established, and both parties can send data knowing that it will be received in the correct order and without errors. This process ensures that both the client and server are ready to send and receive data, and it helps to prevent certain types of attacks, like SYN flooding.</p>
+<h2>DNS (Handshake)</h2>
+<p>DNS, or Domain Name System, is a fundamental component of the TCP/IP (Transmission Control Protocol/Internet Protocol) suite, which is the set of protocols used for communication over the internet. Here's a brief explanation of DNS in the context of TCP/IP:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: DNS translates human-readable domain names (like www.example.com) into IP addresses (like 93.184.216.34) that computers can understand and connect to. This is crucial for the functioning of the internet as it allows users to access websites and other internet services using easy-to-remember names instead of complex IP addresses.</p>
+</li>
+<li>
+<p><strong>DNS Records</strong>: DNS stores records about domain names. These records include A (Address) records for IPv4 addresses, AAAA records for IPv6 addresses, and other types like MX (Mail Exchange) for email routing, CNAME (Canonical Name) for aliases, and TXT for verification purposes.</p>
+</li>
+<li>
+<p><strong>DNS Resolution Process (Handshake)</strong>: When a user wants to access a website, the following process occurs:</p>
+<ul>
+<li>
+<p><strong>Recursive DNS Server</strong>: The user's device sends a request to a recursive DNS server (usually provided by their ISP) to resolve the domain name to an IP address.</p>
+</li>
+<li>
+<p><strong>Root Nameserver</strong>: The recursive DNS server queries the root nameserver ('.' or the root zone), which doesn't know the location of the domain but knows where to find the appropriate Top-Level Domain (TLD) nameserver (like .com, .org, etc.).</p>
+</li>
+<li>
+<p><strong>TLD Nameserver</strong>: The recursive DNS server then queries the TLD nameserver, which knows the location of the authoritative DNS server for the specific domain.</p>
+</li>
+<li>
+<p><strong>Authoritative DNS Server</strong>: The recursive DNS server queries the authoritative DNS server, which has the A or AAAA record for the domain and returns the IP address.</p>
+</li>
+<li>
+<p><strong>TCP/IP Communication</strong>: Once the IP address is resolved, the user's device can establish a TCP/IP connection with the server using the IP address and communicate over the internet.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS Caching</strong>: To improve performance, DNS records are cached at various levels (user's device, ISP's DNS server, etc.) so that repeated lookups for the same domain within a certain time frame can be served from the cache instead of querying the authoritative DNS server again.</p>
+</li>
+</ol>
+<p>In essence, DNS acts as a decentralized, hierarchical naming system for computers, services, and other resources connected to the internet, facilitating communication over the TCP/IP network.</p>
+<p><a href="../../IP_Addressing__Networking/DHCP__IP_Addressing_-_Networking/index.html">DHCP (IP Addressing - Networking)</a></p>
+<p><a href="../../../Troubleshooting/Network_Connectivity__Troubleshooting/TCP_IP__Network_Connectivity/index.html">TCP/IP (Network Connectivity)</a></p>
+<h2>Subnets (IP)</h2>
+<p>In the context of TCP/IP networking, a subnet is a range of IP addresses used to divide a network into smaller, more manageable subnetworks, or subnets. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Addresses</strong>: An IP address is a unique identifier for devices connected to a network. It's a 32-bit number (IPv4) or 128-bit number (IPv6) that's written in dotted-decimal notation (e.g., 192.168.1.1 for IPv4).</p>
+</li>
+<li>
+<p><strong>Subnet Mask</strong>: A subnet mask is a number that defines the size of the network and the size of the host portion of the IP address. It's used to divide the IP address into network and host portions. For example, a subnet mask of 255.255.255.0 (/24 in CIDR notation) means that the first 24 bits are used for the network, and the last 8 bits are used for the host.</p>
+</li>
+<li>
+<p><strong>Subnet Range</strong>: A subnet range is a group of IP addresses that share the same network portion. For instance, all IP addresses starting from 192.168.1.1 to 192.168.1.254 belong to the same subnet (assuming a subnet mask of 255.255.255.0).</p>
+</li>
+<li>
+<p><strong>Subnetting</strong>: Subnetting is the process of dividing a network into smaller subnets. This is done to reduce the size of routing tables, improve security, and make network management easier.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>IP Address: 192.168.1.1</li>
+<li>Subnet Mask: 255.255.255.0 (/24)</li>
+<li>Subnet Range: 192.168.1.0 - 192.168.1.255</li>
+</ul>
+<p>In this case, all IP addresses from 192.168.1.0 to 192.168.1.255 belong to the same subnet.</p>
+<h2>Gateways (Handshake)</h2>
+<p>In the context of TCP/IP networking, a &quot;gateway&quot; is a node on a network that serves as an access point to another network. It connects two networks with different protocols or network addressing schemes, allowing communication between them. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Function</strong>: A gateway performs protocol translation, address translation, and routing between networks. It's like a translator and a guide that helps data packets find their way from one network to another.</p>
+</li>
+<li>
+<p><strong>Handshake</strong>: The term &quot;handshake&quot; is not typically used in the context of gateways in TCP/IP networking. However, it's possible you're referring to the three-way handshake that occurs during the establishment of a TCP connection. Here's a brief explanation:</p>
+<ul>
+<li><strong>SYN</strong>: The client sends a SYN packet to the server, indicating it wants to start a connection.</li>
+<li><strong>SYN/ACK</strong>: The server responds with a SYN/ACK packet, acknowledging the client's request and sending its own SYN packet to start the connection.</li>
+<li><strong>ACK</strong>: The client sends an ACK packet, acknowledging the server's SYN packet and confirming the connection.</li>
+</ul>
+</li>
+</ol>
+<p>This three-way handshake ensures both the client and server are ready to communicate before data is exchanged.</p>
+<h2>Protocols (Handshake)</h2>
+<p>In the context of TCP/IP networking, protocols are sets of rules governing how data is transmitted over a network. The handshake is a specific sequence of messages exchanged between two hosts to establish a reliable connection before data transmission begins. Here's a brief explanation of the three-way handshake in TCP/IP:</p>
+<ol>
+<li>
+<p><strong>SYN (Synchronize Sequence Numbers)</strong>: The client sends a SYN packet to the server. This packet contains a randomly chosen Initial Sequence Number (ISN) which helps in preventing replay attacks. The SYN packet also includes a sequence number that the client expects the server to acknowledge.</p>
+</li>
+<li>
+<p><strong>SYN-ACK (Synchronize Acknowledgment)</strong>: Upon receiving the SYN packet, the server responds with a SYN-ACK packet. This packet acknowledges the client's ISN and also contains an ISN chosen by the server. The server also sets the ACK flag to acknowledge the client's SYN packet.</p>
+</li>
+<li>
+<p><strong>ACK (Acknowledgment)</strong>: The client sends an ACK packet back to the server. This packet acknowledges the server's ISN and confirms that the connection is established. After this, both the client and the server can send data to each other.</p>
+</li>
+</ol>
+<p>Here's a simple representation of the three-way handshake:</p>
+<pre><code>Client         Server
+SYN (ISN_c) --&gt; |       |
+ACK (ISN_s) &lt;--- |       |
+SYN,ACK (ISN_c+1, ISN_s) --&gt; |       |
+ACK (ISN_s+1) &lt;--- |       |
+</code></pre>
+<p>This handshake ensures that both the client and the server agree on the initial sequence numbers, which is crucial for reliable data transmission in TCP/IP.</p>
+<p><a href="../Packets/index.html">Packets</a></p>
+<h2>Latency (Handshake)</h2>
+<p>In the context of TCP/IP (Transmission Control Protocol/Internet Protocol) networking, latency, often referred to as &quot;handshake latency,&quot; is a measure of the time delay experienced before a transfer of data begins. This delay occurs during the initial setup of a TCP connection, which involves a three-way &quot;handshake&quot; between the client and the server.</p>
+<p>Here's a brief explanation of the TCP handshake and its latency:</p>
+<ol>
+<li>
+<p><strong>SYN (Synchronize Sequence Numbers)</strong>: The client sends a SYN packet to the server, initiating the connection. This packet includes a randomly chosen Initial Sequence Number (ISN) to prevent replay attacks.</p>
+</li>
+<li>
+<p><strong>SYN-ACK (Synchronize Acknowledgment)</strong>: The server responds with a SYN-ACK packet, acknowledging the SYN packet and sending its own ISN. The server also opens a connection and sends a small amount of data (the ACK) to the client.</p>
+</li>
+<li>
+<p><strong>ACK (Acknowledgment)</strong>: The client sends an ACK packet back to the server, confirming that it has received the SYN-ACK packet and is ready to begin sending data. The client also sends a small amount of data to the server.</p>
+</li>
+</ol>
+<p>The latency, or &quot;handshake latency,&quot; is the time taken from the client sending the initial SYN packet until the client receives the final ACK packet from the server. This delay is primarily due to the round-trip time (RTT) of the packets and the processing time at each end. It's an important metric in network performance, as it can impact the perceived responsiveness of applications that use TCP, such as web browsers or file transfer clients.</p>
+<p>Here's a simple illustration of the TCP handshake:</p>
+<pre><code>Client         Server
+SYN ---------&gt;|
+             | ACK SYN -------&gt;|
+             |                  |
+             |&lt;--------------- ACK |
+</code></pre>
+<h2>Bandwidth (Handshake)</h2>
+<p>In the context of TCP/IP networking, &quot;Bandwidth&quot; and &quot;Handshake&quot; are two distinct concepts, so I'll explain each briefly:</p>
+<ol>
+<li><strong>Bandwidth</strong>: In networking, bandwidth refers to the maximum data transfer rate of a network or internet connection. It's typically measured in bits per second (bps) or multiples thereof (like kilobits per second (Kbps), megabits per second (Mbps), or gigabits per second (Gbps)). Here's a simple breakdown:
+<ul>
+<li><strong>Total Bandwidth</strong>: The total capacity of a network connection.</li>
+<li><strong>Available Bandwidth</strong>: The bandwidth that's actually available for data transfer, after accounting for overhead and other factors.</li>
+<li><strong>Used Bandwidth</strong>: The bandwidth currently being used for data transfer.</li>
+</ul>
+</li>
+</ol>
+<p>For example, if you have a 100 Mbps connection, that's your total bandwidth. If you're streaming a video that uses 30 Mbps, then 30 Mbps is your used bandwidth, and you have 70 Mbps of available bandwidth left.</p>
+<ol start="2">
+<li><strong>Handshake</strong>: In TCP/IP, a handshake is a series of messages exchanged between two devices to establish a reliable connection before data transfer begins. This process is part of the TCP (Transmission Control Protocol) three-way handshake, which ensures that both devices are ready and willing to communicate. Here's how it works:
+<ul>
+<li><strong>SYN (Synchronize Sequence Numbers)</strong>: The first device sends a SYN packet to the second device, initiating the connection.</li>
+<li><strong>SYN-ACK (Synchronize Acknowledgment)</strong>: The second device responds with a SYN-ACK packet, acknowledging the first device's SYN and also sending its own initial sequence number.</li>
+<li><strong>ACK (Acknowledgment)</strong>: The first device sends an ACK packet, acknowledging the second device's SYN-ACK, and confirming that the connection is established.</li>
+</ul>
+</li>
+</ol>
+<p>This handshake ensures that both devices have agreed to establish a connection and have exchanged necessary information, like initial sequence numbers, to ensure reliable data transfer. Once the handshake is complete, data transfer can begin.</p>
+
+</body>
+</html>

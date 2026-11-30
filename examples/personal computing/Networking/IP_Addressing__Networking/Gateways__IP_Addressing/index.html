@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Gateways (IP Addressing)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Gateways (IP Addressing)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In networking, a gateway is a device that serves as an entrance to another network. In the context of IP addressing, a gateway is often referred to as the default gateway. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Default Gateway</strong>: Every device on a network needs to know where to send traffic that's destined for another network. This is where the default gateway comes in. It's the IP address of the router that connects your local network to other networks, such as the internet. When you type an IP address or domain name into your web browser, your device first sends the request to the default gateway.</p>
+</li>
+<li>
+<p><strong>Gateway IP Address</strong>: The default gateway is typically the first IP address in the subnet range of your network. For example, if your network is 192.168.1.0/24, your gateway might be 192.168.1.1. You can usually find your gateway's IP address by checking your network settings.</p>
+</li>
+<li>
+<p><strong>Gateway in Routing</strong>: In routing, a gateway is a node or router on the boundary of one network that connects to another network. It's responsible for routing traffic between these networks based on the destination IP address.</p>
+</li>
+<li>
+<p><strong>Gateway vs. Router</strong>: While the terms are often used interchangeably, a gateway is a more general term that can refer to any device that connects networks, while a router is a specific type of gateway that uses routing tables to direct network traffic.</p>
+</li>
+</ol>
+<p>In summary, in the context of IP addressing, a gateway (or default gateway) is a crucial part of networking, acting as the doorway to other networks, and enabling communication between devices on different networks.</p>
+<h2>NAT (Gateways - IP Addressing)</h2>
+<p>Sure, I'd be happy to explain Network Address Translation (NAT) in the context of IP addressing.</p>
+<p>NAT is a method of remapping one IP address space into another by modifying network address information in the IP header of packets while they are in transit. It's commonly used in networking to enable multiple devices on a private network to access the internet using a single public IP address.</p>
+<p>Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Private IP Addresses</strong>: Devices on a local network, like your home or office, use private IP addresses (e.g., 192.168.1.x, 10.0.0.x, etc.). These addresses are not routable on the public internet.</p>
+</li>
+<li>
+<p><strong>Public IP Address</strong>: Your router has a public IP address that is unique on the internet. This is the address that your internet service provider (ISP) assigns to you.</p>
+</li>
+<li>
+<p><strong>NAT Gateway (Router)</strong>: When a device on your local network wants to communicate with the internet, it sends its data to the default gateway (your router). The router then performs NAT:</p>
+<ul>
+<li>It changes the source IP address in the packet header from the private IP to its own public IP address.</li>
+<li>It also changes the source port number to a unique number if multiple devices are communicating simultaneously.</li>
+<li>The router then sends the packet out to the internet.</li>
+</ul>
+</li>
+<li>
+<p><strong>Response</strong>: When a response comes back from the internet, the router changes the destination IP address back to the original private IP address and the correct port number, so the right device on the local network receives the response.</p>
+</li>
+</ol>
+<p>There are three main types of NAT:</p>
+<ul>
+<li><strong>Static NAT</strong>: Maps a private IP address to a public IP address on a one-to-one basis.</li>
+<li><strong>Dynamic NAT</strong>: Maps a range of private IP addresses to a range of public IP addresses. The mapping is created dynamically as devices on the local network initiate connections.</li>
+<li><strong>Port Address Translation (PAT)</strong>: Maps multiple private IP addresses to a single public IP address using different port numbers. This is the most common type of NAT.</li>
+</ul>
+<p>NAT is a crucial part of IP addressing as it allows for efficient use of public IP addresses and provides an additional layer of security by hiding the private IP addresses of devices on the local network.</p>
+<h2>IP Subnetting</h2>
+<p>IP Subnetting, also known as IP Addressing, is a process used to divide a larger IP network into smaller subnetworks, or subnets. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Address</strong>: An IP address is a unique identifier for devices connected to a network. It's a 32-bit number written as four decimal numbers separated by periods (e.g., 192.168.1.1). In IPv4, the first part of the address is the network address, and the rest is the host address.</p>
+</li>
+<li>
+<p><strong>Subnet Mask</strong>: A subnet mask is a number that defines the size of the network and host portions of an IP address. It's also a 32-bit number, typically written in dotted decimal notation (e.g., 255.255.255.0).</p>
+</li>
+<li>
+<p><strong>Subnetting</strong>: Subnetting involves borrowing bits from the host portion of an IP address to create more network addresses. Here's how it works:</p>
+<ul>
+<li>You decide how many networks you want to create and how many hosts each network should support.</li>
+<li>You choose a subnet mask that fits these requirements. For example, if you want to create 4 networks with up to 254 hosts each, you would use a /26 subnet mask (110000 in binary), which borrows 2 bits from the host portion.</li>
+<li>Each network gets a unique network address, and hosts within that network get addresses within the range of that network.</li>
+</ul>
+</li>
+</ol>
+<p>Here's an example:</p>
+<ul>
+<li>IP Address Range: 192.168.1.0 - 192.168.1.255</li>
+<li>Subnet Mask: 255.255.255.192 (/26)</li>
+<li>Number of Networks: 4</li>
+<li>Number of Hosts per Network: 62</li>
+</ul>
+<p>In this case, the IP address range would be divided into four networks:</p>
+<ul>
+<li>Network 1: 192.168.1.0 - 192.168.1.63</li>
+<li>Network 2: 192.168.1.64 - 192.168.1.127</li>
+<li>Network 3: 192.168.1.128 - 192.168.1.191</li>
+<li>Network 4: 192.168.1.192 - 192.168.1.255</li>
+</ul>
+<h2>Default Gateway</h2>
+<p>Sure, I'd be happy to explain these networking terms!</p>
+<ol>
+<li><strong>Default Gateway</strong>: In simple terms, a Default Gateway is the router's IP address that your device uses as the point of entry to another network. When you want to communicate with a device on a different network, your device sends the data to the Default Gateway first. The Default Gateway then forwards the data to the correct network.</li>
+</ol>
+<p>For example, if your device has an IP address like 192.168.1.5, and your Default Gateway is 192.168.1.1, when you want to access a website, your device will first send the request to 192.168.1.1, which is the router. The router then routes the request to the internet.</p>
+<ol start="2">
+<li><strong>Subnet (Subnetwork)</strong>: A subnet, or subnetwork, is a range of IP addresses used to divide a network into smaller, more manageable parts. It's defined by a subnet mask, which is a number that tells your device which part of the IP address is the network address and which part is the host address.</li>
+</ol>
+<p>For instance, consider the IP address 192.168.1.5 with a subnet mask of 255.255.255.0 (or /24 in CIDR notation). This means that the first 24 bits of the IP address are used for the network, and the last 8 bits are used for the host. So, all IP addresses from 192.168.1.0 to 192.168.1.255 belong to the same subnet.</p>
+<p>Subnets are useful because they allow you to organize networks, improve routing efficiency, and provide an additional layer of security by controlling which devices can communicate with each other.</p>
+<p><a href="../DHCP__IP_Addressing_-_Networking/index.html">DHCP (IP Addressing - Networking)</a></p>
+<h2>Proxy ARP</h2>
+<p>Proxy ARP is a feature used in networking, particularly in the context of IP addressing, to improve the efficiency of Address Resolution Protocol (ARP). Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>ARP (Address Resolution Protocol)</strong>: ARP is used to map an IP address to a physical address (like a MAC address) on a local network. When a device needs to communicate with another device on the same network, it sends an ARP request to find out the MAC address associated with the target IP address.</p>
+</li>
+<li>
+<p><strong>Proxy ARP</strong>: In some network setups, especially in router-based networks, the router can act as an intermediary or a 'proxy' for other devices on the network. Here's how it works:</p>
+<ul>
+<li>
+<p>When a device on the network needs to communicate with another device on the same network, it sends an ARP request to the router instead of broadcasting it to the entire network.</p>
+</li>
+<li>
+<p>The router, acting as a proxy, knows the MAC address of the target device (because it maintains an ARP table for all devices on the network) and sends it back to the requesting device.</p>
+</li>
+<li>
+<p>The requesting device then sends the data to the router, which forwards it to the target device.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>The benefits of using Proxy ARP include:</p>
+<ul>
+<li><strong>Reduced network traffic</strong>: Instead of broadcasting ARP requests to the entire network, devices only send requests to the router, reducing unnecessary network traffic.</li>
+<li><strong>Improved security</strong>: By limiting ARP requests to the router, it can help prevent ARP spoofing attacks.</li>
+<li><strong>Easier network management</strong>: The router maintains the ARP table, simplifying ARP management on the network.</li>
+</ul>
+<h2>VLANs (Supernetting)</h2>
+<p>VLANs (Virtual LANs) and Subnets are both concepts used in networking to segment and manage networks, but they operate at different layers of the OSI model and serve slightly different purposes.</p>
+<ol>
+<li>
+<p><strong>Subnets (Layer 3)</strong>:</p>
+<ul>
+<li>Subnets are a range of IP addresses used to divide a network into smaller, more manageable parts.</li>
+<li>They are created by using a subnet mask to borrow bits from the host portion of an IP address, increasing the number of networks but reducing the number of hosts per network.</li>
+<li>Subnets are used to control routing between networks and are defined by IP addresses and subnet masks.</li>
+<li>They operate at the network layer (Layer 3) of the OSI model.</li>
+</ul>
+</li>
+<li>
+<p><strong>VLANs (Layer 2)</strong>:</p>
+<ul>
+<li>VLANs are a way to group together devices on a network that are physically separated from each other.</li>
+<li>They allow devices to communicate as if they were on the same LAN, even if they are connected to different switches.</li>
+<li>VLANs are defined by VLAN IDs and operate at the data link layer (Layer 2) of the OSI model.</li>
+<li>They are used to increase network security, simplify network management, and improve performance.</li>
+</ul>
+</li>
+</ol>
+<p>In the context of subnets, VLANs can be used to further segment a subnet into smaller broadcast domains. For example, a /24 subnet (256 IP addresses) can be divided into multiple VLANs, with each VLAN having its own broadcast domain and set of IP addresses. This helps to improve network performance and security by reducing the number of devices in each broadcast domain.</p>
+<p>Here's a simple example:</p>
+<ul>
+<li>A /24 subnet (192.168.1.0/24) can be divided into:
+<ul>
+<li>VLAN 10: 192.168.1.1 - 192.168.1.64</li>
+<li>VLAN 20: 192.168.1.65 - 192.168.1.128</li>
+<li>VLAN 30: 192.168.1.129 - 192.168.1.192</li>
+<li>VLAN 40: 192.168.1.193 - 192.168.1.224</li>
+<li>VLAN 50: 192.168.1.225 - 192.168.1.254</li>
+</ul>
+</li>
+</ul>
+<h2>Switching (Interfaces - Gateways)</h2>
+<p>In networking, a gateway is a device that serves as an entrance to another network. It connects two networks with different protocols together, allowing communication between them. In the context of switching, specifically Layer 3 switching, a gateway can be considered as an interface on a router or a switch that connects two different networks.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Interface</strong>: An interface is a point of connection between two networks. It's a logical or physical connection that allows data to be sent and received.</p>
+</li>
+<li>
+<p><strong>Gateway (as an interface)</strong>: When we talk about a gateway as an interface, we're referring to the network interface on a router or switch that connects to another network. This interface has an IP address that devices on the other network use to send data to.</p>
+</li>
+<li>
+<p><strong>Switching (Layer 3)</strong>: Layer 3 switching is a process where a switch uses the destination IP address in the packet header to make forwarding decisions. This is similar to what a router does, but it's done in hardware on a switch, making it faster.</p>
+</li>
+</ol>
+<p>So, in the context of Layer 3 switching, a gateway (as an interface) is the point where the switch connects to another network, and it uses the IP address information to forward packets between the two networks. For example, if a device on one network wants to communicate with a device on another network, it would send the data to the gateway's IP address, and the switch would then forward the data to the correct network.</p>
+<h2>Routing (Gateways - IP Addressing)</h2>
+<p>In the context of IP addressing and networking, routing is the process of forwarding data packets from one network to another until they reach their final destination. Here's a brief explanation of how gateways and IP addressing are involved in this process:</p>
+<ol>
+<li>
+<p><strong>IP Addressing</strong>: Every device connected to a network is assigned a unique IP address. This address is used to identify and locate the device on the network. IP addresses are written in dotted-decimal notation (e.g., 192.168.1.1) and are hierarchical, consisting of a network portion and a host portion.</p>
+</li>
+<li>
+<p><strong>Gateways</strong>: A gateway is a device that connects multiple networks and allows data to pass between them. In the context of IP addressing, a gateway is typically a router. When a device needs to send data to another network, it first sends the data to its default gateway (usually the router connected to its local network).</p>
+</li>
+</ol>
+<p>Here's how routing works with IP addressing and gateways:</p>
+<ul>
+<li>
+<p>When a device needs to communicate with another device on a different network, it first checks its routing table. The routing table is a database maintained by the device's operating system that lists the next hop for each destination network.</p>
+</li>
+<li>
+<p>If the destination network is directly connected (i.e., it's on the same network as the source device), the device sends the data directly to the destination IP address.</p>
+</li>
+<li>
+<p>If the destination network is not directly connected, the device sends the data to its default gateway (router). The router then checks its own routing table to determine the next hop towards the destination network.</p>
+</li>
+<li>
+<p>This process continues until the data reaches the destination network, where the final hop is made to the destination device.</p>
+</li>
+</ul>
+<p>In essence, gateways (routers) play a crucial role in routing data between networks by using IP addressing to determine the next hop towards the destination. They help to connect different networks and allow devices to communicate with each other across the internet.</p>
+
+</body>
+</html>

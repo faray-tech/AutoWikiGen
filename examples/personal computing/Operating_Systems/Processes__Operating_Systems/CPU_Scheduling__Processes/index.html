@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CPU Scheduling (Processes)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>CPU Scheduling (Processes)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>CPU Scheduling is a process in operating systems where the CPU is allocated to different processes or threads, allowing them to execute on the processor. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Why is it needed?</strong></p>
+<ul>
+<li>Modern systems have multiple processes/threads that need to run concurrently.</li>
+<li>The CPU can only execute one process at a time, so a scheduler is needed to manage this.</li>
+</ul>
+</li>
+<li>
+<p><strong>What does the CPU Scheduler do?</strong></p>
+<ul>
+<li>It decides which process to run at any given moment.</li>
+<li>It manages the CPU's time-sharing among processes.</li>
+<li>It handles context switching, which involves saving the current process's state, loading the next process's state, and transferring control to the new process.</li>
+</ul>
+</li>
+<li>
+<p><strong>Key Concepts:</strong></p>
+<ul>
+<li><strong>Process State</strong>: A process can be in one of several states (New, Ready, Running, Waiting, Terminated).</li>
+<li><strong>Ready Queue</strong>: A queue of processes waiting for the CPU.</li>
+<li><strong>Context Switch</strong>: The process of saving the current process's state and loading the next process's state.</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling Algorithms:</strong></p>
+<ul>
+<li><strong>First-Come, First-Served (FCFS)</strong>: The simplest algorithm, where processes are served in the order they arrive in the ready queue.</li>
+<li><strong>Shortest Job Next (SJN)</strong>: The scheduler selects the process with the smallest estimated execution time.</li>
+<li><strong>Priority Scheduling</strong>: Each process is assigned a priority, and the scheduler always selects the process with the highest priority.</li>
+<li><strong>Round Robin (RR)</strong>: The scheduler maintains a circular list of processes and executes each process for a fixed time quantum. If a process doesn't complete within its time slice, it's preempted and placed at the end of the list.</li>
+<li><strong>Multilevel Queue (MLQ)</strong>: Processes are divided into multiple queues based on their estimated execution time or priority. Each queue has its own scheduling algorithm.</li>
+<li><strong>Completely Fair Scheduler (CFS)</strong>: Used in Linux, CFS aims to give each process a fair share of the CPU time based on its nice value and the number of processes running.</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switch Time</strong>: The time taken to save and restore process context is called context switch time. Minimizing context switch time can improve system performance.</p>
+</li>
+</ol>
+<h2>Process States (CPU Scheduling)</h2>
+<p>In the context of operating systems and process management, a process goes through several states as it interacts with the CPU. Here are the main process states, also known as process life cycle states:</p>
+<ol>
+<li>
+<p><strong>New</strong>: The process is being created but has not yet been allocated memory or other resources.</p>
+</li>
+<li>
+<p><strong>Ready</strong>: The process is ready to run and is waiting for the CPU to become available. It's in the ready queue, waiting for the scheduler to select it.</p>
+</li>
+<li>
+<p><strong>Running</strong>: The process is currently executing on the CPU. It's in the running state for a short period before it's preempted (interrupted) by the scheduler to let other processes run.</p>
+</li>
+<li>
+<p><strong>Waiting (or Blocked)</strong>: The process is waiting for some event to occur (like I/O operation to complete) before it can continue executing. It's in the waiting queue.</p>
+</li>
+<li>
+<p><strong>Terminated</strong>: The process has finished execution and is waiting to be removed from the process table.</p>
+</li>
+</ol>
+<p>Here's a simple diagram to illustrate the transitions between these states:</p>
+<pre><code>New --&gt; Ready --&gt; Running --&gt; Waiting --&gt; Ready --&gt; Running --&gt; Terminated
+          ^                                   |
+          |                                   |
+          | (Preempted by scheduler)         |
+          |                                   |
+          | (Woken up by event)              |
+</code></pre>
+<p>In CPU scheduling, the scheduler decides which process in the ready queue should move to the running state. It uses scheduling algorithms like First Come First Serve (FCFS), Shortest Job First (SJF), Priority Scheduling, Round Robin (RR), etc., to make this decision. The goal of these algorithms is to maximize CPU utilization and minimize process response time.</p>
+<h2>Scheduling Algorithms (CPU Scheduling)</h2>
+<p>In the context of operating systems, CPU scheduling is the mechanism by which the operating system (OS) decides which process to run at any given moment. The goal of CPU scheduling is to maximize CPU utilization, minimize process response time, and ensure fairness among processes. Here are some common CPU scheduling algorithms:</p>
+<ol>
+<li>
+<p><strong>First-Come, First-Served (FCFS)</strong>:</p>
+<ul>
+<li>The simplest scheduling algorithm.</li>
+<li>The CPU scheduler selects the process that has been waiting the longest (first in the queue).</li>
+<li>Easy to implement but can lead to convoying, where short processes wait behind a long process.</li>
+</ul>
+</li>
+<li>
+<p><strong>Shortest Job First (SJF)</strong>:</p>
+<ul>
+<li>The scheduler selects the process with the smallest estimated execution time.</li>
+<li>Minimizes average waiting time but can lead to starvation for long processes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Priority Scheduling</strong>:</p>
+<ul>
+<li>Each process is assigned a priority, and the scheduler selects the process with the highest priority.</li>
+<li>Priorities can be based on process type, memory requirement, or other factors.</li>
+<li>Can lead to starvation for low-priority processes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Round Robin (RR)</strong>:</p>
+<ul>
+<li>Each process is given a small unit of CPU time (called a time slice or quantum).</li>
+<li>After a process's time slice expires, it is preempted and placed at the end of the queue.</li>
+<li>Fair and minimizes response time, but can lead to high context switch overhead if the time slice is too small.</li>
+</ul>
+</li>
+<li>
+<p><strong>Shortest Remaining Time First (SRTF)</strong>:</p>
+<ul>
+<li>An extension of the SJF algorithm that considers the remaining time of processes.</li>
+<li>The scheduler selects the process with the smallest remaining execution time.</li>
+<li>Can lead to high context switch overhead due to frequent preemptions.</li>
+</ul>
+</li>
+<li>
+<p><strong>Highest Response Ratio Next (HRRN)</strong>:</p>
+<ul>
+<li>The scheduler selects the process with the highest response ratio, which is calculated as (waiting time + execution time) / execution time.</li>
+<li>Minimizes average waiting time and prevents starvation.</li>
+</ul>
+</li>
+</ol>
+<p>Each of these algorithms has its own strengths and weaknesses, and the choice of algorithm depends on the specific requirements and constraints of the system. Some operating systems also use a combination of these algorithms or implement their own custom scheduling algorithms.</p>
+<p><a href="../Context_Switching__Processes/index.html">Context Switching (Processes)</a></p>
+<h2>CPU Burst (CPU Scheduling)</h2>
+<p>In the context of operating systems and process management, CPU Burst, also known as CPU burst time, is a concept related to CPU scheduling. It refers to the amount of time a process spends executing on the CPU before it voluntarily yields control, either by completing its execution or by requesting an I/O operation. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process Lifecycle</strong>: A process goes through several states, including 'running' (on the CPU) and 'waiting' (for an event like I/O completion). When a process is running, it's using the CPU.</p>
+</li>
+<li>
+<p><strong>CPU Burst</strong>: This is the duration a process spends in the 'running' state before it transitions to the 'waiting' state. During this time, the process is actively using the CPU to perform its tasks.</p>
+</li>
+<li>
+<p><strong>CPU Scheduling</strong>: The operating system uses a CPU scheduler to manage which process gets to run at any given moment. The scheduler uses the CPU burst time as a parameter to decide when to switch from one process to another. This is often done using algorithms like First-Come-First-Served (FCFS), Shortest Job Next (SJN), or more complex ones like Round Robin (RR) or Priority Scheduling.</p>
+</li>
+<li>
+<p><strong>Importance of CPU Burst</strong>: Understanding CPU burst time is crucial for efficient process scheduling. If a process has a long CPU burst time, it might be better to use an algorithm that can handle long processes well, like Round Robin. If processes have short CPU burst times, an algorithm like Shortest Job Next might be more suitable.</p>
+</li>
+</ol>
+<p>In essence, CPU Burst is a key concept in understanding how processes interact with the CPU and how the operating system decides which process to run at any given moment.</p>
+<h2>I/O Burst (CPU Scheduling)</h2>
+<p>In the context of operating systems and process management, I/O Burst is a concept used in CPU scheduling algorithms to improve the efficiency of process scheduling, especially for processes that perform a significant amount of input/output (I/O) operations. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>I/O-Bound and CPU-Bound Processes</strong>: Processes can be categorized into two types based on their resource usage:</p>
+<ul>
+<li><strong>I/O-Bound</strong>: These processes spend most of their time performing I/O operations (like reading/writing to disk or network) and a relatively small amount of time performing CPU work.</li>
+<li><strong>CPU-Bound</strong>: These processes spend most of their time performing CPU-intensive tasks and have minimal I/O operations.</li>
+</ul>
+</li>
+<li>
+<p><strong>I/O Burst</strong>: An I/O Burst is the period during which a process performs a series of I/O operations. After an I/O Burst, the process may need to perform some CPU work (called a CPU Burst) before it can continue with another I/O Burst.</p>
+</li>
+<li>
+<p><strong>I/O Burst in CPU Scheduling</strong>: Traditional CPU scheduling algorithms like First-Come-First-Served (FCFS), Shortest Job First (SJF), or Round Robin (RR) don't consider the I/O behavior of processes. However, they can be inefficient for I/O-bound processes because they may keep a process waiting for the CPU while it's idle due to I/O operations.</p>
+</li>
+<li>
+<p><strong>Improving Scheduling with I/O Burst</strong>: To improve the efficiency of process scheduling, especially for I/O-bound processes, some scheduling algorithms consider I/O Bursts. For example:</p>
+<ul>
+<li><strong>SRT (Shortest Remaining Time) with I/O</strong>: This algorithm extends the basic SRT algorithm to consider the remaining I/O Burst time as well. It preempts the current process if a new process arrives with a shorter remaining CPU Burst or I/O Burst time.</li>
+<li><strong>Completely Fair Scheduler (CFS) with I/O</strong>: CFS, used in Linux, considers both CPU and I/O usage to ensure fairness among processes. It groups processes with similar I/O and CPU characteristics and schedules them accordingly.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, understanding I/O Burst helps in designing more efficient CPU scheduling algorithms, particularly for processes that spend a significant amount of time performing I/O operations.</p>
+<h2>Priority (CPU Scheduling)</h2>
+<p>In the context of operating systems, priority in CPU scheduling refers to a scheduling algorithm that assigns a priority value to each process, and the scheduler gives preference to processes with higher priority values. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Priority Value</strong>: Each process is assigned a priority value, often represented as an integer. Lower values indicate higher priority.</p>
+</li>
+<li>
+<p><strong>Priority Queue</strong>: Processes are kept in a priority queue, which is a special type of queue where the element with the highest priority is served first. In this case, the element with the lowest priority value is served first.</p>
+</li>
+<li>
+<p><strong>Preemptive vs Non-Preemptive</strong>: Priority scheduling can be preemptive or non-preemptive.</p>
+<ul>
+<li>Preemptive: If a higher priority process arrives while a lower priority process is running, the scheduler will stop (preempt) the lower priority process and start the higher priority one immediately.</li>
+<li>Non-Preemptive: Once a process starts running, it will continue until it finishes or voluntarily gives up the CPU, even if a higher priority process arrives.</li>
+</ul>
+</li>
+<li>
+<p><strong>Problems with Priority Scheduling</strong>: While priority scheduling can lead to high CPU utilization and fast response times for high-priority processes, it can also lead to starvation for low-priority processes if they never get a chance to run. To mitigate this, some systems use aging, where the priority of a process is gradually increased over time if it hasn't been served.</p>
+</li>
+</ol>
+<p>Here's a simple example of how priority scheduling works:</p>
+<ul>
+<li>Process A has priority 1 (highest)</li>
+<li>Process B has priority 2</li>
+<li>Process C has priority 3 (lowest)</li>
+</ul>
+<p>If all processes are ready to run, the scheduler will first run Process A, then B, and finally C, assuming there's no preemption.</p>
+<h2>Queue (CPU Scheduling)</h2>
+<p>In the context of operating systems and process management, a Queue in CPU scheduling refers to a data structure used to manage processes waiting for the CPU to become available. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>First-In-First-Out (FIFO) Queue</strong>: This is the simplest type of queue. The process that arrives first is the first one to be served. However, it can lead to convoying problem, where a long process can delay many shorter processes behind it.</p>
+</li>
+<li>
+<p><strong>Shortest Job First (SJF) Queue</strong>: In this queue, the process with the smallest estimated CPU burst time is selected first. This can minimize the average waiting time, but it can lead to starvation for longer processes.</p>
+</li>
+<li>
+<p><strong>Priority Queue</strong>: Each process is assigned a priority, and the CPU scheduler selects the process with the highest priority. Priorities can be based on process type, memory size, arrival time, etc. However, it can also lead to starvation for lower priority processes.</p>
+</li>
+<li>
+<p><strong>Round Robin (RR) Queue</strong>: In this queue, each process is given a small unit of CPU time (called a time quantum) in a cyclic order. If the process doesn't complete within its time quantum, it's preempted and sent to the end of the queue. This prevents long processes from delaying shorter ones, but it can lead to increased context switch overhead.</p>
+</li>
+<li>
+<p><strong>Multilevel Queue (MLQ) and Multilevel Feedback Queue (MLFQ)</strong>: These are more complex queues designed to handle a mix of I/O and CPU-bound processes. MLQ has multiple queues with different priorities, while MLFQ allows processes to move between queues based on their behavior, providing a balance between fairness and efficiency.</p>
+</li>
+</ol>
+<p>In all these queues, the main goal is to manage the processes waiting for the CPU, decide which process to run next, and minimize the average waiting time to improve system throughput and response time.</p>
+<h2>Dispatcher (CPU Scheduling)</h2>
+<p>In the context of operating systems and process management, a Dispatcher, also known as a CPU Dispatcher or Scheduler, is a crucial component of the operating system's kernel that is responsible for managing and controlling the execution of processes on the CPU. Here's a brief explanation of its role:</p>
+<ol>
+<li>
+<p><strong>Process Selection</strong>: The Dispatcher's primary task is to select a process from the ready queue (a queue of processes waiting for the CPU) and allocate the CPU to it. It decides which process to run based on the scheduling algorithm used by the operating system, such as First-Come-First-Served (FCFS), Shortest Job First (SJF), Priority Scheduling, Round Robin (RR), or more advanced algorithms like Multilevel Queue or Completely Fair Scheduler (CFS) in Linux.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the Dispatcher decides to switch from one process to another, it performs a context switch. This involves saving the current process's state (CPU registers, program counter, etc.) to its process control block (PCB) and loading the new process's state from its PCB. This ensures that the new process can pick up where it left off when it was last executed.</p>
+</li>
+<li>
+<p><strong>Process Termination</strong>: When a process completes its execution or is terminated, the Dispatcher removes it from the process table and updates the process scheduler's data structures accordingly.</p>
+</li>
+<li>
+<p><strong>Interrupt Handling</strong>: The Dispatcher also handles interrupts, which are signals sent by hardware or software to temporarily stop the current process and allow another process to run. When an interrupt occurs, the Dispatcher saves the current process's state, handles the interrupt (e.g., by calling an interrupt service routine), and then resumes the previous process or selects a new one to run.</p>
+</li>
+</ol>
+<p>In summary, the Dispatcher acts as a traffic cop for the CPU, managing the flow of processes and ensuring that they are executed fairly and efficiently. Its role is essential for maintaining the stability and responsiveness of the operating system.</p>
+<h2>Ready Queue</h2>
+<p>In an operating system, the Ready Queue is a data structure used in process management. It's a queue where processes that are ready to run are placed. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Ready to Run</strong>: Processes in the Ready Queue are ready to run, meaning they are waiting for the CPU to become available. They have all the resources they need to execute.</p>
+</li>
+<li>
+<p><strong>Waiting for CPU</strong>: When the CPU is busy, processes in the Ready Queue wait for their turn to use it. Once the CPU becomes available, the operating system selects a process from the Ready Queue to run. This is typically done using a scheduling algorithm like First-Come-First-Served (FCFS), Shortest Job Next (SJN), or Priority Scheduling.</p>
+</li>
+<li>
+<p><strong>Multitasking</strong>: In multitasking systems, there can be multiple processes in the Ready Queue at the same time. The operating system switches between them, giving each a slice of CPU time.</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: When the operating system switches from one process to another in the Ready Queue, it performs a context switch. This involves saving the current process's state, loading the next process's state, and transferring control to the new process.</p>
+</li>
+</ol>
+<p>Here's a simple illustration:</p>
+<pre><code>Ready Queue: [P1, P2, P3, ...]
+
+CPU is available -&gt; OS selects P1 from the Ready Queue -&gt; P1 runs
+                   -&gt; P1 finishes or is preempted -&gt; P1 moves to Waiting or Terminated state
+                   -&gt; OS selects P2 from the Ready Queue -&gt; P2 runs
+</code></pre>
+<p>In this way, the Ready Queue helps manage the flow of processes waiting for CPU time in an operating system.</p>
+<h2>Waiting Queue</h2>
+<p>In the context of operating systems, a waiting queue, also known as a wait queue, is a data structure used to manage processes that are waiting for some event to occur before they can proceed with their execution. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary purpose of a waiting queue is to hold processes that are blocked, i.e., they are unable to continue executing because they're waiting for an event like I/O completion, an interrupt, or a semaphore to become available.</p>
+</li>
+<li>
+<p><strong>Organization</strong>: Waiting queues are typically organized as linked lists or other similar data structures. Each node in the list represents a process that is waiting.</p>
+</li>
+<li>
+<p><strong>Types</strong>: There are different types of waiting queues, depending on what the processes are waiting for:</p>
+<ul>
+<li><strong>Device Queue</strong>: Processes waiting for a specific I/O device.</li>
+<li><strong>Semaphore Queue</strong>: Processes waiting for a semaphore to become available.</li>
+<li><strong>Ready Queue</strong>: Processes that are ready to run but waiting for the CPU.</li>
+</ul>
+</li>
+<li>
+<p><strong>Management</strong>: The operating system manages these queues. When a process becomes blocked, it's added to the appropriate waiting queue. When the event it's waiting for occurs, the process is removed from the queue and, if it's ready to run again, added to the ready queue.</p>
+</li>
+<li>
+<p><strong>Scheduling</strong>: When a process is removed from a waiting queue, it may be scheduled to run immediately if the CPU is available, or it may be placed back in the ready queue to wait for its turn to run.</p>
+</li>
+</ol>
+<h2>Running</h2>
+<p>In the context of operating systems, a &quot;running process&quot; refers to a process that is currently executing or being processed by the CPU. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Process</strong>: A process is an instance of a program in execution. It's a dynamic entity that has its own memory space, open files, system resources, and process ID (PID).</p>
+</li>
+<li>
+<p><strong>Running</strong>: When a process is &quot;running&quot;, it means it's in the &quot;running state&quot; in the process lifecycle. In this state, the process is executing instructions, using CPU time, and making progress towards completion.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown of the process lifecycle:</p>
+<ul>
+<li><strong>New</strong>: The process is being created but has not yet been allocated memory or other resources.</li>
+<li><strong>Ready</strong>: The process is ready to run and waiting for the CPU to become available.</li>
+<li><strong>Running</strong>: The process is currently executing on the CPU.</li>
+<li><strong>Waiting</strong>: The process is blocked, waiting for an event (like I/O completion) to occur.</li>
+<li><strong>Terminated</strong>: The process has finished execution.</li>
+</ul>
+<p>The operating system manages these states and transitions between them, ensuring fair resource allocation and efficient use of the CPU among multiple processes.</p>
+<h2>Ready</h2>
+<p>In operating systems, a process is a dynamic entity that represents a program in execution. The &quot;Ready&quot; state in a process's lifecycle refers to a process that is prepared and waiting for the CPU to become available so it can run. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Ready State</strong>: A process is in the ready state when it is:</p>
+<ul>
+<li>Waiting for the CPU to become available.</li>
+<li>Waiting for an event (like user input or I/O completion).</li>
+<li>Waiting for a time slice (in preemptive multitasking systems).</li>
+</ul>
+</li>
+<li>
+<p><strong>Transition to Ready State</strong>: A process can move to the ready state from:</p>
+<ul>
+<li>The new state (when it's first created).</li>
+<li>The waiting state (after an event it was waiting for has occurred).</li>
+<li>The running state (when it's preempted or times out).</li>
+</ul>
+</li>
+<li>
+<p><strong>Transition from Ready State</strong>: A process leaves the ready state when:</p>
+<ul>
+<li>It's selected by the CPU scheduler to run (moves to the running state).</li>
+<li>It's terminated or suspended.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, the ready state is a holding area for processes that are ready to run but waiting for their turn on the CPU. The operating system maintains a ready queue to manage these processes.</p>
+<h2>Waiting</h2>
+<p>In the context of operating systems and process management, &quot;waiting&quot; refers to a state in which a process is idle, waiting for some event to occur before it can proceed with its execution. Here are a few scenarios where a process might be in a waiting state:</p>
+<ol>
+<li>
+<p><strong>I/O Wait</strong>: A process is waiting for an I/O operation to complete, such as reading from or writing to a file, or waiting for user input.</p>
+</li>
+<li>
+<p><strong>Sleep</strong>: A process explicitly puts itself to sleep using a system call, waiting for a specific event or a certain amount of time before it continues execution.</p>
+</li>
+<li>
+<p><strong>Synchronization</strong>: In multi-threaded or multi-process environments, processes may wait for synchronization primitives like mutexes, semaphores, or condition variables to be released by other processes.</p>
+</li>
+<li>
+<p><strong>Waiting for Child Processes</strong>: A parent process may wait for its child processes to complete before it exits. This is often done using the <code>wait()</code> system call.</p>
+</li>
+</ol>
+<p>While waiting, the process is not consuming CPU time, but it's still resident in memory. Once the event it's waiting for occurs, the process can transition back to a running state.</p>
+<h2>New</h2>
+<p>In the context of operating systems, a process is an instance of a program in execution. Here's a brief explanation of new processes:</p>
+<ol>
+<li>
+<p><strong>Forking</strong>: The most common way to create a new process is through a system call called &quot;fork&quot;. When a process forks, the operating system creates a new process that is nearly identical to the original one. The new process is called the child process, and the original process is called the parent process.</p>
+</li>
+<li>
+<p><strong>Process ID (PID)</strong>: Each process is assigned a unique identifier called a Process ID (PID) by the operating system. This ID is used to manage and track the process.</p>
+</li>
+<li>
+<p><strong>Process Attributes</strong>: Each process has its own set of attributes, including:</p>
+<ul>
+<li>Process ID (PID)</li>
+<li>Parent Process ID (PPID)</li>
+<li>Process state (running, waiting, ready, etc.)</li>
+<li>CPU usage</li>
+<li>Memory usage</li>
+<li>File descriptors and I/O status</li>
+<li>Process priority</li>
+</ul>
+</li>
+<li>
+<p><strong>Process Lifecycle</strong>: Processes go through several states during their lifecycle:</p>
+<ul>
+<li>New: The process is being created but has not yet started execution.</li>
+<li>Ready: The process is ready to run and is waiting for the CPU.</li>
+<li>Running: The process is currently executing on the CPU.</li>
+<li>Waiting: The process is waiting for an event (like I/O completion) to occur.</li>
+<li>Terminated: The process has finished execution.</li>
+</ul>
+</li>
+<li>
+<p><strong>Zombie and Orphan Processes</strong>: Sometimes, processes can become &quot;zombies&quot; (a terminated process whose parent has not yet reaped it) or &quot;orphans&quot; (a process whose parent has terminated, but it is still running). The operating system has mechanisms to handle these situations to prevent resource leaks.</p>
+</li>
+<li>
+<p><strong>Process Scheduling</strong>: The operating system's process scheduler is responsible for managing the execution of processes. It decides which process should run at any given time, based on factors like process priority, CPU usage, and I/O wait time.</p>
+</li>
+</ol>
+<h2>Terminated</h2>
+<p>In operating systems, a terminated process is one that has been stopped or ended. This can happen for several reasons:</p>
+<ol>
+<li>
+<p><strong>Normal Completion</strong>: The process has finished its task and exits naturally. For example, when you run a program and it completes its task, it's considered terminated.</p>
+</li>
+<li>
+<p><strong>Error</strong>: The process encounters an error that it can't recover from, causing it to terminate. This could be due to a bug in the code, a hardware failure, or an external event like a power outage.</p>
+</li>
+<li>
+<p><strong>Operating System Intervention</strong>: The OS might terminate a process if it's using too many resources (like CPU time or memory) and needs to free up those resources for other processes. This is often referred to as &quot;killing&quot; a process.</p>
+</li>
+<li>
+<p><strong>Parent Process Request</strong>: In some cases, a parent process can request that a child process be terminated. This is often done using a signal, which is a software interrupt sent to the process.</p>
+</li>
+</ol>
+<p>Once a process is terminated, its resources are released and it's removed from the process table. However, if a process is abruptly terminated (like due to a power failure), it might leave behind orphaned resources that need to be cleaned up.</p>
+
+</body>
+</html>

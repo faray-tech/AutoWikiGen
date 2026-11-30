@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Extents (Partitioning)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Extents (Partitioning)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Extents, also known as partitioning, is a method used in storage systems to divide a large storage area into smaller, more manageable sections. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of extents is to improve data management, performance, and availability. They allow for better control over data placement, easier backup and recovery, and enhanced scalability.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: In a storage system, data is divided into fixed-size blocks called extents. Each extent is a contiguous range of blocks. These extents can be further organized into larger structures like volumes or LUNs (Logical Unit Numbers).</p>
+</li>
+<li>
+<p><strong>Types of Extents</strong>:</p>
+<ul>
+<li><strong>Fixed Extents</strong>: These have a predefined size and are used when the data size is known in advance.</li>
+<li><strong>Variable Extents</strong>: These can grow or shrink as needed, making them useful for dynamic data sizes.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li><strong>Improved Performance</strong>: Data can be spread evenly across multiple physical disks, reducing contention and improving I/O performance.</li>
+<li><strong>Easier Backup and Recovery</strong>: Since extents are separate, you can backup or recover only the extents that have changed, rather than the entire storage area.</li>
+<li><strong>Better Scalability</strong>: You can add or remove extents as needed to accommodate growing data.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: In a database context, tables can be partitioned into extents. Each extent can be stored on a separate disk, allowing for parallel processing and improved performance.</p>
+</li>
+</ol>
+<h2>Data Blocks (Extents)</h2>
+<p>In the context of storage and partitioning, a Data Block, also known as an Extent, is a contiguous area of physical storage that is allocated to store data. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Contiguity</strong>: Data Blocks are contiguous, meaning they are physically adjacent to each other on the disk. This is important for efficient data access and storage.</p>
+</li>
+<li>
+<p><strong>Fixed Size</strong>: Each Data Block has a fixed size, which is typically determined by the file system or database management system. For example, in Oracle, the default block size is 8KB.</p>
+</li>
+<li>
+<p><strong>Allocation</strong>: When data is written to disk, it's written in whole blocks. If a file is smaller than a block, the block is still allocated to that file. This is why files can't be smaller than the block size.</p>
+</li>
+<li>
+<p><strong>Partitioning</strong>: In the context of partitioning, Data Blocks are used to divide a large table or index into smaller, more manageable pieces called partitions. Each partition is stored as a separate object in its own set of Data Blocks. This can improve performance, manageability, and availability.</p>
+</li>
+</ol>
+<p>Here's a simple visual representation:</p>
+<pre><code>Disk
+│
+├─ Data Block 1 (Partition 1)
+├─ Data Block 2 (Partition 1)
+├─ Data Block 3 (Partition 1)
+│
+├─ Data Block 1 (Partition 2)
+├─ Data Block 2 (Partition 2)
+└─ ...
+</code></pre>
+<p>In this example, each partition (Partition 1 and Partition 2) is stored in its own set of contiguous Data Blocks.</p>
+<h2>Allocation (Extents)</h2>
+<p>In the context of partitioning and storage, an Allocation or Extent is a contiguous block of disk space that is allocated to a specific file or database object. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Contiguous Block</strong>: An extent is a consecutive sequence of blocks on disk. This means that all the blocks in an extent are physically adjacent to each other, which can improve performance as the disk head doesn't need to move around to read or write data.</p>
+</li>
+<li>
+<p><strong>Allocated to a Specific Object</strong>: Each extent is allocated to a specific file, table, or other database object. This means that the data for that object is stored in the extent. For example, if you have a table named 'Employees', its data might be stored in an extent.</p>
+</li>
+<li>
+<p><strong>Size</strong>: The size of an extent is typically fixed and is usually a multiple of the block size (the smallest unit of data that can be read or written on a disk). For instance, if your block size is 8KB, an extent might be 64KB (8 blocks).</p>
+</li>
+<li>
+<p><strong>Management</strong>: Database management systems (DBMS) like Oracle and SQL Server manage extents automatically. When you create a table, the DBMS allocates extents for it. As the table grows, more extents are allocated.</p>
+</li>
+</ol>
+<p>Here's a simple visual representation:</p>
+<pre><code>Disk Space
+|---------|---------|---------|---------|
+| Extent 1| Extent 2| Extent 3| Extent 4|
+| (Table A)| (Table B)| (Table C)| (Table D)|
+|---------|---------|---------|---------|
+</code></pre>
+<p>In this example, each extent is a contiguous block of disk space allocated to a specific table.</p>
+<h2>Deallocation (Extents)</h2>
+<p>In the context of partitioning and storage, deallocation of extents refers to the process of reclaiming unused or freed storage space and making it available for future allocation. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Extent</strong>: An extent is a contiguous range of blocks or logical blocks in a storage system. It's a unit of allocation and deallocation. For example, in a file system, when you create a file, the file system allocates a certain number of extents to that file.</p>
+</li>
+<li>
+<p><strong>Deallocation</strong>: When you delete a file or a part of a file, the corresponding extents are deallocated. This means the file system marks those extents as free or available for future allocation. The deallocation process typically involves updating metadata structures (like the file allocation table or inode) to reflect the change in status of the extents.</p>
+</li>
+<li>
+<p><strong>Extents and Partitioning</strong>: In partitioned storage systems, each partition has its own set of extents. When you delete a file from a partition, only the extents within that partition are deallocated. This is why deleting a large file from a partition doesn't necessarily free up space in other partitions.</p>
+</li>
+<li>
+<p><strong>Garbage Collection</strong>: Some file systems, like those used in databases or virtual memory systems, perform a process called garbage collection to reclaim deallocated extents. This involves finding and consolidating free extents to improve storage efficiency.</p>
+</li>
+</ol>
+<p>In summary, deallocation of extents in partitioning and storage is about managing and reclaiming unused space to optimize storage utilization and performance.</p>
+<h2>Free Space</h2>
+<p>Free Space Partitioning, also known as First Fit or Best Fit, is a simple storage allocation strategy used in computer operating systems to manage and allocate memory or disk space efficiently. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Partitioning</strong>: In this context, partitioning refers to dividing a large storage space (like a hard disk or memory) into smaller, manageable units called partitions. Each partition is an independent section of storage that can be formatted, mounted, or used separately.</p>
+</li>
+<li>
+<p><strong>Free Space</strong>: Free space refers to the unused or unallocated storage space in a partition. It's the area where new files or data can be stored.</p>
+</li>
+<li>
+<p><strong>Free Space Partitioning (First Fit/Best Fit)</strong>: This strategy aims to allocate a new file or process to the first or best available free space in memory or disk. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>First Fit</strong>: The system keeps a list of free spaces. When a new allocation is requested, the system searches the list for the first free space that is large enough to accommodate the request. Once found, the file or process is allocated to that space, and the list is updated.</p>
+</li>
+<li>
+<p><strong>Best Fit</strong>: Similar to First Fit, but instead of taking the first available space, Best Fit searches the entire list for the smallest free space that can accommodate the request. This strategy aims to minimize external fragmentation, where small, non-contiguous free spaces accumulate over time.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Both First Fit and Best Fit strategies are simple and efficient, but they can lead to external fragmentation over time, as free spaces between allocated blocks can become too small to be useful. To mitigate this, systems often use techniques like compaction or defragmentation to consolidate free spaces.</p>
+<p><a href="../../../Operating_Systems/File_Systems__Operating_Systems/Metadata__File_Systems_-_Operating_Systems/index.html">Metadata (File Systems - Operating Systems)</a></p>
+<h2>Logical to Physical Address Mapping (Extents)</h2>
+<p>In the context of storage partitioning, Logical to Physical Address Mapping, often using Extents, is a technique used to manage and organize data on storage devices, especially in systems that support virtual memory or file systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Logical Addresses</strong>: These are the addresses that applications or operating systems use to reference data. They are simple, consecutive, and easy to manage. For example, if you have a file with 1000 bytes, it might use logical addresses 0 to 999.</p>
+</li>
+<li>
+<p><strong>Physical Addresses</strong>: These are the actual addresses on the storage device where the data is physically located. Due to factors like fragmentation, bad sectors, or the use of spare areas, physical addresses can be scattered and non-consecutive.</p>
+</li>
+<li>
+<p><strong>Logical to Physical Address Mapping</strong>: This is the process of translating logical addresses to physical addresses. It's like a map that tells you where to find data on the storage device. This mapping is crucial for reading and writing data correctly.</p>
+</li>
+<li>
+<p><strong>Extents</strong>: An extent is a contiguous range of logical blocks on a disk that are allocated for a specific purpose, like storing a file or a part of a file. Using extents helps to minimize the amount of metadata needed to describe the layout of data on disk, as it reduces the number of entries in the mapping table.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Logical Addresses: 0 to 999</li>
+<li>Physical Addresses: 100, 250, 300, 400, 500, 600, 700, 800, 900</li>
+<li>Extents: (100-249), (300-499), (500-999)</li>
+</ul>
+<p>In this case, the logical addresses 0 to 249 map to the extent (100-249), addresses 250 to 499 map to the extent (300-499), and so on. This mapping allows the system to efficiently locate data on the storage device.</p>
+<h2>Extent Map</h2>
+<p>An Extent Map is a data structure used in database management systems, particularly in the context of partitioning (also known as range partitioning), to manage and locate data across multiple physical storage locations or partitions. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Partitioning</strong>: This is a technique used to divide a large table into smaller, more manageable parts called partitions. Each partition is an independent object and can be managed separately.</p>
+</li>
+<li>
+<p><strong>Extent Map</strong>: When a table is partitioned, an Extent Map is created to keep track of where each partition is stored on disk. An extent is a contiguous range of blocks on disk. The Extent Map stores the starting block address and the number of blocks used by each partition.</p>
+</li>
+</ol>
+<p>Here's a simple representation of an Extent Map:</p>
+<table>
+<thead>
+<tr>
+<th>Partition ID</th>
+<th>Starting Block</th>
+<th>Number of Blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100</td>
+<td>50</td>
+</tr>
+<tr>
+<td>2</td>
+<td>150</td>
+<td>30</td>
+</tr>
+<tr>
+<td>3</td>
+<td>180</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>In this example, Partition 1 starts at Block 100 and uses 50 blocks, Partition 2 starts at Block 150 and uses 30 blocks, and so on.</p>
+<p>The Extent Map helps the database system quickly locate the correct partition (and thus the correct disk blocks) for a given row of data, based on the partition key value. This is particularly useful for operations like data retrieval, insertion, and deletion, as it allows the system to efficiently direct I/O operations to the correct location.</p>
+<h2>Run-Length Encoding</h2>
+<p>Run-Length Encoding (RLE) is a simple form of data compression, commonly used for compressing sequences where there are many consecutive identical elements. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Basic Concept</strong>: RLE works by replacing consecutive identical elements (runs) with a single instance of that element and a count of how many times it occurs. For example, the string &quot;AAABBBCCC&quot; would be encoded as &quot;3A3B3C&quot;.</p>
+</li>
+<li>
+<p><strong>Partitioning (Storage)</strong>: In the context of storage, RLE can be used to partition or segment data. Instead of storing each element individually, you store the count and the element itself. This can save space, especially when there are long runs of identical data.</p>
+</li>
+</ol>
+<p>Here's a simple example of how RLE partitioning might work in storage:</p>
+<ul>
+<li>Original Data: [A, A, A, B, B, B, C, C, C]</li>
+<li>RLE Partitioned: [[3, 'A'], [3, 'B'], [3, 'C']]</li>
+</ul>
+<p>In this example, the original data is partitioned into segments where each segment consists of a count and the element that appears that many times. This can make storage more efficient, especially for data with many repeated elements.</p>
+<p><a href="../../../Operating_Systems/Memory_Management__Operating_Systems/Fragmentation__Memory_Management_-_Operating_Systems/index.html">Fragmentation (Memory Management - Operating Systems)</a></p>
+
+</body>
+</html>

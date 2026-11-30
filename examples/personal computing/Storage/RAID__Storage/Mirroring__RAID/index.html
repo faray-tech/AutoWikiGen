@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Mirroring (RAID)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Mirroring (RAID)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Mirroring in the context of storage, often referred to as RAID 1, is a type of data redundancy scheme that provides high data availability and protection against single drive failures. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Two Disks</strong>: In a mirrored setup, data is written identically to two separate disks. These disks are often referred to as the primary and secondary, or mirror, disks.</p>
+</li>
+<li>
+<p><strong>Data Redundancy</strong>: When data is written to the primary disk, it's simultaneously written to the secondary disk. This ensures that an exact copy of the data exists on both disks.</p>
+</li>
+<li>
+<p><strong>Read Operations</strong>: During read operations, the data can be read from either disk, providing no performance benefit over a single disk. However, if one disk fails, the other can continue to serve the data, ensuring no data loss and minimal downtime.</p>
+</li>
+<li>
+<p><strong>Write Operations</strong>: During write operations, the data must be written to both disks simultaneously. This can result in slightly slower write performance compared to a single disk, as the system must wait for both writes to complete.</p>
+</li>
+<li>
+<p><strong>Space Efficiency</strong>: While mirroring provides high data availability, it's not space-efficient. The total storage capacity is limited by the size of the smallest disk, and the usable space is halved because each block of data is stored twice.</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: If one disk fails, the system can continue to function using the other disk. Once the failed disk is replaced, the system can automatically rebuild the mirror by copying the data from the functioning disk to the new one.</p>
+</li>
+</ol>
+<p>In summary, RAID 1 (mirroring) is ideal for systems that require high data availability and can afford the space redundancy, but it's not suitable for systems that need high write performance or maximum storage capacity.</p>
+<h2>RAID Levels (Mirroring - RAID)</h2>
+<p>RAID, which stands for Redundant Array of Independent Disks, is a data storage technology that combines multiple physical disks into a single logical unit to provide increased data reliability, performance, or both. RAID levels define how data is distributed and protected across these disks. Here's a brief explanation of RAID 1, also known as Mirroring:</p>
+<ol>
+<li><strong>RAID 1 (Mirroring)</strong>:
+<ul>
+<li><strong>Data Duplication</strong>: In RAID 1, data is written identically to two or more disks. This means that each disk has an exact copy of the data.</li>
+<li><strong>Redundancy</strong>: If one disk fails, the data can be accessed from the other disk(s) without any data loss. This makes RAID 1 excellent for protecting against single disk failures.</li>
+<li><strong>Performance</strong>: Read operations can be performed on any disk, which can improve performance. Write operations, however, must be performed on all disks simultaneously, which can slightly decrease write performance.</li>
+<li><strong>Capacity</strong>: The total capacity of a RAID 1 array is the size of a single disk. For example, if you have two 1TB disks, your RAID 1 array will have a total capacity of 1TB.</li>
+<li><strong>Parity</strong>: RAID 1 does not use parity information, unlike some other RAID levels. This makes it simpler to implement but also means it doesn't provide any protection against more than one disk failure.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple representation of RAID 1:</p>
+<pre><code>Disk 1: ABCD
+Disk 2: ABCD
+</code></pre>
+<p>In this example, if Disk 1 fails, the data (ABCD) can still be accessed from Disk 2.</p>
+<h2>Data Redundancy (Mirroring - RAID)</h2>
+<p>Data redundancy in the context of RAID (Redundant Array of Independent Disks) refers to the practice of storing the same data across multiple storage devices to protect against data loss. Here's a brief explanation of data redundancy, specifically mirroring, in RAID:</p>
+<ol>
+<li>
+<p><strong>Mirroring (RAID 1)</strong>: In RAID 1, data redundancy is achieved by maintaining an exact copy (or mirror) of the data on two or more disks. This is also known as disk mirroring. Here's how it works:</p>
+<ul>
+<li>When you write data to a RAID 1 array, the data is written to both disks simultaneously.</li>
+<li>If one disk fails, the other disk continues to function normally, ensuring data availability.</li>
+<li>To recover from a failed disk, you simply replace it and the array rebuilds the mirror on the new disk in the background.</li>
+</ul>
+</li>
+<li>
+<p><strong>Advantages of Mirroring (RAID 1)</strong>:</p>
+<ul>
+<li><strong>Improved Data Reliability</strong>: Since data is stored on two disks, if one disk fails, the data remains accessible.</li>
+<li><strong>Fast Read Operations</strong>: Read operations can be performed from either disk, potentially improving read performance.</li>
+<li><strong>Simplified Data Recovery</strong>: Recovering from a failed disk is straightforward, as the data is already present on the other disk.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages of Mirroring (RAID 1)</strong>:</p>
+<ul>
+<li><strong>Reduced Storage Capacity</strong>: Since each block of data is stored twice, the total storage capacity is halved.</li>
+<li><strong>Slower Write Operations</strong>: Write operations must be performed on both disks simultaneously, which can slow down write performance.</li>
+<li><strong>Higher Cost</strong>: Mirroring requires twice as many disks as a single disk setup, increasing the cost.</li>
+</ul>
+</li>
+</ol>
+<h2>Performance (Mirroring - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), Performance Mirroring, also known as RAID 1, is a type of RAID configuration that focuses on data redundancy and improved read performance. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Data Redundancy</strong>: In RAID 1, data is written identically to two separate disks. This means that if one disk fails, the other disk can continue to function, ensuring data availability. This is particularly useful in systems where data loss is not an option.</p>
+</li>
+<li>
+<p><strong>Improved Read Performance</strong>: Since data is written to both disks simultaneously, read operations can be performed from either disk, effectively doubling the read speed. This can lead to improved performance for applications that frequently read data.</p>
+</li>
+<li>
+<p><strong>Write Performance</strong>: While read performance is improved, write performance can be slightly slower compared to other RAID levels. This is because data needs to be written to both disks simultaneously, which can introduce a slight delay.</p>
+</li>
+<li>
+<p><strong>Capacity</strong>: The total capacity of the array is the size of the smallest disk. For example, if you have two 1TB disks, the total capacity will be 1TB.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li>RAID Level: 1</li>
+<li>Data Redundancy: Yes</li>
+<li>Improved Read Performance: Yes</li>
+<li>Improved Write Performance: No</li>
+<li>Total Capacity: Size of the smallest disk</li>
+</ul>
+<h2>Capacity (RAID Levels)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), capacity refers to the total storage space provided by the array. The capacity of a RAID setup depends on the RAID level used, the number of disks, and the size of each disk. Here's a brief explanation of capacity for some common RAID levels:</p>
+<ol>
+<li>
+<p><strong>RAID 0 (Striped Volume)</strong>: Provides no redundancy, but offers improved performance. The capacity is the sum of the capacities of all disks in the array. For example, if you have two 1TB disks, the total capacity will be 2TB.</p>
+</li>
+<li>
+<p><strong>RAID 1 (Disk Mirroring)</strong>: Provides redundancy by mirroring data across two disks. The capacity is the same as that of a single disk. For instance, with two 1TB disks, you'll have 1TB of usable space.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: Offers both redundancy and performance improvement. It requires at least three disks, and the capacity is calculated as (n-1) * disk size, where n is the number of disks. For example, with three 1TB disks, the usable capacity will be 2TB (2 * 1TB).</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two disks for parity, providing better redundancy. The capacity is also calculated as (n-2) * disk size. With four 1TB disks, the usable capacity will be 2TB (2 * 1TB).</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: Combines disk mirroring and striping, providing both redundancy and performance improvement. The capacity is the same as that of a single disk, multiplied by the number of disks. With four 1TB disks, you'll have 2TB of usable space (1TB * 2).</p>
+</li>
+<li>
+<p><strong>RAID 50 (or RAID 5+0)</strong>: Combines RAID 5 and RAID 0, offering both redundancy and improved performance. The capacity is calculated as (n-1) * disk size * number of stripes. With six 1TB disks (three stripes of two disks each), the usable capacity will be 3TB (3 * 1TB).</p>
+</li>
+</ol>
+<h2>Hot Spare (Mirroring - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), Hot Spare (Mirroring) is a feature that provides an additional level of data redundancy and fault tolerance. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Mirroring</strong>: This is a type of RAID level (RAID 1) where data is written identically to two disks. If one disk fails, the other continues to function, ensuring data availability.</p>
+</li>
+<li>
+<p><strong>Hot Spare</strong>: A hot spare is an extra disk that is not initially used for data storage but is ready to take over in case of a disk failure in the array. Here's how it works in the context of mirroring:</p>
+<ul>
+<li>
+<p>In a mirrored RAID 1 setup, if one of the disks fails, the system can automatically switch to the hot spare. This is done by breaking the mirror and rebuilding it with the hot spare disk.</p>
+</li>
+<li>
+<p>The key advantage of a hot spare is that it allows for automatic data reconstruction without any downtime. This is because the data is already mirrored on the other disk, and the rebuild process simply involves copying the data from the working disk to the hot spare.</p>
+</li>
+<li>
+<p>Hot spares are particularly useful in critical systems where data loss or downtime is not an option. They are often used in enterprise-level storage systems and high-availability environments.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, Hot Spare (Mirroring) in RAID provides an extra layer of protection by having a standby disk ready to take over in case of a disk failure in a mirrored RAID setup, ensuring data availability and minimizing downtime.</p>
+<h2>Controller (Mirroring - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), a Controller (also known as a RAID controller) is a hardware or software component that manages the data storage and retrieval on multiple disks in a RAID setup. When it comes to Mirroring, which is also known as RAID 1, the controller plays a crucial role in maintaining data redundancy and improving data reliability.</p>
+<p>In a RAID 1 setup, data is written identically to two disks, providing an exact copy of the data on both drives. The controller is responsible for managing this process by:</p>
+<ol>
+<li>
+<p><strong>Writing Data to Both Disks</strong>: When data is written to the array, the controller writes it simultaneously to both disks. This ensures that if one disk fails, the data can be accessed from the other.</p>
+</li>
+<li>
+<p><strong>Monitoring Disk Health</strong>: The controller also keeps track of the health of the disks in the array. If it detects a failure on one disk, it can alert the user and continue to use the other disk until the failed one is replaced.</p>
+</li>
+<li>
+<p><strong>Handling Read/Write Operations</strong>: When data is read, the controller can read from either disk, improving performance as it can choose the fastest drive. When data is written, it ensures that both disks are updated.</p>
+</li>
+<li>
+<p><strong>Providing Redundancy</strong>: In case of a disk failure, the controller can switch to using only the remaining disk until the failed one is replaced. Once the replacement is made, the controller can rebuild the array, writing the data from the remaining disk to the new one.</p>
+</li>
+</ol>
+<p>In essence, the controller is the brain of the RAID setup, managing the data and ensuring that the benefits of the RAID level (in this case, data redundancy and improved reliability) are realized.</p>
+<h2>Array (Mirroring - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), Mirroring is a type of RAID level that provides data redundancy and improved reliability. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID 1 (Mirroring)</strong>: In a RAID 1 setup, data is written identically to two separate disks. This means that both disks contain an exact copy of the same data. If one disk fails, the other can continue to function normally, ensuring data availability and minimizing downtime.</p>
+<ul>
+<li>
+<p><strong>Benefits</strong>:<br />
+- High data redundancy and reliability.<br />
+- Improved read performance, as data can be read from either disk.<br />
+- Write performance is slightly reduced, as data must be written to both disks simultaneously.</p>
+</li>
+<li>
+<p><strong>Drawbacks</strong>:<br />
+- Requires at least two disks, which can be more expensive than other RAID levels.<br />
+- Provides no capacity expansion (e.g., if you have two 1TB disks, you only get 1TB of usable space).</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple representation of RAID 1:</p>
+<pre><code>Disk 1: [Data]
+Disk 2: [Data]
+</code></pre>
+<p>In this example, both disks contain the same data, providing redundancy and improved reliability.</p>
+<h2>Striping (RAID Levels)</h2>
+<p>Striping, also known as RAID 0, is a data storage technique used in RAID (Redundant Array of Independent Disks) systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Levels</strong>: RAID is a data storage technology that combines multiple physical disks into a single logical unit to provide data redundancy, improve performance, or both. There are several RAID levels, each with its own characteristics, such as RAID 0, 1, 5, 6, and 10.</p>
+</li>
+<li>
+<p><strong>RAID 0 (Striping)</strong>: In a RAID 0 setup, data is divided into blocks and written across multiple disks in a round-robin fashion. This means that the first block of data goes to the first disk, the second block to the second disk, and so on. If there are more blocks than disks, the process repeats.</p>
+<ul>
+<li>
+<p><strong>Benefits</strong>:<br />
+- <strong>Improved Performance</strong>: Striping can significantly improve read and write speeds because data can be accessed from multiple disks simultaneously.<br />
+- <strong>No Data Redundancy</strong>: Since data is spread across multiple disks, there's no data redundancy. If one disk fails, all data is lost.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Imagine you have two disks (Disk A and Disk B). If you write the string &quot;HELLO&quot; to a RAID 0 array, the data would be striped as follows: &quot;HE&quot; on Disk A and &quot;LLO&quot; on Disk B.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>In summary, Striping (RAID 0) is a RAID level that improves performance by writing data across multiple disks, but it doesn't provide any data redundancy, making it a risky choice for critical data.</p>
+<h2>Parity (RAID Levels)</h2>
+<p>Parity in the context of RAID (Redundant Array of Independent Disks) is a technique used to provide data redundancy and improve data reliability. It's used in RAID levels like RAID 5, RAID 6, and RAID 60. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID 5</strong>: This level uses block-level striping with distributed parity. Data is striped across multiple disks, and parity information is distributed evenly among the disks. If one disk fails, the parity information can be used to reconstruct the data. However, this requires reading the remaining data and parity blocks, which can impact performance. RAID 5 requires at least three disks.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, RAID 6 also uses block-level striping with distributed parity. However, it uses two parity blocks instead of one, providing an extra level of redundancy. This means that if two disks fail, the data can still be reconstructed. RAID 6 requires at least four disks.</p>
+</li>
+<li>
+<p><strong>RAID 60 (or RAID 6+0)</strong>: This is a combination of RAID 6 and RAID 0 (striping). It provides both data redundancy (like RAID 6) and improved performance (like RAID 0). RAID 60 requires at least eight disks (four for RAID 6 and an additional four for RAID 0).</p>
+</li>
+</ol>
+<p>In all these parity-based RAID levels, the parity information is calculated using a mathematical function (like XOR) and stored on a different disk. This allows the array to recover data in case of a single or double disk failure, depending on the specific RAID level. However, writing data to these arrays can be slower than other RAID levels because the parity information needs to be recalculated and written to disk.</p>
+<h2>Redundancy (Mirroring - RAID)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), redundancy, specifically implemented through mirroring, is a technique used to provide data protection and improve data reliability. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Mirroring (RAID 1)</strong>: In a mirrored RAID setup, data is written identically to two separate disks. This means that every block of data written to the array is written to both disks simultaneously. If one disk fails, the other continues to function normally, ensuring data availability.</p>
+</li>
+<li>
+<p><strong>Advantages of Mirroring</strong>:</p>
+<ul>
+<li><strong>Data Protection</strong>: If one disk fails, the data is still accessible from the other disk.</li>
+<li><strong>Improved Read Performance</strong>: Since data is stored in two places, read operations can be performed from either disk, potentially doubling read speed.</li>
+<li><strong>Simplified Data Recovery</strong>: In case of a failure, replacing the failed disk and rebuilding the array is straightforward.</li>
+</ul>
+</li>
+<li>
+<p><strong>Disadvantages of Mirroring</strong>:</p>
+<ul>
+<li><strong>Capacity</strong>: The total capacity of the array is limited to the size of the smallest disk, and only half of the total capacity is used for data storage (the other half is used for redundancy).</li>
+<li><strong>Cost</strong>: Mirroring requires twice as many disks as a non-redundant setup, which can increase costs.</li>
+<li><strong>Write Performance</strong>: While read performance can be improved, write performance is not, as data must be written to both disks simultaneously.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, mirroring in RAID provides data redundancy and improves read performance, but at the cost of storage capacity and increased hardware requirements. It's a good choice when data integrity and availability are critical, but storage space is less so.</p>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>IP Addressing (Subnets)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>IP Addressing (Subnets)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>IP Addressing, or Internet Protocol Addressing, is a system used to identify devices on a network and enable communication between them. Here's a brief explanation, focusing on subnets:</p>
+<ol>
+<li>
+<p><strong>IP Address</strong>: An IP address is a unique numerical identifier assigned to each device connected to a computer network. It's written as four numbers separated by periods (e.g., 192.168.1.1). The two most common versions are IPv4 (like 192.168.1.1) and IPv6 (like 2001:0db8:85a3:0000:0000:8a2e:0370:7334).</p>
+</li>
+<li>
+<p><strong>Subnet</strong>: A subnet, or subnetmask, is a range of IP addresses that are grouped together for routing purposes. It's defined by a subnetmask, which is a 32-bit number that divides the IP address into two parts: the network portion and the host portion.</p>
+<ul>
+<li>
+<p><strong>Subnetmask</strong>: A subnetmask is written as four numbers separated by periods, just like an IP address (e.g., 255.255.255.0). It's used to determine which part of the IP address is the network address and which part is the host address.</p>
+</li>
+<li>
+<p><strong>Network Address</strong>: This is the first address in a subnet, used to identify the network itself (e.g., 192.168.1.0).</p>
+</li>
+<li>
+<p><strong>Host Address</strong>: This is any address within the subnet that's used to identify a specific device on the network (e.g., 192.168.1.1, 192.168.1.2, etc.).</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Subnet Sizes</strong>: The size of a subnet (i.e., the number of hosts it can contain) depends on the subnetmask used. For example:</p>
+<ul>
+<li>A subnetmask of 255.255.255.0 (or /24 in CIDR notation) creates a subnet with 254 usable host addresses.</li>
+<li>A subnetmask of 255.255.255.128 (or /25) creates a subnet with 126 usable host addresses.</li>
+<li>A subnetmask of 255.255.255.224 (or /27) creates a subnet with 30 usable host addresses.</li>
+</ul>
+</li>
+<li>
+<p><strong>Subnetting</strong>: This is the process of dividing a larger network into smaller subnets. It's often done to improve routing efficiency, control broadcast traffic, or to accommodate a specific number of hosts.</p>
+</li>
+</ol>
+<p>In summary, IP addressing and subnets are crucial for organizing and managing networks, enabling devices to communicate with each other, and facilitating efficient routing of data packets.</p>
+<p><a href="../../IP_Addressing__Networking/IPv4/index.html">IPv4</a></p>
+<p><a href="../../IP_Addressing__Networking/IPv6/index.html">IPv6</a></p>
+<h2>Subnets (IP)</h2>
+<p>In the context of TCP/IP networking, a subnet is a range of IP addresses used to divide a network into smaller, more manageable subnetworks, or subnets. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Addresses</strong>: An IP address is a unique identifier for devices connected to a network. It's a 32-bit number (IPv4) or 128-bit number (IPv6) that's written in dotted-decimal notation (e.g., 192.168.1.1 for IPv4).</p>
+</li>
+<li>
+<p><strong>Subnet Mask</strong>: A subnet mask is a number that defines the size of the network and the size of the host portion of the IP address. It's used to divide the IP address into network and host portions. For example, a subnet mask of 255.255.255.0 (/24 in CIDR notation) means that the first 24 bits are used for the network, and the last 8 bits are used for the host.</p>
+</li>
+<li>
+<p><strong>Subnet Range</strong>: A subnet range is a group of IP addresses that share the same network portion. For instance, all IP addresses starting from 192.168.1.1 to 192.168.1.254 belong to the same subnet (assuming a subnet mask of 255.255.255.0).</p>
+</li>
+<li>
+<p><strong>Subnetting</strong>: Subnetting is the process of dividing a network into smaller subnets. This is done to reduce the size of routing tables, improve security, and make network management easier.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>IP Address: 192.168.1.1</li>
+<li>Subnet Mask: 255.255.255.0 (/24)</li>
+<li>Subnet Range: 192.168.1.0 - 192.168.1.255</li>
+</ul>
+<p>In this case, all IP addresses from 192.168.1.0 to 192.168.1.255 belong to the same subnet.</p>
+<h2>CIDR (IP Addressing - Subnets)</h2>
+<p>CIDR, which stands for Classless Inter-Domain Routing, is a method used in IP addressing to create subnets. It's a way of allocating IP addresses more efficiently than the traditional classful network addressing scheme. Here's a brief explanation of CIDR in the context of subnets:</p>
+<ol>
+<li>
+<p><strong>IP Addressing</strong>: An IP address is a unique identifier for devices connected to a network. It consists of two parts: the network address and the host address. For example, in the IP address 192.168.1.1/24, '192.168.1' is the network address, and '1' is the host address.</p>
+</li>
+<li>
+<p><strong>Subnets</strong>: A subnet is a range of IP addresses used to divide a larger network into smaller, more manageable parts. This is useful for organizing and controlling network traffic, improving routing efficiency, and providing better security.</p>
+</li>
+<li>
+<p><strong>CIDR Notation</strong>: CIDR notation is used to represent a subnet. It's written as an IP address followed by a slash and the number of bits used for the network portion. For instance, in 192.168.1.0/24:</p>
+<ul>
+<li>'192.168.1.0' is the network address.</li>
+<li>'/24' indicates that the first 24 bits are used for the network portion, leaving 8 bits for hosts.</li>
+</ul>
+</li>
+<li>
+<p><strong>CIDR and Subnets</strong>: CIDR allows for variable-length subnet masks (VLSM), meaning the number of bits used for the network portion can vary. This allows for more flexible and efficient subnet creation. For example, you can create subnets like 192.168.1.0/24, 192.168.1.0/25, 192.168.1.0/26, etc., each with a different number of usable host addresses.</p>
+</li>
+<li>
+<p><strong>Benefits of CIDR</strong>: CIDR helps to reduce the size of routing tables, making routing more efficient. It also allows for more efficient use of IP addresses, as it eliminates the waste that occurs with classful addressing.</p>
+</li>
+</ol>
+<h2>Mask</h2>
+<p>In networking, a subnet mask, also known as a network mask, is a number that defines the range of IP addresses that can be used within a specific network. It's a 32-bit number that is used to divide a network into subnetworks (subnets).</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The subnet mask helps routers determine whether a destination IP address is on the same subnet as the source, or on a different subnet. If they're on the same subnet, the router doesn't need to route the packet; if they're on different subnets, the router needs to forward the packet to the appropriate gateway.</p>
+</li>
+<li>
+<p><strong>Format</strong>: A subnet mask is typically expressed using dotted decimal notation, just like an IP address. For example, 255.255.255.0 is a common subnet mask.</p>
+</li>
+<li>
+<p><strong>Binary Representation</strong>: The subnet mask is also represented in binary, where '1's indicate network bits and '0's indicate host bits. For instance, 255.255.255.0 is 11111111.11111111.11111111.00000000 in binary.</p>
+</li>
+<li>
+<p><strong>Example</strong>: If you have an IP address 192.168.1.1 with a subnet mask of 255.255.255.0, it means that all IP addresses starting with 192.168.1 are on the same subnet as 192.168.1.1.</p>
+</li>
+</ol>
+<h2>Gateway (IP Addressing - Subnets)</h2>
+<p>In the context of networking, a gateway is a device that serves as an entrance to another network. It's often a router, but can also be a switch or a firewall. Here's how it relates to IP addressing and subnets:</p>
+<ol>
+<li>
+<p><strong>IP Addressing</strong>: An IP address is a unique identifier for devices connected to a network. It consists of two parts: the network address and the host address. For example, in the IP address 192.168.1.100, 192.168.1 is the network address, and 100 is the host address.</p>
+</li>
+<li>
+<p><strong>Subnets</strong>: A subnet is a range of IP addresses used to divide a network into smaller subnetworks, or subnets. This is done using subnet masks, which are bitmasks that define the network and host portions of an IP address. For instance, a subnet mask of 255.255.255.0 (or /24 in CIDR notation) means that the first 24 bits are used for the network address, and the remaining 8 bits are used for the host address.</p>
+</li>
+<li>
+<p><strong>Gateway</strong>: The gateway is the default route for a network. It's the IP address where network traffic is sent when the destination is not on the local network. The gateway is typically the IP address of the router that connects the local network to other networks. For example, if your local network is 192.168.1.0/24 and your gateway is 192.168.1.1, any traffic destined for an IP address outside your local network (like 8.8.8.8, Google's DNS server) will be sent to 192.168.1.1 first.</p>
+</li>
+</ol>
+<p>In essence, the gateway is the door that connects your local subnet to the rest of the internet. It's a crucial part of IP addressing and routing, allowing devices on different subnets to communicate with each other.</p>
+<h2>DHCP (IP Addressing - Subnets)</h2>
+<p>DHCP, or Dynamic Host Configuration Protocol, is a network protocol used to automatically assign IP addresses and other network parameters to devices on a network. In the context of subnets, DHCP plays a crucial role in managing IP addressing within a network.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Subnets</strong>: A subnet is a range of IP addresses used to divide a network into smaller, more manageable sections. It's defined by a subnet mask, which is a number that indicates which part of the IP address is the network address and which part is the host address.</p>
+</li>
+<li>
+<p><strong>DHCP and Subnets</strong>: DHCP is typically configured to manage IP addresses within a specific subnet. Here's how it works:</p>
+<ul>
+<li>When a device connects to a network, it sends a DHCPDISCOVER broadcast message, looking for a DHCP server.</li>
+<li>The DHCP server receives this message and responds with a DHCPOFFER message, offering an IP address within its configured subnet.</li>
+<li>The device accepts this offer by sending a DHCPREQUEST message to the server.</li>
+<li>The server then sends a DHCPACK message to confirm the IP address assignment.</li>
+</ul>
+</li>
+<li>
+<p><strong>DHCP and Subnet Size</strong>: The size of the subnet that a DHCP server manages can be configured. For example, if a DHCP server is configured to manage a /24 subnet (256 possible IP addresses), it can only assign IP addresses within that range. If a device requests an IP address outside of this range, the DHCP server will not be able to fulfill the request.</p>
+</li>
+<li>
+<p><strong>DHCP and Subnet Conflict</strong>: If two devices are configured to use the same IP address within a subnet, it can cause a conflict. DHCP helps prevent this by ensuring that each IP address is unique within its managed subnet.</p>
+</li>
+</ol>
+<p>In summary, DHCP is a key component in managing IP addressing within subnets, helping to automate the process of assigning IP addresses and preventing IP address conflicts.</p>
+<h2>NAT (IP Addressing - Subnets)</h2>
+<p>Sure, I'd be happy to explain NAT (Network Address Translation) in the context of subnets in networking.</p>
+<p>NAT is a method of remapping one IP address space into another by modifying network address information in the IP header of packets while they are in transit. It's commonly used in networking to enable multiple devices on a private network to access the internet using a single public IP address.</p>
+<p>Here's how it works in the context of subnets:</p>
+<ol>
+<li>
+<p><strong>Private Subnets</strong>: Many organizations use private IP addresses (like 192.168.x.x or 10.x.x.x) for their internal networks. These are reserved for private networks and can't be routed over the internet. This is where NAT comes in.</p>
+</li>
+<li>
+<p><strong>NAT Device</strong>: A NAT device, often a router or firewall, sits at the boundary between the private network and the internet. It has a public IP address and one or more private IP addresses.</p>
+</li>
+<li>
+<p><strong>NAT Process</strong>: When a device on the private network wants to communicate with the internet, it sends its packets to the NAT device. The NAT device changes the source IP address in the packet header from the private IP to its own public IP, and changes the port number to keep track of which device on the private network the packet came from.</p>
+</li>
+<li>
+<p><strong>Response</strong>: When the internet responds to the packet, it sends the response back to the public IP address and the port number used in the original packet. The NAT device receives this, changes the destination IP address back to the original private IP, and sends the packet on to the original device.</p>
+</li>
+</ol>
+<p>In essence, NAT allows multiple devices on a private subnet to share a single public IP address, making it a crucial part of many network setups. It also provides a level of privacy and security by hiding the private IP addresses from the internet.</p>
+<h2>Routing (IP Addressing - Subnets)</h2>
+<p>In the context of networking, routing and IP addressing with subnets are fundamental concepts that help devices communicate over a network. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>IP Addressing</strong>: Every device connected to a network needs a unique identifier to communicate with others. This is done using Internet Protocol (IP) addresses. An IP address is a numerical label assigned to each device connected to a network. It's typically written as four numbers separated by periods (e.g., 192.168.1.1).</p>
+</li>
+<li>
+<p><strong>Subnets</strong>: A subnet, short for &quot;subnetwork,&quot; is a range of IP addresses used to divide a network into smaller subnetworks. This is done for various reasons, including network management, security, and efficiency. When you divide a network into subnets, you're essentially creating smaller, more manageable networks within the larger one.</p>
+</li>
+</ol>
+<p>For example, consider the IP address range 192.168.0.0 to 192.168.255.255. This is a single network, but it can be divided into subnets. If we divide it into four subnets, each subnet would have the following range:</p>
+<pre><code>- Subnet 1: 192.168.0.0 - 192.168.63.255
+- Subnet 2: 192.168.64.0 - 192.168.127.255
+- Subnet 3: 192.168.128.0 - 192.168.191.255
+- Subnet 4: 192.168.192.0 - 192.168.255.255
+</code></pre>
+<ol start="3">
+<li><strong>Routing</strong>: Routing is the process of selecting the best path for forwarding network traffic. When a device needs to send data to another device on a different subnet, it uses the router to do so. The router uses a routing table to determine the best path for the data to take. The routing table contains information about the available networks and the next hop router for each network.</li>
+</ol>
+<p>In essence, subnets help organize and manage networks, and routing is the process that enables communication between these subnets. Together, they form a crucial part of how data is transmitted over the internet.</p>
+<h2>Switching (Packets)</h2>
+<p>In the context of TCP/IP networking, switching refers to the process of forwarding packets between different network segments or devices. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Packet Switching</strong>: In packet switching, data is divided into smaller packets at the sender's end. Each packet contains the source and destination IP addresses, along with the data. These packets can travel different paths to reach the destination and are reassembled at the receiving end.</p>
+</li>
+<li>
+<p><strong>Switching Types</strong>:</p>
+<ul>
+<li><strong>Store and Forward</strong>: The switch receives the entire packet, checks its integrity, and then forwards it. This ensures error-free transmission but can introduce delay.</li>
+<li><strong>Cut-Through</strong>: The switch starts forwarding the packet as soon as it arrives, without waiting for the entire packet. This reduces delay but can lead to forwarding of errored packets.</li>
+</ul>
+</li>
+<li>
+<p><strong>Switching in TCP/IP</strong>:</p>
+<ul>
+<li><strong>Network Layer (IP)</strong>: At this layer, routers perform inter-VLAN routing and internetwork routing. They use the destination IP address in the packet header to make forwarding decisions.</li>
+<li><strong>Data Link Layer (MAC)</strong>: Switches operate at this layer. They use the destination MAC address to forward packets within a LAN segment. Switches learn MAC addresses and their corresponding ports through a process called MAC address learning.</li>
+</ul>
+</li>
+<li>
+<p><strong>Switching vs. Routing</strong>: While both switching and routing involve forwarding packets, they differ in the size of the network they operate on and the type of address they use. Switching is typically used within a LAN (using MAC addresses), while routing is used between LANs (using IP addresses).</p>
+</li>
+</ol>
+<p>In summary, switching in TCP/IP involves forwarding packets between network segments or devices based on the destination address (IP or MAC) in the packet header. It's a crucial process that enables communication between devices on different networks.</p>
+
+</body>
+</html>

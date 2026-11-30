@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Striping (RAID)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Striping (RAID)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Striping, also known as RAID 0, is a data storage technique that combines multiple physical storage devices into a single logical unit to provide improved performance or increased capacity. Here's a brief explanation in the context of storage:</p>
+<ol>
+<li>
+<p><strong>Data Distribution</strong>: In a striped volume, data is divided into small chunks (blocks) and distributed across multiple disks in a round-robin fashion. This means that if you have a striped volume with three disks, the first block of data goes to the first disk, the second block goes to the second disk, the third block goes to the third disk, and then the process repeats.</p>
+</li>
+<li>
+<p><strong>Improved Performance</strong>: The primary benefit of striping is improved performance, especially for read and write operations. Since data is spread across multiple disks, multiple operations can be performed simultaneously, allowing for faster data access and transfer rates. This is particularly useful for applications that require high I/O throughput, such as databases or video editing software.</p>
+</li>
+<li>
+<p><strong>No Redundancy</strong>: Unlike other RAID levels, RAID 0 does not provide any redundancy or data protection. If one of the disks in the striped set fails, all data in the set is lost. This is why striping is often combined with other RAID levels, like RAID 1 (mirroring), to provide both performance improvement and data protection.</p>
+</li>
+<li>
+<p><strong>Capacity Increase</strong>: Striping can also increase the total capacity of the storage system. The capacity of a striped volume is the sum of the capacities of the individual disks in the set.</p>
+</li>
+</ol>
+<p>Here's a simple illustration of striping:</p>
+<pre><code>Disk 1: [A1, B1, C1, D1, ...]
+Disk 2: [A2, B2, C2, D2, ...]
+Disk 3: [A3, B3, C3, D3, ...]
+
+Data: [A, B, C, D, ...] is written as:
+Disk 1: [A1]
+Disk 2: [B2]
+Disk 3: [C3]
+Disk 1: [D1]
+...
+</code></pre>
+<p>In this example, each letter represents a block of data, and the numbers indicate which disk it's written to.</p>
+<p><a href="../index.html">RAID (Storage)</a></p>
+<h2>LUN (Striping)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks) storage, LUN (Logical Unit Number) striping is a data storage technique that combines multiple physical disks into a single logical unit, allowing data to be spread across all the disks in the array. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>LUN</strong>: A LUN is a logical unit that represents a portion of storage resources. It's a way to group physical disks together and present them as a single storage entity to the operating system or host server.</p>
+</li>
+<li>
+<p><strong>Striping</strong>: In striping, data is divided into small chunks (called blocks) and distributed across the disks in the LUN in a round-robin fashion. Each block is typically written to a different disk in the array. This process is done to improve performance, as multiple disks can read and write data simultaneously, allowing for faster data access and increased throughput.</p>
+</li>
+<li>
+<p><strong>RAID and LUN Striping</strong>: When used in a RAID setup, LUN striping can enhance performance by combining the speed of multiple disks. Here's how it works in some common RAID levels:</p>
+<ul>
+<li>
+<p><strong>RAID 0 (Striped)</strong>: This is the simplest form of striping. Data is written across multiple disks in a round-robin fashion, but there's no redundancy, so it's not fault-tolerant.</p>
+</li>
+<li>
+<p><strong>RAID 1+0 (or RAID 10, also known as striped mirror)</strong>: This combines striping with disk mirroring. Data is striped across multiple disks, and each stripe is mirrored on another set of disks. This provides both performance benefits and data redundancy.</p>
+</li>
+<li>
+<p><strong>RAID 5 and RAID 6 (Block-level striping with distributed parity)</strong>: In these levels, data is striped across multiple disks, and parity information is distributed among the disks as well. This provides data redundancy and can tolerate a single (RAID 5) or double (RAID 6) disk failure without data loss.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2>Spanning</h2>
+<p>Spanning, in the context of RAID (Redundant Array of Independent Disks), is a type of data redundancy scheme used in storage systems. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Basics</strong>: RAID is a method of combining multiple physical disks into a single logical unit to provide data redundancy, improve performance, or both.</p>
+</li>
+<li>
+<p><strong>Spanning (RAID 0)</strong>: Spanning, also known as RAID 0, is a type of RAID that stripes data across multiple disks without any redundancy. This means that data is divided into blocks and written across the disks in a round-robin fashion. If one disk fails, all data is lost.</p>
+<ul>
+<li><strong>Pros</strong>: It provides improved performance for read and write operations, as data can be accessed from multiple disks simultaneously.</li>
+<li><strong>Cons</strong>: It offers no data redundancy, so a single disk failure results in complete data loss.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple illustration of how data is written in a RAID 0 setup with two disks:</p>
+<ul>
+<li>Disk 1: ABCDEFGH</li>
+<li>Disk 2: IJKLMNOP</li>
+</ul>
+<p>In this case, 'A' is written to Disk 1, 'I' is written to Disk 2, then 'B' is written to Disk 1, 'J' to Disk 2, and so on. This process continues until all data is written across both disks.</p>
+<h2>Mirroring (RAID Levels)</h2>
+<p>Mirroring in the context of RAID (Redundant Array of Independent Disks) is a data redundancy technique used to protect against data loss. It's also known as RAID 1. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID Level</strong>: RAID 1 is one of several RAID levels, each with its own way of combining multiple disks into a single logical unit for data storage.</p>
+</li>
+<li>
+<p><strong>Data Duplication</strong>: In RAID 1, data is written identically to two disks. This means that every bit of data written to the array is written to both disks simultaneously. If one disk fails, the other continues to function, ensuring data availability.</p>
+</li>
+<li>
+<p><strong>Performance</strong>: RAID 1 provides good read performance because the controller can read data from either disk. Write performance is also good because both disks must be written simultaneously. However, this can lead to slightly lower write performance compared to other RAID levels.</p>
+</li>
+<li>
+<p><strong>Capacity</strong>: The total capacity of a RAID 1 array is equal to the capacity of a single disk. For example, if you use two 1TB disks, your array will have a total capacity of 1TB.</p>
+</li>
+<li>
+<p><strong>Recovery</strong>: If one disk fails, you can replace it, and the array will continue to function normally once the new disk is initialized. No data recovery process is needed.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: RAID 1 is often used in systems where data integrity and availability are critical, such as servers running mission-critical applications or systems that require high uptime.</p>
+</li>
+</ol>
+<p>Here's a simple representation:</p>
+<ul>
+<li>Data written to Disk 1: ABCD</li>
+<li>Data written to Disk 2: ABCD</li>
+</ul>
+<p>If Disk 1 fails, the system can continue using Disk 2, ensuring no data loss.</p>
+<h2>Parity (RAID Levels)</h2>
+<p>Parity in the context of RAID (Redundant Array of Independent Disks) is a technique used to provide data redundancy and improve data reliability. It's used in RAID levels like RAID 5, RAID 6, and RAID 60. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RAID 5</strong>: This level uses block-level striping with distributed parity. Data is striped across multiple disks, and parity information is distributed evenly among the disks. If one disk fails, the parity information can be used to reconstruct the data. However, this requires reading the remaining data and parity blocks, which can impact performance. RAID 5 requires at least three disks.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, RAID 6 also uses block-level striping with distributed parity. However, it uses two parity blocks instead of one, providing an extra level of redundancy. This means that if two disks fail, the data can still be reconstructed. RAID 6 requires at least four disks.</p>
+</li>
+<li>
+<p><strong>RAID 60 (or RAID 6+0)</strong>: This is a combination of RAID 6 and RAID 0 (striping). It provides both data redundancy (like RAID 6) and improved performance (like RAID 0). RAID 60 requires at least eight disks (four for RAID 6 and an additional four for RAID 0).</p>
+</li>
+</ol>
+<p>In all these parity-based RAID levels, the parity information is calculated using a mathematical function (like XOR) and stored on a different disk. This allows the array to recover data in case of a single or double disk failure, depending on the specific RAID level. However, writing data to these arrays can be slower than other RAID levels because the parity information needs to be recalculated and written to disk.</p>
+<h2>Performance (Striping)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), Performance Striping, also known as RAID 0, is a data storage method that combines multiple physical disks into a single logical unit to provide improved performance. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Data Striping</strong>: Instead of writing data to a single disk, striping spreads data across multiple disks in a round-robin fashion. This means that if you're writing a large file, the first part of the file goes to the first disk, the next part to the second disk, and so on, until all disks are used up, then it starts over.</p>
+</li>
+<li>
+<p><strong>Improved Performance</strong>: Since multiple disks are writing data simultaneously, the process can be completed faster, leading to improved read and write speeds. This is particularly beneficial for applications that require high I/O operations, such as databases or video editing software.</p>
+</li>
+<li>
+<p><strong>No Redundancy</strong>: Unlike other RAID levels, RAID 0 does not provide any redundancy or data protection. If one disk fails, all data on the striped set is lost. This is why it's often used in combination with other RAID levels, like RAID 1+0, to provide both performance and data protection.</p>
+</li>
+<li>
+<p><strong>Capacity</strong>: The total capacity of a RAID 0 array is the sum of the capacities of all the disks in the array. For example, if you have four 1TB disks, your RAID 0 array will have a total capacity of 4TB.</p>
+</li>
+</ol>
+<p>In summary, RAID 0 (Performance Striping) is a method of combining multiple disks to improve data transfer rates, but it does not provide any data redundancy or protection against disk failures.</p>
+<h2>Capacity (Striping)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks) storage, &quot;Capacity&quot; in relation to &quot;Striping&quot; refers to the total storage space provided by the array, and how it's divided among the disks. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Striping</strong>: This is a data storage technique where data is divided into blocks and distributed across multiple disks in a RAID array. Each block is written to a different disk in a round-robin fashion. This allows for improved performance as multiple disks can read/write data simultaneously.</p>
+</li>
+<li>
+<p><strong>Capacity in Striping</strong>: When using striping, the total capacity of the RAID array is the sum of the capacities of all the disks in the array. For example, if you have four 1TB disks in a striped RAID 0 array, the total capacity would be 4TB.</p>
+</li>
+</ol>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li><strong>RAID Level</strong>: Striping is typically used in RAID 0 and RAID 10 (RAID 1+0) configurations.</li>
+<li><strong>RAID 0</strong>: Provides no redundancy, so there's no overhead for parity information. The capacity is the sum of all disks.</li>
+<li><strong>RAID 10</strong>: Provides both striping (like RAID 0) and mirroring (like RAID 1), so the capacity is also the sum of all disks, but with some overhead for the mirrored data.</li>
+</ul>
+<h2>Redundancy (RAID Levels)</h2>
+<p>In the context of RAID (Redundant Array of Independent Disks), redundancy refers to the practice of storing data across multiple disks to provide data protection and improve performance. RAID levels are different methods of implementing redundancy, each with its own balance of data protection, performance, and capacity. Here are brief explanations of some common RAID levels:</p>
+<ol>
+<li>
+<p><strong>RAID 1 (Mirroring)</strong>: This is the simplest form of redundancy. Data is written identically to two disks. If one disk fails, the other can continue to function without data loss. It provides high data protection but uses double the disk space for storage.</p>
+</li>
+<li>
+<p><strong>RAID 5</strong>: This level stripes data across multiple disks and uses one of the disks to store parity information. If a single disk fails, the data can be reconstructed from the parity information. It provides good data protection and uses space efficiently, but write performance can be slower due to the need to calculate and write parity.</p>
+</li>
+<li>
+<p><strong>RAID 6</strong>: Similar to RAID 5, but it uses two disks for parity information, allowing for two disk failures without data loss. It offers better data protection than RAID 5 but uses more disk space.</p>
+</li>
+<li>
+<p><strong>RAID 10 (or RAID 1+0)</strong>: This level combines mirroring and striping. Data is mirrored on two disks, and then those mirrored sets are striped across additional disks. It provides high data protection and good performance, but it's also the most expensive in terms of disk space usage.</p>
+</li>
+<li>
+<p><strong>RAID 50 (or RAID 5+0)</strong>: This level combines RAID 5 and striping. It provides good data protection and performance, but write performance can still be impacted by the need to calculate and write parity.</p>
+</li>
+<li>
+<p><strong>RAID 60 (or RAID 6+0)</strong>: This level combines RAID 6 and striping. It offers the best data protection among the RAID levels, but it's also the most complex and expensive in terms of disk space usage.</p>
+</li>
+</ol>
+<h2>Data Integrity (Striping)</h2>
+<p>Data Integrity in the context of RAID (Redundant Array of Independent Disks) storage refers to the process of ensuring that data is accurate, consistent, and trustworthy over its entire life cycle. In the case of RAID, data integrity is maintained through a technique called striping.</p>
+<p>Striping is a process where data is divided into smaller chunks and distributed across multiple disks in a RAID array. Each chunk is written to a different disk simultaneously, allowing for improved performance as the read and write operations are parallelized across the disks.</p>
+<p>To maintain data integrity, RAID systems use error detection and correction codes, such as parity or checksums, which are also striped across the disks. These codes allow the system to detect and correct errors that may occur during data transfer or storage. If one disk fails, the data can be reconstructed from the remaining disks and the parity information.</p>
+<p>There are different RAID levels that use striping to maintain data integrity, such as RAID 0, RAID 1, RAID 5, and RAID 6. Each level has its own approach to striping and error correction, but the goal is always to ensure data integrity and protect against data loss in case of disk failures.</p>
+
+</body>
+</html>

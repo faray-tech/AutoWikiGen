@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pull (Version Control)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Pull (Version Control)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In the context of version control, &quot;Pull&quot; is an operation that retrieves changes from a remote repository and merges them into your local working directory. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Remote Repository</strong>: This is a central repository where all the changes made by different contributors are stored. It's usually hosted on a remote server like GitHub, GitLab, or Bitbucket.</p>
+</li>
+<li>
+<p><strong>Local Repository</strong>: This is a copy of the remote repository on your local machine. It allows you to make changes, test, and commit them.</p>
+</li>
+<li>
+<p><strong>Pull Operation</strong>: When you pull, you're doing two things:</p>
+<ul>
+<li><strong>Fetch</strong>: This retrieves the changes that have been made to the remote repository since the last time you pulled. These changes are stored in a special branch called <code>origin/HEAD</code>.</li>
+<li><strong>Merge</strong>: After fetching, the changes are merged into your local branch. This means the changes are integrated into your local working directory.</li>
+</ul>
+</li>
+</ol>
+<p>So, in the context of backup, pulling ensures that your local copy of the repository is up-to-date with the remote one. If something happens to your local machine or repository, you can always go back to the remote repository to retrieve your work. This is a form of version control backup.</p>
+<p>Here's a simple command to pull changes in Git:</p>
+<pre><code class="language-bash">git pull
+</code></pre>
+<p>This command combines the <code>fetch</code> and <code>merge</code> operations into one step.</p>
+<h2>Incremental (Pull)</h2>
+<p>In the context of version control systems, Incremental (or Pull) refers to a method of updating a local copy of a repository to match the latest changes from a remote repository. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Local Repository</strong>: This is a copy of the main repository on your local machine. It contains all the files and version history.</p>
+</li>
+<li>
+<p><strong>Remote Repository</strong>: This is the main repository that everyone works from. It's usually hosted on a remote server.</p>
+</li>
+<li>
+<p><strong>Incremental/Pull Update</strong>: When you want to update your local repository to match the remote one, you perform an incremental or pull update. This process does the following:</p>
+<ul>
+<li>
+<p><strong>Fetch</strong>: It first fetches all the changes that have been made to the remote repository since you last pulled. These changes are not yet applied to your local repository.</p>
+</li>
+<li>
+<p><strong>Merge</strong>: It then merges these changes into your local repository. This means it combines the changes you've made locally with the changes that have been made remotely.</p>
+</li>
+<li>
+<p><strong>Update</strong>: Finally, it updates your local working directory to reflect these changes. This means it applies the merged changes to your local files.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>So, in essence, an incremental or pull update is a way to synchronize your local copy of a repository with the remote one, ensuring you have the most up-to-date version of the files. This is a common operation in version control systems like Git.</p>
+<p><a href="../../Backup_Frequency__Backup/Differential__Backup_Frequency/index.html">Differential (Backup Frequency)</a></p>
+<h2>Full (Pull)</h2>
+<p>In the context of version control systems, &quot;Full (Pull)&quot; refers to a process where a user retrieves the entire history of a repository, including all previous versions of files, branches, and tags. This is in contrast to a &quot;Shallow Pull,&quot; which only retrieves the latest version of the files.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Full (Pull)</strong>:</p>
+<ul>
+<li>Retrieves the complete history of the repository.</li>
+<li>Allows you to see and work with all previous versions of files.</li>
+<li>Useful when you want to understand the evolution of the project, revert to an older version, or perform complex operations like rebasing or interactive rebase.</li>
+<li>Can be more time-consuming and require more storage space, especially for large repositories with extensive history.</li>
+</ul>
+</li>
+<li>
+<p><strong>Shallow Pull</strong>:</p>
+<ul>
+<li>Only retrieves the latest version of the files.</li>
+<li>Does not include the full history of the repository.</li>
+<li>Faster and uses less storage space, but limits your ability to work with older versions or perform certain advanced operations.</li>
+</ul>
+</li>
+</ol>
+<p>In Git, for example, you can perform a full pull using the following command:</p>
+<pre><code class="language-bash">git pull origin &lt;branch-name&gt;
+</code></pre>
+<p>Or, to specify a shallow pull, you can use:</p>
+<pre><code class="language-bash">git pull origin &lt;branch-name&gt; --depth 1
+</code></pre>
+<p>In the latter command, <code>--depth 1</code> tells Git to only fetch the latest commit.</p>
+<h2>Retention (Pull)</h2>
+<p>In the context of version control systems, &quot;Retention&quot; or &quot;Pull&quot; refers to the process of retrieving or fetching changes from a remote repository to your local machine. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Remote Repository</strong>: This is a central location where all the changes to a project are stored. It's typically hosted on a service like GitHub, GitLab, or Bitbucket.</p>
+</li>
+<li>
+<p><strong>Local Repository</strong>: This is a copy of the remote repository that you have on your local machine. It allows you to work on the project without being connected to the internet.</p>
+</li>
+<li>
+<p><strong>Retention (Pull)</strong>: When you want to get the latest changes from the remote repository to your local repository, you perform a &quot;pull&quot; operation. This involves two steps:</p>
+<ul>
+<li><strong>Fetch</strong>: This retrieves all the changes that have been made to the remote repository since you last pulled. It doesn't merge these changes into your local repository yet.</li>
+<li><strong>Merge</strong>: After fetching, you merge the changes into your local repository. This combines your local changes with the new changes from the remote repository.</li>
+</ul>
+</li>
+</ol>
+<p>So, in simple terms, &quot;Retention&quot; or &quot;Pull&quot; is like bringing your local copy of the project up-to-date with the central project. It's a way to ensure you're working with the most recent version of the project.</p>
+<h2>Recovery (Pull)</h2>
+<p>In the context of Version Control Systems (VCS) like Git, &quot;Recovery (Pull)&quot; refers to the process of retrieving and integrating changes from a remote repository into your local repository. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Pull</strong>: This is a combination of two Git operations: <code>fetch</code> and <code>merge</code> or <code>rebase</code>. When you run <code>git pull</code>, Git first fetches the latest changes from the remote repository (using <code>git fetch</code>) and then updates your local repository with those changes (using either <code>git merge</code> or <code>git rebase</code>).</p>
+<ul>
+<li>
+<p><code>git fetch</code>: This command downloads changes from the remote repository, but it doesn't integrate those changes into your local repository. It updates your local repository's remote-tracking branches (like <code>origin/master</code>) to reflect the changes from the remote repository.</p>
+</li>
+<li>
+<p><code>git merge</code> or <code>git rebase</code>: After fetching, you can choose how to integrate the changes into your local branch. <code>git merge</code> creates a new merge commit in your local branch, while <code>git rebase</code> moves your local commits on top of the latest commit from the remote branch.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Recovery</strong>: In the context of version control, recovery typically refers to the process of restoring lost or corrupted data. However, when combined with &quot;Pull,&quot; it's more about retrieving changes that you've made on a remote branch or that others have made on a shared branch, rather than recovering from data loss.</p>
+</li>
+</ol>
+<p>So, &quot;Recovery (Pull)&quot; essentially means bringing your local repository up-to-date with the remote repository, ensuring you have the most recent changes and preventing you from working on an outdated version of the project.</p>
+<h2>RTO (Pull)</h2>
+<p>In the context of version control and backups, RTO (Recovery Time Objective) is a measure of how quickly you need to recover your data or system after a disruption or failure. In the case of a &quot;pull&quot; operation, which involves retrieving data from a remote repository, the RTO would be the time taken from when the disruption occurs until the data is successfully pulled and the system is back to its normal state. This could include the time taken to establish a network connection, authenticate, and transfer the data. A low RTO means that the system can be restored quickly, minimizing potential data loss or downtime.</p>
+<h2>RPO (Pull)</h2>
+<p>In the context of version control and backups, RPO (Recovery Point Objective) is a measure of how much data loss you're willing to accept in the event of a disaster. It's often used in conjunction with RTO (Recovery Time Objective), which is the duration of time within which a business process must be restored after a disruption.</p>
+<p>In the case of version control systems, RPO is typically referred to as &quot;pull&quot; because it's about pulling back to a previous version or state. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>RPO (Pull) in Version Control</strong>: RPO in version control systems like Git, SVN, or Mercurial refers to the ability to recover to a specific point in time, or version, of your project. It's about how far back you're willing to go if something goes wrong.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Let's say you've made 10 commits to your project, and you realize that the 8th commit introduced a bug. Your RPO (or &quot;pull&quot; point) in this case would be the 7th commit, as you're willing to go back to that point to recover from the error.</p>
+</li>
+<li>
+<p><strong>RPO and Backups</strong>: In terms of backups, RPO is about how often you're backing up your data. A low RPO means you're backing up frequently (e.g., every hour), so you're only willing to lose up to an hour of data in case of a disaster. A high RPO means you're backing up less frequently (e.g., once a day), so you're willing to lose up to a day of data.</p>
+</li>
+</ol>
+<p>In both version control and backups, understanding and setting your RPO helps you balance the need for data protection with the resources and effort required to maintain frequent backups or version control points.</p>
+<h2>Offsite (Pull)</h2>
+<p>In the context of version control and backup, &quot;Offsite (Pull)&quot; refers to a strategy where you keep the primary copy of your repository on your local machine or server, but you also maintain a secondary, up-to-date copy at an offsite location. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Primary Repository (Push)</strong>: You work on your project and make changes in your local repository. After each commit, you push these changes to a remote repository (like GitHub, GitLab, or Bitbucket). This is the primary copy of your project.</p>
+</li>
+<li>
+<p><strong>Offsite Copy (Pull)</strong>: To ensure you have a backup in case of local disasters (like a hard drive failure or a house fire), you pull your repository from the remote to an offsite location. This could be another computer, a cloud service (like Google Drive, Dropbox, or AWS), or even another remote repository.</p>
+</li>
+</ol>
+<p>Here's how you might do this with Git:</p>
+<ul>
+<li>After pushing to your primary remote (e.g., GitHub), you run <code>git pull</code> on your offsite backup repository to update it with the latest changes.</li>
+</ul>
+<p>The key benefits of this approach are:</p>
+<ul>
+<li><strong>Backup</strong>: If your primary machine or repository is lost or corrupted, you can restore your project from the offsite backup.</li>
+<li><strong>Access</strong>: You can access your project from the offsite location if needed, for example, if you're working remotely and need to access your project history or files.</li>
+<li><strong>Version Control</strong>: Since you're using version control for your backup, you can easily revert to previous versions if needed.</li>
+</ul>
+<h2>Cloud (Pull)</h2>
+<p>In the context of version control and backup, &quot;Cloud (Pull)&quot; refers to retrieving or downloading data from a remote cloud storage service to your local device or system. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Version Control</strong>: Version control systems like Git track changes in your project's files over time, allowing you to revert to previous versions if needed. They store these versions in a repository.</p>
+</li>
+<li>
+<p><strong>Backup</strong>: Backing up your project involves creating a copy of your repository, usually on a remote server or cloud storage service, to protect against data loss.</p>
+</li>
+<li>
+<p><strong>Cloud (Pull)</strong>: When you want to get the latest version of your project from the cloud backup, you perform a &quot;pull&quot; operation. Here's how it works:</p>
+<ul>
+<li>You connect to your remote repository (e.g., GitHub, GitLab, Bitbucket, or a self-hosted Git server) using a client like Git on your local machine.</li>
+<li>You run the <code>git pull</code> command, which performs two actions:<br />
+- <code>git fetch</code>: Retrieves the latest data from the remote repository.<br />
+- <code>git merge</code> or <code>git rebase</code> (depending on your settings): Applies the fetched changes to your local repository.</li>
+<li>The pulled data includes all the changes made since the last time you pulled or pushed your local repository.</li>
+</ul>
+</li>
+</ol>
+<p>So, in essence, &quot;Cloud (Pull)&quot; in version control and backup means updating your local copy of a project with the most recent changes from the cloud-based remote repository.</p>
+<h2>Encryption (Pull)</h2>
+<p>In the context of version control and backups, &quot;Encryption (Pull)&quot; refers to the process of retrieving encrypted data from a remote or external storage location and decrypting it locally. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Encryption</strong>: Before the data is sent for backup or stored, it's encrypted using algorithms like AES (Advanced Encryption Standard). This process transforms readable data into an unreadable format, ensuring that even if intercepted, the data remains secure.</p>
+</li>
+<li>
+<p><strong>Backup/Storage</strong>: The encrypted data is then sent to a remote server or external storage device for backup. This could be a cloud service, an off-site server, or a physical storage device like an external hard drive.</p>
+</li>
+<li>
+<p><strong>Pull</strong>: When you need to access your backed-up data, you &quot;pull&quot; it from the storage location. This means you retrieve the encrypted data from the remote location to your local machine.</p>
+</li>
+<li>
+<p><strong>Decryption</strong>: Once the encrypted data is on your local machine, it's decrypted using the same encryption algorithm and a secret key (which is typically derived from a password or passphrase). This process transforms the encrypted data back into its original, readable format.</p>
+</li>
+</ol>
+<p>So, &quot;Encryption (Pull)&quot; in version control and backups refers to the process of securely retrieving and decrypting your data from a backup location. This ensures that even if your backup is compromised, the data remains protected.</p>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Thread Priority</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Thread Priority</h1>
+<p><a href="../index.html">Back</a></p>
+<p>In operating systems, thread priority is a mechanism used to manage and control the execution of multiple threads within a process. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Definition</strong>: Thread priority is an attribute assigned to each thread in a process, indicating its relative importance or urgency. It determines how much CPU time a thread should receive compared to other threads.</p>
+</li>
+<li>
+<p><strong>Types of Thread Priorities</strong>: Different operating systems have different ways of representing thread priorities. Some common methods include:</p>
+<ul>
+<li><strong>Nice Value (Unix/Linux)</strong>: Ranges from -20 (most favorable) to 19 (least favorable). A negative nice value means higher priority.</li>
+<li><strong>Base Priority (Windows)</strong>: Ranges from 0 (lowest) to 31 (highest).</li>
+<li><strong>Priority Levels (POSIX)</strong>: Ranges from 0 (lowest) to 99 (highest).</li>
+</ul>
+</li>
+<li>
+<p><strong>Scheduling</strong>: The operating system's scheduler uses thread priorities to decide which thread to run when multiple threads are ready to execute. Generally, higher priority threads are given preference over lower priority threads.</p>
+</li>
+<li>
+<p><strong>Adjusting Priority</strong>: Users or applications can adjust thread priorities to influence the scheduler's decisions. For example, a real-time application might set its threads to a higher priority to ensure timely execution.</p>
+</li>
+<li>
+<p><strong>Priority Inversion</strong>: This is a situation where a high-priority thread is blocked by a low-priority thread, leading to potential system performance issues. To prevent this, some operating systems use priority inheritance or priority ceiling protocols.</p>
+</li>
+</ol>
+<p>In summary, thread priority is a crucial aspect of process management in operating systems, helping to balance the CPU usage and performance of multiple threads within a process.</p>
+<h2>Scheduling Policies</h2>
+<p>In the context of operating systems and multitasking, scheduling policies determine the order in which processes or threads are allocated to the CPU. Here are three common scheduling policies for threads:</p>
+<ol>
+<li>
+<p><strong>First-Come, First-Served (FCFS)</strong>:</p>
+<ul>
+<li>The simplest scheduling policy.</li>
+<li>The first thread in the ready queue is the first one to be executed.</li>
+<li>Easy to implement but can lead to convoying, where a long process can delay many shorter ones.</li>
+</ul>
+</li>
+<li>
+<p><strong>Shortest Job First (SJF)</strong>:</p>
+<ul>
+<li>The scheduler selects the thread with the smallest estimated execution time.</li>
+<li>Minimizes the average waiting time but can lead to starvation for longer processes, as they may never get scheduled.</li>
+</ul>
+</li>
+<li>
+<p><strong>Round Robin (RR)</strong>:</p>
+<ul>
+<li>Each thread is given a small unit of CPU time (quantum) in a cyclic order.</li>
+<li>If the thread doesn't complete within its quantum, it's preempted and sent to the end of the queue.</li>
+<li>Fair and prevents starvation, but can lead to high context switch overhead if the quantum is too small.</li>
+</ul>
+</li>
+</ol>
+<p>Other scheduling policies include Priority Scheduling, Multilevel Queue, and Multilevel Feedback Queue, which combine or build upon these basic policies to improve performance and fairness.</p>
+<h2>Preemption (Thread Priority)</h2>
+<p>Preemption in the context of threads and operating systems refers to the ability of the operating system to temporarily suspend a running thread and allow another thread to execute, even if the first thread has not finished its task. This is particularly relevant when dealing with thread priorities.</p>
+<p>Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread Priorities</strong>: Each thread in an operating system has a priority level, which can range from low (e.g., 1) to high (e.g., 10). The priority level determines the order in which threads are scheduled to run.</p>
+</li>
+<li>
+<p><strong>Preemptive Scheduling</strong>: When a high-priority thread is waiting to run, the operating system can preempt (or interrupt) the currently running thread, even if it's a low-priority one. This is called preemptive scheduling. The interrupted thread is suspended and placed back in the ready queue, and the high-priority thread is allowed to run.</p>
+</li>
+<li>
+<p><strong>Preemption Example</strong>: Consider two threads, T1 with priority 5 and T2 with priority 10. If T1 is currently running and T2 becomes ready, the operating system will preempt T1 and start running T2 instead, because T2 has a higher priority.</p>
+</li>
+<li>
+<p><strong>Preemption vs. Non-Preemptive</strong>: In a non-preemptive system, a thread would run to completion before another thread could start, regardless of their priorities. Preemptive systems, on the other hand, allow for more responsive systems, as high-priority threads can run immediately when they're ready.</p>
+</li>
+<li>
+<p><strong>Preemption and Context Switching</strong>: Preemption often involves context switching, where the operating system saves the current thread's state and loads the new thread's state, allowing the new thread to start running.</p>
+</li>
+</ol>
+<h2>Priority Inversion (Thread Priority)</h2>
+<p>Priority Inversion in the context of threads in operating systems refers to a situation where a high-priority thread is blocked by a low-priority thread, leading to a performance issue where the high-priority thread is not given the CPU time it deserves. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Thread Priorities</strong>: In multithreading, each thread is assigned a priority level by the operating system. Higher priority threads are supposed to get CPU time before lower priority threads.</p>
+</li>
+<li>
+<p><strong>Priority Inversion</strong>: This occurs when a high-priority thread (H) is waiting for a resource held by a low-priority thread (L), and there's another low-priority thread (M) running in between. Here's a sequence:</p>
+<ul>
+<li>H is running and needs a resource.</li>
+<li>L is running and has the resource H needs.</li>
+<li>H blocks and goes to sleep, waiting for L to release the resource.</li>
+<li>M, which also has a lower priority than H, starts running and doesn't release the CPU, even though H has a higher priority.</li>
+</ul>
+</li>
+<li>
+<p><strong>Impact</strong>: The high-priority thread H is effectively &quot;inverted&quot; or &quot;stuck&quot; behind the lower-priority threads L and M, even though it should have a higher priority. This can lead to poor performance and responsiveness, especially in real-time systems where timely execution is critical.</p>
+</li>
+<li>
+<p><strong>Prevention</strong>: To prevent priority inversion, some operating systems use techniques like priority inheritance, where the low-priority thread L temporarily inherits the priority of the high-priority thread H while H is waiting for L's resource. This ensures that L will release the resource and the CPU as soon as possible, preventing the inversion.</p>
+</li>
+</ol>
+<h2>Real-Time Systems (Thread Priority)</h2>
+<p>Real-Time Systems in the context of threads and operating systems refer to systems where correctness is not only determined by the logical result of the computation, but also by the time at which the result is produced. Here's a brief explanation of how thread priorities work in real-time systems:</p>
+<ol>
+<li>
+<p><strong>Thread Priorities</strong>: In real-time systems, threads are often assigned priorities to ensure that critical tasks are executed promptly. The priority can be static (fixed throughout the thread's lifetime) or dynamic (can change during execution).</p>
+</li>
+<li>
+<p><strong>Scheduling</strong>: The operating system's scheduler uses these priorities to decide which thread to run at any given moment. In real-time systems, the scheduler typically uses a priority-based scheduling algorithm, such as:</p>
+<ul>
+<li><strong>First-Come-First-Served (FCFS)</strong>: The scheduler simply runs threads in the order they arrive. This is not suitable for real-time systems as it doesn't guarantee that high-priority threads will be executed promptly.</li>
+<li><strong>Priority-based</strong>: The scheduler always runs the highest priority thread that is ready to run. This is more suitable for real-time systems as it ensures that critical tasks are executed promptly. Examples include:<br />
+- <strong>Round Robin (RR)</strong>: Each thread gets a small slice of CPU time, and the scheduler switches to the next highest priority thread when the slice is up. This ensures fairness but can introduce latency.<br />
+- <strong>Rate Monotonic Scheduling (RMS) and Earliest Deadline First (EDF)</strong>: These are more advanced priority-based scheduling algorithms designed specifically for real-time systems. They assign priorities based on the thread's period (RMS) or deadline (EDF), ensuring that critical tasks meet their deadlines.</li>
+</ul>
+</li>
+<li>
+<p><strong>Preemption</strong>: In real-time systems, a high-priority thread can preempt (interrupt) a lower-priority thread to ensure that critical tasks are executed promptly. The preempted thread is suspended and placed back in the ready queue, waiting for the higher-priority thread to finish or be preempted by an even higher priority thread.</p>
+</li>
+<li>
+<p><strong>Real-Time Analysis</strong>: To ensure that a real-time system meets its deadlines, it's crucial to perform real-time analysis. This involves calculating the worst-case execution time (WCET) of each thread and ensuring that the system's workload can be completed within the available time.</p>
+</li>
+</ol>
+<p>In summary, thread priorities in real-time systems are used to ensure that critical tasks are executed promptly and meet their deadlines. The operating system's scheduler uses these priorities to decide which thread to run, and real-time analysis is performed to ensure that the system can meet its timing constraints.</p>
+<h2>CPU Burst (Thread Priority)</h2>
+<p>In the context of operating systems and threads, CPU Burst (also known as CPU burst time) is a concept related to thread priority and scheduling. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>CPU Burst</strong>: This is the amount of time a thread spends using the CPU before it becomes blocked (e.g., waiting for I/O) or it voluntarily yields the CPU. It's a measure of how much work a thread does in a single uninterrupted stretch of CPU time.</p>
+</li>
+<li>
+<p><strong>Thread Priority</strong>: Each thread has a priority level that determines how important it is relative to other threads. The operating system uses this information to decide which thread to run when multiple threads are ready to execute.</p>
+</li>
+<li>
+<p><strong>CPU Burst and Thread Priority</strong>: When the CPU is idle, the operating system scheduler selects the highest priority thread from the ready queue to run. If there are multiple threads with the same priority, the scheduler may use a round-robin approach or other fairness algorithms to decide which one to run next.</p>
+<ul>
+<li>A high-priority thread will get the CPU as soon as it's ready, potentially preempting lower-priority threads that are already running.</li>
+<li>If a high-priority thread has a short CPU burst (i.e., it doesn't use much CPU time before blocking or yielding), it can quickly return the CPU to lower-priority threads, allowing them to make progress.</li>
+<li>Conversely, if a high-priority thread has a long CPU burst, it can monopolize the CPU, potentially starving lower-priority threads.</li>
+</ul>
+</li>
+</ol>
+<p>In summary, CPU burst time is a key factor in thread scheduling and priority. It influences how much CPU time each thread gets and how fairly the CPU is shared among threads with different priorities.</p>
+<h2>I/O Bound</h2>
+<p>In the context of operating systems and threads, &quot;I/O bound&quot; refers to a situation where a thread spends most of its time waiting for input/output (I/O) operations to complete, rather than performing computational tasks. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>CPU Bound vs I/O Bound</strong>: A thread is considered CPU bound if it spends most of its time performing calculations or other CPU-intensive tasks. On the other hand, an I/O bound thread spends a significant amount of time waiting for data from or writing data to external devices like disk drives, network interfaces, or user input.</p>
+</li>
+<li>
+<p><strong>Blocking I/O Operations</strong>: I/O bound threads often perform blocking I/O operations. These are operations that cause the thread to pause execution until the I/O operation completes. For example, reading from a file or sending data over a network socket might be blocking I/O operations.</p>
+</li>
+<li>
+<p><strong>Concurrency and Parallelism</strong>: I/O bound threads can benefit from concurrency and parallelism. While one thread is waiting for I/O, another thread can be performing useful work. This is why many high-level languages and frameworks provide asynchronous I/O APIs, allowing developers to write non-blocking code and take advantage of multiple threads or processes.</p>
+</li>
+<li>
+<p><strong>Example</strong>: Consider a web server. When processing a request, the server might spend a significant amount of time waiting for data from the network or disk. During this time, it could be serving other requests, making it I/O bound.</p>
+</li>
+</ol>
+<p><a href="../Context_Switching__Threads/index.html">Context Switching (Threads)</a></p>
+<h2>Thread Yield</h2>
+<p>Thread yield is a mechanism in multithreading where a thread voluntarily gives up its current time slice to the operating system's thread scheduler, allowing other threads to run. This is useful in several scenarios:</p>
+<ol>
+<li>
+<p><strong>Fairness</strong>: Yielding helps ensure fairness among threads. Without yielding, a thread that's running on a CPU might not give other threads a chance to run, even if they have higher priority or are waiting for I/O operations to complete.</p>
+</li>
+<li>
+<p><strong>Preemptive Multitasking</strong>: In preemptive multitasking systems, the OS can pause and resume threads at any time. However, yielding gives the thread a chance to voluntarily give up control, which can help prevent context switching overhead.</p>
+</li>
+<li>
+<p><strong>Cooperative Multitasking</strong>: In cooperative multitasking systems, threads must explicitly yield control to allow other threads to run. If a thread doesn't yield, it can starve other threads, leading to a frozen or unresponsive system.</p>
+</li>
+</ol>
+<p>Here's a simple example in Java:</p>
+<pre><code class="language-java">Thread t1 = new Thread(() -&gt; {
+    while (true) {
+        System.out.println(&quot;Thread 1 is running&quot;);
+        Thread.yield(); // Yield control to other threads
+    }
+});
+
+Thread t2 = new Thread(() -&gt; {
+    while (true) {
+        System.out.println(&quot;Thread 2 is running&quot;);
+    }
+});
+
+t1.start();
+t2.start();
+</code></pre>
+<p>In this example, <code>Thread.yield()</code> in Thread 1 allows Thread 2 to run occasionally, preventing Thread 1 from monopolizing the CPU.</p>
+<h2>Daemon Threads</h2>
+<p>In the context of operating systems, a daemon thread, often simply referred to as a daemon, is a background process that runs continuously and independently of any user interaction. Here are some key points about daemon threads:</p>
+<ol>
+<li>
+<p><strong>Background Process</strong>: Daemons are designed to run in the background, performing tasks without user intervention. They are typically started when the system boots up and continue to run until the system is shut down.</p>
+</li>
+<li>
+<p><strong>No Control Terminal</strong>: Daemons do not have a controlling terminal. This means they don't read from or write to the keyboard or display, and they can't be stopped or started using standard terminal commands.</p>
+</li>
+<li>
+<p><strong>System Services</strong>: Daemons are often used to provide system-wide services. For example, in Unix-like operating systems, the <code>sshd</code> daemon handles SSH connections, and the <code>cron</code> daemon manages scheduled tasks.</p>
+</li>
+<li>
+<p><strong>No User Interaction</strong>: Daemons don't interact with users directly. They perform their tasks independently and usually communicate with other processes or services using inter-process communication (IPC) mechanisms like pipes, sockets, or shared memory.</p>
+</li>
+<li>
+<p><strong>Pid File</strong>: Daemons often write their process ID (PID) to a file, known as a pid file, so that other processes can find and manage them if necessary.</p>
+</li>
+</ol>
+<p>Here's a simple example of a daemon in Python:</p>
+<pre><code class="language-python">import os
+import sys
+import time
+
+def daemonize():
+    if os.fork():  # Parent process exits
+        sys.exit(0)
+    os.setsid()  # Create a new session
+    if os.fork():  # Parent process exits
+        sys.exit(0)
+    # Redirect standard file descriptors
+    os.open('/dev/null', os.O_RDWR)
+    os.dup2(0, 1)
+    os.dup2(0, 2)
+
+def main():
+    while True:
+        print(&quot;Daemon is running...&quot;)
+        time.sleep(1)
+
+if __name__ == &quot;__main__&quot;:
+    daemonize()
+    main()
+</code></pre>
+<p>In this example, the <code>daemonize</code> function turns the script into a daemon by forking twice and redirecting standard file descriptors. The <code>main</code> function then runs in an infinite loop, performing the daemon's task.</p>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>DNS Poisoning (DNS - Networking)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>DNS Poisoning (DNS - Networking)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>DNS Poisoning, also known as DNS Cache Poisoning, is a type of cyber attack that exploits vulnerabilities in the Domain Name System (DNS) to redirect users to malicious websites or to intercept sensitive information. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Normal DNS Process</strong>: When you enter a domain name (like www.example.com) in your browser, your device first checks its local DNS cache. If it's not found, it queries your Internet Service Provider's (ISP) DNS server, which then communicates with the root nameservers to find the correct IP address associated with the domain.</p>
+</li>
+<li>
+<p><strong>DNS Poisoning Attack</strong>: In a DNS Poisoning attack, an attacker injects false or malicious DNS records into the DNS resolver's cache. This can happen due to vulnerabilities in DNS software or through DNS hijacking techniques. Once the false records are in the cache, any user querying for the poisoned domain will be directed to the wrong IP address, typically controlled by the attacker.</p>
+</li>
+<li>
+<p><strong>Impact</strong>: The consequences of a successful DNS Poisoning attack can be severe. Users might be redirected to fake websites designed to steal login credentials or spread malware. Alternatively, the attacker could intercept and monitor network traffic, leading to data theft or unauthorized access.</p>
+</li>
+<li>
+<p><strong>Prevention</strong>: To prevent DNS Poisoning, network administrators can implement measures like DNSSEC (DNS Security Extensions), which digitally signs DNS records to ensure their authenticity. Additionally, using secure DNS services, keeping software up-to-date, and educating users about potential threats can help mitigate the risk.</p>
+</li>
+</ol>
+<h2>DNS Cache</h2>
+<p>DNS (Domain Name System) Cache is a temporary storage of DNS records that a device or server maintains to improve the performance of DNS resolution. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of DNS Cache is to reduce the number of DNS lookups by storing previously resolved DNS records. This is particularly useful in networks where the same DNS queries are made repeatedly.</p>
+</li>
+<li>
+<p><strong>How it works</strong>: When a device needs to resolve a hostname to an IP address, it first checks its local DNS Cache. If the record is found and it's still valid (hasn't expired), the device uses that information. If not, it queries the DNS server.</p>
+</li>
+<li>
+<p><strong>Types of DNS Cache</strong>:</p>
+<ul>
+<li><strong>Local DNS Cache</strong>: Maintained by individual devices like computers, routers, or firewalls.</li>
+<li><strong>Recursive DNS Server Cache</strong>: Maintained by DNS servers that perform recursive resolution. These servers can cache responses from authoritative DNS servers.</li>
+</ul>
+</li>
+<li>
+<p><strong>Benefits of DNS Cache</strong>:</p>
+<ul>
+<li>Faster resolution of DNS queries.</li>
+<li>Reduced network traffic, as fewer queries are sent to DNS servers.</li>
+<li>Improved overall network performance.</li>
+</ul>
+</li>
+<li>
+<p><strong>Drawbacks and considerations</strong>:</p>
+<ul>
+<li>If a DNS record changes, cached records may not reflect the update until they expire. This can lead to issues like DNS cache poisoning.</li>
+<li>Cached records can consume memory, so it's important to manage cache size and expiration times effectively.</li>
+</ul>
+</li>
+</ol>
+<h2>Spoofing (DNS Poisoning)</h2>
+<p>Spoofing, specifically DNS Spoofing or DNS Poisoning, is a type of cyber attack that targets the Domain Name System (DNS), which is a fundamental component of the internet's infrastructure. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of DNS Spoofing is to redirect users from a legitimate website to a fake, malicious one. This can be done to steal sensitive information like login credentials or credit card numbers, or to infect a user's device with malware.</p>
+</li>
+<li>
+<p><strong>Process</strong>: Here's how it works:</p>
+<ul>
+<li>An attacker intercepts the DNS query sent by a user's device when they try to access a website (e.g., www.example.com).</li>
+<li>The attacker then sends a false response, claiming that the IP address of the website is actually the IP address of the attacker's malicious server.</li>
+<li>The user's device, unaware of the deception, connects to the attacker's server instead of the legitimate one.</li>
+</ul>
+</li>
+<li>
+<p><strong>Types of DNS Spoofing</strong>: There are several methods attackers can use to perform DNS Spoofing:</p>
+<ul>
+<li><strong>DNS Cache Poisoning</strong>: Attackers exploit vulnerabilities in DNS servers to insert false records into their cache, which are then served to clients.</li>
+<li><strong>Man-in-the-Middle (MitM) Attacks</strong>: Attackers intercept communication between a user and a DNS server, injecting false responses.</li>
+<li><strong>DNS Server Compromise</strong>: Attackers gain control of a DNS server and modify its records to point to malicious IP addresses.</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention</strong>: Several measures can help prevent DNS Spoofing:</p>
+<ul>
+<li><strong>DNSSEC</strong>: This is a set of extensions to DNS that improve its security. It allows DNS records to be digitally signed, ensuring they haven't been tampered with.</li>
+<li><strong>Secure DNS (DNS-over-TLS or DNS-over-HTTPS)</strong>: These protocols encrypt DNS queries and responses, preventing eavesdropping and manipulation.</li>
+<li><strong>Regular Software Updates and Patches</strong>: Keeping your software up-to-date helps protect against known vulnerabilities.</li>
+<li><strong>VPNs and Secure Networks</strong>: Using a VPN or connecting to secure networks can help prevent MitM attacks.</li>
+</ul>
+</li>
+</ol>
+<h2>ARP Poisoning</h2>
+<p>ARP Poisoning, also known as ARP Spoofing, is a technique used in network attacks to exploit the Address Resolution Protocol (ARP). Here's a brief explanation, focusing on DNS (Domain Name System) aspects:</p>
+<ol>
+<li>
+<p><strong>ARP Protocol</strong>: ARP is used to map IP addresses to MAC addresses. In a local network, when a device needs to communicate with another, it first sends an ARP request to find the MAC address associated with the target IP address.</p>
+</li>
+<li>
+<p><strong>ARP Poisoning</strong>: An attacker can send fake ARP responses to both the target device (Victim) and the default gateway (Router), claiming that the attacker's MAC address is associated with the IP address of the default gateway. This is done to intercept network traffic.</p>
+</li>
+<li>
+<p><strong>DNS Impact</strong>: When ARP poisoning is used in a DNS context, the attacker's goal is often to intercept DNS queries and responses. Here's how it works:</p>
+<ul>
+<li>The victim sends a DNS query (e.g., for www.example.com) to the router.</li>
+<li>The attacker, having poisoned the ARP table, intercepts this query.</li>
+<li>The attacker sends the query to the DNS server, but also keeps a copy for themselves.</li>
+<li>The DNS server responds with the IP address associated with www.example.com.</li>
+<li>The attacker intercepts this response and sends it to the victim.</li>
+<li>The attacker also sends the original DNS query and response to a server they control, allowing them to log or manipulate the traffic.</li>
+</ul>
+</li>
+<li>
+<p><strong>Mitigation</strong>: To prevent ARP poisoning, techniques like ARP inspection, ARP filtering, and using secure DNS services can be employed. Additionally, using a secure network protocol like HTTPS can help protect against eavesdropping and manipulation.</p>
+</li>
+</ol>
+<h2>Man-in-the-Middle (DNS Poisoning)</h2>
+<p>Man-in-the-Middle (MitM) attacks, specifically DNS Poisoning, are a type of cyber attack where an attacker intercepts communication between a client (like your computer or phone) and a server (like a website or service) to eavesdrop or manipulate the data being exchanged. In the context of DNS (Domain Name System), here's a brief explanation of DNS Poisoning:</p>
+<ol>
+<li>
+<p><strong>DNS Basics</strong>: DNS is like a phonebook for the internet. When you enter a domain name (like www.example.com) in your browser, your device first needs to find the IP address associated with that domain to establish a connection. It does this by querying DNS servers.</p>
+</li>
+<li>
+<p><strong>DNS Poisoning</strong>: An attacker can exploit vulnerabilities in the DNS system to poison the DNS cache on your device or on an intermediate DNS server. Here's how it works:</p>
+<ul>
+<li>
+<p><strong>Cache Poisoning</strong>: The attacker sends false or malicious DNS records to the DNS server or your device, replacing the legitimate records. These records point to the attacker's fake IP address instead of the real one.</p>
+</li>
+<li>
+<p><strong>Man-in-the-Middle</strong>: Once the DNS cache is poisoned, any subsequent requests to the compromised domain will be directed to the attacker's server. The attacker can now intercept and manipulate the data being sent between you and the legitimate server.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Impact</strong>: DNS Poisoning can have serious consequences. An attacker can:</p>
+<ul>
+<li><strong>Eavesdrop</strong> on your communication, stealing sensitive information like passwords or credit card numbers.</li>
+<li><strong>Redirect</strong> you to a fake website that looks identical to the real one, tricking you into entering your credentials (known as a phishing attack).</li>
+<li><strong>Inject</strong> malicious content into the data stream, like malware or ransomware.</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention</strong>: To protect against DNS Poisoning, you can:</p>
+<ul>
+<li>Use secure DNS services that employ encryption and validation to prevent cache poisoning.</li>
+<li>Keep your software and systems up-to-date to protect against known vulnerabilities.</li>
+<li>Be cautious about the networks you connect to, especially public Wi-Fi.</li>
+<li>Use a VPN to encrypt your internet traffic and protect against MitM attacks.</li>
+</ul>
+</li>
+</ol>
+<h2>DNS Server</h2>
+<p>Sure, I'd be happy to explain!</p>
+<p>DNS, or Domain Name System, is a hierarchical decentralized naming system for computers, services, and other resources connected to the Internet or a private network. It translates human-readable domain names, like &quot;example.com&quot;, into Internet Protocol (IP) addresses, such as &quot;93.184.216.34&quot;, that computers can understand and connect to.</p>
+<p>Here's a brief breakdown of how it works:</p>
+<ol>
+<li>
+<p><strong>Domain Name</strong>: This is the human-readable name, like &quot;example.com&quot;. It's made up of several parts, including the top-level domain (TLD) like &quot;.com&quot;, &quot;.org&quot;, or &quot;.net&quot;, and the second-level domain, which is the unique name of the website or service.</p>
+</li>
+<li>
+<p><strong>DNS Record</strong>: This is the information stored in the DNS database. It includes the IP address associated with a domain name, as well as other records like mail exchange (MX) records for email routing, or text records (TXT) for verification purposes.</p>
+</li>
+<li>
+<p><strong>DNS Server</strong>: This is a server that stores a database of DNS records. There are different types of DNS servers:</p>
+<ul>
+<li><strong>Authoritative DNS Server</strong>: This is the final authority for a specific domain. It holds the original records for that domain.</li>
+<li><strong>Recursive DNS Server</strong>: This is what most users interact with. It queries other DNS servers to resolve a domain name to an IP address.</li>
+<li><strong>Caching DNS Server</strong>: This stores the results of recent lookups to improve performance.</li>
+</ul>
+</li>
+<li>
+<p><strong>DNS Resolution</strong>: This is the process of translating a domain name into an IP address. When you enter a URL in your web browser, your device sends a request to your configured DNS server. If it doesn't know the IP address, it queries other DNS servers until it finds the correct IP address.</p>
+</li>
+</ol>
+<p>In essence, DNS is like the phonebook of the internet, allowing us to access websites and other internet services using easy-to-remember domain names instead of complex IP addresses.</p>
+<h2>Requests (DNS Poisoning)</h2>
+<p>DNS (Domain Name System) is like the phonebook of the internet. It translates human-readable domain names (like www.example.com) into IP addresses (like 93.184.216.34) that computers can understand and connect to.</p>
+<p>DNS poisoning, also known as DNS spoofing, is a type of attack that exploits vulnerabilities in the DNS resolution process to redirect users to malicious websites or intercept their internet traffic. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Normal DNS Resolution</strong>: When you enter a URL in your browser, your device first checks its local DNS cache. If it's not there, it queries your router, which in turn asks your ISP's DNS server. The DNS server then resolves the domain name to an IP address, and your device connects to that IP.</p>
+</li>
+<li>
+<p><strong>DNS Poisoning</strong>: In a DNS poisoning attack, an attacker tries to inject false or malicious DNS records into the DNS resolver's cache. This can be done by exploiting vulnerabilities in DNS software, or by manipulating the user's network traffic.</p>
+<ul>
+<li>
+<p><strong>Cache Poisoning</strong>: The attacker sends a response to a DNS query that includes false or malicious data, tricking the DNS resolver into caching the wrong IP address. When other users query the same domain, they'll be directed to the wrong IP.</p>
+</li>
+<li>
+<p><strong>Man-in-the-Middle (MitM) Attack</strong>: The attacker intercepts the DNS query and sends a response with a false IP address. This can be done using techniques like ARP spoofing or by exploiting unencrypted DNS traffic (DNS over UDP port 53).</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Impact</strong>: If a DNS poisoning attack is successful, users could be redirected to malicious websites that look like the real ones (like a fake bank website to steal login credentials), or their internet traffic could be intercepted, allowing the attacker to steal sensitive data.</p>
+</li>
+<li>
+<p><strong>Prevention</strong>: Several measures can prevent or mitigate DNS poisoning attacks, such as using secure DNS (DNS over TLS or DNS over HTTPS), keeping DNS software up-to-date, using firewalls, and being cautious about using public Wi-Fi networks.</p>
+</li>
+</ol>
+<h2>Responses (DNS Poisoning)</h2>
+<p>DNS (Domain Name System) poisoning, also known as DNS spoofing, is a type of cyber attack that exploits vulnerabilities in the Domain Name System (DNS) to redirect users to malicious websites or to intercept sensitive information. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Normal DNS Process</strong>: When you enter a domain name (like www.example.com) in your browser, your device first checks its local DNS cache. If it's not found, it queries your Internet Service Provider's (ISP) DNS server, which then communicates with the root nameservers to find the correct IP address associated with that domain.</p>
+</li>
+<li>
+<p><strong>DNS Poisoning</strong>: In a DNS poisoning attack, the attacker injects false or malicious DNS records into the DNS resolver's cache. This can be done by exploiting vulnerabilities in the DNS software or by compromising the DNS server itself. Once the false records are in place, any user querying for the poisoned domain will be directed to the wrong IP address, which could be a malicious site controlled by the attacker.</p>
+</li>
+<li>
+<p><strong>Impact</strong>: The consequences of DNS poisoning can be severe. Users might be redirected to phishing sites designed to steal login credentials or other personal information. They could also be directed to sites that download malware onto their devices. Additionally, DNS poisoning can be used to perform DDoS attacks or to intercept sensitive data in transit.</p>
+</li>
+<li>
+<p><strong>Prevention</strong>: Several measures can help prevent DNS poisoning, including:</p>
+<ul>
+<li>Using secure DNS protocols like DNSSEC, which digitally signs DNS records to ensure their authenticity.</li>
+<li>Keeping DNS software up-to-date to patch known vulnerabilities.</li>
+<li>Implementing strict access controls on DNS servers.</li>
+<li>Using reputable DNS services that employ robust security measures.</li>
+</ul>
+</li>
+</ol>
+<h2>Poisoned Records</h2>
+<p>Poisoned Records in the context of DNS (Domain Name System) networking is a type of DNS cache poisoning attack. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Normal DNS Resolution</strong>: When you enter a domain name (like www.example.com) in your browser, your device first checks its local DNS cache. If it's not there, it queries your Internet Service Provider's (ISP) DNS server. If the ISP's server doesn't have the record, it queries the root nameservers, which direct it to the appropriate Top-Level Domain (TLD) nameserver (like .com), and so on, until it reaches the authoritative DNS server for the domain. This server provides the IP address associated with the domain name.</p>
+</li>
+<li>
+<p><strong>Poisoned Records</strong>: In a Poisoned Records attack, an attacker exploits vulnerabilities in the DNS resolution process to inject false or malicious DNS records into the DNS cache of a victim's device or an authoritative DNS server. This is typically done by sending spoofed DNS responses that appear to come from a trusted source, like the ISP's DNS server.</p>
+</li>
+<li>
+<p><strong>Impact</strong>: Once the poisoned records are in the cache, any subsequent DNS queries for the affected domain names will be resolved to the attacker's IP address instead of the legitimate one. This can lead to various malicious activities, such as:</p>
+<ul>
+<li><strong>Man-in-the-Middle (MitM) Attacks</strong>: The attacker can intercept and modify communications between the victim and the legitimate server.</li>
+<li><strong>Phishing</strong>: The attacker can redirect users to fake websites designed to steal sensitive information, like login credentials or credit card numbers.</li>
+<li><strong>DDoS Attacks</strong>: The attacker can use the compromised DNS records to amplify Distributed Denial of Service (DDoS) attacks.</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention</strong>: To prevent Poisoned Records attacks, DNS servers and resolvers should implement measures like DNSSEC (DNS Security Extensions) to validate the authenticity and integrity of DNS records, and use techniques like source port randomisation and access control to prevent spoofed responses from being accepted.</p>
+</li>
+</ol>
+<h2>Detection (DNS Poisoning)</h2>
+<p>DNS Poisoning, also known as DNS Spoofing, is a type of cyber attack that targets the Domain Name System (DNS), a crucial component of the internet's infrastructure. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of DNS Poisoning is to redirect users from the intended website to a fake, malicious one. This can be used to steal sensitive information like login credentials or to infect the user's device with malware.</p>
+</li>
+<li>
+<p><strong>Process</strong>: In a DNS Poisoning attack, the attacker manipulates the DNS records on the victim's computer or on a DNS server. Here's how it works:</p>
+<ul>
+<li>When you type a URL (e.g., www.example.com) into your browser, your computer first needs to know the IP address associated with that domain name.</li>
+<li>It sends a request to a DNS server, which translates the domain name into an IP address.</li>
+<li>In a DNS Poisoning attack, the attacker intercepts this request and provides a false IP address, redirecting the user to a different website.</li>
+</ul>
+</li>
+<li>
+<p><strong>Types</strong>: There are two main types of DNS Poisoning:</p>
+<ul>
+<li><strong>Cache Poisoning</strong>: This involves exploiting vulnerabilities in DNS servers to insert false records into their cache.</li>
+<li><strong>Client-side Poisoning</strong>: This targets the victim's local DNS cache, bypassing the need to compromise a DNS server.</li>
+</ul>
+</li>
+<li>
+<p><strong>Protection</strong>: Several measures can help prevent DNS Poisoning, including:</p>
+<ul>
+<li>Using secure DNS protocols like DNSSEC, which digitally signs DNS records to ensure they haven't been tampered with.</li>
+<li>Keeping your software and systems up-to-date to protect against known vulnerabilities.</li>
+<li>Being cautious about the networks you connect to, especially public Wi-Fi.</li>
+<li>Using reputable DNS services that prioritize security.</li>
+</ul>
+</li>
+</ol>
+<h2>Prevention (DNS Poisoning)</h2>
+<p>DNS Poisoning, also known as DNS Cache Poisoning, is a type of cyber attack that exploits vulnerabilities in the Domain Name System (DNS) to redirect users to malicious websites or to steal sensitive information. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Normal DNS Process</strong>: When you enter a domain name (like www.example.com) in your browser, your device first checks its local DNS cache. If it's not found, it queries your Internet Service Provider's (ISP) DNS server, which then communicates with the root nameservers to resolve the IP address associated with the domain name.</p>
+</li>
+<li>
+<p><strong>DNS Poisoning Attack</strong>: In a DNS Poisoning attack, an attacker injects false or malicious DNS records into the DNS resolver's cache. This can happen due to vulnerabilities in DNS software or through man-in-the-middle attacks. Once the false records are in the cache, any subsequent DNS queries for the affected domain will be directed to the wrong IP address.</p>
+</li>
+<li>
+<p><strong>Impact</strong>: The consequences of DNS Poisoning can be severe. Users might be redirected to a fake website designed to steal login credentials or other personal information (phishing). Alternatively, the attack could redirect users to a website that infects their device with malware.</p>
+</li>
+<li>
+<p><strong>Prevention</strong>: To prevent DNS Poisoning, several measures can be taken:</p>
+<ul>
+<li><strong>DNSSEC</strong>: This is a set of extensions to DNS that improves its security. It allows DNS records to be digitally signed, ensuring they haven't been tampered with.</li>
+<li><strong>Regular Software Updates</strong>: Keeping DNS software up-to-date helps patch known vulnerabilities.</li>
+<li><strong>Secure DNS Resolvers</strong>: Using secure DNS resolvers can help prevent man-in-the-middle attacks.</li>
+<li><strong>Firewalls and Intrusion Detection Systems</strong>: These can help detect and block suspicious network traffic.</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

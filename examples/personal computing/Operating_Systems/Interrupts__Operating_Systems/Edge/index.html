@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Edge</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Edge</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Edge Computing is a distributed computing paradigm that brings computation and data storage closer to the location where it is needed, to improve response times and save bandwidth. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Traditional Cloud Computing</strong>: In traditional cloud computing, data and processing are done in large, centralized data centers. This can lead to latency issues, especially for real-time applications.</p>
+</li>
+<li>
+<p><strong>Edge Computing</strong>: Instead of sending all data to the cloud for processing, edge computing processes data closer to where it's generated, at the &quot;edge&quot; of the network. This could be on the device itself, or in a local data center.</p>
+</li>
+<li>
+<p><strong>Use Cases</strong>: Edge computing is useful in scenarios where low latency is crucial, such as:</p>
+<ul>
+<li>Autonomous vehicles and smart cities, where real-time data processing is essential.</li>
+<li>IoT devices, which generate a lot of data but may have limited bandwidth.</li>
+<li>Content delivery networks (CDNs), which cache content closer to users to reduce load times.</li>
+</ul>
+</li>
+<li>
+<p><strong>Operating Systems</strong>: Edge computing requires operating systems that can run on resource-constrained devices and support real-time processing. Examples include:</p>
+<ul>
+<li><strong>Zephyr</strong>: An open-source, real-time operating system designed for resource-constrained devices.</li>
+<li><strong>HelenOS</strong>: A research operating system designed for edge and high-performance computing.</li>
+<li><strong>FogLAMP</strong>: An open-source platform for IoT and edge computing, built on top of Linux.</li>
+</ul>
+</li>
+</ol>
+<p>In essence, edge computing is about moving the processing power closer to the data source to improve performance and efficiency.</p>
+<h2>Scheduling (Edge)</h2>
+<p>In the context of operating systems and interrupts, scheduling is the process by which the operating system (OS) decides which process or thread to run at any given moment. When an interrupt occurs, it's essentially a signal from a hardware device (like a keyboard, mouse, or timer) to the CPU, indicating that an event has happened and the CPU should stop what it's doing and handle this event. Here's how scheduling relates to interrupts:</p>
+<ol>
+<li>
+<p><strong>Interrupt Handling</strong>: When an interrupt occurs, the CPU temporarily stops the current process (the one it was running) and saves its state. This is called context switching. The CPU then jumps to the interrupt handler, a part of the OS that knows how to deal with the specific interrupt type.</p>
+</li>
+<li>
+<p><strong>Interrupt Context</strong>: The interrupt context is the set of information that the CPU saves when an interrupt occurs. This includes the program counter (PC), processor status register (PSR), and other registers. This information is crucial for the OS to restore the process's state when it resumes.</p>
+</li>
+<li>
+<p><strong>Scheduling Decision</strong>: After the interrupt is handled, the OS makes a scheduling decision. It decides whether to continue with the same process (if it was preempted), switch to a new process (if a higher-priority process is ready), or put the current process back to sleep (if it's waiting for an event, like user input).</p>
+</li>
+<li>
+<p><strong>Context Switching</strong>: Based on the scheduling decision, the OS performs a context switch. It saves the current process's context (if it's not the one being continued) and loads the new process's context. Then, it transfers control to the new process.</p>
+</li>
+</ol>
+<p>So, in essence, scheduling in the context of interrupts is about deciding which process to run after an interrupt has occurred and the current process has been temporarily paused. The goal is to ensure that processes are running in a fair and efficient manner, and that interrupt handling is done promptly to keep the system responsive.</p>
+<h2>Process Management (Edge)</h2>
+<p>In the context of operating systems and interrupts, Process Management (Edge) refers to the handling of process-related activities at the edges or boundaries of interrupt service routines (ISRs) and process context switches. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Interrupts and ISRs</strong>: Interrupts are signals sent by hardware or software to the processor, indicating an event that needs immediate attention. An Interrupt Service Routine (ISR) is the code executed in response to an interrupt.</p>
+</li>
+<li>
+<p><strong>Process Management at Interrupt Edges</strong>: When an interrupt occurs, the CPU temporarily stops its current task (which could be a process or the kernel itself) and starts servicing the interrupt. This involves saving the current process's context (CPU registers, program counter, etc.), switching to the ISR, and then restoring the context when the ISR is done.</p>
+</li>
+<li>
+<p><strong>Edge Cases</strong>: There are specific scenarios at the edges of these transitions where process management comes into play:</p>
+<ul>
+<li>
+<p><strong>Entering an ISR</strong>: Before entering an ISR, the current process's context must be saved to ensure it can be restored later. This is part of process management.</p>
+</li>
+<li>
+<p><strong>Leaving an ISR</strong>: After the ISR is done, the process context is restored, and the process resumes. However, if the process was waiting for an event (like I/O completion) that triggered the interrupt, it might need to be scheduled again.</p>
+</li>
+<li>
+<p><strong>Nested Interrupts</strong>: If an interrupt occurs while an ISR is running, the current process's context must be saved again, and the new ISR's context must be loaded. This is a complex scenario that requires careful process management.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Context Switching</strong>: Process management also involves context switching when a process is preempted (e.g., due to an interrupt) or when a process voluntarily gives up the CPU (e.g., due to waiting for I/O). The process management code saves the current process's context and loads the next process's context.</p>
+</li>
+</ol>
+<p>In summary, Process Management (Edge) in the context of interrupts refers to the activities involved in handling process contexts at the boundaries of interrupt service routines and process context switches, ensuring that processes can be paused, resumed, and switched as needed in response to interrupts.</p>
+<h2>Memory Management (Edge)</h2>
+<p>Memory management in the context of interrupts in operating systems is a critical aspect that ensures the system's stability and security. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: Interrupts are signals sent by hardware or software to the processor, indicating that an event has occurred which needs immediate attention. For example, a keyboard press, a timer tick, or a network packet arrival can generate interrupts.</p>
+</li>
+<li>
+<p><strong>Interrupt Service Routine (ISR)</strong>: When an interrupt occurs, the processor temporarily stops its current task, saves its state (including the current memory context), and starts executing the Interrupt Service Routine (ISR). The ISR is a part of the device driver that handles the interrupt. It performs the necessary actions to service the interrupt and then ends, allowing the processor to return to its previous task.</p>
+</li>
+<li>
+<p><strong>Memory Management</strong>: When an interrupt occurs, the system's memory management becomes crucial for several reasons:</p>
+<ul>
+<li>
+<p><strong>Context Switching</strong>: The ISR might need to access memory locations that are different from the current process. The memory management unit (MMU) must ensure that the ISR can access the correct memory pages.</p>
+</li>
+<li>
+<p><strong>Process Isolation</strong>: The ISR should not be able to access or modify the memory of other processes. This is to prevent a rogue device driver from causing a system crash or compromising data integrity. The MMU ensures that each process has its own virtual address space, and the ISR can only access its own memory.</p>
+</li>
+<li>
+<p><strong>Stack Management</strong>: The ISR uses its own stack, which is separate from the current process's stack. The MMU ensures that the ISR's stack is properly managed and does not overflow or underflow.</p>
+</li>
+<li>
+<p><strong>Cache Management</strong>: The MMU also manages the cache, ensuring that the ISR has access to the correct data and that the cache is not polluted with irrelevant data.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Edge Cases</strong>: In the context of edge cases, memory management can become even more complex. For example, if an interrupt occurs while the MMU is being reconfigured, or if an ISR tries to access memory that has not been initialized, the system could crash or behave unpredictably. Proper memory management ensures that these edge cases are handled gracefully.</p>
+</li>
+</ol>
+<p>In summary, memory management in the context of interrupts is about ensuring that the ISR can access the correct memory, preventing it from accessing incorrect or unauthorized memory, and managing the memory context during the interrupt handling process. This is crucial for the stability, security, and performance of the operating system.</p>
+<h2>I/O Management</h2>
+<p>I/O Management in the context of operating systems, particularly with regards to interrupts, is a crucial mechanism that enables communication between the system's hardware and software. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Interrupts</strong>: An interrupt is a signal to the processor emitted by a hardware device or software indicating an event that needs immediate attention. This could be a request for data from a device, a timer expiring, or an error condition.</p>
+</li>
+<li>
+<p><strong>Interrupt Request (IRQ)</strong>: When a device needs to communicate with the CPU, it sends an interrupt request (IRQ) to the CPU. The CPU then temporarily stops its current task to service the request.</p>
+</li>
+<li>
+<p><strong>Interrupt Controller</strong>: Modern systems use an interrupt controller (like the APIC in x86 systems) to manage interrupts. It receives IRQs from devices, prioritizes them, and sends them to the CPU.</p>
+</li>
+<li>
+<p><strong>Interrupt Service Routine (ISR)</strong>: When an interrupt is received, the CPU jumps to the corresponding ISR, which is a part of the operating system's device driver. The ISR handles the request, performs the necessary I/O operation, and then signals the CPU to resume its previous task.</p>
+</li>
+<li>
+<p><strong>Interrupt Context</strong>: When an interrupt occurs, the CPU saves its current state (including the program counter, CPU registers, etc.) in a data structure called the task state segment (TSS) or task control block (TCB). This is the interrupt context.</p>
+</li>
+<li>
+<p><strong>Interrupt Context Switch</strong>: After handling the interrupt, the CPU restores its previous state from the TSS/TCB and resumes its previous task. This is the interrupt context switch.</p>
+</li>
+<li>
+<p><strong>Interrupt Latency</strong>: The time taken from when an interrupt is generated to when the ISR starts running is called interrupt latency. Minimizing this latency is crucial for real-time systems.</p>
+</li>
+</ol>
+<p>In essence, I/O management through interrupts allows the CPU to efficiently handle multiple tasks and devices, enabling the operating system to provide services to multiple processes and users simultaneously.</p>
+<h2>Device Drivers (Edge)</h2>
+<p>In the context of operating systems and interrupts, device drivers, particularly those for edge devices (like IoT devices), play a crucial role in managing hardware interactions. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Device Drivers</strong>: These are software components that allow the operating system (OS) to communicate with hardware devices. They translate the high-level requests from the OS into low-level commands that the device can understand.</p>
+</li>
+<li>
+<p><strong>Interrupts</strong>: Interrupts are signals sent by hardware or software to the processor, indicating an event that needs immediate attention. In the context of device drivers, interrupts are often used to notify the OS when a device has data to send or receive, or when it needs servicing.</p>
+</li>
+<li>
+<p><strong>Edge Devices and Interrupts</strong>: Edge devices, like sensors, actuators, or single-board computers (e.g., Raspberry Pi), often generate interrupts to communicate with the OS. For instance, when a sensor collects data, it might trigger an interrupt to tell the OS that new data is ready to be read.</p>
+</li>
+<li>
+<p><strong>Device Drivers and Interrupts</strong>: The device driver is responsible for handling these interrupts. When an interrupt is triggered, the OS temporarily stops the current task, saves its state, and switches to the device driver's interrupt service routine (ISR). The ISR is a small, fast piece of code that handles the interrupt, usually by reading the data from the device or performing some action based on the interrupt's cause.</p>
+</li>
+<li>
+<p><strong>Edge Device Driver Specifics</strong>: Edge device drivers often need to handle specific types of interrupts and data transfer mechanisms. For example, they might use direct memory access (DMA) to efficiently transfer data between the device and memory, or they might need to manage power-saving states for battery-operated devices.</p>
+</li>
+</ol>
+<p>In summary, device drivers, especially for edge devices, are crucial for managing interrupts and facilitating communication between the OS and hardware, ensuring efficient and reliable data transfer and device servicing.</p>
+<h2>Interrupts (Edge)</h2>
+<p>In the context of operating systems, interrupts are signals sent by hardware or software to the processor, indicating an event that needs immediate attention. Here's a brief explanation of interrupts, with a focus on edge interrupts:</p>
+<ol>
+<li>
+<p><strong>Interrupts in General</strong>: Interrupts allow the processor to temporarily stop its current task, save its state, and handle the event that caused the interrupt. Once the interrupt is serviced, the processor resumes its previous task. This mechanism enables efficient multitasking and real-time processing.</p>
+</li>
+<li>
+<p><strong>Edge Interrupts</strong>: Edge interrupts are a specific type of interrupt triggered by a change in the state of an input signal, rather than by the level of the signal. Here's a simple breakdown:</p>
+<ul>
+<li>
+<p><strong>Level Interrupts</strong>: These are triggered when the signal level matches a certain condition (e.g., high or low). The interrupt remains active until the signal level changes.</p>
+</li>
+<li>
+<p><strong>Edge Interrupts</strong>: These are triggered by a transition in the signal level, i.e., a change from low to high (rising edge) or from high to low (falling edge). Once the interrupt is serviced, the system resets, and the next interrupt will be triggered by another edge, not the level.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Edge interrupts are useful in scenarios where you want to detect a specific action (like a button press) rather than a continuous state (like a button being held down). They are commonly used in real-time systems, embedded systems, and hardware interfacing.</p>
+<p>Here's a simple example: Consider a button connected to a microcontroller. If you use an edge interrupt, the microcontroller will trigger an interrupt (and thus execute a specific task) only when the button is pressed or released, not while the button is being held down. This makes the system more responsive and power-efficient.</p>
+<p><a href="../Context_Switching__Interrupts/index.html">Context Switching (Interrupts)</a></p>
+<h2>Concurrency (Synchronization - Threads)</h2>
+<p>In the context of operating systems and threads, concurrency and synchronization are crucial concepts that allow multiple threads to execute simultaneously while sharing resources and data. Here's a brief explanation:</p>
+<ol>
+<li><strong>Concurrency</strong>: This is a property of systems in which several processes or threads can start, interact with each other, and proceed independently. In the context of threads, concurrency refers to the ability of multiple threads to run at the same time within a single process. This is achieved by time-sharing, where the operating system rapidly switches between threads, giving the illusion that they are running simultaneously.</li>
+</ol>
+<p>Key aspects of concurrency include:</p>
+<pre><code>- **Thread creation**: A process can create multiple threads to perform different tasks concurrently.
+- **Resource sharing**: Threads within the same process share resources like memory, which can lead to data inconsistency if not managed properly.
+- **Non-deterministic behavior**: Due to the unpredictable nature of thread scheduling, the order in which threads execute can vary, leading to non-deterministic behavior.
+</code></pre>
+<ol start="2">
+<li><strong>Synchronization</strong>: Since threads share resources and run concurrently, it's crucial to ensure that they access and modify shared data in a controlled manner to avoid inconsistencies and errors. This is where synchronization comes into play. Synchronization mechanisms allow threads to coordinate their actions and ensure data consistency.</li>
+</ol>
+<p>Common synchronization techniques include:</p>
+<pre><code>- **Mutual exclusion**: Ensuring that only one thread can access a shared resource at a time. This is typically achieved using locks or mutexes.
+- **Condition variables**: Allowing threads to wait for a specific condition to be met before proceeding. This is useful for implementing producer-consumer patterns and other similar scenarios.
+- **Semaphores**: Providing a more general synchronization mechanism that can control access to multiple instances of a resource.
+- **Monitors**: High-level synchronization constructs that combine mutual exclusion and condition variables to provide a safe and convenient way to synchronize threads.
+</code></pre>
+<p>In summary, concurrency enables multiple threads to run simultaneously within a process, while synchronization ensures that these threads access and modify shared data in a controlled and consistent manner, preventing race conditions and other concurrency-related issues.</p>
+<p><a href="../../Threads__Operating_Systems/Synchronization__Threads/index.html">Synchronization (Threads)</a></p>
+<h2>Deadlocks (Concurrency)</h2>
+<p>Deadlocks in the context of threads and operating systems are a situation where two or more threads are blocked forever, waiting for each other to release resources. This happens when each thread holds some resource and is waiting for another resource held by another thread. Here's a simple breakdown:</p>
+<ol>
+<li>
+<p><strong>Causes</strong>: Deadlocks occur due to four necessary conditions, known as Coffman conditions:</p>
+<ul>
+<li><strong>Mutual Exclusion</strong>: Only one thread can use a resource at a time.</li>
+<li><strong>Hold and Wait</strong>: A thread holding at least one resource is waiting to acquire additional resources held by other threads.</li>
+<li><strong>No Preemption</strong>: Resources can be released only voluntarily by the thread holding them after completion of its task.</li>
+<li><strong>Circular Wait</strong>: A set of threads are waiting for each other to release resources, and the resource allocation graph forms a cycle.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example</strong>: Consider two threads, T1 and T2, and two resources, R1 and R2.</p>
+<ul>
+<li>T1 holds R1 and is waiting for R2.</li>
+<li>T2 holds R2 and is waiting for R1.</li>
+<li>Here, both threads are blocked, waiting for the other to release a resource, leading to a deadlock.</li>
+</ul>
+</li>
+<li>
+<p><strong>Prevention and Avoidance</strong>: To handle deadlocks, strategies like resource ordering, timeouts, and deadlock detection algorithms can be used. However, prevention is often preferred, which involves ensuring that at least one of the Coffman conditions does not hold.</p>
+</li>
+<li>
+<p><strong>Detection and Recovery</strong>: If a deadlock is detected, one approach is to abort one or more processes to break the deadlock. However, this can lead to wastage of resources and time. Another approach is to use a deadlock detection algorithm to identify and recover from deadlocks without aborting processes.</p>
+</li>
+</ol>
+
+</body>
+</html>

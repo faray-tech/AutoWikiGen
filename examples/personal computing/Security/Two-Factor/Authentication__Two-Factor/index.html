@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Authentication (Two-Factor)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Authentication (Two-Factor)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Authentication, particularly Two-Factor Authentication (2FA), is a security process in which a user is required to provide two different factors of authentication before being granted access to a system or service. This is an additional layer of security beyond the traditional username and password combination. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Factors of Authentication</strong>: These are the types of credentials that can be used to authenticate a user. The most common factors are:</p>
+<ul>
+<li><strong>Knowledge</strong>: Something the user knows, like a password or PIN.</li>
+<li><strong>Possession</strong>: Something the user has, like a token or a mobile device.</li>
+<li><strong>Inherence</strong>: Something the user is, like biometric data (fingerprints, facial recognition, etc.).</li>
+</ul>
+</li>
+<li>
+<p><strong>Two-Factor Authentication (2FA)</strong>: This requires users to provide two different factors from the above categories. For example:</p>
+<ul>
+<li><strong>SMS-based 2FA</strong>: After entering a password, a user receives a unique code via SMS to their phone, which they then enter to gain access.</li>
+<li><strong>Authenticator App-based 2FA</strong>: After entering a password, a user opens an authenticator app on their phone to generate a time-based one-time password (TOTP).</li>
+<li><strong>Hardware Token-based 2FA</strong>: After entering a password, a user inserts a hardware token into their computer's USB port to generate a one-time password.</li>
+</ul>
+</li>
+</ol>
+<p>The idea behind 2FA is that even if one factor is compromised (like a password being hacked), the attacker still needs the second factor to gain access. This significantly increases the security of user accounts.</p>
+<h2>Hashing (Authentication)</h2>
+<p>Hashing in the context of Two-Factor Authentication (2FA) is a process used to secure and verify user credentials. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Password Storage</strong>: In a typical login process, users enter their passwords, which are then sent to the server. However, sending passwords as plaintext is insecure. So, instead, passwords are hashed before they're stored on the server.</p>
+</li>
+<li>
+<p><strong>Hashing</strong>: A hash function takes an input (like a password) and produces a fixed-size string of characters, known as a hash. This process is one-way, meaning you can't reverse-engineer the original password from the hash.</p>
+</li>
+<li>
+<p><strong>2FA Verification</strong>: When a user logs in, the entered password is hashed using the same hash function and compared with the stored hash. If they match, the user is authenticated. This ensures that even if the server's password database is compromised, the original passwords remain secure.</p>
+</li>
+<li>
+<p><strong>Salt</strong>: To further enhance security, a random value called a salt is added to the password before hashing. This is because hash functions can produce the same hash for different inputs (a property known as a collision). Adding a salt ensures that even if two users have the same password, their hashes will be different.</p>
+</li>
+<li>
+<p><strong>Second Factor</strong>: Two-Factor Authentication adds an extra layer of security. After the password hash is verified, a second factor is required, such as a code sent to the user's phone or a biometric scan. This ensures that even if the password hash is compromised, the attacker still can't log in without the second factor.</p>
+</li>
+</ol>
+<p>In summary, hashing is a crucial part of 2FA as it ensures that passwords are stored securely, and only authenticated users can access their accounts.</p>
+<p><a href="../../Passwords__Security/Salting__Passwords/index.html">Salting (Passwords)</a></p>
+<p><a href="../Tokens__Two-Factor/index.html">Tokens (Two-Factor)</a></p>
+<h2>OTP (Two-Factor Authentication - User Accounts)</h2>
+<p>Two-Factor Authentication (2FA), often referred to as OTP (One-Time Password), is an additional layer of security for user accounts in software applications. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Primary Authentication (First Factor)</strong>: This is typically your username and password. It's something you know.</p>
+</li>
+<li>
+<p><strong>Secondary Authentication (Second Factor)</strong>: This is where 2FA comes in. After entering your username and password, you're prompted for a second form of authentication. This could be:</p>
+<ul>
+<li><strong>SMS OTP</strong>: A unique code is sent to your registered mobile number via SMS, which you then enter into the application.</li>
+<li><strong>Authenticator App</strong>: You use an authenticator app (like Google Authenticator or Authy) on your mobile device to generate a time-based OTP.</li>
+<li><strong>Biometrics</strong>: Some systems allow you to use your fingerprint, face recognition, or voice recognition as the second factor.</li>
+<li><strong>Hardware Tokens</strong>: Some systems use physical devices that generate OTPs.</li>
+</ul>
+</li>
+</ol>
+<p>The idea behind 2FA is that even if someone knows your password, they can't access your account without the second factor. This significantly enhances the security of your user account.</p>
+<h2>Biometrics (Authentication)</h2>
+<p>Biometrics in the context of Two-Factor Authentication (2FA) refers to the use of unique physical and behavioral characteristics of a user for identification and authentication purposes. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>What are Biometrics?</strong><br />
+Biometrics are measurable physical and behavioral characteristics that can be used to identify or authenticate an individual. Examples include:</p>
+<ul>
+<li>Fingerprints: The unique patterns on the tips of our fingers.</li>
+<li>Iris Recognition: The complex patterns in the colored part of the eye.</li>
+<li>Facial Recognition: The unique features and geometry of a person's face.</li>
+<li>Voice Recognition: The unique characteristics of a person's voice.</li>
+<li>Palm Veins: The vein pattern in the palm of the hand.</li>
+</ul>
+</li>
+<li>
+<p><strong>Biometrics in Two-Factor Authentication (2FA):</strong><br />
+Two-Factor Authentication (2FA) is a security process in which a user is required to provide two different factors of authentication. These factors are typically something the user knows (like a password) and something the user has (like a token or a mobile device). Biometrics can serve as the second factor, providing something the user is or something the user has (in the case of vein patterns).</p>
+</li>
+</ol>
+<p>Here's how it works:</p>
+<pre><code>- The user enters their password (something they know) into the system.
+- The system then prompts the user to provide a biometric identifier (something they are or have).
+- The system compares the provided biometric data with the stored data to verify the user's identity.
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Advantages of Biometrics in 2FA:</strong></p>
+<ul>
+<li><strong>Convenience</strong>: Biometrics can be faster and more convenient than typing in passwords or using tokens.</li>
+<li><strong>Security</strong>: Biometrics are harder to forge or steal compared to passwords or tokens.</li>
+<li><strong>Non-repudiation</strong>: Since biometrics are unique to each individual, they provide strong non-repudiation, meaning users can't deny having performed an action.</li>
+</ul>
+</li>
+<li>
+<p><strong>Challenges and Concerns:</strong></p>
+<ul>
+<li><strong>Privacy</strong>: Biometric data can be sensitive and its misuse can lead to privacy concerns.</li>
+<li><strong>Failure to Enroll (FTE) and False Accept/Reject Rates (FAR/FRR)</strong>: These rates can affect the usability and security of biometric systems.</li>
+<li><strong>Longevity</strong>: Biometric traits can change over time, affecting the system's ability to recognize the user.</li>
+</ul>
+</li>
+</ol>
+<h2>Multi-Factor (Authentication)</h2>
+<p>Multi-Factor Authentication (MFA) is a security process in which a user is prompted to provide two or more different factors of authentication to access an account or service. In the context of Two-Factor Authentication (2FA), it's the most common form of MFA. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Something the user knows (First Factor)</strong>: This is typically a password or PIN. The user enters this secret information to start the authentication process.</p>
+</li>
+<li>
+<p><strong>Something the user has (Second Factor)</strong>: After entering the password, the user is prompted for a second form of authentication. This could be:</p>
+<ul>
+<li>
+<p><strong>A physical token</strong>: A small device that generates a unique code at regular intervals. The user enters this code into the authentication prompt.</p>
+</li>
+<li>
+<p><strong>A soft token</strong>: An app on the user's smartphone (like Google Authenticator or Authy) that generates time-based one-time passwords (TOTP).</p>
+</li>
+<li>
+<p><strong>A text message or phone call</strong>: A unique code is sent to the user's phone via SMS or provided over a phone call.</p>
+</li>
+<li>
+<p><strong>A biometric factor</strong>: This could be a fingerprint, facial recognition, or voice recognition, but it's not as common as the other methods.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>The user must provide both factors correctly to gain access to the account or service. This adds an extra layer of security because even if a hacker knows the user's password, they would also need access to the second factor to successfully authenticate.</p>
+<h2>Encryption (Authentication)</h2>
+<p>Encryption and Authentication are two fundamental concepts in cybersecurity, often used together, especially in the context of Two-Factor Authentication (2FA). Here's a brief explanation of each and how they're used in 2FA:</p>
+<ol>
+<li>
+<p><strong>Encryption</strong>: This is a method of transforming readable data (plaintext) into an unreadable format (ciphertext) using mathematical algorithms. It's like using a secret code to scramble information so that only authorized parties can access it. In the context of 2FA, encryption is used to protect the secret keys or passcodes that are used for authentication. For example, when you enter your password, it's encrypted before it's sent over the network to prevent eavesdropping.</p>
+</li>
+<li>
+<p><strong>Authentication</strong>: This is the process of verifying the identity of a user, device, or system. It's like checking an ID to ensure that the person presenting it is who they claim to be. In 2FA, authentication involves two different factors, which can be something the user knows (like a password), something the user has (like a token or a mobile device), or something the user is (like biometrics).</p>
+</li>
+</ol>
+<p>In Two-Factor Authentication (2FA), encryption and authentication work together like this:</p>
+<ul>
+<li>
+<p><strong>First Factor (Something the user knows)</strong>: The user enters their password (which is encrypted) into the system. The system authenticates this password by comparing it to the encrypted password stored in its database.</p>
+</li>
+<li>
+<p><strong>Second Factor (Something the user has or is)</strong>: After the first factor is successfully authenticated, the system sends a unique code or prompt to the user's mobile device or asks for a biometric scan. The user then enters this code or provides the biometric data (which is also encrypted) back into the system for authentication.</p>
+</li>
+</ul>
+<p>By using both encryption and authentication in this way, 2FA provides an additional layer of security. Even if a hacker obtains the user's password (for example, through a phishing attack), they still won't be able to access the user's account without the second factor.</p>
+<h2>Sessions (Authentication)</h2>
+<p>In the context of Two-Factor Authentication (2FA), sessions, also known as authentication sessions, play a crucial role in managing user authentication and ensuring the security of user accounts. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Initial Login (First Factor)</strong>: When a user logs in using their username (or email) and password (the first factor), the server verifies this information. If it's correct, the user is authenticated for the first factor.</p>
+</li>
+<li>
+<p><strong>Session Creation</strong>: Upon successful first-factor authentication, the server creates a unique session for that user. This session is typically represented by a session ID or token, which is stored on the server and sent to the user's browser as a cookie or included in subsequent requests.</p>
+</li>
+<li>
+<p><strong>Two-Factor Authentication (Second Factor)</strong>: After the first factor, the server prompts the user for the second factor, which could be a code from an authenticator app, a biometric scan, or a security question. The user enters this information, and the server verifies it.</p>
+</li>
+<li>
+<p><strong>Session Update</strong>: If the second factor is also correct, the server updates the user's session to reflect that they have successfully completed 2FA. This updated session is what allows the user to access their account with the enhanced security provided by 2FA.</p>
+</li>
+<li>
+<p><strong>Session Management</strong>: The server keeps track of the user's session, including when it was created, when it was last accessed, and when it should expire. This helps prevent unauthorized access and ensures that users are who they claim to be during their session.</p>
+</li>
+<li>
+<p><strong>Session Expiration</strong>: Sessions typically have a limited lifespan to enhance security. If a user is inactive for a certain period, or if they log out, their session expires, and they'll need to re-authenticate to access their account again.</p>
+</li>
+</ol>
+<p>In essence, sessions in 2FA serve as a way for the server to remember that a user has successfully authenticated using both factors, allowing them to access their account securely.</p>
+<h2>Cookies (Authentication)</h2>
+<p>Cookies, in the context of Two-Factor Authentication (2FA), are not typically used for authentication purposes. Here's why:</p>
+<ol>
+<li>
+<p><strong>Cookies are not secure for authentication</strong>: Cookies are sent from the browser to the server with every request, and they can be manipulated or intercepted. This makes them unsuitable for storing sensitive information like authentication tokens.</p>
+</li>
+<li>
+<p><strong>Cookies are browser-specific</strong>: Cookies are tied to a specific browser on a specific device. If you log in on another device or browser, you'll need to log in again. This is not ideal for 2FA, where you might want to remember your login status across devices.</p>
+</li>
+<li>
+<p><strong>Cookies can be deleted</strong>: Users can easily delete cookies, which could log them out of a service unexpectedly.</p>
+</li>
+</ol>
+<p>For Two-Factor Authentication, other methods are typically used:</p>
+<ul>
+<li>
+<p><strong>Tokens</strong>: These are unique, time-limited strings generated by the server and sent to the client. They are used to authenticate the user's identity and are usually sent over secure, encrypted channels.</p>
+</li>
+<li>
+<p><strong>SMS or Email Codes</strong>: A unique code is sent to the user's phone number or email address, which they then enter to verify their identity.</p>
+</li>
+<li>
+<p><strong>Authenticator Apps</strong>: These generate time-based one-time passwords (TOTP) that the user enters to authenticate.</p>
+</li>
+<li>
+<p><strong>Biometrics</strong>: Some systems use fingerprint scanning, facial recognition, or other biometric data for authentication.</p>
+</li>
+</ul>
+<h2>Access Control (Authentication)</h2>
+<p>Access Control, often used interchangeably with Authentication, is a security process that ensures only authorized users can access specific resources or perform certain actions. In the context of Two-Factor Authentication (2FA), it works as follows:</p>
+<ol>
+<li>
+<p><strong>First Factor: Something the User Knows (e.g., Password)</strong></p>
+<ul>
+<li>The user enters their username and password, which are verified against the system's records.</li>
+</ul>
+</li>
+<li>
+<p><strong>Second Factor: Something the User Has (e.g., A Physical Token or Mobile Device)</strong></p>
+<ul>
+<li>After the first factor is successfully verified, the system prompts the user for a second form of identification. This could be a unique code generated by a hardware token, a soft token on a mobile app, or a push notification sent to the user's mobile device.</li>
+</ul>
+</li>
+<li>
+<p><strong>Access Granted or Denied</strong></p>
+<ul>
+<li>If the second factor is also successfully verified, the user is granted access to the requested resource or service. If not, access is denied.</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple breakdown:</p>
+<ul>
+<li><strong>Single-Factor Authentication (1FA)</strong>: Only one factor is used (e.g., a password).</li>
+<li><strong>Two-Factor Authentication (2FA)</strong>: Two factors are used (something the user knows and something the user has).</li>
+<li><strong>Multi-Factor Authentication (MFA)</strong>: More than two factors are used.</li>
+</ul>
+<p>2FA significantly enhances security because even if a user's password is compromised, the attacker still needs access to the second factor to gain unauthorized access. This makes it much harder for attackers to breach a user's account.</p>
+
+</body>
+</html>

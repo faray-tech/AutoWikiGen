@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Salting (Passwords)</title>
+<style>
+ul, ol { margin-left: 0; padding-left: 0; list-style-position: inside; }
+li > ul, li > ol { margin-top: 0; margin-bottom: 1em; }
+li:last-child > ul:last-child, li:last-child > ol:last-child { margin-bottom: 0; }
+li > p { display: inline; margin: 0; }
+li > p + p::before, :not(li) > ul > li:not(:last-child) > p:last-child::after, :not(li) > ol > li:not(:last-child) > p:last-child::after { content: ""; display: block; height: 1em; }
+</style>
+</head>
+<body>
+<h1>Salting (Passwords)</h1>
+<p><a href="../index.html">Back</a></p>
+<p>Salting is a technique used in password storage to enhance security by adding a random piece of data, known as a salt, to the password before hashing. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Purpose</strong>: The primary goal of salting is to defend against pre-computed rainbow table attacks. Rainbow tables are large databases used to reverse the hash function and reveal the original password. By adding a unique salt to each password, even if two users choose the same password, their hashed and salted versions will be different, making rainbow table attacks ineffective.</p>
+</li>
+<li>
+<p><strong>Process</strong>: When a user creates a password, a random salt is generated and appended to the password. The combined string is then hashed using a hash function like bcrypt, scrypt, or Argon2. The resulting hash is stored along with the salt (often in a separate field).</p>
+</li>
+<li>
+<p><strong>Verification</strong>: When a user logs in, the entered password is combined with the stored salt and hashed again. The resulting hash is then compared to the stored hash. If they match, the password is correct.</p>
+</li>
+<li>
+<p><strong>Best Practices</strong>: To ensure optimal security, follow these best practices when implementing salting:</p>
+<ul>
+<li>Use a strong, random salt of sufficient length (e.g., at least 16 bytes).</li>
+<li>Use a strong, adaptive hash function like bcrypt, scrypt, or Argon2.</li>
+<li>Store the salt alongside the hash, but keep them separate.</li>
+<li>Change the salt when the password is changed.</li>
+</ul>
+</li>
+</ol>
+<p><a href="../Hashing__Passwords/index.html">Hashing (Passwords)</a></p>
+<h2>Salt (Hashing - Passwords)</h2>
+<p>Salt is a technique used in password security to protect against certain types of attacks, particularly dictionary attacks and rainbow table attacks. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Plaintext Passwords</strong>: In a simple scenario, passwords are stored as plaintext, which is insecure. An attacker can easily obtain these passwords if they gain access to the database.</p>
+</li>
+<li>
+<p><strong>Hashing</strong>: To improve security, passwords are hashed. A hash function takes an input (the password) and produces a fixed-size output (the hash). Even a slight change in the input results in a significantly different output. So, even if an attacker gets the hashed passwords, they can't easily reverse the process to find the original passwords.</p>
+</li>
+<li>
+<p><strong>Problem with Simple Hashing</strong>: While hashing is a step forward, it's not enough. If many users use common passwords, an attacker can create a &quot;rainbow table&quot; - a precomputed table of hashes for common passwords. If the attacker gets the hashed passwords, they can look up the original passwords in the rainbow table.</p>
+</li>
+<li>
+<p><strong>Salt to the Rescue</strong>: This is where salting comes in. A salt is a random value that is added to the password before hashing. Even if two users have the same password, their salts will be different, resulting in different hashes. This makes rainbow table attacks much less effective, as an attacker would need to create a new rainbow table for each salt.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>User A's password: &quot;password&quot;</li>
+<li>User B's password: &quot;password&quot;</li>
+<li>Salt for User A: &quot;abc&quot;</li>
+<li>Salt for User B: &quot;def&quot;</li>
+</ul>
+<p>After salting and hashing:</p>
+<ul>
+<li>User A's hash: hash(&quot;password&quot; + &quot;abc&quot;)</li>
+<li>User B's hash: hash(&quot;password&quot; + &quot;def&quot;)</li>
+</ul>
+<p>Even though User A and User B have the same password, their hashes are different due to the added salts. This makes it much harder for an attacker to use precomputed rainbow tables to find the original passwords.</p>
+<h2>Pepper (Salting - Passwords)</h2>
+<p>Peppering, also known as salting, is a technique used in password security to enhance the protection of stored passwords. Here's a brief explanation:</p>
+<ol>
+<li>
+<p><strong>Plaintext Passwords</strong>: When passwords are stored in plaintext, they're easily accessible to anyone who gains unauthorized access to the system. This is a significant security risk.</p>
+</li>
+<li>
+<p><strong>Hashing</strong>: To mitigate this, passwords are often hashed before storage. Hashing is a one-way process that turns plaintext into a seemingly random string of characters. Even if an attacker gains access to the hashed passwords, they can't easily reverse the process to get the original passwords.</p>
+</li>
+<li>
+<p><strong>Peppering (Salting)</strong>: However, hash functions can be vulnerable to pre-computed rainbow table attacks. Attackers can use these tables to quickly look up hashed passwords and find their original values. Peppering adds a random value (the 'salt') to each password before hashing. This ensures that even if two users have the same password, their hashed and salted passwords will be different, making rainbow table attacks much less effective.</p>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>Plaintext password: &quot;mypassword&quot;</li>
+<li>Salt: &quot;abc123&quot;</li>
+<li>Peppered (Salted) password: &quot;mypasswordabc123&quot;</li>
+<li>Hash of peppered password: &quot;hashed_value&quot;</li>
+</ul>
+<p>Now, even if an attacker has a rainbow table for &quot;mypassword&quot;, they won't find a match for &quot;mypasswordabc123&quot;. This makes password cracking significantly more difficult.</p>
+<h2>Rainbow Tables (Salting - Passwords)</h2>
+<p>Rainbow tables are precomputed tables used to speed up the process of cracking password hashes. Here's a brief explanation of how they work and their relation to salting in password security:</p>
+<ol>
+<li><strong>Rainbow Tables</strong>: In a rainbow table, a hash function is applied to a potential password in a controlled manner, and the resulting hash is stored along with the original password. This process is repeated for many potential passwords. When a hash needs to be cracked, the rainbow table is searched for a match, and if found, the original password is revealed instantly.</li>
+</ol>
+<p>The advantage of rainbow tables is that they can significantly speed up the password cracking process. However, they require a lot of storage space and computational power to create.</p>
+<ol start="2">
+<li><strong>Salting</strong>: Salting is a technique used to defend against rainbow table attacks. When a password is hashed, a random value called a salt is added to it before hashing. This means that even if two users have the same password, their hashes will be different because the salt is unique for each user.</li>
+</ol>
+<p>Here's how salting works:</p>
+<pre><code>- When a user creates a password, a random salt is generated and stored alongside the password hash in the database.
+- When a password needs to be checked, the same salt is retrieved and added to the input password before hashing.
+- The resulting hash is then compared to the stored hash.
+</code></pre>
+<p>Salting makes rainbow table attacks ineffective because even if an attacker has a rainbow table for a specific hash function, they won't be able to use it to crack passwords that have been salted, as the salt changes the input to the hash function.</p>
+<p>In summary, rainbow tables are a tool used to speed up password cracking, while salting is a defense mechanism used to protect against such attacks by making password hashes unique even if the passwords are the same.</p>
+<h2>Brute Force (Symmetric - Encryption - Security)</h2>
+<p>Brute Force in the context of encryption and security refers to a trial-and-error method used to crack or decrypt encrypted data by systematically testing all possible combinations of a key or password. Here's a brief explanation in the context of symmetric encryption:</p>
+<ol>
+<li>
+<p><strong>Symmetric Encryption</strong>: In symmetric encryption, the same secret key is used for both encryption and decryption. The most common symmetric encryption algorithms are Advanced Encryption Standard (AES) and Data Encryption Standard (DES).</p>
+</li>
+<li>
+<p><strong>Brute Force Attack</strong>: An attacker who doesn't know the secret key can still try to decrypt the ciphertext by guessing all possible keys. Here's how it works:</p>
+<ul>
+<li>The attacker has the encrypted data (ciphertext) and tries to decrypt it using a potential key.</li>
+<li>If the decryption results in meaningful data, the attacker has found the correct key. If not, they try the next potential key.</li>
+<li>This process continues until the correct key is found or all possible keys have been exhausted.</li>
+</ul>
+</li>
+<li>
+<p><strong>Security Implications</strong>: Brute force attacks pose a significant threat to symmetric encryption schemes. Here's why:</p>
+<ul>
+<li>
+<p><strong>Key Size Matters</strong>: The security of symmetric encryption relies heavily on the key size. A larger key size makes brute force attacks more time-consuming and thus less practical. For example, AES-256 has a key size of 256 bits, making brute force attacks practically infeasible with current computing power.</p>
+</li>
+<li>
+<p><strong>Key Strength</strong>: Even with a large key size, weak keys can still be vulnerable to brute force attacks. For instance, keys derived from weak passwords or using predictable patterns can be cracked quickly.</p>
+</li>
+<li>
+<p><strong>Computing Power</strong>: As computing power increases, so does the threat of brute force attacks. Quantum computers, when they become practical, could potentially break many of today's symmetric encryption schemes.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Defenses</strong>: To protect against brute force attacks, several countermeasures can be employed:</p>
+<ul>
+<li>
+<p><strong>Key Derivation Functions (KDFs)</strong>: KDFs like PBKDF2 or bcrypt are used to derive keys from passwords. They add a significant amount of computational overhead, making brute force attacks much slower.</p>
+</li>
+<li>
+<p><strong>Rate Limiting</strong>: Limiting the number of failed login attempts can prevent brute force attacks by locking out attackers after a certain number of attempts.</p>
+</li>
+<li>
+<p><strong>Salting</strong>: Adding a random value (salt) to passwords before hashing can prevent precomputed rainbow table attacks, which are a form of brute force attack.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2>Dictionary Attacks (Salting - Passwords)</h2>
+<p>Dictionary attacks are a type of brute force attack used to crack passwords. Here's a brief explanation, including the role of salting in password security:</p>
+<ol>
+<li>
+<p><strong>Dictionary Attack</strong>: In a dictionary attack, an attacker uses a list of common words (a dictionary file) to try and log into a user account. The attacker will attempt to log in using every word in the dictionary, hoping to find a match. This method is effective because many people use simple, common words as their passwords.</p>
+</li>
+<li>
+<p><strong>Brute Force Attack</strong>: While dictionary attacks use a predefined list of words, brute force attacks try every possible combination of characters. This can take a very long time, especially for strong, complex passwords.</p>
+</li>
+<li>
+<p><strong>Salting</strong>: Salting is a technique used to defend against dictionary and brute force attacks. Here's how it works:</p>
+<ul>
+<li>
+<p>When a user creates a password, the system adds a random string of characters (the &quot;salt&quot;) to the password before storing it. This salt is unique for each user and is stored alongside the hashed password.</p>
+</li>
+<li>
+<p>When a user logs in, the system takes the entered password, adds the same salt that was used during registration, and hashes the result. It then compares this hash to the stored hash.</p>
+</li>
+<li>
+<p>Even if an attacker obtains the hashed passwords, they can't use a dictionary attack because the salt makes each hash unique. They would need to try every possible password for each user, which is much more time-consuming and computationally expensive.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Here's a simple example:</p>
+<ul>
+<li>User's password: &quot;password&quot;</li>
+<li>Salt: &quot;abc123&quot;</li>
+<li>Stored hash: &quot;hashed(password + abc123)&quot;</li>
+</ul>
+<p>Even if an attacker knows the hash, they can't use a dictionary attack because they don't know the salt. They would need to try &quot;passwordabc123&quot;, &quot;password1abc23&quot;, &quot;password2abc13&quot;, etc., which is much less likely to succeed than a simple dictionary attack.</p>
+<h2>Key Derivation (Hashing - Passwords)</h2>
+<p>Key Derivation is a process used in password security to protect passwords by transforming them into a fixed-length string of characters, known as a hash, using a one-way mathematical function. Here's a brief explanation in the context of passwords:</p>
+<ol>
+<li>
+<p><strong>One-Way Function</strong>: A hash function takes an input (like a password) and produces a fixed-length output (hash). It's called one-way because it's practically infeasible to generate the original input from the output.</p>
+</li>
+<li>
+<p><strong>Salt</strong>: To further enhance security, a unique random value called a salt is added to the password before hashing. This helps protect against pre-computed rainbow table attacks, where hackers store pre-computed hashes for common passwords.</p>
+</li>
+<li>
+<p><strong>Key Derivation Function (KDF)</strong>: A KDF is a special type of hash function that takes an input password, a salt, and an iteration count as inputs. It performs the hash operation multiple times (as defined by the iteration count) to make brute-force attacks more computationally expensive. Popular KDFs include bcrypt, scrypt, and Argon2.</p>
+</li>
+<li>
+<p><strong>Password Storage</strong>: Instead of storing plaintext passwords, websites and applications store the hashed and salted passwords. When a user logs in, the entered password is hashed and salted in the same way, then compared to the stored hash. If they match, the password is correct.</p>
+</li>
+</ol>
+<p>Here's a simple example using bcrypt in Python:</p>
+<pre><code class="language-python">import bcrypt
+
+password = b&quot;user_password&quot;
+salt = bcrypt.gensalt()
+hashed_password = bcrypt.hashpw(password, salt)
+
+# To check a password:
+entered_password = b&quot;user_password&quot;
+if bcrypt.checkpw(entered_password, hashed_password):
+    print(&quot;It Matches!&quot;)
+else:
+    print(&quot;It Doesn't Match.&quot;)
+</code></pre>
+<p>In this way, even if the hashed passwords are compromised, an attacker can't easily reverse the hashing process to obtain the original passwords.</p>
+<h2>Password Storage</h2>
+<p>Password storage is a critical aspect of security that involves securely storing and managing user passwords. Here are some common methods and best practices:</p>
+<ol>
+<li>
+<p><strong>Plain Text</strong>: This is the least secure method where passwords are stored as they are, in plain text. This is highly discouraged as it makes passwords easily accessible to anyone with access to the storage.</p>
+</li>
+<li>
+<p><strong>Encryption</strong>: A more secure method is to encrypt passwords before storing them. Encryption transforms plain text into an unreadable format using mathematical algorithms. There are two types of encryption:</p>
+<ul>
+<li><strong>Symmetric Encryption</strong>: Uses the same key for encryption and decryption (e.g., AES). While it's fast and efficient, it requires secure key management.</li>
+<li><strong>Asymmetric Encryption (Public Key Cryptography)</strong>: Uses a pair of keys, one public and one private. Data encrypted with the public key can only be decrypted with the private key, and vice versa. This method is more secure but less efficient.</li>
+</ul>
+</li>
+<li>
+<p><strong>Hashing</strong>: This is the most common and secure method for password storage. Hashing takes the password and passes it through a one-way mathematical function to produce a unique, fixed-length string called a hash. Even a slight change in the input will result in a drastically different output. Here are some hashing algorithms:</p>
+<ul>
+<li><strong>MD5 and SHA-1</strong>: These are fast but not secure enough for password storage as they are vulnerable to rainbow table attacks.</li>
+<li><strong>BCrypt and Scrypt</strong>: These are slow, memory-hard functions designed to make it costly to perform brute-force attacks. They also include a salt (a random value added to the password before hashing) to protect against pre-computed rainbow table attacks.</li>
+</ul>
+</li>
+<li>
+<p><strong>Password Managers</strong>: These are software applications that store encrypted passwords for multiple online accounts. They use a master password to unlock the password vault, and some use zero-knowledge architecture, meaning not even the service provider can access the passwords.</p>
+</li>
+<li>
+<p><strong>Best Practices</strong>:</p>
+<ul>
+<li>Always use strong, unique passwords for each account.</li>
+<li>Enable multi-factor authentication whenever possible.</li>
+<li>Regularly update and patch systems to protect against known vulnerabilities.</li>
+<li>Limit data access to only those who need it.</li>
+<li>Regularly review and audit password storage and access.</li>
+</ul>
+</li>
+</ol>
+<h2>Security Principles</h2>
+<p>Security principles related to passwords are crucial for protecting user accounts and data. Here are some key principles:</p>
+<ol>
+<li>
+<p><strong>Complexity</strong>: Passwords should be complex, containing a mix of uppercase and lowercase letters, numbers, and special symbols. This makes them harder to crack using brute force methods.</p>
+</li>
+<li>
+<p><strong>Length</strong>: Longer passwords are stronger. A password with 12 characters is stronger than an 8-character one, even if the shorter one is complex.</p>
+</li>
+<li>
+<p><strong>Uniqueness</strong>: Each account should have a unique password. Reusing passwords across multiple accounts can lead to a domino effect if one account is compromised.</p>
+</li>
+<li>
+<p><strong>Regular Change</strong>: While frequent password changes were once recommended, current best practice is to change passwords only when there's a reason to believe they've been compromised. Regular changes can lead to users creating weaker, easier-to-remember passwords.</p>
+</li>
+<li>
+<p><strong>Avoid Common Words and Patterns</strong>: Passwords should not be based on common words, phrases, or patterns, as they are easier to crack using dictionary attacks.</p>
+</li>
+<li>
+<p><strong>Use Passphrases</strong>: Passphrases, which are longer, easier-to-remember phrases, can be more secure than complex passwords. For example, &quot;CorrectHorseBatteryStaple&quot; is a common example of a passphrase.</p>
+</li>
+<li>
+<p><strong>Multi-Factor Authentication (MFA)</strong>: Even the strongest password can be compromised if an attacker gains access to it. MFA adds an extra layer of security by requiring users to provide a second form of identification, such as a fingerprint or a code sent to their phone.</p>
+</li>
+<li>
+<p><strong>Password Managers</strong>: Password managers can generate strong, unique passwords and store them securely, helping users avoid the temptation to use weak, memorable passwords.</p>
+</li>
+<li>
+<p><strong>Account Lockout</strong>: After a certain number of failed login attempts, the account should lock to prevent brute force attacks.</p>
+</li>
+<li>
+<p><strong>Password Hashing</strong>: Passwords should never be stored in plain text. Instead, they should be hashed using strong hashing algorithms like bcrypt or scrypt. This means even if the password database is compromised, the passwords are still protected.</p>
+</li>
+</ol>
+
+</body>
+</html>
